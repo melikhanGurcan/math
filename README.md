@@ -1,7 +1,7 @@
 # Mathematics
 
 **Melikhan Gürcan** · Dizzy Audio Yazılım A.Ş. · Istanbul, Türkiye  
-[Manuscripts and proofs](CONTENTS.md) · [Reproduce the calculations](computations/verify.py) · [Lean 4](lean/) · [Citation](CITATION.cff) · [Licenses](LICENSE.md)
+[Overview](overview.pdf) · [Manuscripts and proofs](CONTENTS.md) · [Reproduce the calculations](computations/verify.py) · [Lean 4](lean/) · [Citation](CITATION.cff) · [Licenses](LICENSE.md)
 
 ## AI-assisted mathematical research with checkable results
 
@@ -13,7 +13,7 @@ Melikhan Gürcan developed a **proprietary AI research architecture** at Dizzy A
 
 ## Reproduce the evidence
 
-From the repository root use Python 3.11 or later. The nine checks use the standard library. For the formal proofs use the [pinned Lean environment](lean/).
+From the repository root use Python 3.11 or later. The ten checks use the standard library. For the formal proofs use the [pinned Lean environment](lean/).
 
 ~~~sh
 python3 -IB computations/verify.py
@@ -22,9 +22,15 @@ lake build
 lake env lean Audit.lean
 ~~~
 
-The audit reports the axioms of 183 selected declarations. It does not measure how much of each paper has been formalized. The [catalogue](CONTENTS.md) distinguishes machine-checked results, written proofs and finite computations.
+The audit reports the axioms of 212 selected declarations. It does not measure how much of each paper has been formalized. The [catalogue](CONTENTS.md) distinguishes machine-checked results, written proofs and finite computations.
 
 ## Linear optimization
+
+[**Sharp coordinate partitions and delay certificates under box uncertainty**](preprints/support-cells/paper.pdf)
+
+Which changes preserve every certificate support? We find the coarsest partition of each slope that works for all settings of the other slopes. In a second problem, enlarging an interval can raise the shortest proof from three to four model rows even when the optimal radius stays at $41/14$.
+
+[Article and citation](preprints/support-cells/) · [Uniform coordinate theorem](lean/IntervalCertificates/SharpCells.lean) · [Matching primal and dual values](lean/IntervalCertificates/BoxDual.lean) · [Exact calculations](computations/delay-uncertainty/)
 
 [**Shortest dual certificates along a delay axis**](preprints/shortest-certificates/paper.pdf)
 
@@ -54,7 +60,7 @@ The [catalogue](CONTENTS.md) maps claims to declarations. The [revision history]
 
 ## Research disclosure
 
-OpenAI ChatGPT and Codex assisted with mathematical arguments, counterexamples, formal proofs, software, tests and writing. The author is responsible for the claims and their presentation. The four manuscripts await peer review. The results do not establish research priority, autonomous discovery or field performance. The private system is outside the scope of the [licenses](LICENSE.md).
+OpenAI ChatGPT and Codex assisted with mathematical arguments, counterexamples, formal proofs, software, tests and writing. The author is responsible for the claims and their presentation. The five manuscripts await peer review. The results do not establish research priority, autonomous discovery or field performance. The private system is outside the scope of the [licenses](LICENSE.md).
 
 ## Research and collaboration
 

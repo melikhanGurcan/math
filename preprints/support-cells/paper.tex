@@ -1,0 +1,376 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=1in,headheight=15pt,headsep=18pt,footskip=30pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage{tikz}
+\pdfinfoomitdate=1
+\pdftrailerid{}
+\pdfsuppressptexinfo=15
+\pdfinfo{
+ /Title (Sharp coordinate partitions and delay certificates under box uncertainty)
+ /Author <feff004d0065006c0069006b00680061006e0020004700fc007200630061006e>
+ /Creator () /Producer ()
+}
+\pagestyle{myheadings}
+\markright{\small\textsf{LINEAR OPTIMIZATION}\hfill\textsf{RESEARCH DRAFT}\qquad}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\setlength{\emergencystretch}{1em}
+\newcommand{\R}{\mathbb R}
+\newcommand{\ce}[1]{\left\lceil #1\right\rceil}
+\newcommand{\heading}[1]{\par\addvspace{9pt}{\large\bfseries #1\par}\nobreak}
+\newcommand{\A}{\mathsf A}
+\newcommand{\B}{\mathsf B}
+\newcommand{\C}{\mathsf C}
+\newtheorem{thm}{Theorem}
+\begin{document}
+\thispagestyle{plain}
+{\small\textsf{LINEAR OPTIMIZATION}\hfill\textsf{19 DECEMBER 2026 \quad / \quad RESEARCH DRAFT}}\par
+\vspace{4pt}\hrule\vspace{13pt}
+{\LARGE\bfseries Sharp coordinate partitions and delay\\[2pt]certificates under box uncertainty\par}
+\vspace{5pt}
+{\large Melikhan G\"urcan}\hfill Dizzy Audio Yaz\i l\i m A.\c S. \enspace$\cdot$\enspace Istanbul, T\"urkiye\par
+\vspace{-3pt}
+{\small\textit{Correspondence}\enspace\texttt{team@dizzyaudio.com}\hfill\textit{Author}\enspace\texttt{melikhangurcan@hotmail.com}\par}
+\vspace{6pt}
+\textbf{Abstract.}
+When do the same sets of inequalities certify optimality after the
+coefficients change? We give a constructive proof of the sharp coordinate
+partition for a chain of pentagons. A separate calculation replaces
+exactly fixed coordinates in a synthetic delay model by intervals. We
+classify all 64 patterns of contact with a given witness and solve a
+family of translated boxes. Widening one interval can leave the optimum
+unchanged while increasing the minimum number of model rows from three
+to four and the minimum number of inequalities from five to six.
+
+\heading{1 \quad Which slope comparisons suffice?}
+The chain and delay model in [1, 2] share a five-row configuration
+after projection [3]. We revisit the coordinate partition of [3] with
+a proof by transport of pair weights. We then ask how the projected
+certificates behave if a fixed coordinate has an interval of possible values.
+
+In a chain of length $m\ge1$ the row labels are $A_i,B_i$ for
+$0\le i\le m$ and $E_i$ for $0\le i<m$. A certificate assigns
+nonnegative weights of total mass one to the $3m+2$ labels.
+At position $i$ write $(a,b,c,d,e)$ for the weights of
+$(A_i,B_i,A_{i+1},B_{i+1},E_i)$. For a slope vector
+$\tau\in\R^m$, the cancellation equations at each position are
+\[
+ c+d=a+b+e,\qquad c-d=-2b+\tau_i e. \tag{1}
+\]
+These equations define the two columns per position of a matrix $M$ by
+moving all terms to one side. A certificate proves $\rho\ge1$ for
+$Mx\le(\rho-1)\mathbf1$ by summation, with equality attainable at
+$x=0$. Write $\mathcal S(\tau)$ for the family of sets of labels
+of positive weight, retaining the labels of all shared rows.
+
+\begin{thm}
+Cut the real line at $-1,0,1$ at every nonterminal position and at
+$-1,1$ at the last position. Each cut point forms a singleton cell.
+The family $\mathcal S$ is constant on every resulting product of cells.
+For each position, equality of families when all other slopes are two
+holds exactly within its cells.
+\end{thm}
+In particular, these seven and five cells give the coarsest independent
+coordinate partitions valid for every setting of the other slopes.
+
+\begin{center}
+\begin{tikzpicture}[font=\small]
+\definecolor{accent}{RGB}{18,86,102}
+\foreach \y/\labeltext/\counttext in {1.06/Nonterminal/7,0/Terminal/5}{
+\node[anchor=east] at (-.2,\y) {\labeltext};
+\draw[black!60,<->] (0,\y)--(8.4,\y);
+\node[anchor=west] at (8.65,\y) {\counttext\ cells};
+\foreach \x/\lab in {2.1/-1,6.3/1}{
+\fill[accent] (\x,\y) circle (2.5pt);
+\node[above] at (\x,\y) {$\lab$};
+}}
+\fill[accent] (4.2,1.06) circle (2.5pt);
+\node[above] at (4.2,1.06) {$0$};
+\end{tikzpicture}
+\end{center}
+Each dot has its own cell. With zero incoming weights and positive extra
+weight, the middle cut detects equality of the two outgoing weights.
+Only a later block can reveal that equality through the support.
+
+\newpage
+\heading{2 \quad Transport and separation}
+\textbf{Transport.}
+For each incoming pair $(a,b)$ record which entries are positive and
+compare $a$ with $b$. For the last outgoing pair only the locations of
+positive entries matter. Write $p=a+b$. When $p+e>0$, record the ratio
+\[
+ z=\frac{c-d}{c+d}=\frac{-2b+\tau_i e}{p+e}.
+\]
+The comparisons of $z$ with $-1,1$ detect nonnegativity and vanishing of
+$c,d$. The sign of $z$ compares them. If $p>0$, the incoming information
+determines the comparisons of $x=-2b/p$ with all three cuts. In particular,
+$x<-1$ exactly when $a<b$, and $x=0$ exactly when $b=0$.
+
+For $p,e>0$ the ratio traverses the open segment between $x$ and $\tau_i$
+as $e$ varies, or their common point if equal. Its attainable cells depend
+only on the endpoint cells. For distinct endpoint cells include every
+intermediate cell and each open endpoint cell. For equal cells include
+only that cell. Intersect with $[-1,1]$. To see existence explicitly, if
+$x\ne\tau_i$ then any strictly intermediate $z$ gives
+\[
+ e=p\frac{z-x}{\tau_i-z}>0,\qquad
+ (c,d)=\frac{p+e}{2}(1+z,1-z).
+\]
+With $p>0,e=0$ use $x$ alone.
+With $p=0,e>0$ use $\tau_i$ alone. If both vanish then $c=d=0$.
+
+Thus every admissible output cell can be reproduced from \emph{any}
+incoming pair with the recorded information, preserving whether $e>0$.
+Until the last position the zero cut retains the order of the outgoing
+weights for use in the next block. Repeat along the chain, starting
+with the original first pair. Normalize the nonzero result. Interchanging
+the two slope vectors proves equality in both directions.
+
+\textbf{Separation.}
+Set all slopes except the tested slope $v$ to two. Each nonnegative
+incoming pair can be continued at slope two by taking
+$e=a+3b$ and $(c,d)=(2a+4b,0)$. This extends every test to the full chain.
+Start with zero weights before the tested block and use $a=b=0,e=1$ there.
+The output $((1+v)/2,(1-v)/2)$ is feasible exactly on $[-1,1]$.
+Its zero entries distinguish the endpoints. Any realization of this
+support forces the same output up to positive scaling by (1).
+
+If another block follows, require its extra weight to vanish. The next
+output becomes $(v/2,1-v/2)$, distinguishing $v<0$, $v=0$ and $v>0$
+inside $(-1,1)$ by infeasibility or the first entry's sign. Finally
+the support containing all $A_i,E_i$ and no $B_i$ forces
+$(\tau_i-1)e=a>0$ in every block. When all slopes exceed one, start from $a=1$,
+take $e=a/(\tau_i-1)$ and pass $a+e$ to the next block. This
+separates the two exterior cells. \hfill$\square$
+
+\textbf{Why the qualification matters.}
+For $m=2$, take $\tau_0<0$ and $\tau_1<-1$. Write labels for weights.
+Then $A_1-B_1=\tau_0 E_0-2B_0\le0$ and
+$2A_2=A_1-B_1+(1+\tau_1)E_1\le0$. Equality forces
+$B_0=E_0=E_1=A_2=0$. Only $A_0=B_2=1/3$ and $A_1=B_1=1/6$ remain.
+Distinct products of cells can therefore give the same nonempty family.
+
+\textbf{Minimal supports.}
+The same coordinate partitions are sharp if one compares only
+inclusion-minimal supports. Indeed every support is their union.
+Choose a minimal support contained in it and subtract a positive
+multiple of its certificate until one weight vanishes. Iterate on the
+remaining weights. Conversely any nonempty union of minimal supports is
+realized by adding the corresponding certificates and normalizing.
+Thus equality of the minimal families is equivalent to equality of all
+support families. This argument does not reduce the comparison to
+cardinalities alone.
+
+\newpage
+\heading{3 \quad Intervals in a synthetic delay model}
+Minimize $R\ge0$ over $x\in\R^6$ subject to the signed rows of [2],
+\[
+  M_i x\le b_i(t)+w_i R,\quad
+  (M_i,b_i,w_i)=(\sigma N_j,H_j+\sigma D_j(t),W_j).
+\]
+Rows $i=2j,2j+1$ have signs $-1,+1$ respectively. For $0\le j<6$ use
+$N_j$ equal to the coordinate row, $H=(10,18,20,5,7,9)$ and $D=W=0$.
+For the remaining rows take $H_j=0$ and use this table.
+\[
+\begin{array}{c|rrrrrr|rc}
+\toprule
+ j&\multicolumn{6}{c|}{N_j}&W_j&D_j(t)\\
+\midrule
+6 &1&0&0&-1&-3&2&5&4\\
+7 &0&1&0&-1&3&2&3&0\\
+8 &0&0&1&-1&-1&2&3&4\\
+9 &1&0&0&-1&-2&1&1&3-t\\
+10&0&1&0&-1&3&1&1&3\\
+11&0&0&1&-1&2&2&3&0\\
+12&1&0&0&-1&1&1&3&4\\
+\bottomrule
+\end{array}
+\]
+Parameterize $-23/6\le t\le20/3$ by $r=(t+5)/10$. Use the witness
+\[
+ x^*=\left(\tfrac{118}{27}-\tfrac{89r}9,\ \tfrac{170}{27}-\tfrac{109r}9,\
+ \tfrac{155}{27}-\tfrac{97r}9,\ -5,\ 2r-\tfrac43,\ \tfrac{44r}9-\tfrac{109}{27}\right).
+\]
+Substitution at $r=7/60,7/6$ gives nonnegative slacks
+$g_i=b_i(t)+w_i r-M_i x^*$ with common zeros $6,23,16,24,19$.
+Extra zeros are $13,14,21$ on the left and $12,15,20$ on the right.
+By affinity only the common zeros remain inside. Weights $1/10$
+on $16,19,23,24$ cancel every column and certify the optimum $r$.
+
+\textbf{Where the chain appears.}
+In the given order of common zeros the columns $3,4$ give
+\[
+ (-1,0),\quad(-1,2),\quad(1,1),\quad(1,-1),\quad(-1,-2).
+\]
+Their cancellations give (1) with $\tau_i=2$, and column 1 vanishes.
+The other three coordinates determine whether a projected certificate
+can still attain the optimum.
+
+Constrain $\Delta=(x-x^*)_J$ to a box $K$ on $J=(0,2,5)$.
+For $\lambda\ge0$ with $\sum w_i\lambda_i=1$ and cancellation in
+columns $1,3,4$, let $v=(\lambda^\top M)_J$. Summation gives
+\[
+ R\ge r-\lambda^\top g+\min_{\Delta\in K} v\cdot\Delta. \tag{2}
+\]
+A positive $v_j$ uses the lower side with weight $v_j$, a negative one
+the upper side with weight $-v_j$. Count positive model weights as
+\emph{model size}. Adding the number of nonzero residual entries gives
+\emph{total size}, treating a fixed coordinate as two opposite inequalities.
+
+If $K=\prod_{j\in J}[-\ell_j,h_j]$ with all widths nonnegative,
+the optimum stays at $r$. Each multiplier loses exactly
+$\lambda^\top g+\sum_{j\in J}(\max(v_j,0)\ell_j+\max(-v_j,0)h_j)$
+relative to $r$ in (2).
+
+Weights $(1,2,1)/7$ on $6,16,19$ lose
+$(\ell_0+2h_2+3h_5)/7$. Weights $(1,1,2)/9$ on
+$6,23,24$ lose just $(2h_0+\ell_2)/9$. If every width is positive,
+attainment forces $v=0$. In the open delay interval the five active
+normals have rank four, so only the original normalized certificate remains.
+
+\newpage
+\heading{4 \quad The exact response to a coupled shift}
+For $d,a,b,\ell,h\ge0$ consider
+\[
+ K=[-d-a,-d]\times[d,d+b]\times[-\ell,h].
+\]
+\begin{thm}
+Feasibility holds exactly for $d\le10+x^*_0$. On this domain
+the minimum radius is $r+p$, where
+\[
+ p=\max\left\{\frac d3,\ \frac{3d-3h-2r}{7},\ \frac{3d-8r}{7}\right\}.
+\]
+\end{thm}
+\textit{Proof.}
+Row 0 gives the necessary limit. In order, the three terms follow from
+(2) with the weights below, using $g_{17}=6r$ and $g_{18}=2r$.
+\[
+\begin{array}{clll}
+\toprule
+ &\text{Model rows}&\text{Weights in row order}&v\\
+\midrule
+\A &6,23,24 &(1,1,2)/9 &(-2,1,0)/9\\
+\B &6,18,24 &(3,1,2)/7 &(-3,0,-3)/7\\
+\C &6,17,18,24 &(1,1,1,1)/7 &(-2,1,0)/7\\
+\bottomrule
+\end{array}
+\]
+For attainment choose $k=\min(h,2r)$, $z=\min(k,\max(0,2(d-3r)/9))$
+and $u=d-3p-z$. Set
+\[
+ x=x^*+(-d,-3u-z,d,0,u,z).
+\]
+This point meets the box constraints. Replacing $h$ by $k$ leaves
+$p$ unchanged since $\B$ equals $\C$ at $h=2r$ and then decreases. On $7/60\le r\le7/6$,
+$0\le d\le10+x^*_0$, $0\le k\le2r$, the solution has three affine pieces.
+\[
+\begin{array}{lccl}
+\toprule
+\text{Range}&p&z&\text{Vertices}\\
+\midrule
+d\le3r&d/3&0&10\\
+3r\le d\le3r+9k/2&d/3&2(d-3r)/9&6\\
+3r+9k/2\le d&(3d-3k-2r)/7&k&6\\
+\bottomrule
+\end{array}
+\]
+In each bounded piece intersect every triple of independent boundary
+planes, retaining only feasible intersections. These include every
+vertex. The accompanying rational calculation gives nonnegative slacks
+on all such points, hence throughout each piece by affinity. \hfill$\square$
+
+\textbf{A change in support after the last gain in radius.}
+For fixed $r,d$ the radius has slope $-3/7$ in $h$ until
+$h_*=\min(2r,\max(0,2(d-3r)/9))$ and is constant thereafter.
+At $t=0,d=7$ the radius reaches $41/14$ when $h=1$.
+For $h>1$ the three-row certificate $\B$ ceases to attain it.
+The next section proves minimality.
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small]
+\definecolor{accent}{RGB}{18,86,102}
+\draw[black!20,dashed] (3.65,0)--(3.65,1.37);
+\draw[black!45] (0,0)--(7.30,0);
+\draw[accent,line width=1.4pt] (0,1.25)--(3.65,.36)--(7.30,.36);
+\fill[accent] (3.65,.36) circle (2pt);
+\node[left] at (0,1.25) {$47/14$};
+\node[left] at (0,.36) {$41/14$};
+\node[below] at (0,0) {$0$};
+\node[below] at (3.65,0) {$1$};
+\node[below] at (7.30,0) {$2$};
+\node[right] at (7.43,0) {$h$};
+\node[anchor=west] at (8.45,1.18) {$h<1\quad\B$};
+\node[anchor=west] at (8.45,.65) {$h=1\quad\B,\C$};
+\node[anchor=west] at (8.45,.12) {$h>1\quad\C$};
+\end{tikzpicture}
+\end{center}
+
+\newpage
+\heading{5 \quad Which certificates are shortest?}
+An attaining normalized multiplier can use only tight rows at an optimum,
+including box sides, since its weighted sum of slacks is zero.
+Every nonnegative cancellation decomposes by repeatedly subtracting a
+contained support-minimal cancellation until an entry vanishes.
+At least one component has positive radius mass and can be normalized
+without increasing either size. This also handles zero-mass components.
+
+A support-minimal cancellation of positive mass cannot use opposite
+sides together. Retain columns $1,3,4$ and every column of $J$ without
+a compensating side row. On these columns the selected model rows have
+a one-dimensional space of dependencies. Otherwise an independent
+perturbation extends to the side coefficients, and moving to a first
+zero contradicts minimality. Conversely a strictly positive dependence
+unique up to scale, completed by its required sides, is minimal.
+
+\textbf{Boxes containing the witness.}
+For each of eight column selections write $n$ for its size. Test all
+subsets of at most $n+1$ active model rows by elimination. Keep positive dependencies
+of nullity one with positive radius mass and compatible side signs.
+Each coordinate can touch its lower side, upper side, both or neither.
+The table gives counts among the 64 patterns for each parameter range,
+minimizing the two sizes separately.
+\[
+\begin{array}{ccrrr}
+\toprule
+\text{Model size}&\text{Total size}&\text{Left endpoint}&\text{Interior}&\text{Right endpoint}\\
+\midrule
+2&3&32&0&32\\
+3&4&14&24&20\\
+4&4&18&40&12\\
+\bottomrule
+\end{array}
+\]
+For example, the left endpoint admits the pair $14,21$ exactly when
+$h_5=0$. At the right endpoint $15,20$ works exactly when $\ell_5=0$.
+
+\textbf{Shifted boxes with $d>0$.}
+The vertex check on page 4 gives strict slack outside
+$0,6,17,18,23,24$ at every vertex with $d>0$. Each point with $d>0$
+uses such a vertex in its convex representation. On the six candidate
+rows elimination leaves $\A,\B,\C$ and two triples, $17,18,24$ and
+$17,23,24$. Both triples need row 17 tight, forcing $6r-3z=0$,
+and a tight lower side in coordinate 5, forcing $z=-\ell\le0$.
+This is impossible. Thus if $\A$ or $\B$ attains the maximum, the
+minimum sizes are three and five. If $\C$ alone wins, they are four and six.
+
+\small
+\textbf{Scope.}
+The Lean sources cover coordinate transport, separation, strict interior
+rigidity and the shifted radius formula. The two-block example and minimal-support corollary
+are direct derivations. The support counts and minimality tests use the
+rational checker in \texttt{computations/delay-uncertainty}.
+The synthetic model establishes no field performance.
+
+\textbf{Research disclosure.}
+Melikhan G\"urcan developed a proprietary AI research architecture at
+Dizzy Audio Yaz\i l\i m A.\c S. OpenAI ChatGPT and Codex assisted with
+mathematics, proofs, software, tests and writing. The accompanying checks
+run independently of the private system. This draft awaits peer review.
+
+\textbf{References}\\
+{}[1] M. G\"urcan. \emph{Shortest dual certificates on a chain of pentagons}. Research draft, 2026.\\
+{}[2] M. G\"urcan. \emph{Shortest dual certificates along a delay axis}. Research draft, 2026.\\
+{}[3] M. G\"urcan. \emph{Certificate supports under perturbation and conditioning}. Research draft, 2026.
+
+\smallskip
+\textsf{CC BY 4.0 \quad / \quad Melikhan G\"urcan \quad / \quad creativecommons.org/licenses/by/4.0/}
+\end{document}

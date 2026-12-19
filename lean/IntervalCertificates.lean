@@ -10,3 +10,6 @@ import IntervalCertificates.Distribution
 import IntervalCertificates.AllSupports
 import IntervalCertificates.Rescaling
 import IntervalCertificates.Conditioning
+import IntervalCertificates.SharpCells
+import IntervalCertificates.ShiftedDelay
+import IntervalCertificates.BoxDual

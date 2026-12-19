@@ -86,4 +86,4 @@ For lengths one through three the program visits every tuple of the seven cells 
 
 For lengths one through seven, 1,142 original minimal supports agree exactly with those for a heterogeneous chain whose first coefficient is $1+10^{-18}$. The program checks the previous size formula, moves each individual coefficient to one in 28 tests, and rejects five malformed examples. At length seven all 636 primitive vectors change while their supports remain the same. The [reference output](expected.json) records the parameters and counts. Bit positions are $A_0,B_0,A_1,B_1,\ldots,A_m,B_m,E_0,\ldots,E_{m-1}$ from least significant to most significant. The two-block zero-boundary examples therefore give masks 108 and 124.
 
-The all-real partition above is a written proof. The finite exact computations provide regression checks.
+A [Lean proof](../../lean/IntervalCertificates/SharpCells.lean) now accompanies the written partition argument. The finite exact computations provide regression checks.

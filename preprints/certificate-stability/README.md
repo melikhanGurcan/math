@@ -10,7 +10,7 @@ Research draft · [PDF](paper.pdf) · [LaTeX](paper.tex) · [License](../../LICE
 | Claim | How to check it |
 |---|---|
 | Exact open region for all supports | [Lean](../../lean/IntervalCertificates/AllSupports.lean) and [counts by size](../../lean/IntervalCertificates/Stability.lean) |
-| Seven local cells and a coarser terminal partition | [Written proof and rational checks](../../computations/coefficient-stability/) |
+| Seven local cells and a coarser terminal partition | [Lean proof in the companion work](../../lean/IntervalCertificates/SharpCells.lean) and [rational checks](../../computations/coefficient-stability/) |
 | Exact interval for the active rows and failure of a projected triple | [Lean](../../lean/IntervalCertificates/Conditioning.lean) |
 | Five triples inside the interval, endpoint counts and direct-selection obstruction | [Written proof and exact checks](../../computations/conditioned-delay/) |
 

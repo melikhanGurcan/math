@@ -14,6 +14,7 @@ TABLES = (
     ("support-distribution", "distribution.py", "expected.json"),
     ("coefficient-stability", "check.py", "expected.json"),
     ("conditioned-delay", "check.py", "expected.json"),
+    ("delay-uncertainty", "check.py", "expected.json"),
 )
 
 

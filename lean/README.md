@@ -16,8 +16,12 @@ The same build includes the [level set](IntervalCertificates/Closed.lean), [endp
 
 For the one-centre family start with [AxisDiagram](IntervalCertificates/AxisDiagram.lean), [GlobalMinima](IntervalCertificates/GlobalMinima.lean), [Multiplicity](IntervalCertificates/Multiplicity.lean) and [Exceptional](IntervalCertificates/Exceptional.lean). For connected chains see [Pentagons](IntervalCertificates/Pentagons.lean), [Counting](IntervalCertificates/Counting.lean) and [Enumeration](IntervalCertificates/Enumeration.lean). The [proof map](../CONTENTS.md) links the main statements to the modules supplying each reduction.
 
-The audit covers 183 selected declarations, including the 27 region statements. The [linear-system theorem](IntervalCertificates/LinearSystem.lean) is the recommended entry point for the chain. The [distribution theorem](IntervalCertificates/Distribution.lean) handles all inclusion-minimal supports. This is a count of selected declarations. It does not measure the fraction of the manuscripts verified.
+The audit covers 212 selected declarations, including the 27 region statements. The [linear-system theorem](IntervalCertificates/LinearSystem.lean) is the recommended entry point for the chain. The [distribution theorem](IntervalCertificates/Distribution.lean) handles all inclusion-minimal supports. This is a count of selected declarations. It does not measure the fraction of the manuscripts verified.
 
 For variable slopes start with [AllSupports](IntervalCertificates/AllSupports.lean). The definition of a certificate uses equality of the total mass to one. A support is a set of row labels with strictly positive entries. The comparison is with the same labelled matrix at constant slope two.
 
 For the 26-row model see [Conditioning](IntervalCertificates/Conditioning.lean). The exact interval concerns a specified set of tight rows at one optimal witness. Its existence does not force every optimal witness to have identical tight rows.
+
+For independent real slopes, [LocalCells](IntervalCertificates/LocalCells.lean) supplies the transition law. [SharpCells](IntervalCertificates/SharpCells.lean) identifies the exact coordinate relation, first with the other slopes fixed to two and then uniformly in their values. A product of these relations suffices for transport of all supports.
+
+For interval observations, [UncertainDelay](IntervalCertificates/UncertainDelay.lean) treats strict interior witnesses. [ShiftedDelay](IntervalCertificates/ShiftedDelay.lean) and [BoxDual](IntervalCertificates/BoxDual.lean) prove exact radius feasibility and dual attainment. The minimum sizes under changing contact patterns use a [separate finite calculation](../computations/delay-uncertainty/).

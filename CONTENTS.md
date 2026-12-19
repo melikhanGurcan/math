@@ -110,9 +110,9 @@ In block $i$ replace the fifth row by $(1,-\tau_i)$ in its own pair of columns. 
 | Minimal certificates and their size distribution | [stableBijection, stableFrequency](lean/IntervalCertificates/Stability.lean) |
 | Decomposition for arbitrary real coefficients | [supportDecompositionAt](lean/IntervalCertificates/DecompositionAt.lean) |
 | Sharp threshold for every support | [exactStability](lean/IntervalCertificates/AllSupports.lean) |
-| Finer partition outside the stable range | [Written proof and exact checks](computations/coefficient-stability/) |
+| Finer partition outside the stable range | [Lean theorem](lean/IntervalCertificates/SharpCells.lean) and [exact checks](computations/coefficient-stability/) |
 
-The sharp threshold concerns preservation of the indexed support family. It does not assert preservation of the multiplier values. The all-real partition into seven cells per internal block and five for the last is a separate written result.
+The sharp threshold concerns preservation of the indexed support family. It does not assert preservation of the multiplier values. The all-real partition into seven cells per internal block and five for the last is now [formalized](lean/IntervalCertificates/SharpCells.lean).
 
 ## Conditioning the delay model
 
@@ -125,4 +125,20 @@ The sharp threshold concerns preservation of the indexed support family. It does
 | A normalized triple fails when the original columns are restored | `conditioningObstruction` |
 | Full list of triples, endpoints and direct row obstruction | [Written argument and enumeration](computations/conditioned-delay/) |
 
-All four papers are research drafts. Formal verification is limited to the specified definitions and statements. Independent peer review and an external comparison of the complete formal specification remain open.
+## Coefficient cells and uncertain delay measurements
+
+[Sharp coordinate partitions and delay certificates under box uncertainty](preprints/support-cells/paper.pdf) · [LaTeX](preprints/support-cells/paper.tex) · [Provenance and scope](preprints/support-cells/) · [Overview of the three families](overview.pdf)
+
+| Statement | Verification |
+|---|---|
+| Transport along a finite chain with real slopes | [cellSuffices](lean/IntervalCertificates/LocalCells.lean) |
+| Tests at one position separate the cells | [cellNecessary](lean/IntervalCertificates/SeparateCells.lean) |
+| Coarsest uniform coordinate partition | [sharpCoordinate and allEnvironments](lean/IntervalCertificates/SharpCells.lean) |
+| Strict interior rigidity of normalized certificates | [strictRigidity](lean/IntervalCertificates/UncertainDelay.lean) |
+| Feasibility and minimum radius under coupled displacement | [shiftedEpigraph and shiftedLaw](lean/IntervalCertificates/ShiftedDelay.lean) |
+| Attainment of the dual maximum | [shiftedDualMaximum](lean/IntervalCertificates/BoxDual.lean) |
+| Minimum support counts for contact patterns and shifts | [Written reduction and rational enumeration](computations/delay-uncertainty/) |
+
+The uniform theorem quantifies over the other slopes. Different product cells need not have different support families in a particular environment. The box calculations report model rows and total rows separately. The Lean dual attainment result alone does not establish minimality.
+
+All five papers are research drafts. Formal verification is limited to the specified definitions and statements. Independent peer review and an external comparison of the complete formal specification remain open.

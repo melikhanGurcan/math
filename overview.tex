@@ -1,0 +1,152 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=0.96in,top=0.83in,bottom=0.88in]{geometry}
+\usepackage{amsmath,amssymb,booktabs,xcolor}
+\definecolor{ink}{HTML}{182F43}
+\definecolor{link}{HTML}{006764}
+\usepackage[colorlinks=true,urlcolor=link,linkcolor=link,bookmarks=false]{hyperref}
+\pdfinfoomitdate=1
+\pdftrailerid{}
+\pdfsuppressptexinfo=15
+\hypersetup{pdfstartview={},pdfstartpage={},pdftitle={How many inequalities certify an optimum?},
+  pdfauthor={Melikhan G\"urcan},pdfcreator={},pdfproducer={}}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{1.5em}
+\newcommand{\repo}{https://github.com/melikhanGurcan/math}
+\newcommand{\file}[2]{\href{\repo/blob/main/#1}{#2}}
+\newcommand{\folder}[2]{\href{\repo/tree/main/#1}{#2}}
+\newcommand{\lean}[2]{\file{lean/IntervalCertificates/#1.lean}{#2}}
+\newcommand{\checkdir}[2]{\folder{computations/#1}{#2}}
+\newcommand{\sep}{\enspace{\color{ink}$\cdot$}\enspace}
+\newcommand{\topline}[1]{%
+  {\small\sffamily\color{ink}LINEAR OPTIMIZATION\hfill 19 DECEMBER 2026\qquad OVERVIEW\enspace #1 / 2\par}
+  \vspace{4pt}{\color{ink}\hrule}\vspace{8pt}}
+\newcommand{\family}[2]{\par\addvspace{12pt}%
+  {\Large\bfseries\color{ink}{\color{link}\sffamily #1}\enspace #2\par}\nobreak}
+\newcommand{\paper}[1]{\par\addvspace{8pt}{\bfseries #1\par}\nobreak}
+\newcommand{\resources}[2]{\par\nobreak\vspace{-2pt}%
+  {\small\sffamily\file{preprints/#1/paper.pdf}{PDF}\sep
+   \file{preprints/#1/paper.tex}{LaTeX}\sep #2\par}}
+\newcommand{\footline}[1]{\vfill{\color{ink}\hrule}\vspace{6pt}
+  {\small\sffamily\href{\repo}{github.com/melikhanGurcan/math}\hfill #1\par}}
+\begin{document}
+\topline{1}
+{\LARGE\bfseries\color{ink}How many inequalities certify an optimum?\par}
+\vspace{2pt}
+{\large Melikhan G\"urcan}\hfill Dizzy Audio Yaz\i l\i m A.\c S. \enspace$\cdot$\enspace Istanbul, T\"urkiye\par
+\vspace{-3pt}
+{\small\textit{Correspondence}\enspace\href{mailto:team@dizzyaudio.com}{\texttt{team@dizzyaudio.com}}\hfill\textit{Author}\enspace\href{mailto:melikhangurcan@hotmail.com}{\texttt{melikhangurcan@hotmail.com}}\par}
+\vspace{5pt}
+
+In one delay model, widening an uncertainty interval leaves the optimum
+unchanged but adds a row to its shortest proof. The example on page~2
+illustrates a question shared by five drafts. How much information does
+a proof of optimality need?
+
+Consider inequalities $Mx\le b+wR$. Choose nonnegative weights
+$\lambda$ to cancel the unknowns $x$ and normalize the coefficient of $R$.
+\[
+  M^\top\lambda=0,\qquad w^\top\lambda=1
+  \qquad\Longrightarrow\qquad R\ge -b^\top\lambda .
+\]
+A feasible point attaining this bound proves optimality together with
+$\lambda$. The rows with positive weights form its \emph{support}.
+A shortest certificate uses as few such rows as possible.
+
+\family{01}{Sensitivity to measurement shifts}
+\paper{Optimal dual certificates under simultaneous measurement shifts}
+Seven measurement centres move in a system of thirteen intervals.
+In the region studied, a single affine expression distinguishes a unique
+optimal multiplier from a segment of optimal multipliers. The two endpoints
+use six and five rows. Every interior point uses seven.
+\resources{optimal-dual-certificates}{\checkdir{optimal-dual-certificates}{Exact checks}\sep
+  \lean{Geometry}{Lean geometry}\sep \lean{Complete}{Minimum size}\sep
+  \file{computations/optimal-dual-certificates/endpoints/ENDPOINTS.md}{Endpoint supplement}}
+
+\paper{Shortest dual certificates along a delay axis}
+Moving a single centre gives a different problem. At delay $t=64/3$,
+one five-row certificate is shortest. Both neighbouring open intervals
+require six rows. A calculation that samples only the open intervals
+therefore misses the shortest certificate at this breakpoint.
+\resources{shortest-certificates}{\checkdir{full-delay-axis}{Exact profile}\sep
+  \lean{AxisDiagram}{Lean classification}\sep \lean{Exceptional}{Exceptional point}}
+
+\family{02}{Counting certificates on connected systems}
+\paper{Shortest dual certificates on a chain of pentagons}
+For a chain of $m\ge 1$ blocks, deleting certain sets of rows improves
+the optimum. A fractional packing of these sets gives a lower bound
+$p_m$ on the shortest support size $s_m$. The formulas show why the gap grows without bound.
+\[
+   p_m=\frac{3m+2}{2},\qquad
+   s_m=\left\lceil\frac{5m+2}{3}\right\rceil .
+\]
+At $m=60$ the packing gives $91$, while each of the $42$ shortest
+certificates uses $101$ rows. The paper also counts supports that admit
+no smaller certificate on a proper subset. Such supports can be longer
+than the shortest one.
+\resources{connected-pentagons}{\checkdir{connected-pentagons}{Exact checks}\sep
+  \checkdir{shortest-vectors}{Vectors}\sep \lean{LinearSystem}{Lean count}\sep
+  \lean{Distribution}{Size distribution}}
+\footline{\file{CONTENTS.md}{Proof catalogue}\sep\file{CITATION.cff}{Citation}\sep\file{LICENSE.md}{Licenses}}
+
+\newpage
+\topline{2}
+\family{03}{Changes to coefficients and constraints}
+\paper{Certificate supports under perturbation and conditioning}
+Allow one slope per block to vary independently. The chain retains exactly
+the support family of the original model, in which all slopes equal two,
+if and only if every slope exceeds one. The weights themselves may change.
+
+In a synthetic delay model, fixing three coordinates preserves the optimal
+radius over an open interval. One shortest four-row certificate gives
+way to five shortest three-row certificates. Restoring a single coordinate
+can invalidate one of these shorter proofs.
+\resources{certificate-stability}{\checkdir{coefficient-stability}{Slope checks}\sep
+  \checkdir{conditioned-delay}{Delay checks}\sep \lean{AllSupports}{Lean stability}\sep
+  \lean{Conditioning}{Failed lift}}
+
+\paper{Sharp coordinate partitions and delay certificates under box uncertainty}
+For a nonterminal block, the cuts $-1,0,1$ split the slope axis into four
+open intervals and three singletons. The last block needs only $-1,1$.
+Changing slopes within their respective cells preserves all supports.
+To see why each cut matters, vary one slope and keep the others at two.
+Distinct cells then give distinct support families.
+\resources{support-cells}{\lean{SharpCells}{Lean partition}\sep
+  \lean{SeparateCells}{Necessity}\sep \checkdir{delay-uncertainty}{Box calculations}}
+
+\paper{An example with a fixed optimum and a longer proof}
+The delay problem also allows intervals in place of fixed coordinates.
+In the shifted box of the fifth paper, fix delay $t=0$ and shift $d=7$.
+Widen the upper allowance $h$ on coordinate 5. The first size counts
+model inequalities alone. The second counts model and box inequalities
+together. We minimize the two counts separately.
+
+\begin{center}
+\renewcommand{\arraystretch}{1.14}
+\begin{tabular*}{0.92\linewidth}{@{\extracolsep{\fill}}cccc@{}}
+\toprule
+Allowance $h$ & Optimal radius & Model rows & Total rows\\
+\midrule
+$0$ & $47/14$ & $3$ & $5$\\
+$1$ & $41/14$ & $3$ & $5$\\
+$2$ & $41/14$ & $4$ & $6$\\
+\bottomrule
+\end{tabular*}
+\end{center}
+Going from $h=1$ to $h=2$ leaves the optimal radius at $41/14$.
+Every optimal dual certificate now needs at least four model rows.
+
+\paper{Checking the results}
+The \file{CONTENTS.md}{proof catalogue} distinguishes written arguments,
+\folder{lean}{Lean~4 proofs} and \file{computations/verify.py}{exact computations}.
+The formal statements cover selected claims. The examples use synthetic inputs and provide no evidence of human detection in field conditions.
+
+\small
+\textbf{Research disclosure.}
+Melikhan G\"urcan developed a proprietary AI research architecture at
+Dizzy Audio Yaz\i l\i m A.\c S. OpenAI ChatGPT and Codex assisted with
+mathematics, proofs, software, tests and writing. The accompanying checks
+run independently of the private system. This draft awaits peer review.
+\footline{\href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}\sep Melikhan G\"urcan}
+\end{document}

@@ -31,3 +31,7 @@ The [fourth manuscript](preprints/certificate-stability/) joins the coefficient 
 ## 19 December 2026 · Correspondence and first public edition
 
 The four manuscripts now include both correspondence addresses. The [research contact](README.md) and [citation record](CITATION.cff) list the institutional mailbox and a direct address for the author. The statements, proofs, computations and numerical results are unchanged.
+
+## 19 December 2026 · Uniform cuts and interval uncertainty
+
+The [fifth manuscript](preprints/support-cells/) adds a Lean proof of the coordinate classification and a sharp box-displacement formula. [Exact support calculations](computations/delay-uncertainty/) distinguish the cost of original rows from the cost including side bounds. The [overview](overview.pdf) groups the five drafts into three related research families. The [audit](lean/Audit.lean) now covers 212 selected declarations and the [calculation runner](computations/verify.py) checks ten tables.
