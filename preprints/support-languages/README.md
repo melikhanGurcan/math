@@ -15,13 +15,14 @@ Within a single family the possible counts of active extra rows need not fill an
 |---|---|
 | Section 2. Minimal families, inactive coordinates and a two-block collision | [Collision](../../lean/IntervalCertificates/Collision.lean) builds on [support decomposition](../../lean/IntervalCertificates/DecompositionAt.lean) |
 | Theorem 2. Erasure of an arbitrary prefix and the terminal cases | [PrefixBarrier](../../lean/IntervalCertificates/PrefixBarrier.lean) |
-| Theorem 1. Support equality and least words | [Previous slope partition](../support-cells/), written argument and [finite reductions](../../computations/support-languages/) |
+| Theorem 1. Support equality and least words | [Real paths](../../lean/IntervalCertificates/AutomatonPaths.lean), [comparison](../../lean/IntervalCertificates/AutomatonCompare.lean), [lexical selection](../../lean/IntervalCertificates/AutomatonLex.lean), [family count](../../lean/IntervalCertificates/AutomatonCount.lean) |
 | Initial values and recurrence of the displayed ten-state table | [LanguageCounts](../../lean/IntervalCertificates/LanguageCounts.lean) |
 | Theorem 3. Prescribed projections, including the minimal case | Written construction and [exact tests](../../computations/support-languages/check.py) |
-| Period and threshold for the explicit sixteen-state maximum recurrence | [ProjectionBound](../../lean/IntervalCertificates/ProjectionBound.lean) |
+| Reverse transition costs, witnesses and optimality | [OpeningStep](../../lean/IntervalCertificates/OpeningStep.lean), [ReverseCosts](../../lean/IntervalCertificates/ReverseCosts.lean), [ReverseSweep](../../lean/IntervalCertificates/ReverseSweep.lean) |
+| Worst minimum and exact threshold over real slopes | [ProjectionBound](../../lean/IntervalCertificates/ProjectionBound.lean) and [RealThreshold](../../lean/IntervalCertificates/RealThreshold.lean) |
 | Section 7. First gap for all supports | [Finite search and results](../../computations/support-languages/expected.json) |
 
-Lean checks the recurrences for the specified tables. The identification of the geometric problem with those tables uses the written proofs and Python checks. The [calculation notes](../../computations/support-languages/) explain how to reconstruct the tables and cross-check short words by direct rational elimination.
+The maximum recurrence now has a Lean proof from the real equations through to the sharp threshold. For the separate counting problem, Lean proves [mask closure](../../lean/IntervalCertificates/AutomatonMasks.lean) and the [transfer under a refinement hypothesis](../../lean/IntervalCertificates/AutomatonReduction.lean). The 25-state and ten-state reductions use Python. The construction for prescribed subsets remains a written argument. See also the [seven-block study](../seven-block-gaps/). The [calculation notes](../../computations/support-languages/) explain how to reconstruct the tables and cross-check short words by direct rational elimination.
 
 ## Citation
 

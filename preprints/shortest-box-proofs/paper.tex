@@ -287,6 +287,65 @@ tie $A=B$ can be maximal. This gives $2^3(7+3)=80$ patterns. The checker
 constructs a feasible example of each.
 
 \newpage
+\heading{4.1 \quad Which counts occur?}
+
+Let $N$ denote the number of distinct supports of normalized optimal
+certificates, including nonminimal ones. All labels retain their original
+indices, with separate labels for the two sides of each interval.
+
+\begin{thm}
+Over the feasible positive displacements of Section 2, the possible
+values of $N$ are exactly
+\[
+ 1,\ 2,\ 3,\ 4,\ 6,\ 7,\ 8,\ 12,\ 14,\ 16,\ 24,\ 28,\ 48,\ 56.
+\]
+The two largest values determine the parameters as follows.
+\[
+\begin{aligned}
+ N=56 &\iff r=388/591,\quad d=12r,\quad h=2r,\quad a=b'=0,\\
+ N=48 &\iff r=97/87,\quad d=3r,\quad h=\ell=a=b'=0 .
+\end{aligned}
+\]
+In the first line $\ell$ is any nonnegative real number.
+\end{thm}
+
+\textit{Proof.}
+Theorem 2 leaves three rows of possibilities. The last row uses
+$h=2r>0$ at a triple tie.
+\begin{center}
+\begin{tabular}{ccl}
+\toprule
+$k$ & $m$ & $N$ in order of increasing $m$\\
+\midrule
+1 & $0,1,2,3,4$ & $1,2,4,8,16$\\
+2 & $0,1,2,3,4$ & $3,6,12,24,48$\\
+3 & $0,1,2,3$   & $7,14,28,56$\\
+\bottomrule
+\end{tabular}
+\end{center}
+For $m=0$, set $r=1/2$ and $a=b'=\ell=1$. Taking $(d,h)$ to be
+$(1,0)$, $(3/2,0)$ and $(6,1)$ in turn gives $k=1,2,3$.
+
+For $m\ge1$, impose $c=0$, or equivalently $27d=388-267r$.
+For the three rows take the following triples $(r,d,h)$ in order.
+\[
+ (1/2,509/54,0),\qquad (97/87,97/29,0),\qquad (388/591,1552/197,776/591).
+\]
+The sets of active pieces are $\{B\}$, $\{A,B\}$ and $\{A,B,C\}$, respectively.
+Start with $a=b'=\ell=1$. Setting $a$ and then $b'$
+to zero successively increases $m$ from one to three. When $h=0$,
+also setting $\ell=0$ gives $m=4$. All these points satisfy the radius
+and displacement bounds.
+
+Finally, $N=56$ requires $k=m=3$. The triple tie forces $d=12r$
+and $h=2r$, leaving exactly $c,a,b'$ to vanish. Substituting $d=12r$
+into $27d=388-267r$ gives $591r=388$.
+For $N=48$ we need $k=2$ and all four costs zero. In particular,
+$h=\ell=0$ implies $B>C$, so the tie is $A=B$ and $d=3r$.
+Now $348r=388$. The constructions above prove both converses.
+\hfill$\square$
+
+\newpage
 \heading{5 \quad A fixed optimal segment with a changing proof}
 Set $t=0$, so $r=1/2$, and take $d=7$.
 The widths $a,b',\ell$ may be any nonnegative numbers.
@@ -334,7 +393,8 @@ unchanged optimum. No other three-row proof survives.
 The Lean development proves the restriction to six rows, the seven
 conditions in (1), the minimum sizes, the list of shortest total certificates
 and the exact segment (2).
-The support count in Theorem 2 is a written corollary. The exact checker
+Lean also checks the support formula, the sharp bound of Theorem 2,
+all fourteen counts and both equality cases of Theorem 3. The exact checker
 tests all 80 attainable combinations of active pieces and zero costs.
 The delay model is synthetic. Its mathematical properties establish no
 field performance.

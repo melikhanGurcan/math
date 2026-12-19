@@ -1,0 +1,50 @@
+{
+  "grid": {
+    "1": {
+      "admitting_cover": 16,
+      "points": 30,
+      "signatures": 30
+    },
+    "2": {
+      "admitting_cover": 33,
+      "points": 99,
+      "signatures": 68
+    },
+    "3": {
+      "admitting_cover": 41,
+      "points": 208,
+      "signatures": 84
+    },
+    "4": {
+      "admitting_cover": 46,
+      "points": 357,
+      "signatures": 98
+    },
+    "6": {
+      "admitting_cover": 46,
+      "points": 775,
+      "signatures": 98
+    },
+    "8": {
+      "admitting_cover": 46,
+      "points": 1353,
+      "signatures": 98
+    }
+  },
+  "missing_from_half": 30,
+  "missing_with_cover": 13,
+  "witness": {
+    "four_times_W": 75,
+    "four_times_c": -6,
+    "half_points_with_mask_at_five": 37,
+    "masks_by_site": [
+      [],
+      [],
+      [],
+      [
+        153
+      ],
+      []
+    ]
+  }
+}

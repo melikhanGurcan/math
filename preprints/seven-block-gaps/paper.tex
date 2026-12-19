@@ -1,0 +1,375 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=1in,headheight=15pt,headsep=18pt,footskip=30pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage{tikz}
+\pdfinfoomitdate=1
+\pdftrailerid{}
+\pdfsuppressptexinfo=15
+\pdfinfo{
+ /Title (Gaps in seven-block certificate supports)
+ /Author <feff004d0065006c0069006b00680061006e0020004700fc007200630061006e>
+ /Creator () /Producer ()
+}
+\pagestyle{myheadings}
+\markright{\small\textsf{LINEAR OPTIMIZATION}\hfill\textsf{RESEARCH DRAFT}\qquad}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\setlength{\emergencystretch}{1em}
+\newcommand{\R}{\mathbb R}
+\newcommand{\ce}[1]{\left\lceil #1\right\rceil}
+\newcommand{\heading}[1]{\par\addvspace{9pt}{\large\bfseries #1\par}\nobreak}
+\newcommand{\A}{\mathsf A}
+\newcommand{\B}{\mathsf B}
+\newcommand{\C}{\mathsf C}
+\newtheorem{thm}{Theorem}
+\begin{document}
+\thispagestyle{plain}
+{\small\textsf{LINEAR OPTIMIZATION}\hfill\textsf{20 DECEMBER 2026 \quad / \quad RESEARCH DRAFT}}\par
+\vspace{4pt}\hrule\vspace{13pt}
+{\LARGE\bfseries Gaps in seven-block certificate supports\par}
+\vspace{5pt}
+{\large Melikhan G\"urcan}\hfill Dizzy Audio Yaz\i l\i m A.\c S. \enspace$\cdot$\enspace Istanbul, T\"urkiye\par
+\vspace{-3pt}
+{\small\textit{Correspondence}\enspace\texttt{team@dizzyaudio.com}\hfill\textit{Author}\enspace\texttt{melikhangurcan@hotmail.com}\par}
+\vspace{6pt}
+\textbf{Abstract.}
+Which extra rows of an optimality certificate can be active at the
+same time? For a seven-block chain with two pairs of slope inequalities
+we give an exact criterion. Counting all supports or only inclusion-minimal
+ones gives the same possible numbers of active extra rows. In particular,
+an open set of slopes allows one or three such rows and excludes two.
+Without the slope restrictions a finite calculation identifies every
+seven-block instance with a gap. Restriction to minimal supports can
+then lower the largest count while preserving the gap.
+
+\heading{1 \quad A criterion for real slopes}
+Use nonnegative weights $A_0,B_0,\ldots,A_7,B_7,E_0,\ldots,E_6$
+summing to one. For $0\le i<7$ the cancellations at slope $t_i\in\R$ are
+\[
+ A_{i+1}+B_{i+1}=A_i+B_i+E_i,\qquad
+ A_{i+1}-B_{i+1}=-2B_i+t_i E_i. \tag{1}
+\]
+With one row per weight, let $M$ have as its columns the coefficients
+of these fourteen homogeneous equations. The weights certify
+$\rho\ge1$ by summing the rows of $Mv\le(\rho-1)\mathbf1$.
+Equality is attained at $v=0$.
+
+A support lists all positive weights by label. Its projection retains
+the indices of the positive $E_i$. Write $P$ for the set of projection
+sizes, and $P_{\min}$ for the corresponding set using only supports
+minimal under inclusion of the \emph{full} label sets.
+
+\begin{thm}
+Suppose that $t_0,t_4<0$ and $t_1,t_5<-1$. Put
+$p=t_2$, $q=t_3$, $r=t_6$. For both families the following list
+of possible projections is exhaustive, with each condition necessary
+and sufficient.
+\end{thm}
+\[
+\begin{array}{ccl}
+\toprule
+\text{Projection} & \text{Size} & \text{Condition}\\\midrule
+\{6\}&1&-1\le r\le1\\
+\{3,6\}&2&q=1,\quad r>-1\\
+\{2,3,6\}&3&p\ge-1,\quad q>1,\quad r>-1\\\bottomrule
+\end{array}
+\]
+Consequently $P=P_{\min}$, including the empty case, and
+\[
+ \boxed{P=\{1,3\}\quad\Longleftrightarrow\quad
+ p\ge-1,\quad q>1,\quad -1<r\le1.}
+\]
+Thus the gap exhibited in [1] persists under simultaneous perturbations
+in an open subset of $\R^7$.
+
+\newpage
+\heading{2 \quad Proof of Theorem 1}
+\textbf{Two barriers.}
+Combining adjacent equations gives
+\[
+ 2B_i+2A_{i+2}=t_iE_i+(1+t_{i+1})E_{i+1}.
+\]
+At $i=0,4$ both coefficients on the right are negative. Thus
+$B_i=A_{i+2}=E_i=E_{i+1}=0$. Equation (1) now gives
+$A_{i+1}=B_{i+1}=A_i/2$ and $B_{i+2}=A_i$.
+
+\textbf{The remaining weights.}
+Put $a=A_0$, $(x,y)=(A_3,B_3)$, $s=A_4$, $(z,w)=(A_7,B_7)$
+and $(e,d,f)=(E_2,E_3,E_6)$. The remaining equations become
+\[
+\begin{aligned}
+ x+y&=a+e, & (1+p)e&=a+2x,\\
+ s&=x+y+d,& (q-1)d&=x+3y,\\
+ z+w&=s+f,& (1+r)f&=s+2z.
+\end{aligned}\tag{2}
+\]
+If $f=0$ then $s=z=0$ and every weight vanishes. Hence $f>0$.
+If $e=0$, then $a=x=y=0$. If also $d=0$, the last equations
+require $-1\le r\le1$. If $d>0$, they require $r>-1$ and the
+middle equations give $q=1$.
+If $e>0$, then $p\ge-1$ and $x+y>0$. Thus $d>0$, $q>1$
+and $r>-1$.
+
+\textbf{Witnesses.}
+Use unnormalized weights and divide by their total at the end.
+In the first row of the table set $f=2$, $z=1+r$, $w=1-r$,
+with all other entries zero. For each remaining row set $x=z=0$,
+$s=y+d$, $f=s/(1+r)$ and $w=s+f$. Complete the assignment by
+\[
+\begin{array}{ccccc}
+\toprule
+\text{Size}&e&a&y&d\\\midrule
+2&0&0&0&1\\
+3&1&1+p&2+p&3(2+p)/(q-1)\\\bottomrule
+\end{array}
+\]
+The conditions on the respective rows ensure nonnegativity.
+Substitution verifies (2), and the two forced pairs recover all other
+weights.
+
+\textbf{Retaining a row.}
+Every feasible support is a union of inclusion-minimal ones [1].
+Indeed, subtract a suitable multiple of a minimal witness supported
+inside it until a positive coordinate vanishes, and repeat on the
+normalized remainder. Thus one can retain any chosen positive label
+in a minimal sub-support. Retain $E_6$, $E_3$ or $E_2$ in the three
+respective witnesses. By the necessary conditions and inclusion, the
+projection in each case is unchanged. \hfill$\square$
+
+\textbf{An open family and its boundary.}
+At $(-1/2,-2,0,2,-1/2,-2,0)$, each coordinate can change
+independently by any amount of magnitude less than $1/2$ while
+preserving the gap. Keeping all other coordinates fixed and reducing
+$q$ to $1$ replaces the spectrum $\{1,3\}$ by $\{1,2\}$. Reducing
+$q$ further leaves just $\{1\}$. Alternatively, with $q=2$ fixed,
+increasing $r$ beyond $1$ leaves just $\{3\}$.
+
+\newpage
+\heading{3 \quad The certificate triangle}
+At $t=(-1/2,-2,2,2,-1/2,-2,1)$, equation (2) reconstructs
+every weight from $x=A_3$, $y=B_3$ and $z=A_7$.
+\[
+\begin{array}{c|ccc}
+\toprule
+ i&A_i&B_i&E_i\\\midrule
+0&(x+3y)/4&0&0\\
+1&(x+3y)/8&(x+3y)/8&0\\
+2&0&(x+3y)/4&(3x+y)/4\\
+3&x&y&x+3y\\
+4&2x+4y&0&0\\
+5&x+2y&x+2y&0\\
+6&0&2x+4y&x+2y+z\\
+7&z&3x+6y&\\\bottomrule
+\end{array}
+\]
+Conversely these weights solve every cancellation. Nonnegativity
+and unit total are equivalent to
+\[
+ x,y,z\ge0,\qquad 27x+53y+4z=2.
+\]
+The support therefore records exactly which of $x,y,z$ are positive.
+Every nonempty subset of these three labels occurs. Reading the
+distinguished weights recovers the subset, and all other weights are
+nonnegative combinations of them. Support inclusion is consequently
+equivalent to subset inclusion. There are seven supports, three minimal.
+
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm]
+\fill[black!5] (0,0) -- (7.0,0) -- (3.5,3.1) -- cycle;
+\draw[thick] (0,0) -- (7,0) -- (3.5,3.1) -- cycle;
+\fill (0,0) circle (2pt) node[below] {$x=2/27$};
+\fill (7,0) circle (2pt) node[below] {$y=2/53$};
+\fill (3.5,3.1) circle (2pt);
+\node[above] at (3.5,3.15) {$z=1/2$};
+\node at (3.5,1.1) {$\{2,3,6\}$};
+\draw[->] (6.25,2.95) -- (3.66,3.1);
+\node[right] at (6.25,2.95) {$\{6\}$};
+\end{tikzpicture}
+\end{center}
+\textbf{Figure 1.} An affine drawing of the triangle. Only the top vertex
+uses a single extra row. Every other point, including both other
+vertices, uses all three. The projection jumps directly from size one
+to size three on either edge out of the top vertex.
+
+By the cell transfer in [2], every slope word in the same coordinate
+cells has the same seven supports and the same three minimal supports.
+The triangle formula above uses the displayed slopes.
+For example, the three unnormalized integer vertices have
+$(A_3,B_3,A_7)=(8,0,0),(0,8,0),(0,0,1)$ with respective
+total masses $108,212,2$.
+
+\newpage
+\heading{4 \quad A test without the two slope restrictions}
+Label the seven cells of a real slope by $0$ through $6$, in order:
+\[
+ (-\infty,-1),\quad\{-1\},\quad(-1,0),\quad\{0\},\quad
+ (0,1),\quad\{1\},\quad(1,\infty).
+\]
+Use the seven letters even at the last position. At the end one may
+merge letters $2,3,4$ since the output comparison with $1/2$ is no
+longer needed [2]. Call a projection gapped when $P$ contains two
+numbers but omits an integer between them.
+
+\textbf{Finite classification.}
+Write the word as $abcdefg$. Let $M$ be the largest possible count
+for the length-three chain $abc$ alone, and put $M=-1$ if that chain
+has no certificate. A gap occurs exactly under the following test.
+First require
+\[
+ d=6,\qquad \neg(a<5\ \text{and}\ b<3\ \text{and}\ c=0).
+\]
+Then require one of the four disjoint rows below. The two letters in
+the last column of conditions are concatenated, so $01$ denotes
+$f=0$, $g=1$.
+\[
+\begin{array}{cllc}
+\toprule
+ &\text{Other restrictions}&fg&\delta\\\midrule
+\mathrm{I}& e<3&02,03,04,05&0\\
+\mathrm{II}& c<5,\ e=0&61,62,63,64,65&2\\
+\mathrm{IIIa}& b<5,\ c<3,\ e=6&01,11,21,30&1\\
+\mathrm{IIIb}& b<5,\ c<3,\ e=6&02,03,04,05,61,62,63,64,65&2\\
+\bottomrule
+\end{array}
+\]
+In each accepted case $P=\{1\}\cup\{3,\ldots,k\}$ with
+$k=M+2+\delta$. In particular, \emph{two is the only missing interior
+count} at the first length where a gap is possible [1].
+
+\[
+\begin{array}{lrrrrrr}
+\toprule
+\text{Largest count }k&3&4&5&6&7&\text{Total}\\\midrule
+\text{Seven final cells}&492&512&3552&454&1246&6256\\
+\text{Five final cells}&246&314&1842&336&730&3468\\\bottomrule
+\end{array}
+\]
+The first denominator is $7^7=823{,}543$, the second
+$5\cdot7^6=588{,}245$. These count products of cells. Different
+products can give the same family of supports.
+
+For an arithmetic cross-check, the initial rejection removes fifteen
+prefixes. The three suffix classes I, II, III allow respectively
+$328,230,90$ prefixes and $12,5,13$ suffixes. The result is
+$328\cdot12+230\cdot5+90\cdot13=6256$.
+For the five-cell convention keep only $g=0,1,3,5,6$. These
+classes then have $6,3,9$ suffixes, giving the second total.
+
+\newpage
+\heading{5 \quad Reproduction of the finite classification}
+\textbf{Two-sided enumeration.}
+The states are absence of a pair and the five cells marked off by
+$0,1/2,1$ for $B_i/(A_i+B_i)$. For a positive pair with fraction $v$
+and no extra mass, the next fraction is $v+1/2$. Adding positive
+extra mass makes the fraction a strictly positive mixture of
+$v+1/2$ and $(1-t_i)/2$. Coincident endpoints give one value.
+Retain only $[0,1]$. From absence, zero extra mass keeps absence,
+and positive mass gives $(1-t_i)/2$. The attainable cells depend only
+on the two input cells [1,2]. Every transition works for every
+representative of its incoming state.
+
+For each prefix $abc$ compute reachable counts by state, starting
+with zero in all six states. For each suffix $defg$ work backwards
+from zero in the five positive states and no acceptable count in the
+absent state. A transition adds one for a positive extra weight and
+zero otherwise. At each shared state take all pairwise sums of prefix
+and suffix counts, then take the union over states. This gives $P$
+because every positive final path can be normalized. The program
+checks Section 4 against these sets for all $343\cdot2401$ words.
+
+\textbf{Minimal supports.}
+For all $6256$ gapped words a separate integer calculation gives
+$P_{\min}=\{1\}\cup\{3,\ldots,j\}$ for $3\le j\le k$. Here the
+rows give $k$, and the columns give $j$.
+\[
+\begin{array}{c|rrrrr}
+\toprule
+k\,\backslash\,j&3&4&5&6&7\\\midrule
+3&492&0&0&0&0\\
+4&272&240&0&0&0\\
+5&76&740&2736&0&0\\
+6&8&98&268&80&0\\
+7&0&4&89&477&676\\\bottomrule
+\end{array}
+\]
+This test intersects the nonnegative orthant with (1) one equation at
+a time, retaining minimal supports. At each step keep zero evaluations
+and cancel opposite signs in pairs. Any nonnegative combination
+satisfying the new equality splits into these contributions by matching
+the two signs. Positive rescaling permits integer arithmetic.
+At any intermediate step a minimal support has only one normalized
+vector. Otherwise subtracting one solution from another after maximal
+rescaling yields a smaller nonzero support. This justifies keeping
+one vector per minimal support. Taking nonempty unions of the
+projected sets recovers $P$.
+No assertion about minimal projections for the other words is needed.
+
+\textbf{Verification.}
+Lean proves Theorem 1 and the triangle and support claims of Section 3.
+Sections 4 and 5 use written reductions and exact computation. Run
+\texttt{check.py --full} in \texttt{computations/seven-block-gaps}
+to include the integer calculation for every gapped word.
+
+\newpage
+\heading{6 \quad Scope and supporting materials}
+\textbf{What minimality changes.}
+In the two-barrier family, dropping to minimal supports leaves all
+possible counts intact. For the entire seven-letter search, restriction
+to minimal supports lowers the largest count on $2032$ of the $6256$
+gapped words. A missing count in $P$ remains missing in $P_{\min}$
+by inclusion. A priori, one side of the gap might disappear as well.
+The integer calculation shows that both one and three survive in all
+these instances. The following table gives representative words in
+the seven-cell convention.
+\[
+\begin{array}{lrrr}
+\toprule
+\text{Word}&k&j&\text{Minimal supports}\\\midrule
+\mathtt{0016002}&3&3&2\\
+\mathtt{0016601}&4&3&3\\
+\mathtt{0016061}&5&4&7\\
+\mathtt{0126061}&6&5&19\\
+\mathtt{0226061}&7&6&31\\\bottomrule
+\end{array}
+\]
+For instance $\mathtt{0016601}$ has $P=\{1,3,4\}$ but
+$P_{\min}=\{1,3\}$. The extra count four appears only after
+taking unions.
+
+\textbf{What the checks establish.}
+The following map separates the formal statements from the finite
+comparisons. All Lean modules below are under
+\texttt{IntervalCertificates}. Their declarations are in the
+\texttt{Pentagons.Gap} namespace.
+\[
+\begin{array}{ll}
+\toprule
+\text{Module}&\text{Content}\\\midrule
+\texttt{GapShape}&\text{Two-block identity and triangle equations}\\
+\texttt{GapSupports}&\text{Inclusion and classification by labels}\\
+\texttt{GapProjection}&\text{Seven supports, three minimal, and the gap}\\
+\texttt{GapConditions}&\text{Necessary conditions for the three patterns}\\
+\texttt{GapClassification}&\text{Witnesses and the exact criterion}\\\bottomrule
+\end{array}
+\]
+The ordinary finite check also compares all $343$ prefix maxima and
+$343$ representative triples of free slopes in Theorem 1 against
+integer rays. One witness per maximum in Section 4 is tested this way.
+The extended calculation checks the full joint table. The count here
+measures positive extra-row multipliers in an optimization model.
+No correspondence with a physical source count is assumed.
+
+\heading{Research disclosure}
+Melikhan G\"urcan developed a proprietary AI research architecture at
+Dizzy Audio Yaz\i l\i m A.\c S. OpenAI ChatGPT and Codex assisted with
+mathematics, proofs, software, tests and writing. The accompanying checks
+run independently of the private system. This draft awaits peer review.
+
+\heading{References}
+[1] M. G\"urcan. \emph{Counting certificate support families and
+prescribing gaps in active row counts}. Research draft, 2026.
+Sections 3 and 7.
+
+[2] M. G\"urcan. \emph{Sharp coordinate partitions and delay certificates
+under box uncertainty}. Research draft, 2026.
+\end{document}

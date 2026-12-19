@@ -20,7 +20,7 @@
 \newcommand{\checkdir}[2]{\folder{computations/#1}{#2}}
 \newcommand{\sep}{\enspace{\color{ink}$\cdot$}\enspace}
 \newcommand{\topline}[1]{%
-  {\small\sffamily\color{ink}LINEAR OPTIMIZATION\hfill 20 DECEMBER 2026\qquad OVERVIEW\enspace #1 / 3\par}
+  {\small\sffamily\color{ink}LINEAR OPTIMIZATION\hfill 20 DECEMBER 2026\qquad OVERVIEW\enspace #1 / 4\par}
   \vspace{4pt}{\color{ink}\hrule}\vspace{8pt}}
 \newcommand{\family}[2]{\par\addvspace{12pt}%
   {\Large\bfseries\color{ink}{\color{link}\sffamily #1}\enspace #2\par}\nobreak}
@@ -41,8 +41,8 @@
 
 In one delay model, widening an uncertainty interval leaves the optimum
 unchanged but adds a row to its shortest proof. The example on page~2
-illustrates a question shared by seven drafts. How much information does
-a proof of optimality need?
+raises a question. How much information does a proof of optimality need?
+Page~4 asks which source counts can explain the same arrival times.
 
 Consider inequalities $Mx\le b+wR$. Choose nonnegative weights
 $\lambda$ to cancel the unknowns $x$ and normalize the coefficient of $R$.
@@ -139,7 +139,7 @@ Only at $h=1$ can three model inequalities still certify that radius.
 For every feasible positive displacement, a fourth model row is
 essential exactly when both $d>12r$ and $h>2r$, where $r$ is the
 original radius. The full family of optimal supports can be much
-larger. In one configuration it has 56 members.
+larger. Exactly 14 counts occur, with \lean{BoxCountExtrema}{48 and 56} the largest.
 \resources{shortest-box-proofs}{\lean{ShiftMinimum}{Sharp sizes}\sep
   \lean{OptimalSegment}{Optimal segment}\sep \lean{AllShortest}{Ties}\sep
   \checkdir{optimal-box-supports}{Enumeration}}
@@ -186,9 +186,59 @@ The construction also works when attention is restricted to
 inclusion-minimal supports. These are counts of rows in a mathematical
 certificate. They do not estimate the number of physical sound sources.
 \resources{support-languages}{\lean{PrefixBarrier}{Prefix erasure}\sep
-  \lean{LanguageCounts}{Recurrence}\sep \lean{ProjectionBound}{Threshold}\sep
+  \lean{LanguageCounts}{Recurrence}\sep \lean{RealThreshold}{Real threshold}\sep
   \checkdir{support-languages}{Finite checks}}
 
+\paper{Gaps in seven-block certificate supports}
+The normalized weights in one example form a triangle. Its vertices, open edges
+and interior give seven supports, of which three are minimal. An exact
+calculation finds 6,256 seven-letter words with a missing count among
+823,543 words on the full seven-cell alphabet.
+\resources{seven-block-gaps}{\lean{GapShape}{Triangle}\sep
+  \lean{GapClassification}{Real slopes}\sep \checkdir{seven-block-gaps}{Checks}}
+\footline{\lean{AutomatonPaths}{Support paths}\sep \lean{AutomatonCount}{Family counts}}
+\newpage
+\topline{4}
+\family{04}{How many sites could have emitted a pulse?}
+\paper{Gaps in source counts from direct and reflected arrivals}
+Each of two receivers records six time windows. A pulse produces one
+direct arrival and one reflection. Arrivals in the same window merge.
+Can exactly three sites explain these observations? Can four? Can five?
+
+\begin{center}
+\renewcommand{\arraystretch}{1.27}
+\begin{tabular*}{0.96\linewidth}{@{\extracolsep{\fill}}lcl@{}}
+\toprule
+Common setting & Sites & Pairs of windows at receiver zero\\
+\midrule
+First reflecting wall & 3 & 01, 23, 45\\
+Second reflecting wall & 5 & 01, 02, 03, 04, 05\\
+\bottomrule
+\end{tabular*}
+\end{center}
+
+In the first setting, each pair supplies two windows. In the second,
+five separate sites are needed to cover windows 1 through 5. The
+construction makes these settings incompatible. Four sites cannot
+explain all the windows under a common setting. Giving each site its
+own wall would incorrectly admit every count from three to eight.
+
+\paper{Why six windows?}
+For fixed wall and clock parameters, if any assignment covers all
+windows, the counts form a consecutive interval. Taking the union
+over shared settings can leave gaps. Under the separation assumptions,
+the least number of windows per receiver permitting $r$ runs is $4r-2$.
+For two runs this gives six.
+\resources{acoustic-catalogues}{\lean{AcousticCover}{Covers}\sep
+  \lean{AcousticCounts}{Run bound}\sep \checkdir{acoustic-catalogues}{Calculations}}
+
+\paper{Two kinds of exactness}
+On integer data a half grid suffices to recover the attainable counts.
+Keeping every list of simultaneous alternatives requires more detail.
+One example has 68 different lists on the half grid and 98 on the
+quarter grid. The latter represents them all.
+\par{\small\sffamily\lean{AcousticGrid}{Strip geometry}\sep
+  \checkdir{signature-cells}{Grid checks}}\par
 \paper{Checking the results}
 The \file{CONTENTS.md}{proof catalogue} distinguishes written arguments,
 \folder{lean}{Lean~4 proofs} and \file{computations/verify.py}{exact computations}.

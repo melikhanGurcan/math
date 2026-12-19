@@ -1,0 +1,454 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=1in,headheight=15pt,headsep=18pt,footskip=30pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage{tikz}
+\pdfinfoomitdate=1
+\pdftrailerid{}
+\pdfsuppressptexinfo=15
+\pdfinfo{
+ /Title (Gaps in source counts from direct and reflected arrivals)
+ /Author <feff004d0065006c0069006b00680061006e0020004700fc007200630061006e>
+ /Creator () /Producer ()
+}
+\pagestyle{myheadings}
+\markright{\small\textsf{ACOUSTIC INVERSE PROBLEMS}\hfill\textsf{RESEARCH DRAFT}\qquad}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\setlength{\emergencystretch}{1em}
+\newcommand{\R}{\mathbb R}
+\newcommand{\ce}[1]{\left\lceil #1\right\rceil}
+\newcommand{\heading}[1]{\par\addvspace{9pt}{\large\bfseries #1\par}\nobreak}
+\newcommand{\A}{\mathsf A}
+\newcommand{\B}{\mathsf B}
+\newcommand{\C}{\mathsf C}
+\newtheorem{thm}{Theorem}
+\begin{document}
+\thispagestyle{plain}
+{\small\textsf{ACOUSTIC INVERSE PROBLEMS}\hfill\textsf{20 DECEMBER 2026 \quad / \quad RESEARCH DRAFT}}\par
+\vspace{4pt}\hrule\vspace{13pt}
+{\LARGE\bfseries Gaps in source counts from direct and\\[2pt]reflected arrivals\par}
+\vspace{5pt}
+{\large Melikhan G\"urcan}\hfill Dizzy Audio Yaz\i l\i m A.\c S. \enspace$\cdot$\enspace Istanbul, T\"urkiye\par
+\vspace{-3pt}
+{\small\textit{Correspondence}\enspace\texttt{team@dizzyaudio.com}\hfill\textit{Author}\enspace\texttt{melikhangurcan@hotmail.com}\par}
+\vspace{6pt}
+\textbf{Abstract.}
+Six arrival windows at each of two receivers can be explained by three
+or five pulsing sites, but four are impossible. This gap persists under
+independent perturbations of every window centre up to a sharp open
+threshold. We consider one reflecting wall on a line, an unknown relative
+clock offset and a finite set of possible sites. With sufficiently separated
+windows, the least number per receiver allowing $r$ runs of consecutive
+counts is $4r-2$. For integral data, half steps preserve assignments.
+Quarter steps also preserve every combination of available choices.
+
+\heading{1 \quad An ambiguity in the number of sources}
+Put two receivers at $0$ and $1$, with all candidate sites to their
+right and a single reflector farther right. Each selected site emits once.
+A direct arrival and its echo can share observed windows with arrivals
+from other sites. Only occupancy is recorded. In the example below
+the window labels run from $0$ to $5$ in time order. Each edge represents
+one site, linking the windows of its direct and reflected arrivals.
+
+\begin{center}
+\begin{tikzpicture}[x=.95cm,y=1.18cm,thick,draw=black!80,
+ peak/.style={circle,draw=black!70,fill=white,inner sep=2.5pt,font=\small}]
+\foreach \i in {0,2,4}{
+ \draw[blue!65!black,line width=1pt] (\i,0) to[bend left=72] (\i+1,0);}
+\foreach \i in {1,...,5}{
+ \draw[blue!65!black,line width=1pt] (8,0) to[bend left=43] (8+\i,0);}
+\foreach \i in {0,...,5}{
+ \node[peak] at (\i,0) {\i};
+ \node[peak] at (8+\i,0) {\i};}
+\node at (2.5,-.8) {Three necessary sites};
+\node at (10.5,-.8) {Five necessary sites};
+\end{tikzpicture}
+\end{center}
+The two edge sets require disjoint ranges of the same wall position.
+Within either set, removing an edge leaves a window empty. The site
+lists, times and inequalities excluding every other assignment are given
+in Sections 3 and 4.
+
+\textbf{Context.}
+For one fixed mask of arrivals per site, a cover of the observed windows
+is a satisfying set in noiseless group testing [1, Definition 2.1].
+Unlabelled echoes also occur in room reconstruction [2]. Here the target
+is the set of all feasible source counts with a common unknown geometry.
+The construction uses synthetic timings throughout.
+
+\textbf{Interpretation.}
+A source means an occupied candidate site with a single pulse. No
+probabilities are assigned to sites or parameters. In particular, the
+two possible counts in the example need not have equal likelihood.
+An empty count set indicates inconsistency with the model.
+
+\newpage
+\heading{2 \quad The model and the upper bound}
+Use units with propagation speed one. Let $W$ be twice the reflector
+coordinate and $c$ the offset of receiver one. They range over a closed
+bounded rectangle. Each selected site $x>1$ has one free emission time
+$e\in\R$. At receiver $y\in\{0,1\}$ its direct and reflected times are
+\[
+ e+x-y+cy,\qquad e+W-x-y+cy. \tag{1}
+\]
+Assume $W_{\min}-2x>2\varepsilon$ for every site. At each receiver
+the observation consists of ordered disjoint closed windows of radius
+$\varepsilon>0$. Every predicted arrival must hit a window and every
+window must be hit. Multiple hits count once. No false or missing
+arrivals are allowed. Write $K$ for the possible numbers of selected sites.
+
+\textbf{Fixed parameters.}
+For $z=(W,c)$ let $A_z$ consist of the sites able to place all four
+arrivals inside observed windows, each using one time $e$. Each such site
+has one or more possible masks of four receiver--window pairs. A cover
+selects at most one mask per site. If a cover exists and its minimum
+size is $b_z$, the exact count set at $z$ is
+\[
+ I_z=\{b_z,b_z+1,\ldots,|A_z|\}.
+\]
+Indeed, keep the times in a minimum cover and add unused admissible
+sites one at a time. Each has its own emission time. If there is no cover
+put $I_z=\varnothing$. The answer is $K=\bigcup_z I_z$.
+
+\begin{thm}
+Suppose both receivers have $n\ge2$ windows and successive centres
+at each receiver are more than $4\varepsilon$ apart. The number of runs
+of consecutive integers in $K$ is at most $\ce{\lfloor n/2\rfloor/2}$.
+Between two successive runs there are at most $\lfloor n/2\rfloor-2$
+missing integers.
+\end{thm}
+\textit{Proof.}
+Every arrival at receiver one is a translate by $c-1$ of the corresponding
+arrival at zero. Two times in one window differ by at most $2\varepsilon$,
+whereas times in distinct windows differ by more than $2\varepsilon$.
+In a full explanation, the hit windows therefore correspond bijectively
+in order. We may discard masks that pair different ranks across
+receivers. Each remaining mask reduces to an edge between two distinct
+labels, and a cover of those labels covers both receivers. Conversely,
+the masks of any full explanation cover the reduced labels. In a smallest
+cover, every edge has an endpoint of degree one, since otherwise deletion
+preserves coverage at both receivers. Hence each component is a star,
+including a single edge [3]. Parallel edges cannot survive deletion.
+Consequently
+\[
+ b_z\in J_n=\{\ce{n/2},\ldots,n-1\}
+\]
+whenever a cover exists. Each run of $K$ starts at such a $b_z$ since every count belongs to
+an interval of this form.
+These starts differ by at least two within a block of $\lfloor n/2\rfloor$
+integers. The two bounds follow. \hfill$\square$
+
+\newpage
+\heading{3 \quad Prescribing the entire count set}
+\begin{thm}
+For every $n\ge2$ and $S\subseteq J_n$, there is an instance of (1)
+with $K=S$. The result holds simultaneously for every independent
+perturbation of the $2n$ window centres by less than their radius.
+\end{thm}
+\textit{Construction.}
+Take $\varepsilon=1$, $-2\le c\le2$ and $m=\max(1,|S|)$.
+Choose increasing integer marks $0=u_0<\cdots<u_{n-1}$ with distinct
+positive differences. The choice $u_i=n^2i+i^2$ suffices. Dividing
+$u_b-u_a$ by $n^2$ gives quotient $b-a$ and remainder $(b-a)(b+a)$,
+recovering both indices. The checks also use $2^i-1$. Set
+\[
+ M=8m+8,\quad T_i=T_*+Mu_i,\quad D_{ab}=T_b-T_a,\quad
+ W_0=D_{0,n-1}+12.
+\]
+The time origin $T_*$ is arbitrary. Receiver zero has centres $T_i$
+and receiver one has centres $T_i-1$. Put $W_j=W_0+8j$ for
+$0\le j<m$ and allow the full interval $[W_0-2,W_{m-1}+2]$.
+
+For nonempty $S$, assign one group $j$ to each $k\in S$.
+On the $n$ labels form $n-k-1$ disjoint pairs and one star on all
+remaining labels. At least two labels remain since $2k\ge n$.
+There are $k$ edges and every one has a leaf. For each edge $ab$,
+$a<b$, in group $j$, include the site
+\[
+                         x=(W_j-D_{ab})/2. \tag{2}
+\]
+All sites are distinct since different lags differ by at least $M$
+and $8(m-1)<M$. We have $x\ge6$ and
+$W_{\min}-2x\ge M-8(m-1)-2=14$.
+
+\textit{Proof.}
+With $W=W_j$, $c=0$ and $e=T_a-x$, the four arrivals of each site
+in group $j$ hit their nominal centres. The group still covers both
+receivers after the allowed perturbations.
+
+Conversely, a site from (2) hitting labels $a',b'$ at receiver zero
+must satisfy
+\[
+       |D_{a'b'}-D_{ab}-(W-W_j)|<4.
+\]
+Each arrival lies less than two units from its nominal centre.
+Since $|W-W_j|\le8(m-1)+2$, distinct lags would differ by less
+than $M$. Thus $(a',b')=(a,b)$ and $|W-W_j|<4$. Different groups cannot
+participate together. Every edge of the one participating group is
+necessary to cover its leaves. For $S=\varnothing$ take only $x=2$.
+Its smallest delay is $D_{0,n-1}+6$, too large for any pair. \hfill$\square$
+
+\textbf{Sharpness.}
+Selecting alternate members of $J_n$ attains the run bound.
+Selecting just its two endpoints attains the gap bound when
+$\lfloor n/2\rfloor\ge3$. In particular, the least $n$ permitting
+$r\ge1$ runs is $4r-2$. Indeed, $r$ starts require at least $2r-1$
+positions in $J_n$, and $n=4r-2$ gives exactly this many.
+
+The construction does not assert that $J_n$ contains every attainable
+count. Extra sites can enlarge an interval to the right. The bound on
+the number of runs uses only the possible left endpoints.
+
+\newpage
+\heading{4 \quad The first possible gap}
+Take $n=6$, $S=\{3,5\}$, $M=24$, $T_*=500$ and
+$u=(0,1,4,10,12,17)$. The first receiver has centres
+$(500,524,596,740,788,908)$ and the second has these centres
+minus one. The common range of $W$ is $[418,430]$.
+
+\begin{center}
+\begin{tabular}{rll}
+\toprule
+$W_j$ & Edges in label order & Sites in the same order\\
+\midrule
+420 & $01,23,45$ & $198,138,150$\\
+428 & $01,02,03,04,05$ & $202,166,94,70,10$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+At the nominal centres, a site on edge $ab$ has four deviations
+$t,t+\rho,t+c,t+\rho+c$, where $t=e+x-T_a$ and $\rho=W-W_j$.
+Their range is $|\rho|+|c|$. Thus one can choose $t$ to make them all
+lie in $[-1,1]$ precisely when $|W-W_j|+|c|\le2$. The two feasible
+regions have no point in common.
+
+\begin{center}
+\begin{tikzpicture}[x=.94cm,y=.69cm,font=\small]
+\draw[->] (-.45,0)--(13.1,0) node[right] {$W$};
+\draw[->] (0,-2.6)--(0,2.9) node[above] {$c$};
+\foreach \x in {0,2,...,12}{
+ \pgfmathtruncatemacro{\v}{418+\x}
+ \draw (\x,0)--(\x,-.11);
+ \node at (\x,-2.75) {\v};}
+\foreach \y in {-2,2}{\draw(0,\y)--(-.12,\y) node[left] {\y};}
+\foreach \x/\k in {2/3,10/5}{
+ \draw[fill=blue!7,draw=blue!65!black,thick]
+ (\x-2,0)--(\x,2)--(\x+2,0)--(\x,-2)--cycle;
+ \node at (\x,0) {$k=\k$};}
+\draw[dashed,black!60] (6,-2)--(6,2);
+\node[above] at (6,2) {Boundary example};
+\end{tikzpicture}
+\end{center}
+
+\textbf{Sharp perturbation threshold.}
+Add $(1,-1,-1,1,-1,1)$ to both lists of centres. At $W=424,c=0$,
+edges $23,45$ have delay four above nominal and edges $01,02,04$
+of the second group have delay four below nominal. On the former
+take $t=-2$, and on the latter take $t=2$. These five sites cover
+all labels. The first three listed suffice. Either optional edge gives
+a fourth site. The lag argument still fixes the labels, and away from
+$424$ only one group is possible. At $424$ an edge in the first group
+requires shifts $(-1,1)$ and one in the second requires $(1,-1)$.
+The list is exhaustive, giving exactly $\{3,4,5\}$.
+
+\textbf{Relaxing shared parameters.}
+Allowing a separate $W$ per site at the nominal centres lets all eight
+participate at $c=0$. This gives every count from three through eight.
+Alternatively, add $(3,3,-3,-3,3,3)$ to receiver one's centres only.
+An order-preserving correspondence would require $c$ within two of both
+$3$ and $-3$. The joint problem has no solution. With a separate clock
+per site the three pairs work at $420$ with offsets $2,-2,2$ and suitable
+emission times. Different offsets cannot change any labels since the nominal spacing
+is at least 24. The star fails because edge $02$ requires incompatible
+offsets on its two labels.
+
+\newpage
+\heading{5 \quad Exact reduction for rational times}
+Use a common time and distance unit in which the inputs are integers,
+including the rectangle endpoints, window centres, site positions,
+receiver separation and radius. The following reduction does not
+require spacings above $4\varepsilon$. Disjoint windows suffice.
+
+\begin{thm}
+To find $K$ it suffices to consider $W,c$ and all emission times on
+the half-integer grid in these units. An integer grid can lose solutions.
+\end{thm}
+\textit{Proof.}
+Fix a set of sites and choose the window hit by each arrival.
+Subtract the constant part of each travel time from its assigned centre
+to obtain $p_0,p_1,p_2,p_3$ in direct, echo order at receiver zero,
+then direct, echo order at receiver one. The four constraints for one site
+require its emission time to belong to intervals of radius $\varepsilon$
+centred at
+\[
+               p_0,\quad p_1-W,\quad p_2-c,\quad p_3-W-c.
+\]
+These intervals intersect exactly when every pair of centres differs
+by at most $2\varepsilon$. After elimination at every site the remaining
+constraints are integer bounds on
+\[
+                   W,\qquad c,\qquad W+c,\qquad c-W .
+\]
+Any nonempty intersection with the parameter rectangle is bounded and
+has a vertex, even in dimension zero or one. At that vertex two independent
+tight rows have absolute determinant one or two. Cramer's rule gives
+half-integer coordinates. Taking the largest lower endpoint for each
+emission time preserves the assignments on the same grid. \hfill$\square$
+
+\textbf{A necessary half step.}
+Take $\varepsilon=1$, $W\in[50,51]$, $c\in[0,1]$ and sites
+$2,7,12,17$. In consecutive pairs the window centres are
+\begin{center}
+\begin{tabular}{rcccc}
+\toprule
+Receiver & Pair 1 & Pair 2 & Pair 3 & Pair 4\\
+\midrule
+0 & 99, 146 & 201, 237 & 300, 326 & 401, 418\\
+1 & 100, 147 & 199, 235 & 301, 326 & 399, 417\\
+\bottomrule
+\end{tabular}
+\end{center}
+Four sites are necessary. Crossing a pair boundary would require a
+delay greater than 47 after tolerance, so the four pairs at receiver zero
+are forced. Comparing the four delay ranges with the observed
+differences forces the sites in the displayed order. The other receiver
+has the same pairing by order. The first two sites force $W+c\ge51$
+and $W+c\le51$ respectively. The last two force $c-W\ge-50$ and
+$c-W\le-50$. Hence the only possible parameters are
+$(W,c)=(101/2,1/2)$. Emissions $(98,193,577/2,767/2)$ verify feasibility.
+
+The grid here applies to $W$, twice the physical wall coordinate. In
+this example the wall itself is at $101/4$. The theorem preserves each
+feasible choice of sites and labels at some grid point. A stronger
+question is whether one grid point can reproduce all available masks
+at a given location while still excluding every unavailable mask.
+
+\newpage
+\heading{6 \quad The grid for complete lists of alternatives}
+A \emph{signature} at $(W,c)$ records, for each site, the set of masks
+it can realize. A grid that preserves each feasible assignment can still
+miss a signature. A new mask may become possible when a parameter moves
+to the boundary of a feasible region.
+
+\begin{thm}
+Under the integer data assumptions of Section 5, the grid
+$(N^{-1}\mathbb Z)^2$ preserves every signature for every instance
+if and only if the positive integer $N$ is even and at least four.
+\end{thm}
+
+\textit{Proof.}
+Draw the lines where any of $W,c,W+c,c-W$ is integral. Each unit square
+has both diagonals. Every test of membership of a mask is constant on
+each open triangle, open edge and vertex by the strip description in
+Section 5. The parameter rectangle is a union of such pieces, including
+its boundary.
+
+For even $N\ge4$ every vertex belongs to the grid. Along a diagonal
+edge of length $\sqrt{2}/2$, advance $1/N$ in each coordinate in
+the appropriate direction from a vertex. A horizontal or vertical edge
+has length one and also contains a grid point in its interior.
+The bottom open triangle of the unit square at the origin contains
+$(1/2,1/N)$. Rotations and translations handle all other triangles.
+At each representative, the permitted emission times for any mask
+also have endpoints on the same grid.
+
+For odd $N$ the last example in Section 5 has no grid point admitting
+a cover. For $N=2$, use radius one, sites $2,3,4,5,6$, the rectangle
+$[15,20]\times[-2,2]$ and centres $(30,33,36,39)$ at zero, one unit
+earlier at receiver one. For fixed $c$ write
+\[
+ H_c=\bigcup_{i,j=0}^{3}
+ \left([29+3i,31+3i]\cap[29+3j-c,31+3j-c]\right).
+\]
+A direct time $y$ at zero must satisfy $y,y+W-2x\in H_c$.
+The labels of these two points give the masks. The table counts
+distinct signatures by testing these conditions, with a cover requiring
+at most one mask per site.
+\begin{center}
+\begin{tabular}{lrrrr}
+\toprule
+Grid denominator $N$ & 1 & 2 & 3 & 4\\
+\midrule
+Parameter points & 30 & 99 & 208 & 357\\
+Signatures & 30 & 68 & 84 & 98\\
+Signatures admitting a cover & 16 & 33 & 41 & 46\\
+\bottomrule
+\end{tabular}
+\end{center}
+For example, at $(75/4,-3/2)$ only site 5 is admissible and it hits
+labels 0 and 3 at both receivers. On the half grid this mask at site 5
+always permits some mask at site 6. Thus the half grid misses both
+signatures with and without a cover, although it preserves $K$.
+\hfill$\square$
+
+\newpage
+\heading{7 \quad Interrupted computation and checks}
+For computing $K$ we need only the half grid. Repeated signatures
+need only be solved once. For each signature find its interval by retaining
+the minimum number of sites for each set of covered windows, one site
+at a time. At each step either omit that site or add one available mask.
+The minimum is sufficient because future choices use distinct sites.
+
+For each pending signature $s$, use the empty outer bound if even the
+union of all its masks misses a window. Otherwise, with $n_y$ windows
+at receiver $y$ and $a_s$ admissible sites, use
+$B_s=[\ce{\max(n_0,n_1)/2},a_s]\cap\mathbb Z$.
+Let $L$ be the union of processed intervals. Then
+\[
+ L\subseteq K\subseteq U=L\cup\bigcup_{s\ \mathrm{pending}} B_s .
+\]
+Equality of $L$ and $U$ permits stopping. At the six-window nominal
+instance the outer bound initially includes four. Solving the two
+nonempty groups excludes it.
+
+\textbf{Reproduction.}
+The accompanying program checks every prefix against a separate
+continuous calculation. This second computation enumerates omitted
+sites and label assignments, intersecting the four types of strips in
+Section 5. It eliminates $c$ by comparing lower and upper bounds.
+A separate product enumeration also checks the minimum and all attainable
+sizes within each signature.
+
+\begin{center}
+\begin{tabular}{lrrrr}
+\toprule
+Panel & Cases & Signatures & Prefixes & Early closures\\
+\midrule
+All subsets of $J_n$, $2\le n\le10$ & 92 & 270 & 362 & 9\\
+Six-window boundary signs & 64 & 470 & 534 & 11\\
+Four windows, gaps three or five & 64 & 4,352 & 4,416 & 64\\
+\midrule
+Total & 220 & 5,092 & 5,312 & 84\\
+\bottomrule
+\end{tabular}
+\end{center}
+Three of 64 common sign patterns fill the gap. With clock first, then
+wall, both increasing, keep the first occurrence of each signature.
+After computing all signatures and outer bounds, the first closure
+indices sum to 2,112. The checks continued through every prefix. These counts carry
+no guarantee of speed or accuracy on field data.
+Missed peaks, higher echoes, attenuation and propagation through
+heterogeneous debris are outside the model.
+
+\small
+\textbf{References}\par
+[1] M. Aldridge, O. Johnson and J. Scarlett. Group testing: An information
+theory perspective. \emph{Found. Trends Commun. Inf. Theory} 15 (2019),
+196--392. doi:10.1561/0100000099.\par
+[2] I. Dokmani\'c, R. Parhizkar, A. Walther, Y. M. Lu and M. Vetterli.
+Acoustic echoes reveal room shape. \emph{PNAS} 110 (2013), 12186--12191.
+doi:10.1073/pnas.1221464110.\par
+[3] J. Engbers and A. Erey. On average sizes and enumeration of minimal
+edge covers. \emph{Discrete Appl. Math.} 371 (2025), 148--164.
+doi:10.1016/j.dam.2025.04.022.
+
+\textbf{Research disclosure.}
+Melikhan G\"urcan developed a proprietary AI research architecture at
+Dizzy Audio Yaz\i l\i m A.\c S. OpenAI ChatGPT and Codex assisted with
+mathematics, proofs, software, tests and writing. The accompanying checks
+run independently of the private system. This draft awaits peer review.
+
+\smallskip
+\textsf{CC BY 4.0 \quad / \quad Melikhan G\"urcan \quad / \quad creativecommons.org/licenses/by/4.0/}
+\end{document}

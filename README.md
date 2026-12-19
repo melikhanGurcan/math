@@ -7,6 +7,8 @@
 
 Melikhan Gürcan developed a **proprietary AI research architecture** at Dizzy Audio Yazılım A.Ş. to investigate mathematical questions arising from acoustic inverse problems. The system supported this work on sparse certificates in linear optimization. The formal proofs and exact calculations can be checked without access to it.
 
+**Can three sources and five sources explain the same observations when four cannot?** Yes, in a synthetic model with one reflected arrival per source. Six time windows at each of two receivers suffice. The gap persists when each window centre moves by less than its radius. [Read the paper](preprints/acoustic-catalogues/paper.pdf) · [Check the example](computations/acoustic-catalogues/) · [Check the interval argument](lean/IntervalCertificates/AcousticCover.lean)
+
 **Can a shortest proof get longer while every optimal solution stays the same?** Yes. With an upper allowance of one, three model inequalities suffice. Any larger allowance forces a fourth inequality, even though precisely the same line segment stays optimal. [Read the proof](preprints/shortest-box-proofs/paper.pdf) · [Check the optimum](lean/IntervalCertificates/OptimalSegment.lean) · [Check the jump](lean/IntervalCertificates/ShiftMinimum.lean)
 
 **Which counts are possible?** In a seven-block chain, a designated group of rows can contribute one or three positive entries to a certificate, but never two. We give a construction realizing any prescribed finite set of positive counts, and determine the least common length needed for all subsets of a given range. [Read the paper](preprints/support-languages/paper.pdf) · [Run the finite checks](computations/support-languages/)
@@ -17,7 +19,7 @@ Melikhan Gürcan developed a **proprietary AI research architecture** at Dizzy A
 
 ## Reproduce the evidence
 
-From the repository root use Python 3.11 or later. The twelve checks use the standard library. For the formal proofs use the [pinned Lean environment](lean/).
+From the repository root use Python 3.11 or later. The fifteen checks use the standard library. For the formal proofs use the [pinned Lean environment](lean/).
 
 ~~~sh
 python3 -IB computations/verify.py
@@ -26,21 +28,35 @@ lake build
 lake env lean Audit.lean
 ~~~
 
-The audit reports the axioms of 255 selected declarations. It does not measure how much of each paper has been formalized. The [catalogue](CONTENTS.md) distinguishes machine-checked results, written proofs and finite computations.
+The audit reports the axioms of 369 selected declarations. It does not measure how much of each paper has been formalized. The [catalogue](CONTENTS.md) distinguishes machine-checked results, written proofs and finite computations.
+
+## Acoustic inverse problems
+
+[**Gaps in source counts from direct and reflected arrivals**](preprints/acoustic-catalogues/paper.pdf)
+
+Each active site contributes one pulse. The unknown reflecting wall and clock offset must fit all sites together. For fixed shared parameters, the possible counts form an integer interval whenever a cover exists. Changing these parameters can separate the intervals. We determine the fewest windows needed for a prescribed number of runs and give two exact ways to compute the counts. The model assumes complete observations and allows coincident arrivals. The examples use synthetic data.
+
+[Article and citation](preprints/acoustic-catalogues/) · [Interrupted computation](lean/IntervalCertificates/AcousticCounts.lean) · [Grid geometry](lean/IntervalCertificates/AcousticGrid.lean) · [Signature checks](computations/signature-cells/)
 
 ## Linear optimization
 
+[**Gaps in seven-block certificate supports**](preprints/seven-block-gaps/paper.pdf)
+
+One example has seven distinct supports, three of them minimal under inclusion. In both cases exactly one or three weights in a designated group can be positive. We characterize a region with this gap and check all seven-block slope words. These weights count rows of a proof. The acoustic model above counts emitting sites and has a separate derivation.
+
+[Article and citation](preprints/seven-block-gaps/) · [Real slopes](lean/IntervalCertificates/GapClassification.lean) · [Finite checks](computations/seven-block-gaps/)
+
 [**Shortest optimality certificates for shifted boxes**](preprints/shortest-box-proofs/paper.pdf)
 
-We characterize every shortest certificate, including ties, for feasible positive displacements of a box. A separate count gives a sharp maximum of 56 distinct optimal supports, including supports larger than the shortest ones.
+We characterize every shortest certificate, including ties, for feasible positive displacements of a box. Exactly fourteen different numbers of optimal supports occur. We characterize both largest values, 56 and 48, including the cases with redundant pairs. [Lean classification](lean/IntervalCertificates/BoxCountSpectrum.lean)
 
 [Article and citation](preprints/shortest-box-proofs/) · [All shortest certificates](lean/IntervalCertificates/AllShortest.lean) · [Exact counts](computations/optimal-box-supports/)
 
 [**Counting certificate support families and prescribing gaps in active row counts**](preprints/support-languages/paper.pdf)
 
-Different coefficients can yield the same family of supports. At length four, the 1,715 coordinate cells give 1,014 distinct families. A finite automaton counts one representative per family. The real-to-finite reductions use written proofs and exact checks. Lean verifies the arithmetic recurrences for the resulting tables.
+Different coefficients can yield the same family of supports. At length four, the 1,715 coordinate cells give 1,014 distinct families. A finite automaton counts one representative per family. Lean connects real certificates to paths, proves selection of a unique representative and determines the exact worst minimum number of active extra rows. Reducing the counting machines to 25 and ten states uses finite computation.
 
-[Article and citation](preprints/support-languages/) · [Recurrence](lean/IntervalCertificates/LanguageCounts.lean) · [Length bound](lean/IntervalCertificates/ProjectionBound.lean) · [Finite verification](computations/support-languages/)
+[Article and citation](preprints/support-languages/) · [Recurrence](lean/IntervalCertificates/LanguageCounts.lean) · [Length bound](lean/IntervalCertificates/RealThreshold.lean) · [Finite verification](computations/support-languages/)
 
 [**Sharp coordinate partitions and delay certificates under box uncertainty**](preprints/support-cells/paper.pdf)
 
@@ -76,7 +92,7 @@ The [catalogue](CONTENTS.md) maps claims to declarations. The [revision history]
 
 ## Research disclosure
 
-OpenAI ChatGPT and Codex assisted with mathematical arguments, counterexamples, formal proofs, software, tests and writing. The author is responsible for the claims and their presentation. The seven manuscripts await peer review. The results do not establish research priority, autonomous discovery or field performance. The private system is outside the scope of the [licenses](LICENSE.md).
+OpenAI ChatGPT and Codex assisted with mathematical arguments, counterexamples, formal proofs, software, tests and writing. The author is responsible for the claims and their presentation. The nine manuscripts await peer review. The results do not establish research priority, autonomous discovery or field performance. The private system is outside the scope of the [licenses](LICENSE.md).
 
 ## Research and collaboration
 

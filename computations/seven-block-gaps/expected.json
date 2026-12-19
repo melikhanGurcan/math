@@ -1,0 +1,50 @@
+{
+  "coarse_words": 588245,
+  "direct_gap_examples": 5,
+  "direct_guarded_triples": 343,
+  "direct_prefix_checks": 343,
+  "examples_by_maximum": {
+    "3": {
+      "maximum_minimal": 3,
+      "minimal_supports": 2,
+      "word": "0016002"
+    },
+    "4": {
+      "maximum_minimal": 3,
+      "minimal_supports": 3,
+      "word": "0016601"
+    },
+    "5": {
+      "maximum_minimal": 4,
+      "minimal_supports": 7,
+      "word": "0016061"
+    },
+    "6": {
+      "maximum_minimal": 5,
+      "minimal_supports": 19,
+      "word": "0126061"
+    },
+    "7": {
+      "maximum_minimal": 6,
+      "minimal_supports": 31,
+      "word": "0226061"
+    }
+  },
+  "gapped_coarse_words_by_maximum": {
+    "3": 246,
+    "4": 314,
+    "5": 1842,
+    "6": 336,
+    "7": 730
+  },
+  "gapped_with_two_barriers": 216,
+  "gapped_words_by_maximum": {
+    "3": 492,
+    "4": 512,
+    "5": 3552,
+    "6": 454,
+    "7": 1246
+  },
+  "with_two_barriers": 3087,
+  "words": 823543
+}

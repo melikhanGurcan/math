@@ -21,9 +21,12 @@ All Lean declarations below belong to `IntervalCertificates.Axis.DelayBox`. The 
 | Both minimum sizes and the open region where four model rows are necessary | [minimumThree, minimumFour and fourthRegion](../../lean/IntervalCertificates/ShiftMinimum.lean) |
 | All attaining multipliers and all shortest total certificates | [attainingIff, shortestIff, multipleShortestIff and simultaneousMinimum](../../lean/IntervalCertificates/AllShortest.lean) |
 | Exact optimal segment and change in minimum sizes | [optimalSegment](../../lean/IntervalCertificates/OptimalSegment.lean) and [sizeJump and plateau](../../lean/IntervalCertificates/ShiftMinimum.lean) |
-| Product structure, support formula and sharp maximum of 56 | Written proof in Section 4 and [exact enumeration](../../computations/optimal-box-supports/) on representatives of all 80 possible patterns |
+| Theorem 2. Reconstruction, label recovery and independent choices | [BoxCountFace](../../lean/IntervalCertificates/BoxCountFace.lean), [BoxCountLabels](../../lean/IntervalCertificates/BoxCountLabels.lean), [BoxCountPatterns](../../lean/IntervalCertificates/BoxCountPatterns.lean) |
+| Support formula and sharp upper bound | [BoxCount](../../lean/IntervalCertificates/BoxCount.lean) and [80 exact checks](../../computations/optimal-box-supports/) |
+| Theorem 3. The two largest counts, 56 and 48 | [Exact conditions and witnesses](../../lean/IntervalCertificates/BoxCountExtrema.lean) |
+| All fourteen attainable counts | [BoxCountSpectrum](../../lean/IntervalCertificates/BoxCountSpectrum.lean) |
 
-Theorem 2 counts distinct supports, including those of nonminimal certificates and redundant pairs at zero cost. The count is a written corollary of the balance equations and the optimality conditions. The finite enumeration is a separate check. This synthetic mathematical problem gives no field validation.
+Theorem 2 includes nonminimal certificates and redundant pairs at zero cost. Theorem 3 determines every possible number of distinct supports. The count 56 occurs along one half-line of parameters. The count 48 occurs at a single tuple. The calculations concern a synthetic mathematical model.
 
 ## Citation
 

@@ -1,5 +1,17 @@
 # Manuscripts and proofs
 
+## Acoustic inverse problems
+
+[Gaps in source counts from direct and reflected arrivals](preprints/acoustic-catalogues/paper.pdf) · [LaTeX](preprints/acoustic-catalogues/paper.tex) · [Article map](preprints/acoustic-catalogues/)
+
+| Claim | Evidence |
+|---|---|
+| Interpolation at fixed parameters | [extendCover, interpolate, interval](lean/IntervalCertificates/AcousticCover.lean) |
+| One union over common settings and a stopping rule | [unionIntervals, interrupted, earlyClosure](lean/IntervalCertificates/AcousticCounts.lean) |
+| At least 4r−2 labels for r runs | [separation](lean/IntervalCertificates/AcousticCounts.lean) assumes two-label masks. The physical reduction and converse construction are written. |
+| Realizations and boundary perturbations | [Exact synthetic examples and continuous elimination](computations/acoustic-catalogues/) |
+| Half and quarter grids | [halfGrid, quarterGrid](lean/IntervalCertificates/AcousticGrid.lean) for integral strips. Mask elimination and the general denominator criterion are written, with [finite checks](computations/signature-cells/). |
+
 ## Linear optimization · Sensitivity of interval systems
 
 ### [Optimal dual certificates under simultaneous measurement shifts](preprints/optimal-dual-certificates/paper.pdf)
@@ -152,7 +164,9 @@ The uniform theorem quantifies over the other slopes. Different product cells ne
 | Both sharp size bounds, the full plateau and the jump at 41/14 | [minimumThree, minimumFour, plateau, sizeJump](lean/IntervalCertificates/ShiftMinimum.lean) |
 | All optimal points at that radius | [optimalSegment](lean/IntervalCertificates/OptimalSegment.lean) |
 | Every shortest vector and the exact condition for ties | [shortestIff, simultaneousMinimum, multipleShortestIff](lean/IntervalCertificates/AllShortest.lean) |
-| Sharp maximum of 56 distinct optimal supports | Written proof and [80 exact checks](computations/optimal-box-supports/) |
+| Support formula and upper bound | [supportCount, supportBound](lean/IntervalCertificates/BoxCount.lean) and [80 exact checks](computations/optimal-box-supports/) |
+| Values 56 and 48, necessary and sufficient conditions | [maximumIff, secondIff](lean/IntervalCertificates/BoxCountExtrema.lean) |
+| Complete spectrum over real parameters | [spectrum](lean/IntervalCertificates/BoxCountSpectrum.lean) |
 
 ## Families of supports and possible row counts
 
@@ -162,9 +176,21 @@ The uniform theorem quantifies over the other slopes. Different product cells ne
 |---|---|
 | Equivalence on minimal supports and two-block collision | [minimalSupportsIff, twoBlockUnique](lean/IntervalCertificates/Collision.lean) |
 | Vanishing prefixes and indistinguishable coefficients | [prefixBarrier, prefixCollision, terminalBarrier](lean/IntervalCertificates/PrefixBarrier.lean) |
-| Comparison of real supports by a finite alphabet and choice of least representatives | Written reduction and [exact computation](computations/support-languages/) |
+| Comparison of real supports by a finite alphabet and choice of least representatives | [supportPathIff](lean/IntervalCertificates/AutomatonPaths.lean), [canonicalReal](lean/IntervalCertificates/AutomatonLex.lean) and [familyCount](lean/IntervalCertificates/AutomatonCount.lean) |
 | Recurrence for the given ten-state accepting table | [initial, recurrence](lean/IntervalCertificates/LanguageCounts.lean) |
-| Universal construction and reduction to the reverse table | Written proofs and [rational regression cases](computations/support-languages/check.py) |
+| Construction for prescribed subsets | Written proofs and [rational regression cases](computations/support-languages/check.py) |
 | Four-step pattern and inverse threshold for that sixteen-state table | [cycle, worst, threshold](lean/IntervalCertificates/ProjectionBound.lean) |
+| Counting with ten states | [countOfRefinement](lean/IntervalCertificates/AutomatonReduction.lean) assumes a refinement. The finite minimizations are checked in [Python](computations/support-languages/). |
+| Sharp bound on the minimum over real certificates | [Relative costs](lean/IntervalCertificates/ReverseCosts.lean), [sharpPathBound](lean/IntervalCertificates/ReverseSweep.lean) and [realWorst, realThreshold](lean/IntervalCertificates/RealThreshold.lean) |
 
-All seven papers are research drafts. Formal verification is limited to the specified definitions and statements. Independent peer review and an external comparison of the complete formal specification remain open.
+### [Gaps in seven-block certificate supports](preprints/seven-block-gaps/paper.pdf)
+
+[LaTeX](preprints/seven-block-gaps/paper.tex) · [Article map](preprints/seven-block-gaps/) · [Enumeration](computations/seven-block-gaps/)
+
+| Claim | Evidence |
+|---|---|
+| Seven supports and three inclusion-minimal ones | [Triangle](lean/IntervalCertificates/GapShape.lean), [support sets](lean/IntervalCertificates/GapSupports.lean), [projections](lean/IntervalCertificates/GapProjection.lean) |
+| Exact condition on real slopes with two barriers | [Conditions](lean/IntervalCertificates/GapConditions.lean) and [gapIff](lean/IntervalCertificates/GapClassification.lean) |
+| Five profiles with gaps in the full projection | [Enumeration](computations/seven-block-gaps/check.py) and an optional integer check on all 6,256 gapped words |
+
+All nine papers are research drafts. Formal verification is limited to the specified definitions and statements. Independent peer review and an external comparison of the complete formal specification remain open.

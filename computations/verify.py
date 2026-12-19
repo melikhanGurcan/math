@@ -16,6 +16,9 @@ TABLES = (
     ("conditioned-delay", "check.py", "expected.json"),
     ("delay-uncertainty", "check.py", "expected.json"),
     ("optimal-box-supports", "check.py", "expected.json"),
+    ("seven-block-gaps", "check.py", "expected.json"),
+    ("acoustic-catalogues", "check.py", "expected.json"),
+    ("signature-cells", "check.py", "expected.json"),
     ("support-languages", "check.py", "expected.json"),
 )
 
