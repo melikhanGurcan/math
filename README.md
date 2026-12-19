@@ -11,9 +11,11 @@ Melikhan Gürcan developed a **proprietary AI research architecture** at Dizzy A
 
 **What if one peak is unreliable?** A late seventh window changes the result. Allow one missed arrival per receiver and the possible counts are four and six. Allow one spurious window instead and they are three and five. The same observations can lead to disjoint conclusions. [Read the paper](preprints/imperfect-peaks/paper.pdf) · [Check the examples](computations/imperfect-peaks/)
 
+**Can rounding change which timing records pass a test?** Yes. Requiring all seven arrival labels to fit a shared displacement with a two-sample adjustment radius admits 3 of 96 records at the supplied decimal precision. Rounding the lags to whole samples admits 10. [Read the paper](preprints/robust-shifts/paper.pdf) · [Inspect the records](computations/robust-shifts/rounding.json) · [Check the sharp bound](lean/IntervalCertificates/ShiftRounding.lean)
+
 **Can a shortest proof get longer while every optimal solution stays the same?** Yes. With an upper allowance of one, three model inequalities suffice. Any larger allowance forces a fourth inequality, even though precisely the same line segment stays optimal. [Read the proof](preprints/shortest-box-proofs/paper.pdf) · [Check the optimum](lean/IntervalCertificates/OptimalSegment.lean) · [Check the jump](lean/IntervalCertificates/ShiftMinimum.lean)
 
-**Which counts are possible?** In a seven-block chain, a designated group of rows can contribute one or three positive entries to a certificate, but never two. We give a construction realizing any prescribed finite set of positive counts, and determine the least common length needed for all subsets of a given range. [Read the paper](preprints/support-languages/paper.pdf) · [Run the finite checks](computations/support-languages/)
+**Which counts are possible?** In a seven-block chain, a designated group of rows can contribute one or three positive entries to a certificate, but never two. Every finite set of positive counts occurs for both all supports and inclusion-minimal supports on the same input. [Check the sharp length](lean/IntervalCertificates/PrescribedProjection.lean) · [Read the paper](preprints/support-languages/paper.pdf) · [Run the finite checks](computations/support-languages/)
 
 **What changes when information is added to a model?** In a synthetic delay problem, fixing three variables leaves the optimal radius unchanged. Yet one shortest four-row proof becomes five distinct three-row proofs. Restoring a single variable invalidates one of them. [Read the four-page paper](preprints/certificate-stability/paper.pdf) · [Check the counterexample](lean/IntervalCertificates/Conditioning.lean) · [Inspect all five triples](computations/conditioned-delay/)
 
@@ -21,7 +23,7 @@ Melikhan Gürcan developed a **proprietary AI research architecture** at Dizzy A
 
 ## Reproduce the evidence
 
-From the repository root use Python 3.11 or later. The seventeen checks use the standard library. For the formal proofs use the [pinned Lean environment](lean/).
+From the repository root use Python 3.11 or later. The twenty-one checks use the standard library. For the formal proofs use the [pinned Lean environment](lean/).
 
 ~~~sh
 python3 -IB computations/verify.py
@@ -30,7 +32,7 @@ lake build
 lake env lean Audit.lean
 ~~~
 
-The audit reports the axioms of 426 selected declarations. It does not measure how much of each paper has been formalized. The [catalogue](CONTENTS.md) distinguishes machine-checked results, written proofs and finite computations.
+The audit reports the axioms of 561 selected declarations. It does not measure how much of each paper has been formalized. The [catalogue](CONTENTS.md) distinguishes machine-checked results, written proofs and finite computations.
 
 ## Acoustic inverse problems
 
@@ -46,13 +48,31 @@ We separate event loss from spurious detections and derive attainable counts for
 
 [Article and citation](preprints/imperfect-peaks/) · [Partial coverage](lean/IntervalCertificates/PartialCoverage.lean) · [Stopping rule](lean/IntervalCertificates/FrozenCoverage.lean)
 
+[**Sharp resource bounds for gaps in acoustic source counts**](preprints/isolated-windows/paper.pdf)
+
+With one missed path and one spurious window allowed at each receiver, exactly four or six pulses can fit eight windows per receiver using eight candidate sites. Within the separated model, both resources are minimal for two runs of counts. We determine their joint minima for any prescribed number of runs greater than one.
+
+[Article and citation](preprints/isolated-windows/) · [Resource bounds](lean/IntervalCertificates/IsolatedSharp.lean) · [Prescribed counts](lean/IntervalCertificates/IsolatedInverse.lean) · [Examples](computations/isolated-windows/)
+
 [**Testing a common time shift on binaural room responses**](preprints/binaural-timing/paper.pdf)
 
 A common receiver shift imposes a sharp bound on the range of observed lags. We test it on peak features from Jon Francombe’s IoSR listening room data. We then construct synthetic sets from those features to study errors and ambiguity. A change of one sample in the peak search can halve the required correction in one case.
 
 [Article and citation](preprints/binaural-timing/) · [Data source and calculations](computations/binaural-timing/) · [Spread theorem](lean/IntervalCertificates/TimingSpread.lean)
 
+[**Shared timing shifts under peak selection and rounding**](preprints/robust-shifts/paper.pdf)
+
+A subset of events and a single displacement must work across multiple choices of peaks. A scan of interval endpoints decides whether this is possible while retaining mandatory events and meeting a quota. We bound the effect of rounding lags and test the bound on derived timing features.
+
+[Article and citation](preprints/robust-shifts/) · [Fixed choices](lean/IntervalCertificates/ShiftRobust.lean) · [Timing features and exact calculations](computations/robust-shifts/)
+
 ## Linear optimization
+
+[**Counting optimal supports after clock-path expansion**](preprints/clock-paths/paper.pdf)
+
+Replacing one inequality by two parallel paths preserves the projected feasible set. Counting the new edges separately raises the largest number of optimal supports from 56 to 120. We classify all possible counts for every positive number of parallel paths.
+
+[Article and citation](preprints/clock-paths/) · [Edge labels and counts](lean/IntervalCertificates/ClockLabels.lean) · [Network examples](computations/clock-paths/)
 
 [**Gaps in seven-block certificate supports**](preprints/seven-block-gaps/paper.pdf)
 
@@ -68,7 +88,7 @@ We characterize every shortest certificate, including ties, for feasible positiv
 
 [**Counting certificate support families and prescribing gaps in active row counts**](preprints/support-languages/paper.pdf)
 
-Different coefficients can yield the same family of supports. At length four, the 1,715 coordinate cells give 1,014 distinct families. A finite automaton counts one representative per family. Lean connects real certificates to paths, proves selection of a unique representative and determines the exact worst minimum number of active extra rows. Reducing the counting machines to 25 and ten states uses finite computation.
+Different coefficients can yield the same family of supports. At length four, the 1,715 coordinate cells give 1,014 distinct families. A finite automaton counts one representative per family. Lean connects real certificates to paths, proves selection of a unique representative and determines the exact worst minimum number of active extra rows. The [formal reduction](lean/IntervalCertificates/MachineRefinement.lean) links the real families to the ten-state recurrence. A separate program minimizes both machines.
 
 [Article and citation](preprints/support-languages/) · [Recurrence](lean/IntervalCertificates/LanguageCounts.lean) · [Length bound](lean/IntervalCertificates/RealThreshold.lean) · [Finite verification](computations/support-languages/)
 
@@ -106,7 +126,7 @@ The [catalogue](CONTENTS.md) maps claims to declarations. The [revision history]
 
 ## Research disclosure
 
-OpenAI ChatGPT and Codex assisted with mathematical arguments, counterexamples, formal proofs, software, tests and writing. The author is responsible for the claims and their presentation. The eleven manuscripts await peer review. The results do not establish research priority, autonomous discovery or field performance. The private system is outside the scope of the [licenses](LICENSE.md).
+OpenAI ChatGPT and Codex assisted with mathematical arguments, counterexamples, formal proofs, software, tests and writing. The author is responsible for the claims and their presentation. The fourteen manuscripts await peer review. The results do not establish research priority, autonomous discovery or field performance. The private system is outside the scope of the [licenses](LICENSE.md).
 
 ## Research and collaboration
 

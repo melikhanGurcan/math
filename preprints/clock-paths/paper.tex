@@ -1,0 +1,376 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=1in,headheight=15pt,headsep=18pt,footskip=30pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage{tikz}
+\pdfinfoomitdate=1
+\pdftrailerid{}
+\pdfsuppressptexinfo=15
+\pdfinfo{
+ /Title (Counting optimal supports after clock-path expansion)
+ /Author <feff004d0065006c0069006b00680061006e0020004700fc007200630061006e>
+ /Creator () /Producer ()
+}
+\pagestyle{myheadings}
+\markright{\small\textsf{LINEAR OPTIMIZATION}\hfill\textsf{RESEARCH DRAFT}\qquad}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\setlength{\emergencystretch}{1em}
+\newcommand{\R}{\mathbb R}
+\newcommand{\ce}[1]{\left\lceil #1\right\rceil}
+\newcommand{\heading}[1]{\par\addvspace{9pt}{\large\bfseries #1\par}\nobreak}
+\newcommand{\A}{\mathsf A}
+\newcommand{\B}{\mathsf B}
+\newcommand{\C}{\mathsf C}
+\newtheorem{thm}{Theorem}
+\begin{document}
+\thispagestyle{plain}
+{\small\textsf{LINEAR OPTIMIZATION}\hfill\textsf{20 DECEMBER 2026 \quad / \quad RESEARCH DRAFT}}\par
+\vspace{4pt}\hrule\vspace{13pt}
+{\LARGE\bfseries Counting optimal supports after clock-path expansion\par}
+\vspace{5pt}
+{\large Melikhan G\"urcan}\hfill Dizzy Audio Yaz\i l\i m A.\c S. \enspace$\cdot$\enspace Istanbul, T\"urkiye\par
+\vspace{-3pt}
+{\small\textit{Correspondence}\enspace\texttt{team@dizzyaudio.com}\hfill\textit{Author}\enspace\texttt{melikhangurcan@hotmail.com}\par}
+\vspace{6pt}
+\textbf{Abstract.}
+Replacing one inequality by paths of equal length can preserve the entire
+projected feasible set and still change the number of optimal certificate
+supports. For a synthetic delay model we determine every possible count
+after replacing one row by $n$ two-edge paths. The number of distinct
+counts is 14, 19 or 23 as $n=1$, $n=2$ or $n\ge3$. We also give a
+written extension to positive-length directed networks. The relevant
+statistic is the number of distinct unions of shortest paths.
+
+\heading{1 \quad What changes when a row is split?}
+Suppose the inequality $s-t\le3R$ is replaced by the constraints
+\[
+       s-z_i\le w_iR,\qquad z_i-t\le(3-w_i)R,\qquad 1\le i\le n,
+\]
+with $n\ge1$ and a separate unrestricted intermediate potential $z_i$
+on each path. Here $s$ and $t$ can be linear forms. Adding the two
+inequalities along any path recovers the original row. Conversely,
+setting $z_i=s-w_iR$ satisfies both whenever the original row holds.
+
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,>=stealth,font=\small]
+\definecolor{accent}{RGB}{18,86,102}
+\foreach \x/\lab in {0/1,4/2,8/3}{
+  \begin{scope}[shift={(\x,0)}]
+  \node (s) at (0,0) {$s$};
+  \node (a) at (1.5,0.63) {$z_1$};
+  \node (b) at (1.5,-0.63) {$z_2$};
+  \node (t) at (3,0) {$t$};
+  \draw[->,black!28] (s)--(a);
+  \draw[->,black!28] (a)--(t);
+  \draw[->,black!28] (s)--(b);
+  \draw[->,black!28] (b)--(t);
+  \ifnum\lab=2\else
+   \draw[->,accent,very thick] (s)--(a);
+   \draw[->,accent,very thick] (a)--(t);
+  \fi
+  \ifnum\lab=1\else
+   \draw[->,accent,very thick] (s)--(b);
+   \draw[->,accent,very thick] (b)--(t);
+  \fi
+  \end{scope}
+}
+\end{tikzpicture}
+
+\small A positive multiplier on the original row has three distinct
+support patterns for $n=2$.\\Dark edges carry positive multipliers.
+A zero multiplier gives a fourth, empty pattern.
+\end{center}
+
+A certificate combines inequalities with nonnegative multipliers. Its
+\emph{support} records every label with a positive multiplier. To cancel
+the column of $z_i$ the two edges of path $i$ must receive the same
+multiplier $f_i$. Their combined radius coefficient is $3f_i$.
+Thus the expanded system replaces a multiplier $\mu$ by any
+$f_i\ge0$ with $\sum_i f_i=\mu$. For $\mu>0$ every nonempty subset of
+paths works, for instance by splitting $\mu$ equally over that subset.
+
+The question for the whole model is how often the original row occurs
+in an optimal support. An example with two paths will show why the
+number of supports before expansion cannot by itself predict the answer.
+
+\newpage
+\heading{2 \quad The shifted interval system}
+Use the model of [1, Section 2]. It minimizes $R\ge0$ over $x\in\R^6$
+subject to 26 rows $Mx\le b+wR$ and six sides $L\le x_J\le U$,
+where $J=(0,2,5)$. We use zero-based row and coordinate indices.
+For $7/60\le r\le7/6$ write
+\[
+ x^*_J=\left(\tfrac{118}{27}-\tfrac{89r}{9},
+              \tfrac{155}{27}-\tfrac{97r}{9},
+              \tfrac{44r}{9}-\tfrac{109}{27}\right).
+\]
+The sides require $(x-x^*)_J\in[-d-a,-d]\times[d,d+b']\times[-\ell,h]$
+with $a,b',\ell,h\ge0$ and $0<d\le 10+x^*_0$. The optimal radius is
+\[
+ R_* = r+\max\{A,B,C\},\qquad
+ A=\frac{d}{3},\quad B=\frac{3d-3h-2r}{7},\quad C=\frac{3d-8r}{7}.
+\]
+An active piece attains the maximum. We change two rows independently,
+\[
+ \underbrace{-x_3\le5}_{\text{row 6}},\qquad
+ \underbrace{x_2+2x_4+2x_5-x_3\le3R}_{\text{row 23}}.
+\]
+Until Section 4 we retain row 6 and split row 23 as in Section 1.
+
+\textbf{Input from [1, Sections 3--4].}
+A normalized optimal certificate consists of nonnegative row multipliers
+$u$ and upper and lower side multipliers $p,q$, extended by zero outside
+$J$ for the balance equations. It satisfies
+\[
+ M^\top u+p-q=0,\qquad w^\top u=1,\qquad
+ -b^\top u-U^\top p_J+L^\top q_J=R_* .
+\]
+Let $k$ count active pieces and $m$ count zero entries of
+$(10+x^*_0-d,a,b',\ell+h)$. By the face description in [1], optimal
+supports correspond bijectively to a nonempty subset of the active
+pieces and an arbitrary subset of the $m$ zero-cost cancellations.
+In particular there are $(2^k-1)2^m$ original supports. The three
+mixture weights are $9u_{23},7(u_{18}-u_{17}),7u_{17}$ in order.
+Every basic certificate uses row 6 and none of the cancellations
+touches rows 6 or 23. Hence row 6 always occurs. Row 23 occurs exactly
+when the subset contains $A$.
+
+\textbf{Same old count, different new counts.}
+Take $r=1/2$, $h=0$ and $a=b'=\ell=1$. For $d=1$ only $A$ is active,
+while for $d=2$ only $B$ is active. In both cases $m=0$ and there is
+a unique original support. With two paths the first instance now has
+three supports and the second still has one.
+
+\newpage
+\heading{3 \quad All attainable counts for parallel paths}
+\begin{thm}
+Let $n\ge1$ and split row 23 into $n$ paths as in Section 1. For fixed
+parameters the number of distinct normalized optimal supports is
+\[
+            (2^j-1)\,2^m,\qquad
+            j=k+(n-1)\mathbf{1}_{\{A\text{ active}\}} .
+\]
+As the parameters vary, the attainable pairs $(j,m)$ are exactly those
+in the first two numeric columns below. The other columns give witnesses.
+\end{thm}
+
+\begin{center}
+\small
+\begin{tabular}{cccll}
+\toprule
+Active&$j$&$m$&$(r,d,h)$ for $m=0$&$(r,d,h)$ for $m>0$\\
+\midrule
+$B$   &1&0--4&$(1/2,2,0)$&$(1/2,509/54,0)$\\
+$B,C$ &2&0--3&$(1/2,7,1)$&$(1/2,509/54,1)$\\
+$A$   &$n$&0--4&$(1/2,1,0)$&$(7/6,17/6,0)$\\
+$A,B$ &$n+1$&0--4&$(1/2,3/2,0)$&$(97/87,97/29,0)$\\
+$A,B,C$ &$n+2$&0--3&$(1/2,6,1)$&$(388/591,1552/197,776/591)$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\textit{Proof.}
+When $A$ is active, for each cancellation choice there are
+$2^{k-1}-1$ nonempty subsets omitting $A$ and $2^{k-1}$ containing it.
+Each of the latter lifts to $2^n-1$ distinct supports. The original
+support is recoverable by restoring row 23 exactly when a path is used
+and discarding both edge labels of every path. Thus no lifts of different
+supports coincide. The sum is $2^{n+k-1}-1$ per cancellation choice.
+If $A$ is inactive all supports have a unique lift.
+
+A tie $B=C$ forces $h=2r>0$, so $m\le3$. This applies both at the
+triple tie and when two active pieces omit $A$. Other cases satisfy
+$m\le4$. A tie of $A,C$ alone contributes no additional $(j,m)$ pairs.
+For the table set $a,b',\ell$ initially to one. Set $a$ to zero for
+$m\ge2$, $b'$ to zero for $m\ge3$ and $\ell$ to zero for $m=4$.
+The last column has $d=10+x^*_0$. Direct substitution proves attainment.
+\hfill$\square$
+
+\textbf{Consequences.}
+The power of two dividing the count recovers $m$, and the odd part
+recovers $j$. Merging repeated pairs gives 14, 19 and 23 distinct values
+for $n=1$, $n=2$ and $n\ge3$, respectively. The two largest are
+$8(2^{n+2}-1)$ and $16(2^{n+1}-1)$, with gap eight for every $n$.
+Indeed, the second dominates all smaller exponents and the next value
+at exponent $n+2$. For the diamond ($n=2$) the spectrum is
+\[
+ 1,2,3,4,6,7,8,12,14,15,16,24,28,30,48,56,60,112,120.
+\]
+
+\newpage
+\heading{4 \quad Replacing both rows by networks}
+For each row choose a finite directed network with distinct source and
+sink, no edge entering the source or leaving the sink, and positive
+lengths $h_e$. Every vertex must be reachable from the source.
+Give all edges fresh labels and the two networks disjoint internal
+potential variables. Fix endpoint values and shortest distances as follows.
+\[
+\begin{array}{c|cccc}
+\toprule
+\text{Row}&s&t&\text{Distance }D&\text{Scale }\rho\\
+\midrule
+6&0&x_3&5&1\\
+23&x_2+2x_4+2x_5&x_3&3&R\\
+\bottomrule
+\end{array}
+\]
+Use the inequality $z_i-z_j\le\rho h_e$ on each edge $e=(i,j)$.
+A single edge recovers an unchanged row, up to relabeling.
+Summing along a shortest path gives $s-t\le\rho D$. Conversely, write
+$d_v$ for distance from the source to $v$ and set
+$z_v=s-\rho d_v$ at each internal vertex. The triangle inequalities
+and $t\ge s-\rho D$ verify every edge. Projection is therefore exact.
+
+\begin{thm}
+Let $P,Q$ be the respective numbers of distinct edge unions of
+nonempty families of shortest source-to-sink paths in the networks for
+rows 6 and 23. For fixed parameters the expanded support count is
+\[
+ P\sum_{S}\begin{cases}
+ Q & \text{if row 23 belongs to }S,\\
+ 1 & \text{otherwise},
+ \end{cases}
+\]
+where $S$ ranges over the original normalized optimal supports.
+\end{thm}
+\textit{Proof.}
+At internal vertices, balance gives nonnegative edge flows with equal
+inflow and outflow. Decompose each flow into source-to-sink paths and
+cycles by successively following positive edges and subtracting the
+smallest flow on a completed path or cycle. Each subtraction eliminates
+an edge. Once no flow leaves the source, any remainder consists of cycles.
+
+For row $i$ let $\mu_i$ be the source outflow and
+$\delta_i=\sum_e h_e f_e-D_i\mu_i$. Then $\delta_i\ge0$, with equality
+only for a sum of shortest paths, possibly empty. Compress the two flows
+to $\mu_6,\mu_{23}$. For an expanded optimal certificate the compressed
+score is $R_*+\delta_6$ and its radius coefficient is $1-\delta_{23}$.
+Summing the original inequalities at an optimal point gives
+\[
+ R_*+\delta_6\le(1-\delta_{23})R_* .
+\]
+Since $R_*>0$, both excesses vanish. Conversely, split any positive
+original multiplier among any nonempty family of shortest paths.
+This preserves the column balances, score and normalization. Row 6
+always occurs. Each edge union recovers whether the replaced row
+occurred, and the two networks can be chosen independently.
+\hfill$\square$
+
+\newpage
+\heading{5 \quad Why the union count is odd}
+\begin{thm}
+For either network in Section 4 the number of distinct nonempty
+shortest-path unions is odd.
+\end{thm}
+\textit{Proof.}
+Keep only edges belonging to shortest paths. On each retained edge
+$(i,j)$ one has $d_j=d_i+h_e$, so distance strictly increases. Thus
+there are no directed cycles, and every remaining source-to-sink
+path is shortest.
+
+Select a subset of the retained edges. It is a union of shortest paths,
+allowing the empty union, precisely when at each internal vertex the
+presence of a selected incoming edge is equivalent to the presence of
+a selected outgoing edge. Indeed any selected edge then extends
+backwards to the source and forwards to the sink.
+
+Work modulo two. Let $I_v,O_v$ indicate respectively that no incoming
+or no outgoing edge at $v$ was selected. The indicator for the local
+condition is $1+I_v+O_v$. Expand the product over internal vertices
+and sum over edge subsets. Each term forbids some edges, by forbidding
+at each internal vertex either all incoming edges, all outgoing edges,
+or neither. No term can forbid every edge on a fixed source-to-sink
+path. Forbidding the first edge requires forbidding incoming edges
+at the first internal vertex. This forces the same choice at the next
+vertex and so on, leaving the last edge free. A direct source-to-sink
+edge is always free. Hence each term sums to an even number. Removing
+the empty union from the even total gives an odd count.
+\hfill$\square$
+
+\textbf{Exact spectrum.}
+Divide all attainable counts by $P$. By the five rows of the table in
+Section 3 and Theorem 2, the resulting set is
+\[
+ \{u2^m:u\in\{1,Q,2Q+1\},\ 0\le m\le4\}
+ \ \cup\
+ \{u2^m:u\in\{3,4Q+3\},\ 0\le m\le3\},
+\]
+where $m$ is integral. Indeed with $A$ active the factor before $2^m$
+is $2^{k-1}-1+2^{k-1}Q$, and otherwise it is $2^k-1$. Since all factors
+are odd, their only coincidences arise at $Q=1$ and $Q=3$. The number
+of values is therefore 14 for $Q=1$, 19 for $Q=3$ and 23 for $Q\ge5$.
+Comparing the largest entries of the five families gives the two
+largest counts $P(32Q+24)$ and $P(32Q+16)$.
+
+\textbf{A counting trap.}
+Place two diamonds in series with equal-length arms in each diamond.
+There are four shortest paths and fifteen nonempty families, but only
+nine distinct edge unions. Each union specifies one of three nonempty
+arm choices independently in each diamond. Every pair of choices is
+realized by taking all combinations. With this network for row 6 and
+row 23 unchanged, the largest count is $9\cdot56=504$.
+
+\newpage
+\heading{6 \quad Checks and scope}
+\textbf{Formal scope.}
+The accompanying Lean proofs cover the parallel replacement of row 23
+for all positive integers $n$ and all parameters in Section 2. The proofs
+allow arbitrary real $w_i$ in each split, including either zero edge cost.
+The general network theorems in Sections 4--5 are written proofs.
+They require strictly positive lengths. At zero length the possibility
+of a cost-free circulation would require a separate analysis.
+
+\begin{center}
+\small
+\begin{tabular}{ll}
+\toprule
+Statement & Lean declaration in the clock namespace\\
+\midrule
+Projected primal system & \texttt{expandedIff}\\
+Normalized dual system & \texttt{compress}\\
+The two edge labels on each used branch & \texttt{physicalImage}\\
+Exact support count & \texttt{physicalCount}\\
+Realizable counts & \texttt{physicalSpectrum}\\
+Diamond case & \texttt{diamondSpectrum}\\
+Cardinality of the spectrum & \texttt{spectrumSizes}\\
+Largest and second largest counts & \texttt{extremes}\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\textbf{Rational examples.}
+The companion computation reconstructs the 26 rows and six sides.
+It checks primal feasibility, normalization, balance and score at all
+23 parameter choices from Section 3. It constructs 305 original supports
+summed over these choices. For $n=1,2,3,4,5$ the respective expanded
+totals are $305,611,1223,2447,4895$. These totals count supports
+separately for each parameter choice. For row 6 the computation also
+checks a strict diamond, a tied diamond, a network with a directed cycle
+and two diamonds in series.
+
+\textbf{A finite test of the parity argument.}
+On vertices $0,\dots,4$, consider every subset of the ten edges $i<j$,
+of length $j-i$. All paths from 0 to 4 then have length four.
+For each of the 1,024 graphs the computation compares two sets, the
+unions generated by paths and the edge subsets passing the internal incidence
+condition. The sets agree. After removing the empty union, 183 graphs
+give zero because they contain no such path. The other 841 give odd
+counts ranging from one to 159. Unreachable vertices can be discarded.
+
+All examples are mathematical tests on synthetic inputs. They provide
+no evidence of performance in physical environments.
+
+\small
+\textbf{Research disclosure.}
+Melikhan G\"urcan developed a proprietary AI research architecture at
+Dizzy Audio Yaz\i l\i m A.\c S. OpenAI ChatGPT and Codex assisted with
+mathematics, proofs, software, tests and writing. The accompanying checks
+run independently of the private system. This draft awaits peer review.
+
+\textbf{Reference}\\
+{}[1] M. G\"urcan. \emph{Shortest optimality certificates for shifted boxes}.
+Research draft, 20 December 2026.
+
+\smallskip
+\textsf{CC BY 4.0 \quad / \quad Melikhan G\"urcan \quad / \quad creativecommons.org/licenses/by/4.0/}
+\end{document}

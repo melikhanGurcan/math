@@ -50,3 +50,7 @@ Witnesses in the worked records store twice the value of $W$, twice the clock of
 The interior shifts rotate six positive and six negative half-unit shifts over the twelve centres, scaling all units by two for integral inputs. The boundary panel applies every common six-sign unit shift to both receivers. Across the four panels there are 4,616 signatures and 50,466 branch classes summed by input. The independent search visits 368,354 continuous assignments.
 
 For each budget, branches whose outer bound is empty are removed before the prefix sequence. There are 60,371 remaining branch appearances, including repeats across budgets. The prefix count includes one initial check per budget case. The first closure indices sum to 25,051. In 49 cases the entire pending list was already empty. Early closure requires at least one branch still pending. The program continues to the end in every case. The indices exclude preprocessing costs and are not timing measurements.
+
+## Scope of the formal result
+
+[Schedule.exactCounts](../../lean/IntervalCertificates/BudgetPhysical.lean) derives the count formula for separated schedules with arbitrary nonnegative receiver budgets. [The graph construction](../../lean/IntervalCertificates/BudgetInstall.lean) supplies schedules for prescribed group statistics. The [resource calculations](../isolated-windows/) test the resulting bounds. The finite panels above also explore altered assumptions and timing inputs outside the separated theorem.

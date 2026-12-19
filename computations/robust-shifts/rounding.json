@@ -1,0 +1,136 @@
+{
+  "direct_required": [
+    {
+      "retained": 1,
+      "original": 96,
+      "rounded": 96,
+      "rounded_only": [],
+      "max_unrounded_radius": "0"
+    },
+    {
+      "retained": 2,
+      "original": 96,
+      "rounded": 96,
+      "rounded_only": [],
+      "max_unrounded_radius": "1039117419958719/1250000000000000"
+    },
+    {
+      "retained": 3,
+      "original": 96,
+      "rounded": 96,
+      "rounded_only": [],
+      "max_unrounded_radius": "918007660098003/500000000000000"
+    },
+    {
+      "retained": 4,
+      "original": 94,
+      "rounded": 94,
+      "rounded_only": [],
+      "max_unrounded_radius": "4055112117347859/1250000000000000"
+    },
+    {
+      "retained": 5,
+      "original": 85,
+      "rounded": 86,
+      "rounded_only": [
+        76
+      ],
+      "max_unrounded_radius": "1381091644705881/312500000000000"
+    },
+    {
+      "retained": 6,
+      "original": 37,
+      "rounded": 42,
+      "rounded_only": [
+        51,
+        54,
+        68,
+        80,
+        82
+      ],
+      "max_unrounded_radius": "7411824276489399/1250000000000000"
+    },
+    {
+      "retained": 7,
+      "original": 3,
+      "rounded": 10,
+      "rounded_only": [
+        19,
+        35,
+        36,
+        64,
+        65,
+        67,
+        83
+      ],
+      "max_unrounded_radius": "43568758270736787/250000000000000"
+    }
+  ],
+  "any_labels": [
+    {
+      "retained": 1,
+      "original": 96,
+      "rounded": 96,
+      "rounded_only": [],
+      "max_unrounded_radius": "0"
+    },
+    {
+      "retained": 2,
+      "original": 96,
+      "rounded": 96,
+      "rounded_only": [],
+      "max_unrounded_radius": "280772599190943/500000000000000"
+    },
+    {
+      "retained": 3,
+      "original": 96,
+      "rounded": 96,
+      "rounded_only": [],
+      "max_unrounded_radius": "918007660098003/500000000000000"
+    },
+    {
+      "retained": 4,
+      "original": 94,
+      "rounded": 94,
+      "rounded_only": [],
+      "max_unrounded_radius": "4055112117347859/1250000000000000"
+    },
+    {
+      "retained": 5,
+      "original": 85,
+      "rounded": 86,
+      "rounded_only": [
+        76
+      ],
+      "max_unrounded_radius": "1381091644705881/312500000000000"
+    },
+    {
+      "retained": 6,
+      "original": 37,
+      "rounded": 42,
+      "rounded_only": [
+        51,
+        54,
+        68,
+        80,
+        82
+      ],
+      "max_unrounded_radius": "7411824276489399/1250000000000000"
+    },
+    {
+      "retained": 7,
+      "original": 3,
+      "rounded": 10,
+      "rounded_only": [
+        19,
+        35,
+        36,
+        64,
+        65,
+        67,
+        83
+      ],
+      "max_unrounded_radius": "43568758270736787/250000000000000"
+    }
+  ]
+}

@@ -21,6 +21,10 @@ TABLES = (
     ("signature-cells", "check.py", "expected.json"),
     ("imperfect-peaks", "check.py", "expected.json"),
     ("binaural-timing", "check.py", "expected.json"),
+    ("isolated-windows", "check.py", "expected.json"),
+    ("clock-paths", "check.py", "expected.json"),
+    ("robust-shifts", "check.py", "expected.json"),
+    ("robust-shifts", "quantization.py", "rounding.json"),
     ("support-languages", "check.py", "expected.json"),
 )
 

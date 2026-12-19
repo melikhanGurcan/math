@@ -15,13 +15,18 @@ $$
 
 where $F$ and $D$ are the respective minima of the spurious-window and dropped-path budgets across receivers. This extremum concerns the specified family.
 
+**Can a design use fewer windows?** Section 8 adds two late labels to the six ordinary ones. With one error of each kind allowed at each receiver, the result is exactly four or six sites. In this construction eight windows suffice. The [companion study](../isolated-windows/) proves the minimum under the broader assumptions of Section 2.
+
 ## Evidence
 
 | Component | Verification |
 |---|---|
 | Coverage by a fixed collection of masks of size at most two | [PartialCoverage](../../lean/IntervalCertificates/PartialCoverage.lean) proves the exact criterion using a maximum packing of disjoint pairs |
 | Extension, outer enclosure and stopping | [FrozenCoverage](../../lean/IntervalCertificates/FrozenCoverage.lean) proves these for fixed hits and one mask per available site. Section 5 explains the reduction when a site has several masks. |
-| Transition from arrival times to separated groups, formula (2), and gap counts | Written proofs with [finite checks](../../computations/imperfect-peaks/) |
+| Real arrival equations and receiver-specific budgets | [BudgetModel](../../lean/IntervalCertificates/BudgetModel.lean) defines feasibility without assuming any assignment to the graphs. [BudgetPhysical](../../lean/IntervalCertificates/BudgetPhysical.lean) derives separation and distinct positions from the numerical [schedule](../../lean/IntervalCertificates/BudgetSchedule.lean). |
+| Theorem 1, formula (2) | [BudgetFormula](../../lean/IntervalCertificates/BudgetFormula.lean) proves both directions and invariance under the allowed shifts. [BudgetPhysical](../../lean/IntervalCertificates/BudgetPhysical.lean) gives the complete result as `Schedule.exactCounts`. |
+| Realizing graph statistics with exactly the requested number of sites | [BudgetProjection](../../lean/IntervalCertificates/BudgetProjection.lean) extracts the graphs. [BudgetInstall](../../lean/IntervalCertificates/BudgetInstall.lean) realizes their counts with [explicit times](../../lean/IntervalCertificates/BudgetTimes.lean). [BudgetResources](../../lean/IntervalCertificates/BudgetResources.lean) proves the equivalence. |
+| Gap count for the special family in Section 4 | Written proof with [finite checks](../../computations/imperfect-peaks/) |
 | Arrival assignments with dropped paths | Written half-grid argument and [two exact searches](../../computations/imperfect-peaks/check.py) for budgets zero and one |
 | Timing changes, merger convention and parameter relaxations | [Tables](../../computations/imperfect-peaks/expected.json) on synthetic records |
 

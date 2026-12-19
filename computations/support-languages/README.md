@@ -47,7 +47,7 @@ The 54 reachable states reduce to the following ten, numbered in breadth-first o
 | 8 | 2227384 | yes |
 | 9 | 9223346 | yes |
 
-Let $M$ count letters on each transition, $v_0$ be the acceptance column and $v_{n+1}=Mv_n$. Then $F_n=v_n(0)$ counts distinct families. The [Lean proof](../../lean/IntervalCertificates/LanguageCounts.lean) checks the initial counts and recurrence for the displayed automaton. The reduction to this table uses the written construction and the exhaustive finite computation.
+Let $M$ count letters on each transition, $v_0$ be the acceptance column and $v_{n+1}=Mv_n$. Then $F_n=v_n(0)$ counts distinct families. The [Lean proof](../../lean/IntervalCertificates/LanguageCounts.lean) checks the initial counts and recurrence for the displayed automaton. The [formal reduction](../../lean/IntervalCertificates/MachineRefinement.lean) and the exhaustive finite computation provide two checks of this table.
 
 The initial values are $1,5,31,177,1014,5835,33586,193411$. Direct multiplication gives $v_8+14v_5=6v_7+v_6+8v_3$. Applying $M^n$ and taking the initial component proves
 $$
@@ -108,4 +108,6 @@ python3 -IBO check.py | diff -u expected.json -
 
 ## Scope of the Lean proofs
 
-[LanguageCounts](../../lean/IntervalCertificates/LanguageCounts.lean) proves the recurrence for the explicit ten-state transition table. [ProjectionBound](../../lean/IntervalCertificates/ProjectionBound.lean) proves the worst-cost formula and its inverse threshold for the sixteen-state table. [MachineRefinement](../../lean/IntervalCertificates/MachineRefinement.lean) and [RealThreshold](../../lean/IntervalCertificates/RealThreshold.lean) link these tables to real certificates. [MachineMinimal](../../lean/IntervalCertificates/MachineMinimal.lean) gives the two state lower bounds. The construction realizing every prescribed projection remains a written argument.
+[LanguageCounts](../../lean/IntervalCertificates/LanguageCounts.lean) proves the recurrence for the explicit ten-state transition table. [ProjectionBound](../../lean/IntervalCertificates/ProjectionBound.lean) proves the worst-cost formula and its inverse threshold for the sixteen-state table. [MachineRefinement](../../lean/IntervalCertificates/MachineRefinement.lean) and [RealThreshold](../../lean/IntervalCertificates/RealThreshold.lean) link these tables to real certificates. [MachineMinimal](../../lean/IntervalCertificates/MachineMinimal.lean) gives the two state lower bounds. [PrescribedProjection](../../lean/IntervalCertificates/PrescribedProjection.lean) proves the construction for real slopes at every admissible length and gives the exact common threshold. The [minimality argument](../../lean/IntervalCertificates/PrescribedPivot.lean) retains the first active extra row when taking a minimal sub-support.
+
+Across positive lengths, the only further count sets containing zero are $\{0\}$, $\{0,1\}$ and $\{0,1,2\}$. [PrescribedRange](../../lean/IntervalCertificates/PrescribedRange.lean) proves this classification. The two projections can still differ on a fixed input. For the word `31`, all supports give counts 0, 1 and 2, while minimal supports give 0 and 1. [PrescribedContrast](../../lean/IntervalCertificates/PrescribedContrast.lean) proves the example and excludes shorter disagreements.

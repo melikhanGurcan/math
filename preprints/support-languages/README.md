@@ -9,6 +9,8 @@ Research draft · [PDF](paper.pdf) · [LaTeX](paper.tex) · [License](../../LICE
 
 Within a single family the possible counts of active extra rows need not fill an interval. For example, the word `2066205` gives exactly one or three, omitting two. More generally, every subset of the first $k$ positive integers occurs at length $2k+(k\bmod 2)$ for both all and inclusion-minimal supports. Even the singleton containing $k$ requires this length. The measurement here is the number of positive extra-row weights. A physical interpretation would require a separate model.
 
+**Does the answer change if zero is allowed?** Across all positive lengths, every finite set of positive counts, including the empty set, occurs simultaneously in both projections. The only further possibilities are $\{0\}$, $\{0,1\}$ and $\{0,1,2\}$. Although both projections have the same range over all inputs, they can differ for a fixed input. At slopes $(0,-1)$ the counts on all supports are $0,1,2$ and those on minimal supports are $0,1$. No shorter chain gives a disagreement.
+
 ## Verification map
 
 | Manuscript result | Evidence |
@@ -18,12 +20,14 @@ Within a single family the possible counts of active extra rows need not fill an
 | Theorem 1. Support equality and least words | [Real paths](../../lean/IntervalCertificates/AutomatonPaths.lean), [comparison](../../lean/IntervalCertificates/AutomatonCompare.lean), [lexical selection](../../lean/IntervalCertificates/AutomatonLex.lean), [family count](../../lean/IntervalCertificates/AutomatonCount.lean) |
 | Section 4.1. Comparison and lexical updates | [Visible masks](../../lean/IntervalCertificates/MachineMask.lean), [bit positions](../../lean/IntervalCertificates/MachineTiles.lean), [reverse tests](../../lean/IntervalCertificates/MachineReverse.lean), [25 classes](../../lean/IntervalCertificates/MachinePairs.lean), [class semantics](../../lean/IntervalCertificates/MachineClass.lean), [54 lexical states](../../lean/IntervalCertificates/MachineSearch.lean) |
 | Initial values and recurrence of the displayed ten-state table | [LanguageCounts](../../lean/IntervalCertificates/LanguageCounts.lean) |
-| Theorem 3. Prescribed projections, including the minimal case | Written construction and [exact tests](../../computations/support-languages/check.py) |
+| Theorem 3. Prescribed projections, including the minimal case | [First active row](../../lean/IntervalCertificates/PrescribedPivot.lean), [digit transitions](../../lean/IntervalCertificates/PrescribedSteps.lean), [length and padding](../../lean/IntervalCertificates/PrescribedEncoding.lean), [sharp common length](../../lean/IntervalCertificates/PrescribedProjection.lean) and [exact tests](../../computations/support-languages/check.py) |
+| Theorem 4. Complete range over positive lengths | [Zero and one](../../lean/IntervalCertificates/PrescribedZero.lean) and [allShapes](../../lean/IntervalCertificates/PrescribedRange.lean) |
+| Section 5.1. First disagreement at length two | [contrast, shorterEqual](../../lean/IntervalCertificates/PrescribedContrast.lean) |
 | Reverse transition costs, witnesses and optimality | [OpeningStep](../../lean/IntervalCertificates/OpeningStep.lean), [ReverseCosts](../../lean/IntervalCertificates/ReverseCosts.lean), [ReverseSweep](../../lean/IntervalCertificates/ReverseSweep.lean) |
 | Worst minimum and exact threshold over real slopes | [ProjectionBound](../../lean/IntervalCertificates/ProjectionBound.lean) and [RealThreshold](../../lean/IntervalCertificates/RealThreshold.lean) |
 | Section 7. First gap for all supports | [Finite search and results](../../computations/support-languages/expected.json) |
 
-The maximum recurrence and sharp threshold have Lean proofs from the real equations. For the separate counting problem, the [concrete refinement](../../lean/IntervalCertificates/MachineRefinement.lean) now discharges the hypothesis of the [transfer theorem](../../lean/IntervalCertificates/AutomatonReduction.lean). The resulting equality with the ten-state count holds at every length. The prescribed-subset construction remains a written argument. See also the [seven-block study](../seven-block-gaps/) and [calculation notes](../../computations/support-languages/).
+The maximum recurrence and sharp threshold have Lean proofs from the real equations. For the separate counting problem, the [concrete refinement](../../lean/IntervalCertificates/MachineRefinement.lean) now discharges the hypothesis of the [transfer theorem](../../lean/IntervalCertificates/AutomatonReduction.lean). The resulting equality with the ten-state count holds at every length. The prescribed-set construction uses an absent start and a first active extra row. A minimal support retaining that row exists by decomposition. Every such sub-support has the prescribed count. See also the [seven-block study](../seven-block-gaps/) and [calculation notes](../../computations/support-languages/).
 
 ### Checking the minimum number of common suffixes
 

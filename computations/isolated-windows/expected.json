@@ -1,0 +1,249 @@
+{
+  "concrete_graphs_in_cache": 43,
+  "crossed_graph_checks": 812,
+  "eight_windows": {
+    "checks": [
+      {
+        "branches": 0,
+        "first_closure": 0
+      },
+      {
+        "branches": 0,
+        "first_closure": 0
+      },
+      {
+        "branches": 0,
+        "first_closure": 0
+      },
+      {
+        "branches": 0,
+        "first_closure": 0
+      },
+      {
+        "branches": 0,
+        "first_closure": 0
+      },
+      {
+        "branches": 0,
+        "first_closure": 0
+      },
+      {
+        "branches": 0,
+        "first_closure": 0
+      },
+      {
+        "branches": 0,
+        "first_closure": 0
+      },
+      {
+        "branches": 0,
+        "first_closure": 0
+      },
+      {
+        "branches": 0,
+        "first_closure": 0
+      },
+      {
+        "branches": 0,
+        "first_closure": 0
+      },
+      {
+        "branches": 0,
+        "first_closure": 0
+      },
+      {
+        "branches": 0,
+        "first_closure": 0
+      },
+      {
+        "branches": 0,
+        "first_closure": 0
+      },
+      {
+        "branches": 0,
+        "first_closure": 0
+      },
+      {
+        "branches": 4,
+        "first_closure": 4
+      }
+    ],
+    "classes": 327,
+    "counts": [
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [
+        4,
+        6
+      ]
+    ],
+    "leaves": 4799,
+    "proofs": {
+      "4": {
+        "pulses": [
+          [
+            202,
+            2398,
+            [
+              6,
+              null,
+              14,
+              null
+            ]
+          ],
+          [
+            198,
+            606,
+            [
+              0,
+              1,
+              8,
+              9
+            ]
+          ],
+          [
+            138,
+            918,
+            [
+              2,
+              3,
+              10,
+              11
+            ]
+          ],
+          [
+            150,
+            1278,
+            [
+              4,
+              5,
+              12,
+              13
+            ]
+          ]
+        ],
+        "twice_W": 840,
+        "twice_c": -4
+      },
+      "6": {
+        "pulses": [
+          [
+            198,
+            2406,
+            [
+              6,
+              null,
+              14,
+              null
+            ]
+          ],
+          [
+            202,
+            598,
+            [
+              0,
+              1,
+              8,
+              9
+            ]
+          ],
+          [
+            166,
+            670,
+            [
+              0,
+              2,
+              8,
+              10
+            ]
+          ],
+          [
+            94,
+            814,
+            [
+              0,
+              3,
+              8,
+              11
+            ]
+          ],
+          [
+            70,
+            862,
+            [
+              0,
+              4,
+              8,
+              12
+            ]
+          ],
+          [
+            10,
+            982,
+            [
+              0,
+              5,
+              8,
+              13
+            ]
+          ]
+        ],
+        "twice_W": 856,
+        "twice_c": -4
+      }
+    },
+    "signatures": 13
+  },
+  "graphs_n_number_profiles_cases": [
+    [
+      2,
+      2,
+      2,
+      126
+    ],
+    [
+      3,
+      8,
+      4,
+      174
+    ],
+    [
+      4,
+      64,
+      10,
+      230
+    ],
+    [
+      5,
+      1024,
+      19,
+      294
+    ]
+  ],
+  "inverse_checks": 5644,
+  "joint_checks": 5100,
+  "minimum_group_checks": 2822,
+  "profiles_n6": 39,
+  "profiles_n7": 65,
+  "small_cap_groups": [
+    [
+      13
+    ],
+    []
+  ],
+  "unrestricted_constructions": 10570,
+  "unrestricted_optima": 824
+}

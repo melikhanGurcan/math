@@ -20,7 +20,16 @@ The [real perturbation theorem](lean/IntervalCertificates/PeakCounts.lean) class
 |---|---|
 | Partial coverage for masks of size at most two | [exactPartial](lean/IntervalCertificates/PartialCoverage.lean) |
 | Early closure under fixed choices and per-receiver quotas | [Branch.stop](lean/IntervalCertificates/FrozenCoverage.lean) |
-| Separated groups, gaps and imperfect observations | Written derivations and [exact cases](computations/imperfect-peaks/) |
+| Separated groups and independent receiver budgets | [formula, shiftStable](lean/IntervalCertificates/BudgetFormula.lean), [Schedule.exactCounts](lean/IntervalCertificates/BudgetPhysical.lean) and [graph realizations](lean/IntervalCertificates/BudgetResources.lean) |
+| Star forests, timing changes and relaxations | Written derivations and [exact cases](computations/imperfect-peaks/) |
+
+[Sharp resource bounds for gaps in acoustic source counts](preprints/isolated-windows/paper.pdf) · [LaTeX](preprints/isolated-windows/paper.tex) · [Article map](preprints/isolated-windows/)
+
+| Claim | Evidence |
+|---|---|
+| Window and site minima in the separated model | [Schedule bounds](lean/IntervalCertificates/BudgetRuns.lean), [resourceIff, jointLower, jointAttained](lean/IntervalCertificates/IsolatedSharp.lean) |
+| Prescribed sets in the central interval | [inverseIff](lean/IntervalCertificates/IsolatedInverse.lean) and [installation of groups](lean/IntervalCertificates/BudgetInstall.lean) |
+| Least number of groups under a site allowance | Written argument and [finite checks](computations/isolated-windows/) |
 
 [Testing a common time shift on binaural room responses](preprints/binaural-timing/paper.pdf) · [LaTeX](preprints/binaural-timing/paper.tex) · [Research note](preprints/binaural-timing/)
 
@@ -29,6 +38,15 @@ The [real perturbation theorem](lean/IntervalCertificates/PeakCounts.lean) class
 | Common displacement and bounded endpoint errors | [commonShiftIff](lean/IntervalCertificates/TimingSpread.lean) |
 | Single-channel feature measurements and synthetic unions | [Timing data, source and calculations](computations/binaural-timing/) |
 | Sensitivity to a one-sample change in the search window | [Optional recalculation](computations/binaural-timing/sensitivity.py) using original responses |
+
+[Shared timing shifts under peak selection and rounding](preprints/robust-shifts/paper.pdf) · [LaTeX](preprints/robust-shifts/paper.tex) · [Article map](preprints/robust-shifts/)
+
+| Claim | Evidence |
+|---|---|
+| Mandatory events and a positive quota | [requiredScan, spanIff, optimalPair](lean/IntervalCertificates/ShiftConsensus.lean) |
+| Same retained indices and displacement across tests | [fixedChoice, adaptationGap](lean/IntervalCertificates/ShiftRobust.lean) |
+| Rounding conditions and sharp quarter-sample bound | [quantized, quarterBound, tightPair](lean/IntervalCertificates/ShiftRounding.lean) |
+| Empirical comparisons on derived features | [Peak selection](computations/robust-shifts/check.py) and [exact decimal lag comparison](computations/robust-shifts/quantization.py) |
 
 ## Linear optimization · Sensitivity of interval systems
 
@@ -186,6 +204,17 @@ The uniform theorem quantifies over the other slopes. Different product cells ne
 | Values 56 and 48, necessary and sufficient conditions | [maximumIff, secondIff](lean/IntervalCertificates/BoxCountExtrema.lean) |
 | Complete spectrum over real parameters | [spectrum](lean/IntervalCertificates/BoxCountSpectrum.lean) |
 
+## Expansion of a clock constraint
+
+[Counting optimal supports after clock-path expansion](preprints/clock-paths/paper.pdf) · [LaTeX](preprints/clock-paths/paper.tex) · [Article map](preprints/clock-paths/)
+
+| Claim | Evidence |
+|---|---|
+| Projection onto the original variables and compression of path flows | [ClockSystem](lean/IntervalCertificates/ClockSystem.lean) |
+| Parallel paths with separate labels for each edge | [physicalCount, physicalSpectrum, diamondSpectrum](lean/IntervalCertificates/ClockLabels.lean) |
+| Number of possible counts and two largest values | [spectrumSizes, extremes](lean/IntervalCertificates/ClockExtrema.lean) |
+| Distinct unions of shortest paths in positive-length networks | Written argument and [finite checks](computations/clock-paths/) |
+
 ## Families of supports and possible row counts
 
 [Counting certificate support families and prescribing gaps in active row counts](preprints/support-languages/paper.pdf) · [LaTeX](preprints/support-languages/paper.tex) · [Article map](preprints/support-languages/)
@@ -196,7 +225,9 @@ The uniform theorem quantifies over the other slopes. Different product cells ne
 | Vanishing prefixes and indistinguishable coefficients | [prefixBarrier, prefixCollision, terminalBarrier](lean/IntervalCertificates/PrefixBarrier.lean) |
 | Comparison of real supports by a finite alphabet and choice of least representatives | [supportPathIff](lean/IntervalCertificates/AutomatonPaths.lean), [canonicalReal](lean/IntervalCertificates/AutomatonLex.lean) and [familyCount](lean/IntervalCertificates/AutomatonCount.lean) |
 | Recurrence for the given ten-state accepting table | [initial, recurrence](lean/IntervalCertificates/LanguageCounts.lean) |
-| Construction for prescribed subsets | Written proofs and [rational regression cases](computations/support-languages/check.py) |
+| Simultaneous prescription on all and minimal supports | [prescribe, singletonLower, universalIff](lean/IntervalCertificates/PrescribedProjection.lean) and [rational regression cases](computations/support-languages/check.py) |
+| All possible projections across positive lengths, including zero | [classifyRange, allShapes](lean/IntervalCertificates/PrescribedRange.lean) |
+| Shortest input with different projections | [contrast, shorterEqual](lean/IntervalCertificates/PrescribedContrast.lean) |
 | Four-step pattern and inverse threshold for that sixteen-state table | [cycle, worst, threshold](lean/IntervalCertificates/ProjectionBound.lean) |
 | Counting with ten states | [countOfRefinement](lean/IntervalCertificates/AutomatonReduction.lean) uses [refines](lean/IntervalCertificates/MachineRefinement.lean), now proved for the real support families. [Minimal state counts](lean/IntervalCertificates/MachineMinimal.lean) and separate checks in [Python](computations/support-languages/). |
 | Sharp bound on the minimum over real certificates | [Relative costs](lean/IntervalCertificates/ReverseCosts.lean), [sharpPathBound](lean/IntervalCertificates/ReverseSweep.lean) and [realWorst, realThreshold](lean/IntervalCertificates/RealThreshold.lean) |
@@ -211,4 +242,4 @@ The uniform theorem quantifies over the other slopes. Different product cells ne
 | Exact condition on real slopes with two barriers | [Conditions](lean/IntervalCertificates/GapConditions.lean) and [gapIff](lean/IntervalCertificates/GapClassification.lean) |
 | Five profiles with gaps in the full projection | [Enumeration](computations/seven-block-gaps/check.py) and an optional integer check on all 6,256 gapped words |
 
-All eleven papers are research drafts. Formal verification is limited to the specified definitions and statements. Independent peer review and an external comparison of the complete formal specification remain open.
+All fourteen papers are research drafts. Formal verification is limited to the specified definitions and statements. Independent peer review and an external comparison of the complete formal specification remain open.

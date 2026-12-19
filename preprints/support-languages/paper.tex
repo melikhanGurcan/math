@@ -39,7 +39,7 @@ supports. We count the distinct families at each length. A ten-state
 automaton for their least representatives yields exponential growth
 with base $2+4\cos(\pi/9)$. The number of active extra rows can have
 arbitrary gaps. Every subset of $\{1,\ldots,k\}$ occurs at the same
-length $2k+(k\bmod 2)$ for $k\ge1$, even if only inclusion-minimal supports are used. We prove this length is optimal.
+length $2k+(k\bmod 2)$ for $k\ge1$, even if only inclusion-minimal supports are used. This length is optimal. We classify all possible sets, including those containing zero.
 
 \heading{1 \quad One chain, two counting problems}
 For $m$ successive blocks take nonnegative weights $A_i,B_i$ for
@@ -327,15 +327,15 @@ and define $P_{\min}(t)$ using only inclusion-minimal supports.
 These are counts of labels in the mathematical model.
 
 \begin{thm}
-For $k\ge1$ and any $T\subseteq\{1,\dots,k\}$ there are slopes of
-length $m=2k+(k\bmod 2)$ with $P(t)=P_{\min}(t)=T$.
-This is the shortest common length. Even obtaining the singleton
+For $k\ge1$, any $T\subseteq\{1,\dots,k\}$ and any $m\ge 2k+(k\bmod 2)$,
+there exists a slope vector $t$ of length $m$ with $P(t)=P_{\min}(t)=T$.
+This threshold is sharp. Even obtaining the singleton
 $\{k\}$ for either projection requires at least this many blocks.
 \end{thm}
 
 \textbf{Construction.}
-For $T=\varnothing$ use all digits 0. Theorem 2 at the last
-three positions precludes any solution. Otherwise start at
+For $T=\varnothing$ use $\mathtt{200}$ padded on the left with zeros. Theorem 2
+at the last three positions precludes any solution. Otherwise start at
 $j=\max T$ and list $j,j-1,\ldots,1$. Encode each selected position
 by the single digit 2. Within each run of unselected positions
 encode successive pairs by 6620. Encode a remaining singleton by
@@ -367,11 +367,11 @@ contributes exactly $r$ active extra rows, and all such starts exist.
 An already active input from the prefix contributes $j$.
 
 \textbf{Minimality.}
-Start from absence at a selected position and choose $x'=1$ after
-every later selected position. A smaller support cannot start earlier
-because the required extra row is missing. It cannot start later
-because a fresh start at 2 requires both output labels.
-Any minimal sub-support therefore retains the count.
+Start from absence at a selected position $r$. By Section 2 some
+minimal support inside this support contains the first active extra row.
+It has no initial pair and no earlier active extra row, so it starts at
+the same position. The preceding argument forces its count to be $r$.
+No restriction on the later pair labels is needed.
 
 For $k=6$ and $T=\{1,3,6\}$ there are no padding zeros.
 The braces show the descending position numbers.
@@ -385,6 +385,64 @@ The braces show the descending position numbers.
 \]
 A first activation at position 3 pays once there, once in 620,
 and once at position 1. It therefore uses three extra rows.
+
+\newpage
+\heading{5.1 \quad What changes if zero is allowed?}
+A prescribed zero asks for a normalized solution with no positive
+extra weight. The all-zero vector cannot serve as this witness.
+
+\begin{thm}
+Over all positive chain lengths, the sets of counts attainable as $P(t)$
+are exactly the finite sets of positive integers, including the empty set,
+together with the three sets
+\[
+         \{0\},\qquad \{0,1\},\qquad \{0,1,2\}.
+\]
+The same list holds for $P_{\min}(t)$. Each set on the list is
+simultaneously attainable as $P(t)$ and $P_{\min}(t)$ at a common $t$.
+\end{thm}
+
+\textit{Proof.}
+Only the case containing zero remains after the construction in
+Section 5. If every extra weight vanishes, pair mass is constant and
+positive. The fraction $x$ increases by $1/2$ at each block. This is
+possible exactly when $m\le2$, since $x=0$ initially works for those
+lengths. Passing to any minimal support inside the resulting support
+retains count zero.
+
+Suppose a count of two is possible as well. Then $m=2$. If the second
+digit is nonzero, start with $x=0$ and take no extra weight at the first
+block. At the second block $x=1/2$, so the outgoing fraction is a
+weighted average of $1$ and $(1-t_1)/2\le1$. A sufficiently small
+positive extra weight works. If the second digit is zero, the assumed
+two active rows force the intermediate fraction to be below $1/2$,
+since $(1-t_1)/2>1$. Keep the first block and set the second extra
+weight to zero. The last fraction is then at most one. Either way we
+obtain count one after normalization. By the decomposition in Section 2,
+some minimal support inside this witness retains its sole active extra
+row. Thus neither projection can equal $\{0,2\}$.
+
+For the three sets in order, use words $00$, $2$, $22$. The first
+has the unique certificate of Section 2. In the second start from
+absence to activate the only row. In the third a start from absence
+at the first digit forces the next extra weight to be positive. A
+minimal support retaining the first extra row must also spend both.
+\hfill$\square$
+
+\textbf{Equality can fail on an individual input.}
+For the word $31$ the slopes are $(0,-1)$. One has
+\[
+             P(t)=\{0,1,2\},\qquad P_{\min}(t)=\{0,1\}.
+\]
+A fresh start at the first position gives $x'=1/2$, after which either
+choice of the second bit gives $x''=1$. In every solution with both
+bits positive, the intermediate fraction is at least $1/2$.
+The second step forces it to be exactly $1/2$. Its support therefore
+contains the smaller one obtained by starting absent and omitting the
+second extra row. Length two is the first possible disagreement
+because counts zero and one, if present, each survive on some minimal
+support. For the same reason, this is the only possible pair of distinct
+projections containing zero.
 
 \newpage
 \heading{6 \quad The shortest possible length}
@@ -494,8 +552,8 @@ minimal supports separately at every word.
 Lean connects the real supports to the six-state paths, verifies paired
 comparison and lexical selection, and proves (3) for real certificates.
 Lean also verifies the reduction to the ten-state table and the counting
-recurrence for real support families. The prescribed-set construction
-is written. Exact arithmetic in \texttt{computations/support-languages}
+recurrence for real support families. Lean proves Theorems 3 and 4 and
+the example $31$. The code in \texttt{computations/support-languages}
 checks all 2,800 nonempty words through length four and 126 encoded
 subsets through $k=6$. Extra rows do not count sound sources.
 

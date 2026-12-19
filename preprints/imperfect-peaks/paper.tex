@@ -40,8 +40,8 @@ and echoes. Each group of sites has a graph on the observed labels.
 Its edge count, number of incident labels and maximum matching size
 suffice, together with the total number of sites and the two error
 budgets. The formula holds throughout an open box of independent timing
-perturbations. We also give an interruption test for arbitrary disjoint
-windows and check it against continuous elimination.
+perturbations. We prove the reduction in Lean 4 and give an interruption
+test for disjoint windows, checked against continuous elimination.
 
 \heading{1 \quad When does a fourth source become possible?}
 Consider six windows at each receiver. For a first range of wall positions
@@ -393,11 +393,79 @@ An unknown suppressed time would require additional modelling.
 \textbf{Scope of verification.}
 The finite checks also enumerate all 1,098 simple labelled graphs on two
 through five vertices and their 59,808 edge subsets. They test 135,336
-choices of graph, additional labels and budgets. The Lean development
-proves the abstract partial coverage result used in Section 3. Formula
-(2) is a written deduction using the timing assumptions. Work on acoustic
-echoes includes missing observations and outliers in room estimation [3].
-Here no measured signals, attenuation model or field validation are used.
+choices of graph, additional labels and budgets. These tests probe small
+graphs. Theorem 1 applies for every finite catalogue meeting Section 2.
+Its proof in Lean 4 starts from (1) with real times, separate retained
+path sets at the two receivers and a common set of pulsing sites.
+It derives the separation of pairs from the stated numerical conditions.
+The definition of feasibility imposes no group restriction.
+
+\textbf{Reading the formal proof.}
+In the Lean namespace \texttt{IntervalCertificates.Acoustic.Budget},
+\texttt{Feasible} quantifies over the wall, clock, emissions and retained
+path assignments. The proof of \texttt{necessary} permits different
+assignments at each receiver, including sites that keep both paths
+at only one receiver. For the reverse direction, \texttt{construct}
+gives a witness with zero clock offset, the same labels at both receivers
+and only echoes discarded. Thus restricting the \emph{witness search}
+to this simpler pattern preserves every feasible count for these groups.
+The theorem \texttt{Schedule.exactCounts} joins the two directions
+under the hypotheses of Section 2.
+
+The formal results also cover the interruption rule for fixed masks
+in Section 5. The special run calculation in Section 4, the half-grid
+argument and the reduction from several masks to one per available site
+are written arguments. The two finite searches are separate computer
+checks. Work on acoustic echoes includes missing observations and outliers
+in room estimation [3]. Here no measured signals, attenuation model or
+field validation are used.
+
+\newpage
+\heading{8 \quad From feasible counts back to observations}
+Can the interval calculation suggest a measurement design? Consider
+again the three disjoint pairs and the five-edge star. Add \emph{two}
+late labels to the six ordinary ones. With one drop and one spurious
+window allowed per receiver, $B=7$. Both groups must reserve one
+unpaired site. The eight possible sites give the following intervals.
+\begin{center}
+\begin{tabular}{lrrrrrcc}
+\toprule
+Group & $m_j$ & $v_j$ & $\nu_j$ & $h_j$ & $b_j$ & Lower & Upper\\
+\midrule
+Pairs &3&6&3&1&6&4&4\\
+Star  &5&6&1&1&6&6&6\\
+\bottomrule
+\end{tabular}
+\end{center}
+For example, keep both paths of all three pair sites, take a direct hit
+from one star site at the first late label and leave the last label empty.
+Interchanging groups gives six pulses. Five cannot work. The matching
+group has too few sites, while four star edges and one direct hit cover
+at most six labels. This example uses fewer windows than the ten in
+Section 4 because that construction requires every label to be incident.
+
+\textbf{Exact preservation of the site count.}
+Fix $n,N,M$ and the receiver budgets. A set $K$ occurs in Section 2
+with exactly $M$ distinct sites if and only if simple graphs on the
+$n$ ordinary labels with $M$ edges in total give $K$ by (2).
+Indeed, group the sites of any schedule by their index $j$ and retain
+their label pairs. Simplicity and uniqueness of the positions preserve
+the number of edges. Conversely, given the graphs, put $A=8g+8$ and use
+\[
+ T_i=\begin{cases}
+ A\,2^i, & 0\le i<n,\\
+ (A\,2^{n-1}+3)(i+1), & n\le i<N .
+ \end{cases}
+\]
+Two positive differences of ordinary powers of two agree only when the
+pairs agree, by factoring out the largest power of two. After scaling,
+unequal differences are at least $A$ apart. Each late gap is at least
+$A\,2^{n-1}+3=W_{g-1}+7$. Install one position per edge as in Section 2
+and apply Theorem 1 for any allowed shifts. This proves the converse.
+
+In Lean, \texttt{Schedule.project} gives the forward implication and
+\texttt{liftCounts} gives the converse. The companion study [4] uses
+this equivalence to minimize the resources for separated runs of counts.
 
 \small
 \textbf{References}\par
@@ -407,7 +475,9 @@ Research draft, 20 December 2026. Companion article in this collection.\par
 \emph{Discrete Applied Mathematics} (1999). doi:10.1016/S0166-218X(99)00052-9.\par
 [3] M. Crocco, A. Trucco and A. Del Bue. Uncalibrated 3D room geometry
 estimation from sound impulse responses. \emph{J. Franklin Inst.} 354 (2017),
-8678--8709. doi:10.1016/j.jfranklin.2017.10.024.
+8678--8709. doi:10.1016/j.jfranklin.2017.10.024.\par
+[4] M. G\"urcan. Sharp resource bounds for gaps in acoustic source counts.
+Research draft, 20 December 2026. Companion article in this collection.
 
 \textbf{Research disclosure.}
 Melikhan G\"urcan developed a proprietary AI research architecture at

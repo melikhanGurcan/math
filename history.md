@@ -51,3 +51,11 @@ The [shifted-box revision](preprints/shortest-box-proofs/) classifies all fourte
 The direct and reflected arrival equations now lead to a complete Lean classification of the six-window example across twelve independent perturbations. The proofs include the exact four-site boundary cases and grid resolution for simultaneous alternatives. A second paper studies missed arrivals and spurious windows under separate budgets. A measurement note examines a common receiver-shift assumption on individual binaural room responses, then tests synthetic unions of measured features. Its sensitivity check varies the feature window by one sample.
 
 The count of support families on a chain now has a formal link to the ten-state recurrence. Separate state lower bounds use short distinguishing words. The new material contains no field validation.
+
+## 20 December 2026 · Resource bounds, shared shifts and parallel paths
+
+The [imperfect observation model](preprints/imperfect-peaks/) now has a formal derivation from real arrival equations with separate budgets. The [resource paper](preprints/isolated-windows/) determines how many windows and sites are needed for gaps, including when some ordinary labels are isolated. The [timing paper](preprints/robust-shifts/) studies a common displacement across peak choices and shows how rounding changes a test on annotated arrivals.
+
+The [clock-path paper](preprints/clock-paths/) counts optimal supports after expanding one row into parallel paths. The [chain paper](preprints/support-languages/) now includes a formal construction for prescribed counts, a classification including zero and the shortest disagreement between all and minimal supports.
+
+The collection contains fourteen research drafts. The [calculation runner](computations/verify.py) compares twenty-one tables. The [Lean audit](lean/Audit.lean) lists 561 selected declarations. The revision adds 36 Lean modules.

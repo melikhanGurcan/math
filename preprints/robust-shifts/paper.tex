@@ -1,0 +1,221 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=1in,headheight=15pt,headsep=18pt,footskip=30pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage{tikz}
+\pdfinfoomitdate=1
+\pdftrailerid{}
+\pdfsuppressptexinfo=15
+\pdfinfo{
+ /Title (Shared timing shifts under peak selection and rounding)
+ /Author <feff004d0065006c0069006b00680061006e0020004700fc007200630061006e>
+ /Creator () /Producer ()
+}
+\pagestyle{myheadings}
+\markright{\small\textsf{ACOUSTIC INVERSE PROBLEMS}\hfill\textsf{RESEARCH DRAFT}\qquad}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\setlength{\emergencystretch}{1em}
+\newcommand{\R}{\mathbb R}
+\newcommand{\ce}[1]{\left\lceil #1\right\rceil}
+\newcommand{\heading}[1]{\par\addvspace{9pt}{\large\bfseries #1\par}\nobreak}
+\newcommand{\A}{\mathsf A}
+\newcommand{\B}{\mathsf B}
+\newcommand{\C}{\mathsf C}
+\newtheorem{thm}{Theorem}
+\begin{document}
+\thispagestyle{plain}
+{\small\textsf{ACOUSTIC INVERSE PROBLEMS}\hfill\textsf{20 DECEMBER 2026 \quad / \quad RESEARCH DRAFT}}\par
+\vspace{4pt}\hrule\vspace{13pt}
+{\LARGE\bfseries Shared timing shifts under\\[2pt]peak selection and rounding\par}
+\vspace{5pt}
+{\large Melikhan G\"urcan}\hfill Dizzy Audio Yaz\i l\i m A.\c S. \enspace$\cdot$\enspace Istanbul, T\"urkiye\par
+\vspace{-3pt}
+{\small\textit{Correspondence}\enspace\texttt{team@dizzyaudio.com}\hfill\textit{Author}\enspace\texttt{melikhangurcan@hotmail.com}\par}
+\vspace{6pt}
+\textbf{Abstract.}
+Can one time shift align several measurements if some comparisons may be
+discarded? We require a fixed core and a minimum number of retained groups.
+A finite endpoint test works even if each retained group has to survive
+every choice of peak window. Rounding a lag to the nearest sample can
+reduce the required radius by a quarter sample, and the constant is sharp.
+At a two-sample radius, rounding changes seven decisions among 96 sets of
+annotated path differences. A separate sweep on 236 binaural responses
+distinguishes a shift selected after seeing the window from one fixed in advance.
+
+\heading{1\quad What has to stay fixed?}
+A left time $p$ and a right time $q$ may each be adjusted by at most
+$r\ge0$. Their adjusted difference can equal $d$ exactly when
+$|x-d|\le 2r$ for the lag $x=q-p$. Necessity follows by subtraction.
+For sufficiency, add $(x-d)/2$ to $p$ and subtract it from $q$.
+
+Let $I$ be finite. In group $i$ let $x_{ij}$ run over a finite nonempty
+list of lags. Fix mandatory groups $M\subseteq I$ and a quota
+$1\le b\le |I|$. Seek a single $d$ and a single set $S$ containing $M$
+with $|S|\ge b$. Each lag of every retained group must pass. Adjustments
+may be chosen separately for each comparison. Shared physical corrections
+across comparisons would give a different problem.
+
+\begin{thm}
+Write $u_i=\min_j x_{ij}$ and $v_i=\max_j x_{ij}$. A solution exists
+if and only if some $v_i-2r$ belongs to all mandatory bands and to at
+least $b$ bands in total, with band $k$ defined by
+$[v_k-2r,u_k+2r]$. A reversed band is empty.
+\end{thm}
+\begin{proof}
+Intersecting the permissible intervals within a group gives its band.
+For a solution take the greatest lower endpoint among retained groups.
+It lies no higher than $d$ and remains in every retained band.
+Conversely, keep all groups whose bands contain the test point.
+\end{proof}
+
+\newpage
+\heading{2\quad The price of committing early}
+For fixed $S$ the least permissible radius and one optimal displacement are
+\[
+ r(S)=\frac{\max_{i\in S} v_i-\min_{i\in S}u_i}{4},\qquad
+ d(S)=\frac{\max_{i\in S}v_i+\min_{i\in S}u_i}{2}.
+\]
+Indeed the extremes must be within $2r$ of the same point, and the
+midpoint attains the bound. Minimize over the allowed sets. With one
+lag per group this is one quarter of the shortest interval of observed
+lags meeting the quota and containing the mandatory observations.
+
+For clarity, an exact scan for general groups works as follows. Try each
+observed $u_i$ as a lower cutoff $a$. Among groups with $u_k\ge a$,
+skip the cutoff if any mandatory group is absent or fewer than $b$
+remain. Take the $b$-th smallest $v_k$ of the remaining groups and raise it,
+if needed, to the greatest mandatory $v_k$. Call the result $c$.
+The least value of $(c-a)/4$ over the scan is optimal. Every candidate
+encloses an eligible selection. The cutoff of an optimal selection
+returns an upper endpoint no larger than its own. Ties count with
+multiplicity. For an integer radius take the ceiling at the end.
+
+\textbf{Two orders of choice.}
+For one group whose lag is either 0 or 4, fitting each alternative
+separately needs zero tolerance. A single displacement has to cover
+both. It needs $r=1$, attained at $d=2$. Thus the largest individually
+optimal radius can understate the cost of a common decision.
+
+\heading{3\quad Quantization at a fixed threshold}
+\begin{thm}
+Suppose that $Q$ is nondecreasing and $Q(t+4r)=Q(t)+4r$ for every
+$t$. Any feasible choice of groups remains feasible after applying
+$Q$ to each lag. If $|Q(t)-t|\le 1/2$, any choice feasible after
+quantization at radius $r$ is feasible before it at $r+1/4$.
+\end{thm}
+\begin{proof}
+All retained lags lie in $[a,a+4r]$ for $a=d-2r$. Their images lie
+in $[Q(a),Q(a)+4r]$. In the opposite direction, retain the displacement
+and allow another half sample of lag error. This increases the per-time
+radius by at most a quarter.
+\end{proof}
+Nearest-integer rounding with ties to even preserves order and commutes
+with translation by an even integer, hence by $4r$ for integer $r$.
+The lags $-1/2,17/2$ require $9/4$ but round to $0,8$, requiring just 2.
+The example attains the full loss. Rounding the two timestamps separately
+does not have the same error bound.
+
+\newpage
+\heading{4\quad Changing the search for a later peak}
+We use 48 kHz binaural responses from the University of Surrey. The first
+four blocks below each contain 22 loudspeaker channels at a fixed head
+angle in one listening room [1]. Blocks A through D each have 37 direction
+entries from a separate room [2]. In each ear take the earliest absolute
+maximum in samples 0 through 4095. For a later feature repeat the rule
+at offsets $[a,b]$ from that ear's first maximum. Each group is a response
+pair. It contributes the two right-minus-left lags.
+
+The reference window is $[48,240]$. For each block, $P$ uses only the
+first peaks. $R$ adds the reference window. The column $I/C$ gives the
+number passing individually and the largest number sharing one shift
+at radius two for that window. $W$ is the largest required radius when
+the shift may be refitted for each window of at least 48 samples.
+$U$ fixes one shift across all those windows. $T$ also fixes one shift
+but keeps only a common 90\% quota, rounded up. Other radius columns
+keep all groups. All reported radii are integer sample counts.
+\begin{center}
+\renewcommand{\arraystretch}{1.09}
+\begin{tabular*}{.88\linewidth}{@{\extracolsep{\fill}}lrrrrrr@{}}
+\toprule Block & $P$ & $R$ & $I/C$ & $W$ & $U$ & $T$\\\midrule
+$0^\circ$ &18&46&12/6&73&76&70\\
+$2.5^\circ$ &18&46&12/5&66&69&66\\
+$5^\circ$ &18&46&12/4&71&73&68\\
+$15^\circ$ &14&67&14/3&75&76&68\\
+\midrule
+A&228&281&10/4&302&309&112\\
+B&322&372&15/4&372&372&351\\
+C&190&253&9/3&253&253&236\\
+D&307&338&7/3&347&357&77\\
+\bottomrule
+\end{tabular*}
+\end{center}
+At $15^\circ$, changing the order of choice costs one sample. In room D
+it costs ten. Requiring a single common shift across different physical
+directions is deliberately restrictive. The large values of $P$ for A
+through D indicate that much of the disagreement is already present
+before a second feature is chosen.
+
+\textbf{Sensitivity at a single endpoint.}
+We also enumerate every nonempty window with $48\le a\le b\le241$,
+including the narrow ones. There are $194\cdot195/2=18{,}915$ per block.
+Of 299,536 adjacent window pairs across eight blocks, 48,625 change
+the integer radius. The largest change is 40 samples in A when extending
+$[48,236]$ to $[48,237]$. A change of selected peak is distinct from
+a small perturbation of a fixed lag.
+
+\newpage
+\heading{5\quad Rounding labelled path differences}
+We use a working table of dEchorate annotations [3]. Each group now
+represents one path label. For each source and adjacent microphone
+pair within an array, compute the seven differences for the direct path,
+ceiling, floor and four walls. Interpret the decimal entries as seconds.
+Multiply the differences by 48,000, retaining exact rational values.
+Six arrays, four adjacent pairs per array and four sources give 96 rows.
+Within a row, require the direct label and at least $b$ labels in all.
+Each row chooses its own shift. We compare the original differences and
+nearest-integer lags at $r=2$.
+
+\begin{center}
+\begin{tabular*}{.94\linewidth}{@{\extracolsep{\fill}}lrrrrrrr@{}}
+\toprule Required $b$ &1&2&3&4&5&6&7\\\midrule
+Original passes &96&96&96&94&85&37&3\\
+Rounded passes &96&96&96&94&86&42&10\\
+Rounded only &0&0&0&0&1&5&7\\
+\bottomrule
+\end{tabular*}
+\end{center}
+At $b=7$ the seven additional rows have original optimum in $(2,2.25]$.
+The increase follows from the processing rule. It gives no estimate of
+label accuracy or of detection performance. Rows reuse microphones and
+sources. No independent-sampling assumption enters these counts.
+
+\heading{6\quad Reproduction and scope}
+The accompanying folder \texttt{computations/robust-shifts} supplies
+the derived ranks, lags, source revisions and two exact checks.
+The modules \texttt{ShiftConsensus}, \texttt{ShiftRobust} and
+\texttt{ShiftRounding} cover the endpoint principle, the single-lag
+optimum, common bands, perturbation and conditional quantization results,
+and the sharp pair. The order statistic argument and the rounding
+convention above are written arguments. Feature extraction and the
+numerical tables are separate computations. Neither peak has a guaranteed
+physical identity. These room measurements do not test rescue operations.
+
+\small
+\textbf{Data sources.}
+[1] J. Francombe, IoSR Listening Room Multichannel BRIR dataset,
+University of Surrey, 2017, doi:10.15126/surreydata.00813511, CC BY 4.0.
+[2] Institute of Sound Recording, University of Surrey, RealRoomBRIRs,
+2016, rooms A--D.
+[3] D. Di Carlo et al., dEchorate, 2021,
+doi:10.1186/s13636-021-00229-0. We use the repository's development
+table. Source credits and changes are detailed with the computations.
+
+\textbf{Research disclosure.}
+Melikhan G\"urcan developed a proprietary AI research architecture at
+Dizzy Audio Yaz\i l\i m A.\c S. OpenAI ChatGPT and Codex assisted with
+mathematics, proofs, software, tests and writing. The accompanying checks
+run independently of the private system. This draft awaits peer review.
+
+\smallskip
+\textsf{CC BY 4.0 \quad / \quad Melikhan G\"urcan \quad / \quad creativecommons.org/licenses/by/4.0/}
+\end{document}

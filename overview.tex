@@ -20,7 +20,7 @@
 \newcommand{\checkdir}[2]{\folder{computations/#1}{#2}}
 \newcommand{\sep}{\enspace{\color{ink}$\cdot$}\enspace}
 \newcommand{\topline}[1]{%
-  {\small\sffamily\color{ink}MATHEMATICS\hfill 20 DECEMBER 2026\qquad OVERVIEW\enspace #1 / 5\par}
+  {\small\sffamily\color{ink}MATHEMATICS\hfill 20 DECEMBER 2026\qquad OVERVIEW\enspace #1 / 6\par}
   \vspace{4pt}{\color{ink}\hrule}\vspace{8pt}}
 \newcommand{\family}[2]{\par\addvspace{12pt}%
   {\Large\bfseries\color{ink}{\color{link}\sffamily #1}\enspace #2\par}\nobreak}
@@ -42,7 +42,7 @@
 In one delay model, widening an uncertainty interval leaves the optimum
 unchanged but adds a row to its shortest proof. The example on page~2
 raises a question. How much information does a proof of optimality need?
-Pages 4 and 5 ask how timing errors affect the possible source counts.
+Pages 4 through 6 ask how timing errors affect the possible source counts.
 
 Consider inequalities $Mx\le b+wR$. Choose nonnegative weights
 $\lambda$ to cancel the unknowns $x$ and normalize the coefficient of $R$.
@@ -292,6 +292,58 @@ of 22 channels at zero degrees fit a two-sample tolerance. Only 21 of
 The later peak has no verified reflection label.
 \resources{binaural-timing}{\lean{TimingSpread}{Shift test}\sep
 \checkdir{binaural-timing}{Data credit and calculations}}
+
+\paper{Which active-row counts can occur?}
+For two projections of a chain, every finite set of positive counts
+can occur, including the empty set. If zero occurs, the only possible
+sets are $\{0\}$, $\{0,1\}$ and $\{0,1,2\}$. Keeping only minimal
+supports can change the counts for an individual chain.
+\footline{\lean{PrescribedRange}{Classification}\sep
+\lean{PrescribedContrast}{Shortest disagreement}}
+
+\newpage
+\topline{6}
+\family{06}{What does the measurement rule cost?}
+\paper{Sharp resource bounds for gaps in acoustic source counts}
+How small can an example be if four and six sources fit but five
+do not? In the separated model with one missed path and one spurious
+window allowed at each receiver, eight windows per receiver and eight
+candidate sites suffice. Both numbers are necessary for two runs.
+
+For $r\ge2$ separated runs, let $D$ and $F$ be the smaller missed-path
+and spurious-window budgets over the two receivers. The joint minima are
+\[
+ N_*=F+D+4r-2,\qquad M_*=\max\{r(3r-2),D+4r-3\}.
+\]
+\resources{isolated-windows}{\lean{BudgetResources}{Arrival model}\sep
+\lean{IsolatedSharp}{Bounds}\sep\checkdir{isolated-windows}{Examples}}
+
+\paper{Counting optimal supports after clock-path expansion}
+Replacing one inequality by several equivalent clock paths preserves
+the feasible set on the original variables. How many distinct counts
+of optimal supports occur as the data vary in this delay model?
+
+\begin{center}
+\begin{tabular*}{.88\linewidth}{@{\extracolsep{\fill}}lrrr@{}}
+\toprule
+Paths & One & Two & $n\ge3$\\
+\midrule
+Distinct counts &14&19&23\\
+Largest count &56&120&$2^{n+5}-8$\\
+\bottomrule
+\end{tabular*}
+\end{center}
+\resources{clock-paths}{\lean{ClockSystem}{Path model}\sep
+\lean{ClockSpectrum}{Counts}\sep\checkdir{clock-paths}{Network checks}}
+
+\paper{Shared timing shifts under peak selection and rounding}
+At a tolerance of two samples per timestamp, three of 96 records
+from a dEchorate annotation table fit all seven path labels. Rounding
+each lag to a whole sample admits ten. Each extra pass needs at most
+a quarter sample more tolerance on the original data. The pair
+$-0.5,8.5$ rounds to $0,8$ and attains this bound.
+\resources{robust-shifts}{\lean{ShiftConsensus}{Endpoint test}\sep
+\lean{ShiftRounding}{Bound}\sep\checkdir{robust-shifts}{Data and checks}}
 
 \paper{Checking the results}
 The \file{CONTENTS.md}{proof catalogue} distinguishes written arguments,
