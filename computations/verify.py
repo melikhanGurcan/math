@@ -15,6 +15,8 @@ TABLES = (
     ("coefficient-stability", "check.py", "expected.json"),
     ("conditioned-delay", "check.py", "expected.json"),
     ("delay-uncertainty", "check.py", "expected.json"),
+    ("optimal-box-supports", "check.py", "expected.json"),
+    ("support-languages", "check.py", "expected.json"),
 )
 
 

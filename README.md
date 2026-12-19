@@ -7,13 +7,17 @@
 
 Melikhan Gürcan developed a **proprietary AI research architecture** at Dizzy Audio Yazılım A.Ş. to investigate mathematical questions arising from acoustic inverse problems. The system supported this work on sparse certificates in linear optimization. The formal proofs and exact calculations can be checked without access to it.
 
+**Can a shortest proof get longer while every optimal solution stays the same?** Yes. With an upper allowance of one, three model inequalities suffice. Any larger allowance forces a fourth inequality, even though precisely the same line segment stays optimal. [Read the proof](preprints/shortest-box-proofs/paper.pdf) · [Check the optimum](lean/IntervalCertificates/OptimalSegment.lean) · [Check the jump](lean/IntervalCertificates/ShiftMinimum.lean)
+
+**Which counts are possible?** In a seven-block chain, a designated group of rows can contribute one or three positive entries to a certificate, but never two. We give a construction realizing any prescribed finite set of positive counts, and determine the least common length needed for all subsets of a given range. [Read the paper](preprints/support-languages/paper.pdf) · [Run the finite checks](computations/support-languages/)
+
 **What changes when information is added to a model?** In a synthetic delay problem, fixing three variables leaves the optimal radius unchanged. Yet one shortest four-row proof becomes five distinct three-row proofs. Restoring a single variable invalidates one of them. [Read the four-page paper](preprints/certificate-stability/paper.pdf) · [Check the counterexample](lean/IntervalCertificates/Conditioning.lean) · [Inspect all five triples](computations/conditioned-delay/)
 
 **What stays the same when coefficients vary?** Across an entire family of sparse linear systems, exactly the same certificate supports remain possible if and only if every designated slope exceeds one. In a seven-block example all 636 minimal vectors change while every support survives. [Formal theorem](lean/IntervalCertificates/AllSupports.lean) · [Exact examples](computations/coefficient-stability/) · [Proof map and citation](preprints/certificate-stability/)
 
 ## Reproduce the evidence
 
-From the repository root use Python 3.11 or later. The ten checks use the standard library. For the formal proofs use the [pinned Lean environment](lean/).
+From the repository root use Python 3.11 or later. The twelve checks use the standard library. For the formal proofs use the [pinned Lean environment](lean/).
 
 ~~~sh
 python3 -IB computations/verify.py
@@ -22,9 +26,21 @@ lake build
 lake env lean Audit.lean
 ~~~
 
-The audit reports the axioms of 212 selected declarations. It does not measure how much of each paper has been formalized. The [catalogue](CONTENTS.md) distinguishes machine-checked results, written proofs and finite computations.
+The audit reports the axioms of 255 selected declarations. It does not measure how much of each paper has been formalized. The [catalogue](CONTENTS.md) distinguishes machine-checked results, written proofs and finite computations.
 
 ## Linear optimization
+
+[**Shortest optimality certificates for shifted boxes**](preprints/shortest-box-proofs/paper.pdf)
+
+We characterize every shortest certificate, including ties, for feasible positive displacements of a box. A separate count gives a sharp maximum of 56 distinct optimal supports, including supports larger than the shortest ones.
+
+[Article and citation](preprints/shortest-box-proofs/) · [All shortest certificates](lean/IntervalCertificates/AllShortest.lean) · [Exact counts](computations/optimal-box-supports/)
+
+[**Counting certificate support families and prescribing gaps in active row counts**](preprints/support-languages/paper.pdf)
+
+Different coefficients can yield the same family of supports. At length four, the 1,715 coordinate cells give 1,014 distinct families. A finite automaton counts one representative per family. The real-to-finite reductions use written proofs and exact checks. Lean verifies the arithmetic recurrences for the resulting tables.
+
+[Article and citation](preprints/support-languages/) · [Recurrence](lean/IntervalCertificates/LanguageCounts.lean) · [Length bound](lean/IntervalCertificates/ProjectionBound.lean) · [Finite verification](computations/support-languages/)
 
 [**Sharp coordinate partitions and delay certificates under box uncertainty**](preprints/support-cells/paper.pdf)
 
@@ -60,7 +76,7 @@ The [catalogue](CONTENTS.md) maps claims to declarations. The [revision history]
 
 ## Research disclosure
 
-OpenAI ChatGPT and Codex assisted with mathematical arguments, counterexamples, formal proofs, software, tests and writing. The author is responsible for the claims and their presentation. The five manuscripts await peer review. The results do not establish research priority, autonomous discovery or field performance. The private system is outside the scope of the [licenses](LICENSE.md).
+OpenAI ChatGPT and Codex assisted with mathematical arguments, counterexamples, formal proofs, software, tests and writing. The author is responsible for the claims and their presentation. The seven manuscripts await peer review. The results do not establish research priority, autonomous discovery or field performance. The private system is outside the scope of the [licenses](LICENSE.md).
 
 ## Research and collaboration
 

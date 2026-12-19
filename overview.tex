@@ -20,7 +20,7 @@
 \newcommand{\checkdir}[2]{\folder{computations/#1}{#2}}
 \newcommand{\sep}{\enspace{\color{ink}$\cdot$}\enspace}
 \newcommand{\topline}[1]{%
-  {\small\sffamily\color{ink}LINEAR OPTIMIZATION\hfill 19 DECEMBER 2026\qquad OVERVIEW\enspace #1 / 2\par}
+  {\small\sffamily\color{ink}LINEAR OPTIMIZATION\hfill 20 DECEMBER 2026\qquad OVERVIEW\enspace #1 / 3\par}
   \vspace{4pt}{\color{ink}\hrule}\vspace{8pt}}
 \newcommand{\family}[2]{\par\addvspace{12pt}%
   {\Large\bfseries\color{ink}{\color{link}\sffamily #1}\enspace #2\par}\nobreak}
@@ -41,7 +41,7 @@
 
 In one delay model, widening an uncertainty interval leaves the optimum
 unchanged but adds a row to its shortest proof. The example on page~2
-illustrates a question shared by five drafts. How much information does
+illustrates a question shared by seven drafts. How much information does
 a proof of optimality need?
 
 Consider inequalities $Mx\le b+wR$. Choose nonnegative weights
@@ -115,7 +115,7 @@ Distinct cells then give distinct support families.
 \resources{support-cells}{\lean{SharpCells}{Lean partition}\sep
   \lean{SeparateCells}{Necessity}\sep \checkdir{delay-uncertainty}{Box calculations}}
 
-\paper{An example with a fixed optimum and a longer proof}
+\paper{Shortest optimality certificates for shifted boxes}
 The delay problem also allows intervals in place of fixed coordinates.
 In the shifted box of the fifth paper, fix delay $t=0$ and shift $d=7$.
 Widen the upper allowance $h$ on coordinate 5. The first size counts
@@ -134,8 +134,60 @@ $2$ & $41/14$ & $4$ & $6$\\
 \bottomrule
 \end{tabular*}
 \end{center}
-Going from $h=1$ to $h=2$ leaves the optimal radius at $41/14$.
-Every optimal dual certificate now needs at least four model rows.
+The whole segment of optimal points stays fixed from $h=1$ onwards.
+Only at $h=1$ can three model inequalities still certify that radius.
+For every feasible positive displacement, a fourth model row is
+essential exactly when both $d>12r$ and $h>2r$, where $r$ is the
+original radius. The full family of optimal supports can be much
+larger. In one configuration it has 56 members.
+\resources{shortest-box-proofs}{\lean{ShiftMinimum}{Sharp sizes}\sep
+  \lean{OptimalSegment}{Optimal segment}\sep \lean{AllShortest}{Ties}\sep
+  \checkdir{optimal-box-supports}{Enumeration}}
+\footline{\file{history.md}{Revision history}\sep \folder{lean}{Lean proofs}}
+
+\newpage
+\topline{3}
+\family{02 continued}{How many different families occur?}
+\paper{Counting certificate support families and prescribing gaps in active row counts}
+If a chain has seven choices for each nonterminal slope cell and five
+for the last, multiplying these numbers overcounts the possible
+support families. Two different sequences of cells can give exactly
+the same family. An entire prefix can even become invisible to all
+certificates.
+
+\begin{center}
+\renewcommand{\arraystretch}{1.18}
+\begin{tabular*}{0.91\linewidth}{@{\extracolsep{\fill}}lrrrrr@{}}
+\toprule
+Blocks & 1 & 2 & 3 & 4 & 5 \\
+\midrule
+Cell sequences & 5 & 35 & 245 & 1,715 & 12,005 \\
+Distinct families & 5 & 31 & 177 & 1,014 & 5,835 \\
+\bottomrule
+\end{tabular*}
+\end{center}
+We read slopes and active row labels in order. A finite comparison
+retains the first representative of each family. Counting accepted
+words in a ten-state automaton gives the second row.
+
+\paper{An exact count can skip its middle value}
+Each block has an extra row $E_i$. Consider all certificates for a fixed
+chain and count how many of these rows have positive weight. Seven
+blocks suffice for the possible counts to be $1$ and $3$, with no
+certificate using exactly two. An interval from the minimum to the
+maximum would include a value the model rules out.
+
+For every positive integer $k$, each subset of $\{1,\ldots,k\}$ can
+occur at a common length. The least such length is
+\[
+                        2k + (k \bmod 2).
+\]
+The construction also works when attention is restricted to
+inclusion-minimal supports. These are counts of rows in a mathematical
+certificate. They do not estimate the number of physical sound sources.
+\resources{support-languages}{\lean{PrefixBarrier}{Prefix erasure}\sep
+  \lean{LanguageCounts}{Recurrence}\sep \lean{ProjectionBound}{Threshold}\sep
+  \checkdir{support-languages}{Finite checks}}
 
 \paper{Checking the results}
 The \file{CONTENTS.md}{proof catalogue} distinguishes written arguments,

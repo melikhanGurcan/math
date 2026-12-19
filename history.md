@@ -35,3 +35,7 @@ The four manuscripts now include both correspondence addresses. The [research co
 ## 19 December 2026 · Uniform cuts and interval uncertainty
 
 The [fifth manuscript](preprints/support-cells/) adds a Lean proof of the coordinate classification and a sharp box-displacement formula. [Exact support calculations](computations/delay-uncertainty/) distinguish the cost of original rows from the cost including side bounds. The [overview](overview.pdf) groups the five drafts into three related research families. The [audit](lean/Audit.lean) now covers 212 selected declarations and the [calculation runner](computations/verify.py) checks ten tables.
+
+## 20 December 2026 · Sharp sizes and support families
+
+The [box paper](preprints/shortest-box-proofs/) proves the minimum sizes previously derived by enumeration for positive shifts. The [support family paper](preprints/support-languages/) counts distinct families and constructs prescribed sets of active extra-row counts. Both papers include a map from claims to evidence. The [overview](overview.pdf) now covers seven manuscripts. Twelve tables are reproducible with one command. The [Lean audit](lean/Audit.lean) checks the axiom dependencies of 255 selected declarations.

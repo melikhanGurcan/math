@@ -1,0 +1,355 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=1in,headheight=15pt,headsep=18pt,footskip=30pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage{tikz}
+\pdfinfoomitdate=1
+\pdftrailerid{}
+\pdfsuppressptexinfo=15
+\pdfinfo{
+ /Title (Shortest optimality certificates for shifted boxes)
+ /Author <feff004d0065006c0069006b00680061006e0020004700fc007200630061006e>
+ /Creator () /Producer ()
+}
+\pagestyle{myheadings}
+\markright{\small\textsf{LINEAR OPTIMIZATION}\hfill\textsf{RESEARCH DRAFT}\qquad}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\setlength{\emergencystretch}{1em}
+\newcommand{\R}{\mathbb R}
+\newcommand{\ce}[1]{\left\lceil #1\right\rceil}
+\newcommand{\heading}[1]{\par\addvspace{9pt}{\large\bfseries #1\par}\nobreak}
+\newcommand{\A}{\mathsf A}
+\newcommand{\B}{\mathsf B}
+\newcommand{\C}{\mathsf C}
+\newtheorem{thm}{Theorem}
+\begin{document}
+\thispagestyle{plain}
+{\small\textsf{LINEAR OPTIMIZATION}\hfill\textsf{20 DECEMBER 2026 \quad / \quad RESEARCH DRAFT}}\par
+\vspace{4pt}\hrule\vspace{13pt}
+{\LARGE\bfseries Shortest optimality certificates for shifted boxes\par}
+\vspace{5pt}
+{\large Melikhan G\"urcan}\hfill Dizzy Audio Yaz\i l\i m A.\c S. \enspace$\cdot$\enspace Istanbul, T\"urkiye\par
+\vspace{-3pt}
+{\small\textit{Correspondence}\enspace\texttt{team@dizzyaudio.com}\hfill\textit{Author}\enspace\texttt{melikhangurcan@hotmail.com}\par}
+\vspace{6pt}
+\textbf{Abstract.}
+A wider interval can preserve every optimal point of a linear program
+while forcing a longer proof of optimality. We describe this effect in
+a synthetic delay model with 26 original constraints and six box sides.
+For positive displacement, seven nonnegative terms determine the entire
+optimal dual face. They give the shortest certificates at every tie
+and a sharp upper bound of 56 on the number of distinct optimal supports.
+
+\heading{1 \quad The cost of a certificate}
+Let $r$ denote the original optimal radius, $d>0$ a coupled displacement
+and $h\ge0$ the permitted upward change of a third coordinate.
+Section 2 specifies the model. By [1], the minimum radius after displacement is $r+E$, with
+\[
+ A=d/3,\qquad B=(3d-3h-2r)/7,\qquad C=(3d-8r)/7,\qquad
+ E=\max\{A,B,C\}.
+\]
+Call a piece \emph{active} if it equals $E$. We count the original
+inequalities used by a dual certificate, then count the box sides as
+well. Both counts refer to strictly positive multipliers.
+
+\begin{thm}
+In the feasible range, the two minimum sizes are $(4,6)$ precisely
+when $d>12r$ and $h>2r$. Elsewhere they are $(3,5)$. A single certificate
+attains both minima. Exactly two normalized certificates minimize total
+size if $A=B\ge C$, and exactly one does so in every other case.
+\end{thm}
+
+\begin{center}
+\begin{tikzpicture}[x=0.53cm,y=0.68cm,font=\small]
+\definecolor{accent}{RGB}{18,86,102}
+\fill[accent!6] (0,0)--(3,0)--(12,2)--(12,4.6)--(0,4.6)--cycle;
+\fill[accent!24] (12,2) rectangle (16.6,4.6);
+\draw[black!55,->] (0,0)--(17.3,0) node[right] {$d/r$};
+\draw[black!55,->] (0,0)--(0,4.9) node[above] {$h/r$};
+\draw[black!25,dashed] (0,2)--(12,2)--(12,0);
+\draw[accent,line width=1pt] (3,0)--(12,2)--(16.6,2);
+\draw[accent,line width=1pt] (12,2)--(12,4.6);
+\fill[accent] (12,2) circle (2.2pt);
+\node at (4.9,2.85) {$A$};
+\node at (11.2,0.9) {$B$};
+\node at (14.15,3.43) {$C$};
+\node at (14.15,2.75) {$(4,6)$};
+\foreach \x in {0,3,12} \node[below] at (\x,0) {$\x$};
+\node[left] at (0,2) {$2$};
+\node[anchor=west,text width=3.6cm,align=left] at (18.9,2.5)
+  {The three colored lines mark ties. All three pieces meet at $(12,2)$.
+   For each $r$, retain only feasible displacements.};
+\end{tikzpicture}
+\end{center}
+
+To read the diagram, compare $A$ with $B$ along $2d=6r+9h$,
+$A$ with $C$ along $d=12r$, and $B$ with $C$ along $h=2r$.
+Keep only the part of each line on which the tied values are maximal.
+A two-way tie involving $C$ leaves a unique
+shortest total certificate.
+
+The earlier calculation [1] found the two minimum sizes by enumerating
+dependencies. We recover them directly from the optimal face and count
+all its distinct supports. Section 5 shows why the size can jump even
+when the optimal points form exactly the same nontrivial segment.
+
+\newpage
+\heading{2 \quad The interval system and its dual}
+Minimize $R\ge0$ over $x\in\R^6$ subject to $M_i x\le b_i+w_iR$.
+For $i=2j,2j+1$ use signs $\sigma=-1,+1$, respectively, and set
+\[
+ (M_i,b_i,w_i)=(\sigma N_j,H_j+\sigma D_j,W_j).
+\]
+For $0\le j<6$, $N_j$ is the $j$th coordinate row,
+$H=(10,18,20,5,7,9)$ and $D=W=0$. The remaining rows have $H_j=0$.
+\[
+\begin{array}{c|rrrrrr|rc}
+\toprule
+ j&\multicolumn{6}{c|}{N_j}&W_j&D_j\\
+\midrule
+6 &1&0&0&-1&-3&2&5&4\\
+7 &0&1&0&-1&3&2&3&0\\
+8 &0&0&1&-1&-1&2&3&4\\
+9 &1&0&0&-1&-2&1&1&3-t\\
+10&0&1&0&-1&3&1&1&3\\
+11&0&0&1&-1&2&2&3&0\\
+12&1&0&0&-1&1&1&3&4\\
+\bottomrule
+\end{array}
+\]
+For $7/60\le r\le7/6$ let $t=10r-5$ and use the point
+\[
+ x^*=\left(\tfrac{118}{27}-\tfrac{89r}9,\ \tfrac{170}{27}-\tfrac{109r}9,\
+ \tfrac{155}{27}-\tfrac{97r}9,\ -5,\ 2r-\tfrac43,\ \tfrac{44r}9-\tfrac{109}{27}\right).
+\]
+On coordinates $J=(0,2,5)$ impose lower and upper bounds $L,U$ by
+\[
+ (x-x^*)_J\in[-d-a,-d]\times[d,d+b']\times[-\ell,h],
+ \qquad a,b',\ell,h\ge0.
+\]
+Here $b'$ denotes a width and $b_i$ the model right side. We assume
+$0<d\le10+x^*_0$. Larger shifts violate row 0. The optimal point
+in [1] for the shifted problem is
+\[
+ z=\min\{h,2r,\max(0,2(d-3r)/9)\},\qquad v=d-3E-z,
+ \qquad y=x^*+(-d,-3v-z,d,0,v,z).
+\]
+
+\textbf{Normalization.}
+Nonnegative multipliers $u,p,q$ weight the original rows, upper sides
+and lower sides, respectively. Extend $p,q$ by zero outside $J$. Require
+\[
+ M^\top u+p-q=0,\qquad w^\top u=1.
+\]
+Summation proves $R\ge S=-b^\top u-U^\top p+L^\top q$,
+with side sums over $J$. A certificate attains the optimum when $S=r+E$.
+
+\textbf{Three basic certificates.}
+Only positive entries are displayed. In each row divide every indicated
+numerator by the last column. Direct substitution gives $S=r+A,r+B,r+C$,
+respectively.
+\[
+\begin{array}{c|l|l|c}
+\toprule
+ &\text{Model numerators}&\text{Side numerators}&\text{Divisor}\\
+\midrule
+\A &u_6=1,\ u_{23}=1,\ u_{24}=2 &p_0=2,\ q_2=1&9\\
+\B &u_6=3,\ u_{18}=1,\ u_{24}=2 &p_0=3,\ p_5=3&7\\
+\C &u_6=u_{17}=u_{18}=u_{24}=1 &p_0=2,\ q_2=1&7\\
+\bottomrule
+\end{array}
+\]
+
+\newpage
+\heading{3 \quad Seven terms determine the optimal face}
+Write $g_i=b_i+w_i(r+E)-M_i y$ for the model slacks at $y$.
+The difference $r+E-S$ is a sum of products of nonnegative
+multipliers and slacks. Equality forces every product to vanish.
+
+\textbf{Eliminating rows.}
+At $d>0$ every model row outside $0,6,17,18,23,24$ has positive slack.
+Here is one way to check the strict inequalities. Substitute $y$ from
+Section 2 and use the following two sets of linear conditions.
+\[
+\begin{array}{ll}
+d\le3r & E=d/3,\quad z=0,\\
+d\ge3r & E=(3d-3z-2r)/7,\quad 0\le z\le2r,\quad 9z\le2(d-3r).
+\end{array}
+\]
+In both sets retain $7/60\le r\le7/6$ and $0<27d\le388-267r$.
+For each of the twenty excluded rows, adjoining $g_i\le0$ gives
+inconsistent linear inequalities, as checked individually in the
+accompanying Lean proof. Also,
+\[
+ g_{17}+3(y_5-L_5)=6r+3\ell>0.
+\]
+Thus $u_{17}=0$ or $q_5=0$.
+
+\textbf{Solving for the weights.}
+On the six remaining rows the normalization and balance equations give
+\[
+\begin{aligned}
+9u_{23}+7u_{18}&=1,& u_6&=u_{23}+3u_{18}-2u_{17},\\
+u_{24}&=2u_{23}+2u_{18}-u_{17},&
+p_0&=q_0+u_0+2u_{23}+3u_{18}-u_{17},\\
+q_2&=p_2+u_{23}+u_{17},&
+p_5&=q_5+3(u_{18}-u_{17}).
+\end{aligned}
+\]
+The last identity and the alternative above give $u_{18}\ge u_{17}$.
+Hence $\alpha=9u_{23}$, $\beta=7(u_{18}-u_{17})$, $\gamma=7u_{17}$
+are nonnegative and sum to one. Put $c=10+x^*_0-d$. Substitution gives
+\[
+\begin{aligned}
+r+E-S={}&\alpha(E-A)+\beta(E-B)+\gamma(E-C)\\
+        &+u_0c+q_0a+p_2b'+q_5(\ell+h).
+\end{aligned} \tag{1}
+\]
+Each term is nonnegative, so all seven must vanish.
+
+\textbf{Reconstruction.}
+Conversely, mix the active certificates with any convex weights
+$\alpha,\beta,\gamma$. For each pair below with zero cost, one may add the same nonnegative
+amount to both entries. Choose the amount independently for each pair.
+\[
+\begin{array}{c|cccc}
+\text{Pair}&(u_0,p_0)&(q_0,p_0)&(p_2,q_2)&(q_5,p_5)\\
+\text{Cost}&c&a&b'&\ell+h
+\end{array}
+\]
+Each pair cancels without changing radius mass. This constructs an
+optimum, and the balance equations recover every optimum uniquely.
+The four amounts are exactly $u_0,q_0,p_2,q_5$.
+
+The first cost can vanish even if every box interval has positive
+width. At the last feasible displacement, row 0 bounds $x_0$ from below
+at $-10$ while the upper side on coordinate 0 bounds it from above at
+$-10$. This explains the first pair without requiring a fixed interval
+in the input.
+
+\newpage
+\heading{4 \quad Shortest certificates and the full support count}
+\textit{Proof of Theorem 1.}
+Positive coefficients in a mixture take the union of the corresponding
+supports. Adding a pair preserves every positive coordinate and introduces
+at least one new label. The basic sizes are $(3,5),(3,5),(4,6)$ in order.
+Every mixture using at least two pieces contains at least seven labels.
+Consequently the shortest total certificates are exactly the active
+members of $\{\A,\B\}$ if either is active, and $\C$ alone otherwise.
+Each also minimizes the model size. Finally $C>\max(A,B)$ holds exactly
+when $d>12r$ and $h>2r$. \hfill$\square$
+
+The two size conventions distinguish different sets of minimizers. At $a=0$, for example, adding the same
+positive amount to $p_0$ and $q_0$ preserves the model size and the
+score but increases the total size of a basic certificate.
+
+\begin{thm}
+Let $k$ count active pieces and let $m$ count vanishing entries of
+$(c,a,b',\ell+h)$. The normalized optimal face is affinely isomorphic
+to a $(k-1)$-simplex times $\R_{\ge0}^m$. The number of distinct supports
+of its points is
+\[
+                      (2^k-1)\,2^m\le56 .
+\]
+This bound is attained.
+\end{thm}
+\textit{Proof.}
+The reconstruction in Section 3 and its affine inverse give the claimed
+product. Choose any nonempty subset of the $k$ active basic certificates
+to receive positive weights, and any subset of the $m$ free pairs to
+receive positive amounts. These choices determine the support.
+
+Conversely the support identifies each free pair by its first label in
+the table on page 3. The entries $u_{23},u_{17}$ identify positivity of
+$\alpha,\gamma$. If $q_5=0$, then $p_5>0$ detects $\beta>0$.
+If $q_5>0$, the last term of (1) forces $h=\ell=0$.
+Then $B>C$ since $r>0$, so $\gamma=0$ and $u_{18}>0$ detects
+$\beta>0$. This proves injectivity even at zero widths.
+
+If $k\le2$, at most $3\cdot16=48$ supports occur. At a three-way tie,
+$h=2r>0$ forces $m\le3$. Taking $r=388/591$, $d=12r$, $h=2r$ and
+$a=b'=0$ gives $c=0$, $k=3$ and $m=3$. \hfill$\square$
+
+\textbf{A finite check.}
+For this last example the counts by total size are as follows.
+\[
+\begin{array}{c|rrrrrrr}
+\text{Total size}&5&6&7&8&9&10&11\\
+\midrule
+\text{Supports}&2&6&11&16&14&6&1
+\end{array}
+\]
+The accompanying rational enumeration independently reconstructs
+positive dependencies on the twelve possible labels after row elimination.
+The first three costs can vanish independently. For $\ell+h>0$ all seven
+nonempty active subsets occur. For $\ell+h=0$, only $A$, $B$ and the
+tie $A=B$ can be maximal. This gives $2^3(7+3)=80$ patterns. The checker
+constructs a feasible example of each.
+
+\newpage
+\heading{5 \quad A fixed optimal segment with a changing proof}
+Set $t=0$, so $r=1/2$, and take $d=7$.
+The widths $a,b',\ell$ may be any nonnegative numbers.
+For every $h\ge1$, the minimum radius equals $41/14$.
+In fact the \emph{entire set of optimal points} remains the same segment
+\[
+ \left\{\left(-\tfrac{409}{54},\,s,\,\tfrac{397}{54},\,-5,\,
+ -\tfrac{34}{21},\,-\tfrac{16}{27}\right)
+ \ \middle|\ \tfrac{197}{378}\le s\le\tfrac{2411}{378}\right\}. \tag{2}
+\]
+
+To verify (2), use the certificate $\C$, active throughout this range.
+Rows $6,17,18,24$ and sides $p_0,q_2$ must be tight at any optimum.
+Solving those equalities fixes every coordinate except $x_1=s$.
+Rows $20,21$ then give the displayed lower and upper limits.
+Substituting the endpoints verifies all the inequalities at both ends.
+Convexity gives feasibility on the whole segment.
+
+At $h=1$, pieces $B$ and $C$ tie. At $h>1$, only $C$ is active.
+The upper side on coordinate 5 moves away from every point of (2).
+Certificate $\B$ uses that side, so it loses its ability to certify the
+unchanged optimum. No other three-row proof survives.
+
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small]
+\definecolor{accent}{RGB}{18,86,102}
+\node[anchor=east] at (-.42,1.58) {Optimal points};
+\node[anchor=east] at (-.42,.87) {Active pieces};
+\node[anchor=east] at (-.42,.25) {Minimum sizes};
+\foreach \x/\lab in {1/1,6/2} {
+  \node at (\x,2.25) {$h=\lab$};
+  \draw[accent,line width=1.4pt] (\x-1,1.58)--(\x+1,1.58);
+  \fill[accent] (\x-1,1.58) circle (2pt);
+  \fill[accent] (\x+1,1.58) circle (2pt);
+}
+\node at (1,.87) {$B,C$};
+\node at (6,.87) {$C$};
+\node at (1,.25) {$(3,5)$};
+\node at (6,.25) {$(4,6)$};
+\draw[black!30,->] (2.55,1.58)--(4.45,1.58);
+\end{tikzpicture}
+\end{center}
+
+\textbf{Scope and verification.}
+The Lean development proves the restriction to six rows, the seven
+conditions in (1), the minimum sizes, the list of shortest total certificates
+and the exact segment (2).
+The support count in Theorem 2 is a written corollary. The exact checker
+tests all 80 attainable combinations of active pieces and zero costs.
+The delay model is synthetic. Its mathematical properties establish no
+field performance.
+
+\small
+\textbf{Research disclosure.}
+Melikhan G\"urcan developed a proprietary AI research architecture at
+Dizzy Audio Yaz\i l\i m A.\c S. OpenAI ChatGPT and Codex assisted with
+mathematics, proofs, software, tests and writing. The accompanying checks
+run independently of the private system. This draft awaits peer review.
+
+\textbf{Reference}\\
+{}[1] M. G\"urcan. \emph{Sharp coordinate partitions and delay certificates
+under box uncertainty}. Research draft, 19 December 2026.
+
+\smallskip
+\textsf{CC BY 4.0 \quad / \quad Melikhan G\"urcan \quad / \quad creativecommons.org/licenses/by/4.0/}
+\end{document}

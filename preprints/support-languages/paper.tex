@@ -1,0 +1,462 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=1in,headheight=15pt,headsep=18pt,footskip=30pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage{tikz}
+\pdfinfoomitdate=1
+\pdftrailerid{}
+\pdfsuppressptexinfo=15
+\pdfinfo{
+ /Title (Counting certificate support families and prescribing gaps in active row counts)
+ /Author <feff004d0065006c0069006b00680061006e0020004700fc007200630061006e>
+ /Creator () /Producer ()
+}
+\pagestyle{myheadings}
+\markright{\small\textsf{LINEAR OPTIMIZATION}\hfill\textsf{RESEARCH DRAFT}\qquad}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\setlength{\emergencystretch}{1em}
+\newcommand{\R}{\mathbb R}
+\newcommand{\ce}[1]{\left\lceil #1\right\rceil}
+\newcommand{\heading}[1]{\par\addvspace{9pt}{\large\bfseries #1\par}\nobreak}
+\newcommand{\A}{\mathsf A}
+\newcommand{\B}{\mathsf B}
+\newcommand{\C}{\mathsf C}
+\newtheorem{thm}{Theorem}
+\begin{document}
+\thispagestyle{plain}
+{\small\textsf{LINEAR OPTIMIZATION}\hfill\textsf{20 DECEMBER 2026 \quad / \quad RESEARCH DRAFT}}\par
+\vspace{4pt}\hrule\vspace{13pt}
+{\LARGE\bfseries Counting certificate support families and\\[2pt]prescribing gaps in active row counts\par}
+\vspace{5pt}
+{\large Melikhan G\"urcan}\hfill Dizzy Audio Yaz\i l\i m A.\c S. \enspace$\cdot$\enspace Istanbul, T\"urkiye\par
+\vspace{-3pt}
+{\small\textit{Correspondence}\enspace\texttt{team@dizzyaudio.com}\hfill\textit{Author}\enspace\texttt{melikhangurcan@hotmail.com}\par}
+\vspace{6pt}
+\textbf{Abstract.}
+A family of linear systems has seven slope cells per internal block,
+but distinct cell sequences can admit exactly the same certificate
+supports. We count the distinct families at each length. A ten-state
+automaton for their least representatives yields exponential growth
+with base $2+4\cos(\pi/9)$. The number of active extra rows can have
+arbitrary gaps. Every subset of $\{1,\ldots,k\}$ occurs at the same
+length $2k+(k\bmod 2)$ for $k\ge1$, even if only inclusion-minimal supports are used. We prove this length is optimal.
+
+\heading{1 \quad One chain, two counting problems}
+For $m$ successive blocks take nonnegative weights $A_i,B_i$ for
+$0\le i\le m$ and $E_i$ for $0\le i<m$. The weights sum to one.
+For real slopes $t_0,\ldots,t_{m-1}$ impose the two cancellations
+\[
+ A_{i+1}+B_{i+1}=A_i+B_i+E_i,\qquad
+ A_{i+1}-B_{i+1}=-2B_i+t_i E_i. \tag{1}
+\]
+The coefficient matrix $M$ has one row per weight and two columns
+per block. Such a vector $u$ satisfies $u^\top M=0$. Summing
+$Mx\le(\rho-1)\mathbf 1$ with these weights certifies $\rho\ge1$,
+attained at $x=0$. A support lists every positive weight by label.
+Let $\mathcal S(t)$ be the family of these sets, possibly empty.
+
+\begin{thm}
+The number $F_m$ of distinct families $\mathcal S(t)$ has generating function
+\[
+ \sum_{m\ge0}F_m z^m=\frac{1-z-9z^4+8z^7}{(1-z^2)(1-6z+8z^3)}.
+\]
+The count is unchanged for the families of inclusion-minimal supports.
+\end{thm}
+The following comparison uses the coarsest independent coordinate
+partitions from [1]. The last position needs only five cells.
+\[
+\begin{array}{lrrrrrr}
+\toprule
+m&1&2&3&4&5&6\\\midrule
+5\cdot7^{m-1}&5&35&245&1{,}715&12{,}005&84{,}035\\
+F_m&5&31&177&1{,}014&5{,}835&33{,}586\\\bottomrule
+\end{array}
+\]
+For a fixed $t$ we also determine what sets of counts
+$|S\cap\{E_0,\ldots,E_{m-1}\}|$ can occur as $S$ ranges over
+$\mathcal S(t)$. Section 5 gives a construction with no interval requirement.
+For example, at length seven the counts can be exactly $1$ and $3$
+while $2$ is impossible. No shorter chain has a gap when all supports are considered.
+
+\newpage
+\heading{2 \quad Why distinct cells can agree}
+\textbf{All supports from minimal ones.}
+Each feasible support is a union of inclusion-minimal feasible
+supports. Start with a certificate $u$, take a certificate $v$ on a
+minimal support contained in its support, and subtract
+$\min_{i:v_i>0}(u_i/v_i)$ times $v$. This preserves cancellation and
+nonnegativity and removes a positive entry. If the remainder is nonzero,
+normalize it and repeat. The process terminates. Conversely, adding
+witnesses and normalizing realizes every nonempty finite union.
+This is a special case of conformal decomposition [2].
+Thus the two types of families determine one another, also when empty.
+
+\textbf{A local obstruction.}
+Eliminating the middle pair in (1) gives
+\[
+ 2 B_i+2 A_{i+2}= t_i E_i+(1+t_{i+1})E_{i+1}. \tag{2}
+\]
+If $t_i\le0$ and $t_{i+1}\le-1$, both sides vanish. A strict
+inequality at either position forces the corresponding extra weight
+to vanish. Indeed, for two slope vectors $s,t$, every normalized
+solution at $s$ is a solution at $t$ exactly when $E_i=0$ on all
+solutions at $s$ for each $i$ with $s_i\ne t_i$. This follows by
+subtracting the two equations for the outgoing difference.
+The obstruction can therefore certify equality of the full sets of weight vectors.
+
+For $m=2$, slopes $t_0<0$ and $t_1<-1$ give
+$B_0=E_0=E_1=A_2=0$. Equations (1) and normalization leave
+$A_0=B_2=1/3$, $A_1=B_1=1/6$. Crossing the cut at $t_0=-1$
+does not change this unique certificate.
+
+\begin{thm}
+Suppose $t_i<1$, $t_{i+1}<0$ and $t_{i+2}\le-1$.
+Then every solution vanishes on all pairs through $i+2$ and on all
+extra rows before $i+2$. Subject to these conditions the slopes
+before $i+2$ may be changed freely with the suffix fixed.
+\end{thm}
+\begin{proof}
+Apply (2) at $i+1$ to obtain $B_{i+1}=E_{i+1}=0$.
+But $2 B_{i+1}=A_i+3B_i+(1-t_i)E_i$, so all three entries vanish.
+Pair mass is nondecreasing by (1), and is still zero at $i+2$.
+Every earlier extra weight is zero. Replacing its coefficient does
+nothing, and the same proof works in the reverse direction.
+\end{proof}
+\begin{center}
+\begin{tikzpicture}[x=2.7cm,y=1cm,font=\small]
+\definecolor{accent}{RGB}{18,86,102}
+\foreach \u/\v/\w in {0/1/{t_i<1},1/2/{t_{i+1}<0},2/3/{t_{i+2}\le-1}}{
+ \draw[->,thick] (\u+.12,0)--(\v-.12,0) node[midway,above=4pt] {$\w$};
+}
+\foreach \u in {0,1,2}{
+ \draw[fill=accent,draw=accent] (\u,0) circle (2.7pt);
+ \node[below=6pt,text=accent] at (\u,0) {$(0,0)$};
+}
+\draw[gray] (3,0) circle (2.7pt);
+\node[below=6pt] at (3,0) {$(A_{i+3},B_{i+3})$};
+\draw[dashed,gray] (-.5,0) -- (-.1,0);
+\end{tikzpicture}\\[-1pt]
+{\small Three local tests force every pair up to the third input to vanish.}
+\end{center}
+
+If $i+2=m-1$ and $t_{m-1}<-1$, no certificate exists. At equality,
+precisely one remains, with $E_{m-1}=B_m=1/2$. Thus a nonempty family
+can forget an arbitrarily long prefix.
+
+\newpage
+\heading{3 \quad Testing equality by reading both chains}
+\textbf{Slope alphabet.}
+Use seven letters even at the end, allowing redundant final symbols.
+Every word represents actual real slopes.
+\[
+\begin{array}{c|ccccccc}
+\text{digit}&0&1&2&3&4&5&6\\\midrule
+t_i&(-\infty,-1)&-1&(-1,0)&0&(0,1)&1&(1,\infty)
+\end{array}
+\]
+A support is read as its initial pair symbol, then one symbol per block
+giving the bit $[E_i>0]$ and the next pair symbol. Each pair symbol
+is empty, $A$ alone, $B$ alone or both. Work without normalization
+until the end. The identically zero support can be added to both
+families for the equality test.
+
+\textbf{A six-state geometric rule.}
+One state represents an absent pair. For positive pair mass $p$ put
+$x=B_i/p$ and use five states
+\[
+  \{0\},\quad (0,1/2),\quad \{1/2\},\quad (1/2,1),\quad \{1\}.
+\]
+The outgoing fraction for $p+E_i>0$ is
+\[
+ x'=\frac{p(x+1/2)+E_i(1-t_i)/2}{p+E_i}.
+\]
+For an absent pair with $E_i>0$ use $(1-t_i)/2$ alone.
+If both masses vanish stay absent. For $p>0$ and $E_i=0$ use $x+1/2$.
+Otherwise $x'$ runs through the open segment between the two entries
+or their common point. Keep only results in $[0,1]$.
+
+The endpoints' positions relative to $0,1/2,1$ are fixed by the
+current state and digit. For distinct endpoint cells include the
+intervening cells and each open endpoint cell. For equal cells use
+just that cell. This works for any incoming pair in its state [1].
+Thus each admissible transition has a witness and the witnesses
+concatenate. Conversely every solution traces such transitions.
+
+\textbf{A deterministic comparison.}
+For one word keep the subset of states possible after each observed
+support prefix. For each new observation take the union of successors
+with the specified bit and filter by the outgoing pair symbol.
+Having already observed a symbol, the singleton $x=1$ can be stored
+as the state $(1/2,1)$ because $x+1/2>1$ in both cases.
+
+For two words track the set of pairs of subsets reached by the
+\emph{same} observations. Start with the four initial pair symbols.
+At each paired digit try all eight observations on both sides, retaining
+each resulting pair except two empty subsets. At the end accept
+exactly when no pair has one empty subset. This tests equality,
+including for two empty families. One cannot reject early because
+a distinguishing prefix may have no feasible continuation.
+
+\textbf{Example.} Two digits $0,0$ may be replaced by $2,0$
+without changing the full two-block family by Section 2. But in one
+block, starting absent, digit 2 generates both output labels while
+digit 0 cannot start. The distinguishing observation is lost at the
+next digit 0, which cannot accept a pair with $x>1/2$.
+
+\newpage
+\heading{4 \quad Counting exactly one word per family}
+\textbf{Proof of Theorem 1.}
+The comparison rule in Section 3 yields a finite machine on pairs of
+digits. Identify states that have identical accepting status and
+identical successor classes for every letter, refining the initial
+partition by acceptance until stable. Each refinement distinguishes
+one more possible continuation length. Stability gives equivalence
+on all suffixes by induction.
+
+Let $D(q,a,b)$ denote a transition of the reduced comparison machine.
+For an input word keep $(q,L)$ where $q$ compares the word with itself
+and $L$ contains all states reachable by comparing the word with a
+lexicographically smaller word of equal length. Initially $q$ is
+the comparison start state and $L=\varnothing$. On digit $a$ use
+\[
+ q'=D(q,a,a),\qquad
+ L'=\{D(q,a,b):b<a\}\cup\{D(p,a,b):p\in L,\ 0\le b\le6\}.
+\]
+The two sets distinguish first differences at this step from earlier
+ones. Accept if $L$ contains no accepting comparison state. Exactly
+the least word representing each family is accepted.
+
+\textbf{Finite reduction.}
+Starting from the initial state, repeatedly append unseen successors
+in increasing letter order. The two searches visit 786 and 54 states
+before refinement and retain 25 and 10 classes respectively.
+The included computation constructs both machines. The final table,
+with start state 0 and accepting states marked by stars, is
+\[
+\begin{array}{c|rrrrrrr@{\qquad}c|rrrrrrr}
+q&0&1&2&3&4&5&6&q&0&1&2&3&4&5&6\\\midrule
+0^*&1&2&2&3&3&4&4&5^*&9&2&2&3&3&4&4\\
+1^*&5&2&2&3&3&4&4&6&6&6&6&6&6&6&6\\
+2^*&6&6&2&7&3&8&4&7&6&6&2&7&7&2&2\\
+3&2&2&2&7&7&2&2&8^*&2&2&2&7&3&8&4\\
+4^*&8&2&2&3&3&8&4&9^*&9&2&2&3&3&4&6
+\end{array}
+\]
+Let $H_{qr}$ count letters from $q$ to $r$ and $v$ be the column
+of accepting indicators. Then $F_n=(H^nv)_0$ by the usual transfer
+matrix argument [3]. Multiplication gives
+$H^3(H^2-I)(H^3-6H^2+8I)v=0$, hence for $n\ge0$
+\[
+ F_{n+8}+14F_{n+5}=6 F_{n+7}+F_{n+6}+8 F_{n+3}.
+\]
+The initial values are $1,5,31,177,1014,5835,33586,193411$.
+Multiplying the series by the stated denominator gives precisely
+$1-z-9z^4+8z^7$. \hfill$\square$
+
+The reciprocals of the roots of the cubic factor are $2+4\cos(\theta)$ for
+$\theta=\pi/9,5\pi/9,7\pi/9$. The largest dominates in modulus
+and its pole is not cancelled, since the numerator is positive for
+$0\le z\le1/5$. Hence $F_m^{1/m}\to2+4\cos(\pi/9)$.
+
+Thus the ratio of the number of distinct families to the number
+of coordinate cells tends to zero exponentially, even though no
+single coordinate partition can be coarsened uniformly. Already at
+length seven, the 588,245 products give only 193,411 families.
+
+\newpage
+\heading{5 \quad Prescribing counts of active extra rows}
+Write $P(t)=\{|S\cap\{E_0,\dots,E_{m-1}\}|:S\in\mathcal S(t)\}$
+and define $P_{\min}(t)$ using only inclusion-minimal supports.
+These are counts of labels in the mathematical model.
+
+\begin{thm}
+For $k\ge1$ and any $T\subseteq\{1,\dots,k\}$ there are slopes of
+length $m=2k+(k\bmod 2)$ with $P(t)=P_{\min}(t)=T$.
+This is the shortest common length. Even obtaining the singleton
+$\{k\}$ for either projection requires at least this many blocks.
+\end{thm}
+
+\textbf{Construction.}
+For $T=\varnothing$ use all digits 0. Theorem 2 at the last
+three positions precludes any solution. Otherwise start at
+$j=\max T$ and list $j,j-1,\ldots,1$. Encode each selected position
+by the single digit 2. Within each run of unselected positions
+encode successive pairs by 6620. Encode a remaining singleton by
+620, shortened to 6 if it is the final position. Prepend 20 and pad
+on the left with digit 0 to length $m$.
+
+The cost beyond one digit per position and the initial 20 is two
+digits per 6620 or 620. Charge each such occurrence to its two
+positions or to its singleton and the following selected position.
+These disjoint pairs avoid the first position. The unpadded length
+is therefore at most $2+j+2\lfloor(j-1)/2\rfloor\le m$.
+
+\textbf{Why it works.}
+In 20 an active input must have $x=0$. Digit 2 then gives $x'=1/2$
+and digit 0 gives $x''=1$, both with vanishing extra weight.
+Indeed digit 2 from any other positive pair or with positive extra
+weight would give $x'>1/2$, which cannot pass digit 0. An absent
+pair stays absent through 20. The padding cannot generate a positive
+pair entering 20, since digit 0 cannot output $x=0$.
+
+Starting absent, only a selected position can activate a pair.
+It then has $1/2<x<1$. Once $x>1/2$, digit 2 spends one extra row,
+keeps $x'>1/2$ and can reach $x'=1$. In 620 or 6620 the last 6
+before 20 must output zero fraction. It spends one extra row.
+A preceding 6 in 6620 must also spend one since its input exceeds
+$1/2$. Digit 6 can reach zero fraction from any positive pair.
+A final isolated 6 spends one. Thus a start at position $r$
+contributes exactly $r$ active extra rows, and all such starts exist.
+An already active input from the prefix contributes $j$.
+
+\textbf{Minimality.}
+Start from absence at a selected position and choose $x'=1$ after
+every later selected position. A smaller support cannot start earlier
+because the required extra row is missing. It cannot start later
+because a fresh start at 2 requires both output labels.
+Any minimal sub-support therefore retains the count.
+
+For $k=6$ and $T=\{1,3,6\}$ there are no padding zeros.
+The braces show the descending position numbers.
+\[
+ \mathtt{20}\quad
+ \underbrace{\mathtt{2}}_{6}\quad
+ \underbrace{\mathtt{6620}}_{5,4}\quad
+ \underbrace{\mathtt{2}}_{3}\quad
+ \underbrace{\mathtt{620}}_{2}\quad
+ \underbrace{\mathtt{2}}_{1}
+\]
+A first activation at position 3 pays once there, once in 620,
+and once at position 1. It therefore uses three extra rows.
+
+\newpage
+\heading{6 \quad The shortest possible length}
+\textbf{An extremal bound.}
+Among nonempty families of length $m$ let $W_m$ be the largest
+minimum of $P(t)$. Taking a minimal sub-support can only decrease
+the count, so both projections have the same minimum. We show
+\[
+ W_m=2\lfloor m/4\rfloor+\mathbf 1_{m\bmod 4=3}. \tag{3}
+\]
+The first length at which $W_m\ge k$ is $2k+(k\bmod2)$,
+completing Theorem 3.
+
+Read a slope word backwards. For each of the six incoming states of
+Section 3, store the least further number of active extra rows needed
+to finish with positive pair mass. This suffices because pair mass
+never decreases, so positive final mass is equivalent to nonzero total
+mass. Initialize the empty suffix by $(\infty,0,0,0,0,0)$, with
+absence first. Prepending digit $a$ updates costs by
+\[
+ c'_s=\min_{s\xrightarrow{a,e}r}\,(e+c_r),\qquad e\in\{0,1\}.
+\]
+Discard an all-infinite result. Otherwise emit $\min_s c'_s$ and
+subtract it from every finite entry. If absence minimizes, pass to
+a state with zero future emissions. Any earlier prefix may stay
+absent for free and nonnegative costs cannot improve that minimum.
+The sum emitted is the desired minimum for the full word.
+
+\textbf{Finite verification and induction.}
+Breadth-first search in digit order gives 15 vectors, numbered
+from 1 with the initial vector first. State 0 is absorbing.
+Let $w_n(q)$ maximize future emissions for $n$ further digits
+from $q$. Start at $w_0=0$ and maximize edge cost plus the previous
+value at its destination. Every state has a continuation, so values
+are nondecreasing. The included calculation checks that
+$W_n=w_n(1)$ begins $0,0,0,1,2,2,2,3$.
+
+For $U=\{1,2,5,6,9,12\}$, the complement is closed and
+$w_5=w_4$ there. Its values remain constant. Each state in $U$
+has an edge staying in $U$ that attains $w_5$. Thus internal
+edges suffice from then on by monotonicity. On $U$ the computation
+gives $w_8=w_4+2$. Adding a common constant commutes with the
+restricted maximum, so $w_{n+4}=w_n+2$ on $U$ for every $n\ge4$.
+This proves (3). \hfill$\square$
+
+\textbf{Reading the bound.}
+For clarity the growing states have these values in the finite check.
+\[
+\begin{array}{c|rrrrrr}
+q&1&2&5&6&9&12\\\midrule
+w_4(q)&2&2&2&2&2&2\\
+w_5(q)&2&2&2&3&3&3\\
+w_6(q)&2&3&3&3&3&4\\
+w_7(q)&3&3&4&3&4&4\\
+w_8(q)&4&4&4&4&4&4
+\end{array}
+\]
+Each additional four positions allow a forced minimum two larger.
+Formula (3)
+concerns only the smallest count within a family. A family may
+also contain much higher counts.
+
+\newpage
+\heading{7 \quad The first gap and reproducibility}
+\textbf{Two possibilities with a missing middle.}
+Take the word $\mathtt{2066205}$. For example, one choice of
+slopes is $(-1/2,-2,2,2,-1/2,-2,1)$. Its initial 20 leaves either
+absence or $x=1$. The same two cases persist through 6620.
+The final 5 spends one extra row in either case. A start there
+uses the final $A$ label alone. An already active path can choose
+$x'=1$ there, using only the final $B$ label.
+\[
+\begin{array}{lccc@{\qquad}c}
+\toprule
+ & \mathtt{20} & \mathtt{6620} & \mathtt{5} & \text{total}\\\midrule
+\text{Absent initially}&00&0000&1&1\\
+\text{Active initially}&00&1100&1&3\\\bottomrule
+\end{array}
+\]
+The entries are extra-row activity bits. No sub-support of the
+second witness can realize the first case because it lacks the
+final $A$ label. Thus both projections equal $\{1,3\}$.
+Treating the extremes as bounds on a contiguous range would
+incorrectly include two.
+
+\textbf{Checking shorter words.}
+For each geometric state in Section 3 keep the set of counts that
+reach it. Initially all six sets are $\{0\}$. At each step send
+each set along every allowed edge, adding the extra-row bit, and
+take unions at destinations. The union over the five positive-mass
+states is $P(t)$. Identical six-tuples can be merged before trying
+the next seven letters. The finite search gives
+\[
+\begin{array}{lrrrrrrr}
+\toprule
+m&1&2&3&4&5&6&7\\\midrule
+\text{Reachable tuples}&4&9&20&66&158&288&427\\
+\text{Distinct projections}&1&3&4&8&10&12&24\\
+\text{Nonempty projections with gaps}&0&0&0&0&0&0&5\\\bottomrule
+\end{array}
+\]
+This first-gap search concerns all supports. It does not test
+minimal supports separately at every word.
+
+\small
+\textbf{Evidence and scope.}
+Lean checks the support equivalence in Section 2, the prefix argument,
+the ten-state recurrence, and the period and threshold for the explicit
+sixteen-state maximum recurrence. The reductions to these tables and
+the construction of the prescribed projections use
+written proofs and the finite calculations in
+\texttt{computations/support-languages}. Direct rational calculations
+cross-check all 2,800 nonempty words through length four and the
+126 encoded subsets through $k=6$. Active extra rows are not physical
+source counts. Such an interpretation would require a separate model.
+
+\textbf{Research disclosure.}
+Melikhan G\"urcan developed a proprietary AI research architecture at
+Dizzy Audio Yaz\i l\i m A.\c S. OpenAI ChatGPT and Codex assisted with
+mathematics, proofs, software, tests and writing. The accompanying checks
+run independently of the private system. This draft awaits peer review.
+
+\textbf{References}\\
+{}[1] M. G\"urcan. \emph{Sharp coordinate partitions and delay certificates under box uncertainty}.
+Research draft, 2026.\\
+{}[2] S. M\"uller and G. Regensburger. \emph{Elementary vectors and conformal sums in polyhedral
+geometry and their relevance for metabolic pathway analysis}. arXiv:1512.00267.\\
+{}[3] P. Flajolet and R. Sedgewick. \emph{Analytic Combinatorics}. Chapter I, 2009.
+
+\smallskip
+\textsf{CC BY 4.0 \quad / \quad Melikhan G\"urcan \quad / \quad creativecommons.org/licenses/by/4.0/}
+\end{document}

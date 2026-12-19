@@ -141,4 +141,30 @@ The sharp threshold concerns preservation of the indexed support family. It does
 
 The uniform theorem quantifies over the other slopes. Different product cells need not have different support families in a particular environment. The box calculations report model rows and total rows separately. The Lean dual attainment result alone does not establish minimality.
 
-All five papers are research drafts. Formal verification is limited to the specified definitions and statements. Independent peer review and an external comparison of the complete formal specification remain open.
+## Minimum size and multiplicity under box uncertainty
+
+[Shortest optimality certificates for shifted boxes](preprints/shortest-box-proofs/paper.pdf) · [LaTeX](preprints/shortest-box-proofs/paper.tex) · [Article map](preprints/shortest-box-proofs/)
+
+| Claim | Evidence |
+|---|---|
+| Only six original rows can be active in a matching certificate | [shiftedFace](lean/IntervalCertificates/ShiftFace.lean) |
+| Seven nonnegative losses and the three affine regimes | [coneOptimalIff, coneDecomposition](lean/IntervalCertificates/ShiftCone.lean) |
+| Both sharp size bounds, the full plateau and the jump at 41/14 | [minimumThree, minimumFour, plateau, sizeJump](lean/IntervalCertificates/ShiftMinimum.lean) |
+| All optimal points at that radius | [optimalSegment](lean/IntervalCertificates/OptimalSegment.lean) |
+| Every shortest vector and the exact condition for ties | [shortestIff, simultaneousMinimum, multipleShortestIff](lean/IntervalCertificates/AllShortest.lean) |
+| Sharp maximum of 56 distinct optimal supports | Written proof and [80 exact checks](computations/optimal-box-supports/) |
+
+## Families of supports and possible row counts
+
+[Counting certificate support families and prescribing gaps in active row counts](preprints/support-languages/paper.pdf) · [LaTeX](preprints/support-languages/paper.tex) · [Article map](preprints/support-languages/)
+
+| Claim | Evidence |
+|---|---|
+| Equivalence on minimal supports and two-block collision | [minimalSupportsIff, twoBlockUnique](lean/IntervalCertificates/Collision.lean) |
+| Vanishing prefixes and indistinguishable coefficients | [prefixBarrier, prefixCollision, terminalBarrier](lean/IntervalCertificates/PrefixBarrier.lean) |
+| Comparison of real supports by a finite alphabet and choice of least representatives | Written reduction and [exact computation](computations/support-languages/) |
+| Recurrence for the given ten-state accepting table | [initial, recurrence](lean/IntervalCertificates/LanguageCounts.lean) |
+| Universal construction and reduction to the reverse table | Written proofs and [rational regression cases](computations/support-languages/check.py) |
+| Four-step pattern and inverse threshold for that sixteen-state table | [cycle, worst, threshold](lean/IntervalCertificates/ProjectionBound.lean) |
+
+All seven papers are research drafts. Formal verification is limited to the specified definitions and statements. Independent peer review and an external comparison of the complete formal specification remain open.
