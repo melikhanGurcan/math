@@ -20,7 +20,7 @@
 \newcommand{\checkdir}[2]{\folder{computations/#1}{#2}}
 \newcommand{\sep}{\enspace{\color{ink}$\cdot$}\enspace}
 \newcommand{\topline}[1]{%
-  {\small\sffamily\color{ink}MATHEMATICS\hfill 20 DECEMBER 2026\qquad OVERVIEW\enspace #1 / 6\par}
+  {\small\sffamily\color{ink}MATHEMATICS\hfill 20 DECEMBER 2026\qquad OVERVIEW\enspace #1 / 7\par}
   \vspace{4pt}{\color{ink}\hrule}\vspace{8pt}}
 \newcommand{\family}[2]{\par\addvspace{12pt}%
   {\Large\bfseries\color{ink}{\color{link}\sffamily #1}\enspace #2\par}\nobreak}
@@ -42,7 +42,7 @@
 In one delay model, widening an uncertainty interval leaves the optimum
 unchanged but adds a row to its shortest proof. The example on page~2
 raises a question. How much information does a proof of optimality need?
-Pages 4 through 6 ask how timing errors affect the possible source counts.
+Pages 4 through 7 ask how timing errors affect the possible source counts.
 
 Consider inequalities $Mx\le b+wR$. Choose nonnegative weights
 $\lambda$ to cancel the unknowns $x$ and normalize the coefficient of $R$.
@@ -344,6 +344,50 @@ a quarter sample more tolerance on the original data. The pair
 $-0.5,8.5$ rounds to $0,8$ and attains this bound.
 \resources{robust-shifts}{\lean{ShiftConsensus}{Endpoint test}\sep
 \lean{ShiftRounding}{Bound}\sep\checkdir{robust-shifts}{Data and checks}}
+
+\paper{An exact count on shortest routes}
+In a finite directed network with positive lengths and distinct
+terminals, count each nonempty union of shortest routes just once.
+This number is odd exactly when the destination is reachable.
+\footline{\lean{ParityTheorem}{Network proof}\sep\checkdir{clock-paths}{Computations}}
+
+\newpage
+\topline{7}
+\family{07}{What changes when one site is added?}
+\paper{How many delay groups realize a prescribed set of source counts?}
+Take $n\ge2$ windows per receiver, allow $n-2$ missed paths and
+no spurious windows. Require exactly $n-1$ to be the sole possible
+source count. With $n-1$ candidate sites, one delay group suffices.
+With $n$ candidate sites, the same target requires $n$ groups.
+\resources{group-counts}{\lean{GroupJump}{Sharp example}\sep
+\lean{GroupSchedule}{General conditions}\sep\checkdir{group-counts}{Tests}}
+
+\paper{Source counts with hidden acoustic peaks}
+Several paths can share a single lost peak. Under separated delays
+and a catalogue of possible hidden labels, each viable group gives
+one interval of source counts. Moving a hidden centre freely can
+admit explanations excluded by a fixed label catalogue.
+\resources{hidden-peaks}{\lean{HiddenArrivals}{Fixed labels}\sep
+\lean{HiddenContinuous}{Free centres}\sep\checkdir{hidden-peaks}{Tests}}
+
+\paper{Joint prescription of all and minimal support counts}
+Suppose that at most $k$ extra rows are active on any minimal
+support in the chain model. At most $3k$ can then be active on any
+support. For each positive $k$, some chain attains the bound.
+\resources{joint-projections}{\lean{JointDecision}{Finite decision}\sep
+\lean{JointSharp}{Sharpness}\sep\checkdir{joint-projections}{Tests}}
+
+\paper{Clock rounding and worst-case timing shifts}
+Round two timestamps separately. For $n$ labels with unknown offsets
+on two clocks, $n^2$ ordered pairs suffice to check the worst spread.
+\resources{clock-rounding}{\lean{PhaseCriterion}{Criterion}\sep
+\lean{PhaseBounds}{Examples}\sep\checkdir{clock-rounding}{Data}}
+
+\paper{Shared timing shifts in recorded meetings}
+Of 391 seconds with overlapping word marks, 83 fit a common
+delay on one microphone pair and 390 on another. The same tolerance
+can give very different answers on the same recordings.
+\resources{meeting-overlap}{\checkdir{meeting-overlap}{AMI sources and measurements}}
 
 \paper{Checking the results}
 The \file{CONTENTS.md}{proof catalogue} distinguishes written arguments,

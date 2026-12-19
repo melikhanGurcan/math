@@ -19,4 +19,17 @@ python3 -IBO check.py | diff -u expected.json -
 - **row6** tests unequal arms, equal arms, an added positive cycle and two diamonds in series. It compares unions of shortest paths with edge subsets covered by their own shortest paths, then verifies lifted flows and deduplicates supports.
 - **five_vertices** groups all 1,024 graphs on five ordered vertices by the number of distinct nonempty path unions. The key zero counts 183 graphs with no route from 0 to 4. The remaining 841 have odd counts. Edge lengths equal the difference of vertex indices. Closure under path union agrees exactly with the incoming and outgoing edge test on all graphs.
 
-The program also checks the spectrum arithmetic for each odd union count through 511. This last test treats the number as an input and makes no claim that every odd value arises from a network. The proof over the real parameter range for parallel paths is in [ClockLabels](../../lean/IntervalCertificates/ClockLabels.lean). The network arguments in Sections 4–5 are written proofs.
+The program also checks the spectrum arithmetic for each odd union count through 511. This last test treats the number as an input and makes no claim that every odd value arises from a network. The proof over the real parameter range for parallel paths is in [ClockLabels](../../lean/IntervalCertificates/ClockLabels.lean).
+
+## Signed counts and intervals
+
+The **weighted** section tests all 8,192 subsets of the 13 loop-free directed arcs allowed on five labelled vertices, with no incoming arc at vertex 0 or outgoing arc at vertex 4. There are 6,992 reachable instances. Three positive integer length assignments per graph give 24,576 cases. For each assignment the checker does the following.
+
+1. Enumerate simple paths, select the shortest ones and close their edge sets under union.
+2. Independently relax edge distances, cap them at the distance to the sink and enumerate all balanced subsets of tight edges.
+3. Check equality of the two families after removal of the empty set. Verify that odd degree exceeds even degree by one exactly in reachable instances. Degree counts edges plus touched internal vertices. Its parity agrees with the rank used in the paper.
+4. Restore the empty union. Check strict rank growth, unit rank increments on covers and cancellation in every strict interval. Families with identical labelled edge sets are examined once across all inputs.
+
+Across 178 distinct families, including the family with no nonempty union, the program checks 18,727 intervals with distinct endpoints and 6,744 cover relations. An independent subset summation also verifies the signed local identity on each reachable graph before restricting to tight edges. The **boundary** tests include parallel labels and a zero-length loop. The latter demonstrates why allowing zero-cost repetitions can invalidate the assertion for shortest walks.
+
+[ParityTheorem](../../lean/IntervalCertificates/ParityTheorem.lean) proves the weighted parity statement for all finite labelled edge sets satisfying the paper's terminal and positivity assumptions. The extension to every interval is a written argument in Section 7.

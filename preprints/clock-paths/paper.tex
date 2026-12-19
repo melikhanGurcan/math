@@ -37,9 +37,9 @@ Replacing one inequality by paths of equal length can preserve the entire
 projected feasible set and still change the number of optimal certificate
 supports. For a synthetic delay model we determine every possible count
 after replacing one row by $n$ two-edge paths. The number of distinct
-counts is 14, 19 or 23 as $n=1$, $n=2$ or $n\ge3$. We also give a
-written extension to positive-length directed networks. The relevant
-statistic is the number of distinct unions of shortest paths.
+counts is 14, 19 or 23 as $n=1$, $n=2$ or $n\ge3$. We derive an
+integer cancellation law for positive-length directed networks. The relevant
+objects are distinct unions of shortest paths. Their number is odd whenever a route exists.
 
 \heading{1 \quad What changes when a row is split?}
 Suppose the inequality $s-t\le3R$ is replaced by the constraints
@@ -257,35 +257,93 @@ occurred, and the two networks can be chosen independently.
 \hfill$\square$
 
 \newpage
-\heading{5 \quad Why the union count is odd}
+\heading{5 \quad A signed count for directed networks}
+For a set $X$ of labelled edges write $v(X)$ for the number of internal
+vertices touched by $X$. Put $\kappa(X)=|X|-v(X)$. Its parity is also
+the parity of $|X|+v(X)$, the exponent used in the formalization.
+
 \begin{thm}
-For either network in Section 4 the number of distinct nonempty
-shortest-path unions is odd.
+Let $s,t$ be distinct terminals in a finite directed network with positive
+real edge lengths, no edge entering $s$ and no edge leaving $t$.
+Allow cycles, parallel edges and unreachable vertices. Let $\mathcal U$
+consist of the distinct nonempty edge unions of shortest $s$--$t$ paths.
+If a route exists then
+\[
+ \sum_{X\in\mathcal U}(-1)^{\kappa(X)}=-1 .
+\]
+Exactly one more union has odd exponent than even exponent. Thus
+$|\mathcal U|$ is odd if and only if a route exists.
 \end{thm}
-\textit{Proof.}
-Keep only edges belonging to shortest paths. On each retained edge
-$(i,j)$ one has $d_j=d_i+h_e$, so distance strictly increases. Thus
-there are no directed cycles, and every remaining source-to-sink
-path is shortest.
 
-Select a subset of the retained edges. It is a union of shortest paths,
-allowing the empty union, precisely when at each internal vertex the
-presence of a selected incoming edge is equivalent to the presence of
-a selected outgoing edge. Indeed any selected edge then extends
-backwards to the source and forwards to the sink.
+\textbf{Local cancellation.}
+Fix an arbitrary internal vertex set $I$ and a finite edge set $F$.
+Call $X\subseteq F$ balanced if at each vertex of $I$ the presence of
+a selected incoming edge is equivalent to the presence of a selected
+outgoing edge. Only vertices of $I$ count toward $v(X)$ here.
+Suppose $F$ contains a directed path between distinct vertices outside $I$.
+Then, including the empty selection,
+\[
+ \sum_{X\subseteq F\ \mathrm{balanced}}(-1)^{|X|+v(X)}=0.
+ \tag{1}
+\]
+This identity allows cycles. For a fixed selection $X$, write
+$A_i(X),B_i(X)$ for the indicators that no incoming or no outgoing
+edge at $i$ was selected, respectively. Then
+\[
+ \prod_{i\in I}\big(A_i(X)+B_i(X)-1\big)
+ =\begin{cases}
+ (-1)^{v(X)}&X\text{ balanced},\\
+ 0&\text{otherwise}.
+ \end{cases}
+\]
+Indeed, the local factor is $1$ at an unused vertex, $-1$ when both
+directions occur and zero if exactly one direction occurs.
 
-Work modulo two. Let $I_v,O_v$ indicate respectively that no incoming
-or no outgoing edge at $v$ was selected. The indicator for the local
-condition is $1+I_v+O_v$. Expand the product over internal vertices
-and sum over edge subsets. Each term forbids some edges, by forbidding
-at each internal vertex either all incoming edges, all outgoing edges,
-or neither. No term can forbid every edge on a fixed source-to-sink
-path. Forbidding the first edge requires forbidding incoming edges
-at the first internal vertex. This forces the same choice at the next
-vertex and so on, leaving the last edge free. A direct source-to-sink
-edge is always free. Hence each term sums to an even number. Removing
-the empty union from the even total gives an odd count.
-\hfill$\square$
+Expand the product. Each term forbids, at each internal vertex,
+all incoming edges, all outgoing edges or neither. There is always
+a free edge on the fixed path. To forbid its first edge requires
+forbidding incoming edges at the first interior vertex. This forces the
+same choice at the next vertex and so on until a vertex outside $I$
+prevents continuation. Equivalently, take a subpath between consecutive
+visits outside $I$. Its last edge cannot be forbidden if all earlier
+edges are forbidden. A single edge between two such vertices is free.
+
+Multiplying by $(-1)^{|X|}$ and summing over selections now cancels
+each term in pairs by toggling a free edge. This proves (1).
+
+\newpage
+\heading{6 \quad From local balance to shortest paths}
+\textit{Proof of Theorem 3.}
+If there is no route, the family is empty. Otherwise, a shortest path
+exists. Removing cycles from a walk only reduces its length, and there
+are finitely many simple paths. Let $D$ be the shortest distance to $t$.
+Define the potential $d_i$ as the distance from $s$ capped at $D$,
+using $D$ at unreachable vertices. Then $d_s=0$, $d_t=D$ and
+\[
+             d_j-d_i\le h_e\qquad(e=(i,j)).
+\]
+This holds even at an unreachable tail because $d_j\le D$.
+Call an edge tight if equality holds. Summing the slacks along a route
+shows that a path is shortest exactly when every edge is tight.
+Strict positivity implies strict increase of $d$ along tight edges.
+
+Take $F$ to be the tight edges and $I$ the internal vertices.
+The balanced selections in $F$ are precisely $\mathcal U\cup\{\varnothing\}$.
+Indeed, each shortest path satisfies the local condition, as does any
+union. Conversely, every selected edge in a balanced selection extends
+backwards and forwards using selected edges. The strictly increasing
+potential excludes cycles, forcing the extensions to end at the terminals.
+Together they give a shortest path containing that edge.
+The tight graph contains a terminal path, so (1) applies. Removing
+the empty selection subtracts one. \hfill$\square$
+
+\textbf{Why positivity matters.}
+Take $s\to a\to t$ with unit edge lengths and add a loop of length zero
+at $a$. The shortest walks have two possible nonempty supports, depending
+on whether they use the loop. The loop alone also satisfies local balance
+but is no union of terminal walks. This example concerns the walk
+definition used by the formalization. The positive-length hypothesis
+ensures shortest walks are simple paths.
 
 \textbf{Exact spectrum.}
 Divide all attainable counts by $P$. By the five rows of the table in
@@ -311,54 +369,113 @@ realized by taking all combinations. With this network for row 6 and
 row 23 unchanged, the largest count is $9\cdot56=504$.
 
 \newpage
-\heading{6 \quad Checks and scope}
+\heading{7 \quad Every nontrivial interval cancels}
+Include the empty set and order shortest-path unions by inclusion.
+One can apply (1) within this order, after removing the edges and
+internal conditions already fixed by the lower endpoint.
+
+\begin{thm}
+The family $\mathcal U\cup\{\varnothing\}$ is graded by $\kappa$.
+For any two members $A\subsetneq B$,
+\[
+ \sum_{A\subseteq X\subseteq B}(-1)^{\kappa(X)-\kappa(A)}=0 ,
+\]
+where the sum ranges over members of the family. In particular, each
+such interval contains equally many members of odd and even relative rank.
+\end{thm}
+\textit{Proof.}
+Mark the terminals and all vertices touched by $A$. Choose an edge
+of $B\setminus A$ and a shortest path inside $B$ containing it.
+Take the segment consisting of that edge and its extensions in both
+directions to the nearest marked vertices. Its endpoints are distinct
+because the potential increases. The segment uses only edges outside
+$A$, since every edge of $A$ has both endpoints marked.
+
+Adjoining this segment to $A$ preserves balance. If the segment has
+$k$ edges, it adds exactly $k-1$ new internal vertices. Hence the
+result is a union between $A$ and $B$ with rank $\kappa(A)+1$. Repeating
+until $B$ is reached proves strict rank increase and unit increase
+on every cover. As $\kappa(\varnothing)=0$, this proves gradedness.
+
+Now use $F=B\setminus A$ in (1) and take $I$ to consist of the
+unmarked vertices. The segment supplies the path required by (1).
+Selections $Z\subseteq F$ balanced at $I$ correspond bijectively to
+members $X=A\cup Z$ of the interval. The marked internal vertices
+already have both directions in $A$, and the unmarked vertices see
+only $Z$. All edges belong to the tight graph, so the characterization
+of Section 6 applies. Finally,
+\[
+ \kappa(X)-\kappa(A)=|Z|-\#\{i\in I: i\text{ is touched by }Z\}.
+\]
+This has the parity of the exponent in (1), proving the identity.
+\hfill$\square$
+
+\textbf{Example.}
+Three parallel two-edge paths give seven nonempty unions. The three
+single paths have rank one, the three unions of two paths have rank
+two, and the full union has rank three. Their signed total is $-3+3-1=-1$.
+Fix one path as the lower endpoint and the full union as the upper
+endpoint. The interval now has ranks $1,2,2,3$ and signed total zero.
+
+The interval proof uses the same elementary cancellation as the global
+result. It makes no claim of priority for the parity or rank properties.
+
+\newpage
+\heading{8 \quad Verification and scope}
 \textbf{Formal scope.}
-The accompanying Lean proofs cover the parallel replacement of row 23
-for all positive integers $n$ and all parameters in Section 2. The proofs
-allow arbitrary real $w_i$ in each split, including either zero edge cost.
-The general network theorems in Sections 4--5 are written proofs.
-They require strictly positive lengths. At zero length the possibility
-of a cost-free circulation would require a separate analysis.
+Lean covers the parallel replacement in Section 3 for all admissible
+parameters and arbitrary real splits of the common coefficient.
+It also covers Theorem 3 independently of the interval model. The
+general transfer to certificates in Theorem 2, the resulting general
+spectrum and the interval argument of Theorem 4 are written proofs.
 
 \begin{center}
 \small
 \begin{tabular}{ll}
 \toprule
-Statement & Lean declaration in the clock namespace\\
+Statement & Lean declarations\\
 \midrule
-Projected primal system & \texttt{expandedIff}\\
-Normalized dual system & \texttt{compress}\\
-The two edge labels on each used branch & \texttt{physicalImage}\\
-Exact support count & \texttt{physicalCount}\\
-Realizable counts & \texttt{physicalSpectrum}\\
-Diamond case & \texttt{diamondSpectrum}\\
-Cardinality of the spectrum & \texttt{spectrumSizes}\\
-Largest and second largest counts & \texttt{extremes}\\
+Projection and compression & \texttt{expandedIff}, \texttt{compress}\\
+Labelled count and spectrum & \texttt{physicalCount}, \texttt{physicalSpectrum}\\
+Cardinality and two largest counts & \texttt{spectrumSizes}, \texttt{extremes}\\
+Signed cancellation on selections & \texttt{signedZero}, \texttt{signedRoute}\\
+Coverage by terminal paths & \texttt{coveredIff}, \texttt{unionsEq}\\
+Existence of minimum and potential & \texttt{minimumExists}, \texttt{minimumPotential}\\
+Tight-edge equivalence & \texttt{attainedIff}, \texttt{familiesEq}\\
+Theorem 3 & \texttt{networkSum}, \texttt{networkSplit}, \texttt{oddIff}\\
 \bottomrule
 \end{tabular}
 \end{center}
 
-\textbf{Rational examples.}
-The companion computation reconstructs the 26 rows and six sides.
-It checks primal feasibility, normalization, balance and score at all
-23 parameter choices from Section 3. It constructs 305 original supports
-summed over these choices. For $n=1,2,3,4,5$ the respective expanded
-totals are $305,611,1223,2447,4895$. These totals count supports
-separately for each parameter choice. For row 6 the computation also
-checks a strict diamond, a tied diamond, a network with a directed cycle
-and two diamonds in series.
+\textbf{Certificate checks.}
+The computation verifies primal feasibility, normalization, balance and
+score at the 23 parameter choices of Section 3. The totals across these
+choices for one through five parallel paths are $305,611,1223,2447,4895$.
+For row 6 the tests cover a strict diamond, a tied diamond, a directed
+cycle and two diamonds in series.
 
-\textbf{A finite test of the parity argument.}
-On vertices $0,\dots,4$, consider every subset of the ten edges $i<j$,
-of length $j-i$. All paths from 0 to 4 then have length four.
-For each of the 1,024 graphs the computation compares two sets, the
-unions generated by paths and the edge subsets passing the internal incidence
-condition. The sets agree. After removing the empty union, 183 graphs
-give zero because they contain no such path. The other 841 give odd
-counts ranging from one to 159. Unreachable vertices can be discarded.
-
-All examples are mathematical tests on synthetic inputs. They provide
-no evidence of performance in physical environments.
+\textbf{Network checks.}
+The first test checks all 1,024 forward-edge graphs on five ordered
+vertices with lengths $j-i$. Of these, 841 have a route.
+The second test allows all 13 non-loop arcs on five vertices subject
+to the terminal conditions. Each of the 8,192 graphs is tested with
+three positive length assignments. Of these graphs, 6,992 have a route.
+Simple-path unions agree with tight-edge incidence in all 24,576 cases.
+The aggregate counts by exponent differ by 6,992 for each assignment.
+\[
+\begin{array}{lrrr}
+\toprule
+\text{Length on }i\to j & \text{Odd} & \text{Even} & \text{Difference}\\
+\midrule
+1 & 7856 & 864 &6992\\
+|i-j| & 22264 &15272 &6992\\
+1+((7i+5j+ij)\bmod 5)&7048&56&6992\\
+\bottomrule
+\end{array}
+\]
+Across 178 distinct labelled families, the checks cover 18,727 strict
+intervals and 6,744 covers. These are synthetic tests with no field
+performance claim.
 
 \small
 \textbf{Research disclosure.}

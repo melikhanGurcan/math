@@ -59,3 +59,13 @@ The [imperfect observation model](preprints/imperfect-peaks/) now has a formal d
 The [clock-path paper](preprints/clock-paths/) counts optimal supports after expanding one row into parallel paths. The [chain paper](preprints/support-languages/) now includes a formal construction for prescribed counts, a classification including zero and the shortest disagreement between all and minimal supports.
 
 The collection contains fourteen research drafts. The [calculation runner](computations/verify.py) compares twenty-one tables. The [Lean audit](lean/Audit.lean) lists 561 selected declarations. The revision adds 36 Lean modules.
+
+## 20 December 2026 · Hidden peaks, clock offsets and recorded meetings
+
+The [hidden peak study](preprints/hidden-peaks/) distinguishes peaks missing from a known catalogue from peaks at unknown real locations. The [group study](preprints/group-counts/) extends the minimum group count to every feasible site total in the central block. Its [one-site example](lean/IntervalCertificates/GroupJump.lean) proves an arbitrarily large increase in the required number of groups. The general Lean criterion uses two graph statements proved in the paper.
+
+The [clock rounding study](preprints/clock-rounding/) tests all pairs of clock offsets using a finite set of pairs for each retained set. The [meeting study](preprints/meeting-overlap/) compares two channel pairs on the same 3,331 seconds of AMI recordings. The association between timing compatibility and annotated word overlap is sensitive to the microphone pair.
+
+The [network paper](preprints/clock-paths/) now gives the signed count for distinct shortest-path unions. The [joint prescription paper](preprints/joint-projections/) proves a sharp factor of three between the largest counts on all and inclusion-minimal supports, and gives a finite decision procedure.
+
+The collection contains nineteen research drafts. The [calculation runner](computations/verify.py) compares 26 tables. The [Lean audit](lean/Audit.lean) lists 694 selected declarations. This revision adds 30 Lean modules.

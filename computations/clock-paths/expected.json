@@ -1,5 +1,9 @@
 {
   "base_supports": 305,
+  "boundary": {
+    "parallel": 7,
+    "zero_loop_walks": 2
+  },
   "five_vertices": {
     "0": 183,
     "1": 352,
@@ -168,6 +172,31 @@
       "shortest": 1,
       "total": 305,
       "unions": 1
+    }
+  },
+  "weighted": {
+    "cover_relations": 6744,
+    "distance": {
+      "even_degree": 15272,
+      "largest": 159,
+      "multiple_unions": 3952,
+      "odd_degree": 22264
+    },
+    "distinct_families_including_empty": 178,
+    "graphs": 8192,
+    "reachable": 6992,
+    "strict_intervals": 18727,
+    "unit": {
+      "even_degree": 864,
+      "largest": 7,
+      "multiple_unions": 736,
+      "odd_degree": 7856
+    },
+    "varied": {
+      "even_degree": 56,
+      "largest": 3,
+      "multiple_unions": 56,
+      "odd_degree": 7048
     }
   }
 }

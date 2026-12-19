@@ -202,6 +202,121 @@ def spectrum(Q):
                   |{u*2**m for u in (3,4*Q+3) for m in range(4)})
 
 
+def weighted_graphs():
+    """All 2^13 labelled simple networks on 0,1,2,3,4 with terminals 0,4."""
+    from itertools import permutations
+    edges = [(i,j) for i in range(4) for j in range(1,5) if i!=j]
+    labels = [1<<i for i in range(len(edges))]
+    edge = dict(zip(edges,labels))
+    size = 1<<len(edges)
+    into = [sum(b for b,(i,j) in zip(labels,edges) if j==v) for v in (1,2,3)]
+    away = [sum(b for b,(i,j) in zip(labels,edges) if i==v) for v in (1,2,3)]
+    paths = []
+    for k in range(4):
+        for mid in permutations((1,2,3),k):
+            p = (0,*mid,4)
+            paths.append(sum(edge[e] for e in zip(p,p[1:])))
+    check(len(paths)==16)
+
+    degree = [X.bit_count()+sum(bool(X&a) for a in into) for X in range(size)]
+    balanced = [all(bool(X&i)==bool(X&o) for i,o in zip(into,away)) for X in range(size)]
+    # Sum signed weights over all nonempty balanced subgraphs of every input,
+    # before imposing shortest paths. Cyclic selections are allowed here.
+    sums = [(-1)**degree[X] if X and balanced[X] else 0 for X in range(size)]
+    for bit in labels:
+        for X in range(size):
+            if X&bit:
+                sums[X] += sums[X^bit]
+    routes = [[p for p in paths if p&G==p] for G in range(size)]
+    check(all(sums[G]==-1 for G in range(size) if routes[G]))
+    reachable = sum(map(bool,routes))
+    results = {'graphs':size,'reachable':reachable}
+    patterns = {
+        'unit': [1 for _ in edges],
+        'distance': [abs(i-j) for i,j in edges],
+        'varied': [1+(7*i+5*j+i*j)%5 for i,j in edges],
+    }
+    # Count a labelled family only once, even when many graphs have it.
+    seen = set()
+    intervals = covers = 0
+    def rank(X):
+        return 2*X.bit_count()-degree[X]
+    for name,weights in patterns.items():
+        arc = [(b,i,j,w) for b,(i,j),w in zip(labels,edges,weights)]
+        costs = {p:sum(w for b,_,_,w in arc if b&p) for p in paths}
+        plus = minus = multiple = largest = 0
+        for G,allowed in enumerate(routes):
+            # First count via simple paths, independently of local incidence.
+            best = min((costs[p] for p in allowed),default=None)
+            unions = {0}
+            for p in allowed:
+                if costs[p]==best:
+                    unions |= {x|p for x in unions}
+            unions.remove(0)
+            # Second count via shortest distances and tight edges.
+            limit = 1+sum(weights)
+            d = [0,limit,limit,limit,limit]
+            for _ in range(4):
+                for b,i,j,w in arc:
+                    if b&G:
+                        d[j] = min(d[j],d[i]+w)
+            check(d[4]==(best if allowed else limit))
+            d = [min(x,d[4]) for x in d]
+            check(all(d[j]<=d[i]+w for b,i,j,w in arc if b&G))
+            tight = sum(b for b,i,j,w in arc if b&G and d[j]==d[i]+w)
+            selected = set()
+            X = tight
+            while X:
+                if balanced[X]:
+                    selected.add(X)
+                X = (X-1)&tight
+            check(selected==unions)
+            odd = sum(degree[X]%2 for X in unions)
+            even = len(unions)-odd
+            check(odd-even==int(bool(allowed)))
+            check(len(unions)%2==int(bool(allowed)))
+            if frozenset(unions) not in seen:
+                seen.add(frozenset(unions))
+                U = unions|{0}
+                for A in U:
+                    for B in U:
+                        if A==B or A&B!=A:
+                            continue
+                        mids = [C for C in U if A&C==A and B&C==C]
+                        delta = rank(B)-rank(A)
+                        check(delta>0 and (delta==1)==(len(mids)==2))
+                        check(sum((-1)**(rank(C)-rank(A)) for C in mids)==0)
+                        intervals += 1
+                        covers += delta==1
+            minus += odd
+            plus += even
+            multiple += len(unions)>1
+            largest = max(largest,len(unions))
+        results[name] = {'odd_degree':minus,'even_degree':plus,
+                         'multiple_unions':multiple,'largest':largest}
+    results['distinct_families_including_empty'] = len(seen)
+    results['strict_intervals'] = intervals
+    results['cover_relations'] = covers
+    return results
+
+
+def boundary_cases():
+    """Parallel labelled edges, then an excluded zero-length loop."""
+    pairs = [('s','a',2),('s','a',2),('a','t',3),('s','t',5)]
+    p,patterns = routes(pairs)
+    check(p==3 and len(patterns)==7)
+    # A walk through a zero loop can repeat it any number of times.
+    # There are only two possible supports, with or without the loop.
+    loop = [('s','a',1),('a','a',0),('a','t',1)]
+    support = set()
+    for r in range(3):
+        walk = [0]+[1]*r+[2]
+        check(sum(loop[i][2] for i in walk)==2)
+        support.add(frozenset(walk))
+    check(len(support)==2)
+    return {'parallel':len(patterns),'zero_loop_walks':len(support)}
+
+
 def run():
     faces = list(witnesses())
     check(len(faces)==23)
@@ -239,6 +354,8 @@ def run():
         check(sorted(values)==spectrum(Q))
         check(len(values)=={1:14,3:19}.get(Q,23))
         check(sorted(values)[-2:]==[32*Q+16,32*Q+24])
+    result['weighted'] = weighted_graphs()
+    result['boundary'] = boundary_cases()
     return result
 
 

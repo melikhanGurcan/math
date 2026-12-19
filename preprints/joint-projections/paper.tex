@@ -1,0 +1,262 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=1in,headheight=15pt,headsep=18pt,footskip=30pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage{tikz}
+\pdfinfoomitdate=1
+\pdftrailerid{}
+\pdfsuppressptexinfo=15
+\pdfinfo{
+ /Title (Joint prescription of all and minimal support counts)
+ /Author <feff004d0065006c0069006b00680061006e0020004700fc007200630061006e>
+ /Creator () /Producer ()
+}
+\pagestyle{myheadings}
+\markright{\small\textsf{LINEAR OPTIMIZATION}\hfill\textsf{RESEARCH DRAFT}\qquad}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\setlength{\emergencystretch}{1em}
+\newcommand{\R}{\mathbb R}
+\newcommand{\ce}[1]{\left\lceil #1\right\rceil}
+\newcommand{\heading}[1]{\par\addvspace{9pt}{\large\bfseries #1\par}\nobreak}
+\newcommand{\A}{\mathsf A}
+\newcommand{\B}{\mathsf B}
+\newcommand{\C}{\mathsf C}
+\newtheorem{thm}{Theorem}
+\begin{document}
+\thispagestyle{plain}
+{\small\textsf{LINEAR OPTIMIZATION}\hfill\textsf{20 DECEMBER 2026 \quad / \quad RESEARCH DRAFT}}\par
+\vspace{4pt}\hrule\vspace{13pt}
+{\LARGE\bfseries Joint prescription of all and minimal support counts\par}
+\vspace{5pt}
+{\large Melikhan G\"urcan}\hfill Dizzy Audio Yaz\i l\i m A.\c S. \enspace$\cdot$\enspace Istanbul, T\"urkiye\par
+\vspace{-3pt}
+{\small\textit{Correspondence}\enspace\texttt{team@dizzyaudio.com}\hfill\textit{Author}\enspace\texttt{melikhangurcan@hotmail.com}\par}
+\vspace{6pt}
+\textbf{Abstract.}
+How much can the number of active rows in a linear certificate shrink
+when only inclusion-minimal supports are retained? In a chain of blocks,
+if every minimal support uses at most $k$ extra rows, every support uses
+at most $3k$. The factor is sharp for every positive $k$. We give a finite
+decision procedure for prescribing both sets of counts on the same real
+input, with no specified chain length. For $k=3$ there are exactly forty
+possible pairs over all positive lengths.
+
+\heading{1 \quad Two projections of the same family}
+A chain of length $m\ge1$ has real slopes $t_0,\dots,t_{m-1}$. Its
+certificates have nonnegative entries $A_i,B_i$ for $0\le i\le m$ and
+$E_i$ for $0\le i<m$, of total sum one, satisfying
+\[
+ A_{i+1}+B_{i+1}=A_i+B_i+E_i,\qquad
+ B_{i+1}-A_{i+1}=2B_i-t_iE_i.
+\]
+The support lists the labels of all strictly positive entries. Call a
+support minimal if no feasible support is a proper subset. The order
+compares all labels, even though the following count only uses $E_i$.
+Write $f(S)=\#\{i:E_i\in S\}$. For one input let $\mathcal S$ be its
+family of supports and $\mathcal M$ the minimal members. Define
+\[
+ P=\{f(S): S\in\mathcal S\},\qquad
+ Q=\{f(S): S\in\mathcal M\}.
+\]
+Both sets are empty if the chain admits no certificate. By [1], any
+finite subset of the positive integers is possible with $P=Q$. Here
+we prescribe the sets separately and ask for a common input.
+
+\begin{thm}
+Suppose every element of $Q$ is at most $k$, where $k\ge0$.
+Every positive $E_i$ in any certificate satisfies $m-i\le3k$.
+In particular $P\subseteq\{0,\ldots,3k\}$. For every $k\ge1$ one
+chain of length $3k$ has $P=\{1,\ldots,3k\}$ and $Q=\{1,\ldots,k\}$.
+\end{thm}
+
+\textbf{Retention.}
+Fix a positive label in a certificate $u$. Among feasible sub-supports
+containing that label choose a smallest one and a certificate $v$ on it.
+If a certificate $w$ had a proper sub-support, it would omit the label.
+Subtract $\lambda w$ from $v$ with $\lambda$ the smallest ratio
+$v_j/w_j$ on the support of $w$. A positive entry disappears and the
+chosen one survives. Renormalizing contradicts the choice of $v$.
+Thus each positive label belongs to a minimal sub-support.
+
+\textbf{Immediate tests.}
+We have $Q\subseteq P$, and $P$ is empty exactly when $Q$ is.
+Otherwise $\min Q=\min P$, since deleting labels cannot increase $f$.
+Also $1\in P$ implies $1\in Q$ by retaining the unique positive extra row.
+Section 4 gives obstructions that survive all these tests and the bound
+in Theorem 1.
+
+\newpage
+\heading{2 \quad The bound and an extremal chain}
+Call a step paid if $E_i>0$. Once the pair has positive sum, its sum
+stays positive. At a free step the ratio $x=B_i/(A_i+B_i)$ increases by
+$1/2$. Since $0\le x\le1$, there are at most two free steps in succession
+after any payment. If $E_i>0$, retain this label in a minimal sub-support.
+Starting at $i$, partition the remaining steps into payments followed by
+their free steps. There are at most $k$ payments. Each part has length at
+most three. This proves the first assertion of Theorem 1.
+
+\textbf{The local states.}
+We use the exact path representation of [1]. States $0,1,2,3,4,5$
+denote an absent pair, then ratios $0,(0,1/2),1/2,(1/2,1),1$.
+Slope digits $0$ through $6$ denote the cells
+\[
+ (-\infty,-1),\quad\{-1\},\quad(-1,0),\quad\{0\},\quad
+ (0,1),\quad\{1\},\quad(1,\infty).
+\]
+A free step preserves absence. A payment from absence sets
+$x'=(1-t_i)/2$. A payment from a positive pair takes a strict convex
+combination of $x+1/2$ and $(1-t_i)/2$. In all cases keep only ratios
+in $[0,1]$. For a fixed digit each transition works from any
+representative of its incoming state. A nonzero last pair is necessary
+and sufficient for a path to normalize to a certificate.
+
+\textbf{Attaining the bound.}
+Take the word $531(631)^{k-1}$. In a triple $d31$ the last step admits
+incoming states $0$ through $3$. The middle step must therefore enter
+state $0$ or $3$, from state $0$ or $1$. The compatible paths have the
+following form. An asterisk allows either bit independently.
+\[
+\begin{array}{ccc@{\qquad}c}
+\toprule
+\text{after }d&\text{after }3&\text{after }1&\text{payment bits}\\
+\midrule
+0&0&0&000\\
+0&0&5&001\\
+0&3&5&01*\\
+1&3&5&1**\\
+\bottomrule
+\end{array}
+\]
+Optional payments can be removed without changing the states. Thus a
+minimal support pays at most once per triple. From absence, $5$ reaches
+state $1$ by payment. From state $5$, the same holds for $6$. Taking
+all the optional payments gives $3k$.
+
+To obtain exactly $q$ nonempty triples, start on the last digit of
+triple $k-q+1$ and use the last line of the table thereafter.
+Each integer from $q$ to $3q-2$ is possible. With optional bits zero,
+retaining the first payment in a minimal sub-support forces all $q$
+payments by the bound $m-i\le3q'$ for its count $q'$. For $q=k$,
+starting instead on the first digit gives every count from $k$ to $3k$.
+These ranges prove Theorem 1.
+
+For instance, $531631$ gives $P=\{1,2,3,4,5,6\}$ and $Q=\{1,2\}$.
+All six payments are possible, yet two suffice on every minimal
+support. No shorter chain has a six-payment certificate.
+
+\newpage
+\heading{3 \quad A finite decision for arbitrary lengths}
+A word fits $(P,Q)$ when the two projections agree with the targets.
+For an \emph{absent start}, impose $A_0=B_0=0$ before computing either
+projection. An unrestricted start allows all six initial states.
+
+\begin{thm}
+Let $P,Q$ be finite sets of nonnegative integers and let $k$ bound $Q$.
+A common real input of positive length exists if and only if one of the
+following finite tests succeeds.
+\begin{enumerate}
+\item An unrestricted word of some length from $1$ to $3k+2$ fits.
+\item An absent-start word of length $3k$ fits.
+\end{enumerate}
+For every fixed length $m\ge3k+3$ the second test alone is exact.
+\end{thm}
+
+\textbf{Proof.}
+Suppose an unrestricted word of length $m\ge3k+3$ fits.
+If either initial label is positive, retain it in a minimal support.
+There can be at most two free steps before the first payment and at
+most three steps per payment thereafter. This gives $m\le 2+3k$,
+a contradiction. Thus every certificate starts absent. By Theorem 1,
+all steps before the final $3k$ are free. Removing that prefix leaves an
+absent-start suffix. Conversely, every accepted path in this suffix
+extends through the prefix by staying absent. The entries deleted are
+zero in every certificate, so the correspondence preserves both support
+inclusion and payment counts. This proves necessity.
+
+For the converse, append an absent-start word to the prefix $020$.
+In the final two steps $20$ of the prefix, the only possible paths
+stay absent or go from state $1$ through $3$ to $5$, without payment.
+The first digit $0$ cannot end in state $1$. Thus the entire prefix
+must stay absent. Inserting any number of digits $0$ immediately after
+this prefix keeps the state absent. Again all deleted labels are zero.
+This realizes every length $m\ge3k+3$. For $k=0$ the empty suffix with
+absent start has no accepting path and gives the pair of empty sets.
+The other test already provides the required length.\hfill$\square$
+
+\textbf{What the test decides.}
+One can use $k=\max(Q\cup\{0\})$. There are at most
+$7^{3k}+\sum_{m=1}^{3k+2}7^m$ words to test. For each word there are
+finitely many state paths and bit sequences. Compare their visible
+supports by inclusion, then compare both count sets. This procedure
+decides existence, without a claim of efficiency or an optimal cutoff.
+When it succeeds, a real witness follows by substituting the slopes
+$-2,-1,-1/2,0,1/2,1,2$ in digit order.
+
+The Lean test takes two finite sets and a proposed bound $k$. Its
+correctness requires $n\le k$ for every $n\in Q$. It compares the target
+and path counts only on the union of the target and $\{0,\ldots,m\}$.
+Outside that union both sets are empty. Section 4 uses a separate
+computation that avoids individual path enumeration.
+
+\newpage
+\heading{4 \quad All pairs for a minimal count bound of three}
+The following table lists every possibility when $Q\subseteq\{0,1,2,3\}$,
+over all positive chain lengths. Each string in the table denotes a
+\emph{set of counts}, with one digit per element. For example, $134$
+denotes $\{1,3,4\}$. The right column has forty entries in total.
+\[
+\begin{array}{ll}
+\toprule
+Q&\text{possible }P\\
+\midrule
+\varnothing & \varnothing\\
+0&0\\
+01&01,012\\
+012&012\\
+1&1,12,123\\
+2&2,23,234\\
+3&3,34,345\\
+12&12,123,1234,12345,123456\\
+13&13,123,134,1234,1345,12345,13456,123456,1234567\\
+23&23,234,2345,23456,234567\\
+123&123,1234,12345,123456,1234567,12345678,123456789\\
+\bottomrule
+\end{array}
+\]
+For example $Q=\{2\}$ allows a largest count of four but excludes
+five, even though the factor-three bound allows six. Exactly 36 pairs
+occur at every length from nine onwards. The four exceptions contain
+zero, which requires length at most two.
+
+\textbf{Calculation.}
+For each candidate path store its current state and all possible
+competitor states with a flag for strict inclusion so far. Initialize
+with every smaller or equal visible pair label. At each step keep
+competitors whose payment bit and outgoing pair label are subsets of
+the candidate's, updating the flag whenever a label is lost. At the
+end, discard paths ending absent. A surviving candidate is minimal
+exactly when no strictly smaller competitor ends present.
+
+Paths with the same state and competitor set have identical continuation
+tests, so one can store their attainable counts together. Words with
+identical collections of these records can also be merged. At length
+eleven the unrestricted test has 46,134 records of this latter kind.
+The length-nine absent-start test has 18,363. Direct enumeration of
+visible supports agrees on all 2,800 words of lengths one to four.
+
+\textbf{Scope.}
+Lean verifies the bound, attainment of both maxima and the finite
+decision procedure. The interval witnesses on page 2 use the additional
+written argument. The table is a separate exact Python computation.
+The rows counted here carry no interpretation as physical sources.
+
+\textbf{Disclosure.} Melikhan G\"urcan developed a proprietary AI research
+architecture at Dizzy Audio Yaz\i l\i m A.\c S. OpenAI ChatGPT and Codex
+assisted with mathematics, proofs, software and writing. The public
+checks run independently of the private system. This draft awaits peer review.
+
+[1] M. G\"urcan. \emph{Counting certificate support families and prescribing gaps in active row counts}. Research draft, 2026.
+
+\smallskip
+\textsf{CC BY 4.0 \quad / \quad Melikhan G\"urcan \quad / \quad creativecommons.org/licenses/by/4.0/}
+\end{document}

@@ -1,0 +1,221 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=1in,headheight=15pt,headsep=18pt,footskip=30pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage{tikz}
+\pdfinfoomitdate=1
+\pdftrailerid{}
+\pdfsuppressptexinfo=15
+\pdfinfo{
+ /Title (Clock rounding and worst-case timing shifts)
+ /Author <feff004d0065006c0069006b00680061006e0020004700fc007200630061006e>
+ /Creator () /Producer ()
+}
+\pagestyle{myheadings}
+\markright{\small\textsf{ACOUSTIC INVERSE PROBLEMS}\hfill\textsf{RESEARCH DRAFT}\qquad}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\setlength{\emergencystretch}{1em}
+\newcommand{\R}{\mathbb R}
+\newcommand{\ce}[1]{\left\lceil #1\right\rceil}
+\newcommand{\heading}[1]{\par\addvspace{9pt}{\large\bfseries #1\par}\nobreak}
+\newcommand{\A}{\mathsf A}
+\newcommand{\B}{\mathsf B}
+\newcommand{\C}{\mathsf C}
+\newtheorem{thm}{Theorem}
+\begin{document}
+\thispagestyle{plain}
+{\small\textsf{ACOUSTIC INVERSE PROBLEMS}\hfill\textsf{20 DECEMBER 2026 \quad / \quad RESEARCH DRAFT}}\par
+\vspace{4pt}\hrule\vspace{13pt}
+{\LARGE\bfseries Clock rounding and worst-case timing shifts\par}
+\vspace{5pt}
+{\large Melikhan G\"urcan}\hfill Dizzy Audio Yaz\i l\i m A.\c S. \enspace$\cdot$\enspace Istanbul, T\"urkiye\par
+\vspace{-3pt}
+{\small\textit{Correspondence}\enspace\texttt{team@dizzyaudio.com}\hfill\textit{Author}\enspace\texttt{melikhangurcan@hotmail.com}\par}
+\vspace{6pt}
+\textbf{Abstract.}
+Rounding the two times used to form a lag can either admit or exclude a
+record. We allow an unknown phase on each of two clocks, with a common
+phase across all readings of the same clock. For a fixed set of $n$
+labels the worst spread over both phases is exactly the largest of
+$n^2$ explicit pair costs. Selecting the labels before the phases are
+known can cost up to half a sample of extra adjustment per timestamp.
+We give a sharp example and compare four processing rules on annotated
+path times.
+
+\heading{1\quad Two clocks and one displacement}
+For a finite nonempty set $S$, let $p_i,q_i$ be real sample times for
+$i\in S$. If each timestamp may move independently by up to $r\ge0$,
+the lags can all equal some $d$ if and only if their span is at most
+$4r$. Indeed, each lag can move by up to $2r$ in either direction.
+The midpoint of the extreme lags works when this bound holds.
+
+Write $Q$ for nearest-integer rounding with exact ties sent to even
+integers. Two offsets $s,t\in\R$ produce the lags
+\[
+ L_i(s,t)=Q(q_i+t)-Q(p_i+s).
+\]
+The same two offsets apply to all labels. A displacement may be fitted
+after seeing the rounded values. We ask for the smallest $r$ that works
+for every pair of offsets. A constant difference of clock origins is
+absorbed by the displacement. Quantization can still change the spread.
+
+\begin{thm}
+Put $A(z)=Q(1/2+z)$. The worst rounded span equals
+\[
+ W(S)=\max_{i,j\in S}\bigl(A(q_i-q_j)+A(p_j-p_i)\bigr).
+\]
+For any maximizing pair $(i,j)$ the offsets $s=1/2-p_i$ and
+$t=1/2-q_j$ attain it. The required radius is $W(S)/4$.
+\end{thm}
+Thus the test uses only pairwise differences within each clock.
+The cost matrix may be reused for every choice of retained labels.
+One phase test for each ordered pair suffices, even though the
+space of possible offsets is continuous.
+
+\newpage
+\heading{2\quad Why checking half-sample ties is enough}
+\begin{proof}[Proof of Theorem 1]
+For all real $x,z$ the rounding increment satisfies
+\[
+ Q(x+z)-Q(x)\le A(z).
+\]
+To see this, the left side is at most $z+1$ and $A(z)\ge z$.
+If the claimed inequality failed, integrality would force equality
+in both bounds and an increment of $A(z)+1$. Equality in the first
+bound forces $x$ and $x+z$ both to be half-sample ties. Equality in
+the second forces the same for $1/2+z$. The three rounded integers
+would all be even, contradicting the difference of one. Equality in
+the claimed inequality is achieved by $x=1/2$, since $Q(1/2)=0$.
+
+Write $L_i-L_j$ as the sum of the increment from $q_j+t$ to $q_i+t$
+and that from $p_i+s$ to $p_j+s$. The two subtracted arguments can
+simultaneously equal $1/2$. This proves both the bound and the
+witness. Taking the maximum over the ordered pairs gives the result.
+\end{proof}
+
+\textbf{A retention quota.}
+Fix a mandatory set $M$ and a minimum number $b$ of labels. At radius
+$r$ connect two different labels if both directed costs are at most $4r$.
+A robust choice exists exactly when a clique contains $M$ and has at
+least $b$ vertices. Each eligible clique passes Theorem 1. Conversely,
+every retained pair in a robust choice must meet both bounds. The
+quadratic test concerns a given set. Choosing a set requires another
+step, here implemented by enumeration.
+
+\textbf{Two different ways of losing half a sample.}
+Let $w$ denote the unrounded lag span. At any fixed phases the rounded
+span lies between $w-2$ and $w+2$, since each lag error after subtracting
+$t-s$ has magnitude at most one. In particular $w\le W(S)\le w+2$,
+where the lower bound follows from $A(z)\ge z$. Both directions of
+the fixed-phase error can be sharp at phase zero.
+\[
+\begin{array}{ccc}
+\text{Timestamp pairs} & \text{Original lags} & \text{Rounded lags}\\
+(1/2,3/2),\ (3/2,5/2) & 1,\ 1 & 2,\ 0\\
+(-1/2,1/2),\ (1/2,-1/2) & 1,\ -1 & 0,\ 0
+\end{array}
+\]
+In each case the radius changes by exactly $1/2$ in magnitude.
+Rounding the lag itself has the smaller bound $1/4$.
+
+\newpage
+\heading{3\quad Selecting labels before and after quantization}
+Let $\mathcal S$ be a nonempty family of nonempty subsets of a finite
+label set. The same family is available at every pair of offsets. If
+$w_{s,t}(S)$ is the rounded span for the indicated offsets, compare
+\[
+ A_*=\max_{s,t}\min_{S\in\mathcal S}w_{s,t}(S),
+ \qquad B_*=\min_{S\in\mathcal S}W(S).
+\]
+The first quantity allows a new selection at each pair of offsets.
+The second commits to a single selection. Spans take only finitely many
+values because changing either offset by two preserves every span.
+
+\begin{thm}
+For nearest-even rounding, $0\le B_*-A_*\le2$. Both endpoints are
+attainable, even with a mandatory label and a quota.
+\end{thm}
+\begin{proof}
+Any fixed selection works at its own worst radius, so $A_*\le B_*$.
+Choose phases avoiding all ties, possible since there are only finitely
+many excluded values modulo two. Let $S$ minimize the rounded span at
+these phases. Each rounding increment $c$ of a difference $z$ between
+two readings now satisfies $z-1<c<z+1$. Since $A(z)\le z+1$, the
+integer $A(z)-c$ is at most one. Applying this to the two increments
+in an ordered pair shows $W(S)\le w_{s,t}(S)+2$. This bounds $B_*$.
+
+Equality at zero holds with only one possible selection. For the
+upper extreme require the first of these six pairs and one other:
+\[
+ (0,0),\ (1,1),\ (7/4,1),\ (1,7/4),\ (2,1),\ (1,2).
+\]
+Each of the five choices has worst span at least two by Theorem 1.
+The second pair attains two. To verify $A_*=0$ define
+$D_x(c)=Q(x+c)-Q(x)$. If $D_s(1)=D_t(1)$, choose $(1,1)$.
+Otherwise, if either increment is two, choose the pair with two on
+the other clock since $D_x(2)=2$. The remaining case has increments
+zero and one. On the clock with increment zero we have
+$x=Q(x)-1/2$, so $D_x(7/4)=1$. Choose $7/4$ there and one on the
+other clock. In every case the two lags coincide.
+\end{proof}
+The maximal loss is therefore half a sample in radius. Requiring all
+labels leaves no selection freedom.
+
+\newpage
+\heading{4\quad Annotated path differences}
+We revisit 96 rows of the dEchorate development table [1], each with
+seven matched path labels across adjacent microphones. Interpret the
+decimal seconds as exact rationals and multiply by 48,000 before
+rounding. The direct label is mandatory. The quota $b$ counts it.
+At radius two a row passes if the selected lag span is at most eight.
+\begin{center}
+\renewcommand{\arraystretch}{1.18}
+\begin{tabular*}{.96\linewidth}{@{\extracolsep{\fill}}crrrrr@{}}
+\toprule $b$ & Original & Round lag & Round times & Adaptive & Fixed\\\midrule
+1 &96&96&96&96&96\\
+2 &96&96&96&96&96\\
+3 &96&96&96&95&95\\
+4 &94&94&94&94&94\\
+5 &85&86&87&81&81\\
+6 &37&42&41&32&32\\
+7 &3&10&6&1&1\\
+\bottomrule
+\end{tabular*}
+\end{center}
+The third numerical column rounds the two timestamps separately at
+zero phase. In the fourth and fifth columns we require $A_*\le8$
+and $B_*\le8$, respectively. At quota six the third column gains five
+rows and loses one relative to the first. At quota seven only one row
+passes at every phase. The last two columns agree at this particular
+threshold. Their optimal spans can differ. For quota two, 16 rows have
+a one-sample gap.
+
+\textbf{An independent enumeration.}
+On each clock enumerate the ties of all timestamps modulo two, together
+with a midpoint of each intervening arc including the wraparound.
+On the open arcs every rounded reading is constant up to an irrelevant
+common translation. Check the Cartesian product of these choices.
+All 4,704 directed pair costs on the 96 rows agree with direct enumeration.
+The data are reused annotations. They support a sensitivity calculation.
+They establish neither path accuracy nor field performance.
+
+\small
+\textbf{Verification.}
+The Lean modules \texttt{PhaseExtremum}, \texttt{PhaseCriterion} and
+\texttt{PhaseBounds} prove the increment identity, Theorem 1, quota
+reduction, radius bounds and tight pairs assuming the nearest-even
+specification. The clique interpretation and Theorem 2 are written
+proofs. The program checks the six-point example and the numerical table.
+
+[1] D. Di Carlo et al., dEchorate, 2021, doi:10.1186/s13636-021-00229-0.
+See \texttt{computations/clock-rounding} for source credits and transformations.
+
+\textbf{Research disclosure.}
+Melikhan G\"urcan developed a proprietary AI research architecture at
+Dizzy Audio Yaz\i l\i m A.\c S. OpenAI ChatGPT and Codex assisted with
+mathematics, proofs, software, tests and writing. The accompanying checks
+run independently of the private system. This draft awaits peer review.
+
+\smallskip
+\textsf{CC BY 4.0 \quad / \quad Melikhan G\"urcan \quad / \quad creativecommons.org/licenses/by/4.0/}
+\end{document}

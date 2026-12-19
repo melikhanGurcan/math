@@ -18,11 +18,17 @@ The calculation starts from the [optimal face of a shifted box](../shortest-box-
 | 3 | 23 | 248 and 240 |
 | $n\ge3$ | 23 | $2^{n+5}-8$ and $2^{n+5}-16$ |
 
-For directed networks with positive lengths the written argument in Sections 4–5 counts **distinct edge unions** of shortest paths. Two diamonds in series have four shortest paths, fifteen nonempty families of paths and nine distinct unions. The number of such unions is always odd under the stated assumptions.
+## A signed count for networks
+
+Two diamonds in series have four shortest paths, fifteen nonempty families of paths and nine distinct unions. Theorem 3 counts **distinct nonempty unions of shortest paths** in a finite directed network with positive real lengths. It permits cycles, parallel labels and unreachable vertices. The source and sink must be distinct, with no edge entering the source or leaving the sink.
+
+Give a union $X$ rank $|X|-v(X)$, where $v(X)$ counts internal vertices touched by its edges. If there is a route, the number of odd-rank unions exceeds the number of even-rank unions by one. If there is no route, both counts vanish. In particular the number of unions is odd exactly when the sink is reachable.
+
+Theorem 4 includes the empty union. Between any two strictly nested unions, the interval including both endpoints contains equally many members of each rank parity.
 
 ## Formal scope
 
-The Lean declarations in `IntervalCertificates.Axis.DelayBox.Count.Clock` cover Section 3, including all positive numbers of parallel paths, arbitrary real splits of their common radius coefficient, and all admissible shifted boxes with positive displacement. The general network extension in Sections 4–5 has a written proof and finite checks. It is outside this Lean formalization.
+The Lean declarations in `IntervalCertificates.Axis.DelayBox.Count.Clock` cover Section 3, including all positive numbers of parallel paths, arbitrary real splits of their common radius coefficient, and all admissible shifted boxes with positive displacement.
 
 | Claim | Source |
 |---|---|
@@ -34,7 +40,19 @@ The Lean declarations in `IntervalCertificates.Axis.DelayBox.Count.Clock` cover 
 | Projection and dual compression in the original six coordinates | [ClockSystem](../../lean/IntervalCertificates/ClockSystem.lean) |
 | Full edge labels, exact count and spectrum | [ClockLabels](../../lean/IntervalCertificates/ClockLabels.lean) |
 
-[Exact computations](../../computations/clock-paths/) cover 23 rational choices, cases with shared edges or cycles and every forward-edge graph on five ordered vertices. The model is synthetic. No field performance is claimed.
+Theorem 3 uses the separate namespace `IntervalCertificates.PathParity`. Its proof constructs a shortest distance and a certifying potential. The input graph can have cycles. Every shortest walk in this setting is simple by strict positivity.
+
+| Claim | Source |
+|---|---|
+| An edge survives every local choice of forbidden directions | [ParityLive](../../lean/IntervalCertificates/ParityLive.lean) |
+| Signed cancellation including the empty selection | [ParitySigned](../../lean/IntervalCertificates/ParitySigned.lean) |
+| Exact difference after removal of the empty selection | [ParityCount](../../lean/IntervalCertificates/ParityCount.lean) |
+| Path unions are precisely the balanced selections in an increasing network | [ParityPaths](../../lean/IntervalCertificates/ParityPaths.lean) |
+| Attaining walks and paths in the graph of tight edges | [ParityShortest](../../lean/IntervalCertificates/ParityShortest.lean) |
+| Shortest distances and potentials from finite edge sets | [ParityTrails](../../lean/IntervalCertificates/ParityTrails.lean) |
+| Theorem 3, including the unreachable case | [ParityTheorem](../../lean/IntervalCertificates/ParityTheorem.lean) |
+
+The transfer to general network certificates in Theorem 2, its spectrum consequence and the interval argument of Theorem 4 are written proofs. [Exact computations](../../computations/clock-paths/) include 24,576 weighted network cases and 18,727 intervals. The model is synthetic. No field performance is claimed.
 
 ## Citation
 

@@ -23,6 +23,15 @@ The [real perturbation theorem](lean/IntervalCertificates/PeakCounts.lean) class
 | Separated groups and independent receiver budgets | [formula, shiftStable](lean/IntervalCertificates/BudgetFormula.lean), [Schedule.exactCounts](lean/IntervalCertificates/BudgetPhysical.lean) and [graph realizations](lean/IntervalCertificates/BudgetResources.lean) |
 | Star forests, timing changes and relaxations | Written derivations and [exact cases](computations/imperfect-peaks/) |
 
+[Source counts with hidden acoustic peaks](preprints/hidden-peaks/paper.pdf) · [LaTeX](preprints/hidden-peaks/paper.tex) · [Article map](preprints/hidden-peaks/)
+
+| Claim | Evidence |
+|---|---|
+| Coverage and one placement for a complete interval | [covering](lean/IntervalCertificates/HiddenCoverage.lean), [disjunction, interval, best](lean/IntervalCertificates/HiddenMasks.lean) |
+| Separated arrival equations and a strict difference between models | [exactCounts](lean/IntervalCertificates/HiddenArrivals.lean), [relax, strict](lean/IntervalCertificates/HiddenComparison.lean) |
+| Dropping paths or covering them with hidden windows | [step, dual](lean/IntervalCertificates/HiddenResidual.lean) and [deleteIff, continuousIff](lean/IntervalCertificates/HiddenContinuous.lean) |
+| Mixed min-max formula and price search | Written arguments and [finite checks](computations/hidden-peaks/) |
+
 [Sharp resource bounds for gaps in acoustic source counts](preprints/isolated-windows/paper.pdf) · [LaTeX](preprints/isolated-windows/paper.tex) · [Article map](preprints/isolated-windows/)
 
 | Claim | Evidence |
@@ -30,6 +39,15 @@ The [real perturbation theorem](lean/IntervalCertificates/PeakCounts.lean) class
 | Window and site minima in the separated model | [Schedule bounds](lean/IntervalCertificates/BudgetRuns.lean), [resourceIff, jointLower, jointAttained](lean/IntervalCertificates/IsolatedSharp.lean) |
 | Prescribed sets in the central interval | [inverseIff](lean/IntervalCertificates/IsolatedInverse.lean) and [installation of groups](lean/IntervalCertificates/BudgetInstall.lean) |
 | Least number of groups under a site allowance | Written argument and [finite checks](computations/isolated-windows/) |
+
+[How many delay groups realize a prescribed set of source counts?](preprints/group-counts/paper.pdf) · [LaTeX](preprints/group-counts/paper.tex) · [Article map](preprints/group-counts/)
+
+| Claim | Evidence |
+|---|---|
+| A one-site increase takes the minimum from one to $n$ groups | [jump](lean/IntervalCertificates/GroupJump.lean) for every allowed perturbation, independent of the two graph inputs |
+| Lower bound for a prescribed target at an exact site total | [Group capacities](lean/IntervalCertificates/GroupBarrier.lean) and [right endpoints](lean/IntervalCertificates/GroupLower.lean) |
+| Constructive allocation and sharp criterion | [GroupUpper](lean/IntervalCertificates/GroupUpper.lean), [criterion](lean/IntervalCertificates/GroupOptimum.lean) and [scheduleCriterion](lean/IntervalCertificates/GroupSchedule.lean), assuming the stated graph bound and supply of graphs |
+| Extremal graph bound and realizations used by that criterion | Written proofs and [finite checks](computations/group-counts/) |
 
 [Testing a common time shift on binaural room responses](preprints/binaural-timing/paper.pdf) · [LaTeX](preprints/binaural-timing/paper.tex) · [Research note](preprints/binaural-timing/)
 
@@ -47,6 +65,24 @@ The [real perturbation theorem](lean/IntervalCertificates/PeakCounts.lean) class
 | Same retained indices and displacement across tests | [fixedChoice, adaptationGap](lean/IntervalCertificates/ShiftRobust.lean) |
 | Rounding conditions and sharp quarter-sample bound | [quantized, quarterBound, tightPair](lean/IntervalCertificates/ShiftRounding.lean) |
 | Empirical comparisons on derived features | [Peak selection](computations/robust-shifts/check.py) and [exact decimal lag comparison](computations/robust-shifts/quantization.py) |
+
+[Clock rounding and worst-case timing shifts](preprints/clock-rounding/paper.pdf) · [LaTeX](preprints/clock-rounding/paper.tex) · [Article map](preprints/clock-rounding/)
+
+| Claim | Evidence |
+|---|---|
+| Largest change in a rounded increment under the nearest-even rule | [Nearest, increment, extremum](lean/IntervalCertificates/PhaseExtremum.lean) |
+| One retained set for all pairs of clock offsets, with displacement fitted afterwards | [robust, sampled, quota](lean/IntervalCertificates/PhaseCriterion.lean) |
+| Sharp half-sample radius bounds for separate timestamp rounding | [original, forward, recover, tight](lean/IntervalCertificates/PhaseBounds.lean) |
+| Comparison with rounding a lag directly on 96 dEchorate records | [Finite calculation over clock phases](computations/clock-rounding/check.py) |
+
+[Shared timing shifts in recorded meetings](preprints/meeting-overlap/paper.pdf) · [LaTeX](preprints/meeting-overlap/paper.tex) · [Article map](preprints/meeting-overlap/)
+
+| Claim | Evidence |
+|---|---|
+| Minimum radius from the narrowest span meeting a quota | [spanIff](lean/IntervalCertificates/ShiftConsensus.lean) applied to each set of ten lags |
+| Peak and correlation results for two microphone pairs on the same 3,331 seconds | [AMI sources and processing](computations/meeting-overlap/), [optional extraction](computations/meeting-overlap/extract.py) and [aggregate check](computations/meeting-overlap/check.py) |
+
+The meeting groups use automatically aligned word times. Lean verifies the mathematical span test. Signal extraction and grouping are separate computations.
 
 ## Linear optimization · Sensitivity of interval systems
 
@@ -81,7 +117,7 @@ The [endpoint proof](lean/IntervalCertificates/Support.lean) gives the full para
 
 ## [Shortest dual certificates along a delay axis](preprints/shortest-certificates/paper.pdf)
 
-[Source and citation](preprints/shortest-certificates/) · [Exact profile](computations/full-delay-axis/) · [The exceptional face](computations/full-delay-axis/EXCEPTIONAL.md)
+[LaTeX](preprints/shortest-certificates/paper.tex) · [Source and citation](preprints/shortest-certificates/) · [Exact profile](computations/full-delay-axis/) · [The exceptional face](computations/full-delay-axis/EXCEPTIONAL.md)
 
 Only one measurement centre varies here. This axis is distinct from the simultaneous shift in the first paper. The declarations below are in the namespace `IntervalCertificates`.
 
@@ -97,7 +133,7 @@ The affine rank argument for the full table is supplied in writing and in ration
 
 ## [Shortest dual certificates on a chain of pentagons](preprints/connected-pentagons/paper.pdf)
 
-[Source and citation](preprints/connected-pentagons/) · [Model, written proofs and checks](computations/connected-pentagons/)
+[LaTeX](preprints/connected-pentagons/paper.tex) · [Source and citation](preprints/connected-pentagons/) · [Model, written proofs and checks](computations/connected-pentagons/)
 
 | Object | Result in the Lean namespace `IntervalCertificates.Pentagons` |
 |---|---|
@@ -164,7 +200,9 @@ The sharp threshold concerns preservation of the indexed support family. It does
 
 ## Conditioning the delay model
 
-[Certificate supports under perturbation and conditioning](preprints/certificate-stability/) connects two previously separate examples. The sharp stability result above is Theorem 1. Theorem 2 is the written partition argument. For Theorem 3 see [Conditioning](lean/IntervalCertificates/Conditioning.lean).
+[Certificate supports under perturbation and conditioning](preprints/certificate-stability/paper.pdf) · [LaTeX](preprints/certificate-stability/paper.tex) · [Article map](preprints/certificate-stability/)
+
+The paper connects two previously separate examples. The sharp stability result above is Theorem 1. Theorem 2 is the written partition argument. For Theorem 3 see [Conditioning](lean/IntervalCertificates/Conditioning.lean).
 
 | Claim | Evidence |
 |---|---|
@@ -213,7 +251,9 @@ The uniform theorem quantifies over the other slopes. Different product cells ne
 | Projection onto the original variables and compression of path flows | [ClockSystem](lean/IntervalCertificates/ClockSystem.lean) |
 | Parallel paths with separate labels for each edge | [physicalCount, physicalSpectrum, diamondSpectrum](lean/IntervalCertificates/ClockLabels.lean) |
 | Number of possible counts and two largest values | [spectrumSizes, extremes](lean/IntervalCertificates/ClockExtrema.lean) |
-| Distinct unions of shortest paths in positive-length networks | Written argument and [finite checks](computations/clock-paths/) |
+| Signed cancellation and distinct unions in an increasing network | [routeLive](lean/IntervalCertificates/ParityLive.lean), [signedZero](lean/IntervalCertificates/ParitySigned.lean), [signedNonempty](lean/IntervalCertificates/ParityCount.lean) and [unionsEq](lean/IntervalCertificates/ParityPaths.lean) |
+| Signed count and parity of distinct nonempty shortest-path unions | [familiesEq](lean/IntervalCertificates/ParityShortest.lean), [minimumExists, minimumPotential](lean/IntervalCertificates/ParityTrails.lean), [networkSum, networkSplit, oddIff](lean/IntervalCertificates/ParityTheorem.lean) |
+| Equal rank parities in each nontrivial interval of unions | Written argument and [finite checks](computations/clock-paths/) |
 
 ## Families of supports and possible row counts
 
@@ -232,6 +272,16 @@ The uniform theorem quantifies over the other slopes. Different product cells ne
 | Counting with ten states | [countOfRefinement](lean/IntervalCertificates/AutomatonReduction.lean) uses [refines](lean/IntervalCertificates/MachineRefinement.lean), now proved for the real support families. [Minimal state counts](lean/IntervalCertificates/MachineMinimal.lean) and separate checks in [Python](computations/support-languages/). |
 | Sharp bound on the minimum over real certificates | [Relative costs](lean/IntervalCertificates/ReverseCosts.lean), [sharpPathBound](lean/IntervalCertificates/ReverseSweep.lean) and [realWorst, realThreshold](lean/IntervalCertificates/RealThreshold.lean) |
 
+[Joint prescription of all and minimal support counts](preprints/joint-projections/paper.pdf) · [LaTeX](preprints/joint-projections/paper.tex) · [Article map](preprints/joint-projections/)
+
+| Claim | Evidence |
+|---|---|
+| All and inclusion-minimal support counts on the same input | [ordinary, minimal, finiteAt](lean/IntervalCertificates/JointPaths.lean) |
+| Removing initial steps without changing either projection | [strip](lean/IntervalCertificates/JointStrip.lean), [forceSilent](lean/IntervalCertificates/JointHorizon.lean) |
+| Active positions and the sharp factor of three | [finalSegment, realWidth](lean/IntervalCertificates/JointWidth.lean), [thinBlock](lean/IntervalCertificates/JointBlocks.lean) and [sharpWidth](lean/IntervalCertificates/JointSharp.lean) |
+| Finite search across all positive lengths and stability for lengths at least $3k+3$ when minimal counts are at most $k$ | [jointIff, stableTest](lean/IntervalCertificates/JointBound.lean), [testIff](lean/IntervalCertificates/JointDecision.lean) |
+| Full intervals attained together and 40 possible pairs when minimal counts are at most three | Written construction and [finite classification](computations/joint-projections/) |
+
 ### [Gaps in seven-block certificate supports](preprints/seven-block-gaps/paper.pdf)
 
 [LaTeX](preprints/seven-block-gaps/paper.tex) · [Article map](preprints/seven-block-gaps/) · [Enumeration](computations/seven-block-gaps/)
@@ -242,4 +292,4 @@ The uniform theorem quantifies over the other slopes. Different product cells ne
 | Exact condition on real slopes with two barriers | [Conditions](lean/IntervalCertificates/GapConditions.lean) and [gapIff](lean/IntervalCertificates/GapClassification.lean) |
 | Five profiles with gaps in the full projection | [Enumeration](computations/seven-block-gaps/check.py) and an optional integer check on all 6,256 gapped words |
 
-All fourteen papers are research drafts. Formal verification is limited to the specified definitions and statements. Independent peer review and an external comparison of the complete formal specification remain open.
+All nineteen papers are research drafts. Formal verification is limited to the specified definitions and statements. Independent peer review and an external comparison of the complete formal specification remain open.

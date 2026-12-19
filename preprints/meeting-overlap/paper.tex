@@ -1,0 +1,181 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=1in,headheight=15pt,headsep=18pt,footskip=30pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage{tikz}
+\pdfinfoomitdate=1
+\pdftrailerid{}
+\pdfsuppressptexinfo=15
+\pdfinfo{
+ /Title (Shared timing shifts in recorded meetings)
+ /Author <feff004d0065006c0069006b00680061006e0020004700fc007200630061006e>
+ /Creator () /Producer ()
+}
+\pagestyle{myheadings}
+\markright{\small\textsf{ACOUSTIC INVERSE PROBLEMS}\hfill\textsf{RESEARCH DRAFT}\qquad}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\setlength{\emergencystretch}{1em}
+\newcommand{\R}{\mathbb R}
+\newcommand{\ce}[1]{\left\lceil #1\right\rceil}
+\newcommand{\heading}[1]{\par\addvspace{9pt}{\large\bfseries #1\par}\nobreak}
+\newcommand{\A}{\mathsf A}
+\newcommand{\B}{\mathsf B}
+\newcommand{\C}{\mathsf C}
+\newtheorem{thm}{Theorem}
+\begin{document}
+\thispagestyle{plain}
+{\small\textsf{ACOUSTIC INVERSE PROBLEMS}\hfill\textsf{20 DECEMBER 2026 \quad / \quad RESEARCH DRAFT}}\par
+\vspace{4pt}\hrule\vspace{13pt}
+{\LARGE\bfseries Shared timing shifts in recorded meetings\par}
+\vspace{5pt}
+{\large Melikhan G\"urcan}\hfill Dizzy Audio Yaz\i l\i m A.\c S. \enspace$\cdot$\enspace Istanbul, T\"urkiye\par
+\vspace{-3pt}
+{\small\textit{Correspondence}\enspace\texttt{team@dizzyaudio.com}\hfill\textit{Author}\enspace\texttt{melikhangurcan@hotmail.com}\par}
+\vspace{6pt}
+\textbf{Abstract.}
+Can a single delay between two microphones explain ten consecutive
+lag estimates? We apply an exact compatibility criterion to 3,331 seconds
+of real meeting audio. The answer depends strongly on which two microphones
+and which lag estimator we use. In one pair the compatibility rate falls
+from 45.4\% to 21.2\% between two annotation groups. With the same seconds
+and a different pair it is above 99\% in both groups. The observations
+rule out reading a pass or failure as a count of speakers.
+
+\heading{1\quad What does a pass mean?}
+For microphone times $p_i,q_i$ define $x_i=q_i-p_i$. If each endpoint can
+be adjusted independently by at most $r$, the possible displacements lie
+in $[x_i-2r,x_i+2r]$. These intervals have a common point exactly when
+the largest and smallest lag differ by at most $4r$. With direct estimates
+of lag we apply this same tolerance convention to a vector of numbers.
+A correlation estimate does not itself supply two matched physical peaks.
+
+Given ten observations in increasing order $x_{(1)},\ldots,x_{(10)}$,
+the least integer radius for retaining any $b$ of them is
+\[
+ R_b=\left\lceil \frac14\min_{1\le i\le 11-b}
+       (x_{(i+b-1)}-x_{(i)})\right\rceil.
+\]
+The span of an optimal subset contains at least $b$ observations.
+Taking $b$ consecutive ones inside that span cannot increase the width.
+This proves the formula, also in the presence of ties. We use $b=10$
+and $b=8$. The latter permits discarding two estimates within a second.
+
+\heading{2\quad Observations and annotation groups}
+We selected meetings ES2002a, ES2005a and IS1000a from the AMI Meeting
+Corpus [1]. The material contains actual conversations recorded on
+multiple channels. For each meeting we use channels 01, 05 and 02 of
+Array~1 in the provided 16 kHz recordings. Match samples by their file
+index. Divide each meeting from the start into complete seconds.
+The three meetings contribute 1,272, 477 and 1,582 seconds. We omit
+only the final fractional second of each file.
+
+\newpage
+\heading{3\quad A reproducible comparison}
+Split every second into ten consecutive 100 ms subframes. At each
+midpoint count the distinct speaker tracks with a word active under the
+half-open convention $[a,b)$. Ignore punctuation and nonword elements.
+The AMI transcripts are manual, but word times come from automatic
+forced alignment [2]. Multiple word marks in one track count once.
+
+\begin{itemize}
+\setlength{\itemsep}{1pt}
+\item[$\bullet$] \textbf{Overlap.} At least two midpoints have two or more
+active speaker tracks.
+\item[$\bullet$] \textbf{Solo.} At least five midpoints have one active speaker
+track and none has more than one. Speakers may change during a second.
+\item[$\bullet$] \textbf{Other.} The remaining seconds, including unlabelled intervals.
+\end{itemize}
+These labels summarize the timing marks. They cannot identify exactly
+which acoustic sources are present in the room.
+
+\textbf{Two lag estimates.}
+Let $a,b$ now denote two subframes of length 1,600. For the peak
+estimate take the index of the first largest absolute sample of $b$
+minus that of $a$. For the correlation estimate choose the smallest
+maximizer of the signed, unnormalized score
+\[
+ C(d)=\sum_{j=10}^{1589} a[j] b[j+d],\qquad d\in\{-10,\ldots,10\}.
+\]
+Both rules use integer arithmetic on the original signed samples.
+The correlation rule compares exactly 1,580 products per shift.
+Using a fixed interior prevents a lag from gaining terms. The two
+rules have different search ranges. Comparing pass counts alone
+cannot establish that one is more accurate.
+
+\textbf{Report all groups.}
+The table gives numbers of seconds passing $R_b\le2$.
+P denotes peak and C denotes correlation. The same seconds appear on
+both sides of the table.
+\begin{center}
+\begin{tabular*}{.98\linewidth}{@{\extracolsep{\fill}}lrrrrrrrrr@{}}
+\toprule
+ & &\multicolumn{4}{c}{01 and 05}&\multicolumn{4}{c}{01 and 02}\\
+\cmidrule(lr){3-6}\cmidrule(lr){7-10}
+Group & Total &P10&P8&C10&C8&P10&P8&C10&C8\\\midrule
+Solo&1642&0&1&745&1406&5&152&1627&1640\\
+Overlap&391&0&1&83&254&1&60&390&391\\
+Other&1298&0&2&835&1196&4&87&1262&1295\\
+\bottomrule
+\end{tabular*}
+\end{center}
+
+\newpage
+\heading{4\quad What changed across pairs?}
+For the primary pair 01 and 05, the all-ten correlation pass rate is
+lower in the overlap group for each meeting. For the second pair the
+test almost always passes. The table reports the numerators and
+denominators before pooling.
+\begin{center}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular*}{.96\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}
+\toprule
+&\multicolumn{2}{c}{01 and 05}&\multicolumn{2}{c}{01 and 02}\\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}
+Meeting&Solo&Overlap&Solo&Overlap\\\midrule
+ES2002a&293/657&27/146&648/657&146/146\\
+ES2005a&113/184&19/59&183/184&59/59\\
+IS1000a&339/801&37/186&796/801&185/186\\\midrule
+Pooled&45.4\%&21.2\%&99.1\%&99.7\%\\
+\bottomrule
+\end{tabular*}
+\end{center}
+
+On the primary pair, allowing two exclusions accepts another 661
+solo seconds and another 171 overlap seconds. The two groups have the
+same median all-ten integer radius of three. Thus the pass counts
+supply information lost by reporting only this median.
+
+\textbf{A deterministic limit.}
+Correlation lags in this experiment are between $-10$ and $10$.
+At a radius of five the test would always pass on those lags, even
+for unrelated signals. The peak differences have a much larger possible
+range and the two maxima can be unrelated events. The results at radius
+two show both near-saturation and near-total rejection. Microphone
+choice, search limits and retention must accompany reported counts.
+
+\textbf{Interpretation.}
+Frames share speakers, the room and the first microphone. Timed words
+are imperfect labels. Some portions of the corpus have documented
+recording issues [3]. These are descriptive results for three selected
+meetings. No statistical independence, positional truth, comparable
+speaking levels or field performance is assumed. No fitted classifier
+or estimate of the number of people follows from this analysis.
+
+\small
+\textbf{Sources and reproduction.}
+[1] AMI Consortium, AMI Meeting Corpus, CC BY 4.0.
+[2] AMI corpus documentation, Transcription.
+[3] AMI corpus documentation, Known data problems.
+See \texttt{computations/meeting-overlap} for links, transformations,
+hashes and aggregate counts. The proof of the span criterion is in
+\texttt{ShiftConsensus}. The signal analysis is a separate computation.
+
+\textbf{Research disclosure.}
+Melikhan G\"urcan developed a proprietary AI research architecture at
+Dizzy Audio Yaz\i l\i m A.\c S. OpenAI ChatGPT and Codex assisted with
+mathematics, proofs, software, tests and writing. The accompanying checks
+run independently of the private system. This draft awaits peer review.
+
+\smallskip
+\textsf{CC BY 4.0 \quad / \quad Melikhan G\"urcan \quad / \quad creativecommons.org/licenses/by/4.0/}
+\end{document}

@@ -1,0 +1,398 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=1in,headheight=15pt,headsep=18pt,footskip=30pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage{tikz}
+\pdfinfoomitdate=1
+\pdftrailerid{}
+\pdfsuppressptexinfo=15
+\pdfinfo{
+ /Title (Source counts with hidden acoustic peaks)
+ /Author <feff004d0065006c0069006b00680061006e0020004700fc007200630061006e>
+ /Creator () /Producer ()
+}
+\pagestyle{myheadings}
+\markright{\small\textsf{ACOUSTIC INVERSE PROBLEMS}\hfill\textsf{RESEARCH DRAFT}\qquad}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\setlength{\emergencystretch}{1em}
+\newcommand{\R}{\mathbb R}
+\newcommand{\ce}[1]{\left\lceil #1\right\rceil}
+\newcommand{\heading}[1]{\par\addvspace{9pt}{\large\bfseries #1\par}\nobreak}
+\newcommand{\A}{\mathsf A}
+\newcommand{\B}{\mathsf B}
+\newcommand{\C}{\mathsf C}
+\newtheorem{thm}{Theorem}
+\begin{document}
+\thispagestyle{plain}
+{\small\textsf{ACOUSTIC INVERSE PROBLEMS}\hfill\textsf{20 DECEMBER 2026 \quad / \quad RESEARCH DRAFT}}\par
+\vspace{4pt}\hrule\vspace{13pt}
+{\LARGE\bfseries Source counts with hidden acoustic peaks\par}
+{\large Melikhan G\"urcan}\hfill Dizzy Audio Yaz\i l\i m A.\c S. \enspace$\cdot$\enspace Istanbul, T\"urkiye\par
+\vspace{-3pt}
+{\small\textit{Correspondence}\enspace\texttt{team@dizzyaudio.com}\hfill\textit{Author}\enspace\texttt{melikhangurcan@hotmail.com}\par}
+\vspace{6pt}
+\textbf{Abstract.}
+Losing a single peak can conceal many arrivals. We ask how many
+distinct pulsing sites can explain a record when the missing peaks have
+unknown locations. For a finite list of candidate windows and separated
+delay groups, each group contributes one integer interval or nothing.
+Its lower endpoint depends only on the visible labels and the group
+graph. For freely located hidden windows we give a different test. At
+fixed predicted times a subset of paths certifies the exact number
+of individual drops still needed after optimal placement. A one-site
+example distinguishes the two models.
+
+\heading{1 \quad What disappears when a peak is lost?}
+Suppose five sites time their direct paths to coincide at one receiver.
+Their echoes arrive separately. A detector that suppresses the merged
+direct peak removes five paths at once. Charging one error per path
+would give a different answer even with perfect timing.
+
+\begin{center}
+\begin{tikzpicture}[x=1.26cm,y=1.0cm,thick]
+\draw[->,black!55] (-.35,0) -- (6.6,0) node[right,font=\small]{time};
+\foreach \i in {1,...,5}{
+  \fill[blue!65!black] (0,.32*\i) circle (2.1pt);
+  \draw[black!65] (\i+.55,0) -- (\i+.55,.32);
+  \fill[black!65] (\i+.55,.32) circle (2.1pt);}
+\draw[blue!65!black,dashed] (-.26,.06) rectangle (.26,1.85);
+\node[anchor=west,font=\small,text=blue!65!black] at (.52,1.5) {Five arrivals in one hidden window};
+\node[font=\small] at (3.55,.73) {Five visible echoes};
+\end{tikzpicture}
+\end{center}
+
+We use two receivers $y\in\{0,1\}$, propagation speed one, a common
+wall parameter $W$ and a common clock offset $|c|\le2$. Each selected
+site $x_i$ emits once at real time $e_i$. Its direct and reflected times
+are
+\[
+ e_i+x_i-y+cy,\qquad e_i+W-x_i-y+cy.                         \tag{1}
+\]
+A count is the number of selected sites. All visible windows must be
+hit. Coincident paths have separate indices but occupy a window once.
+
+\textbf{Two data conventions.}
+In Sections 2--3 hidden peaks belong to a catalogue of possible labels.
+The location of a missing label is unknown. In Sections 4--5 the latent
+centres can be arbitrary real numbers. This permits peaks outside the
+catalogue and also allows individual dropped paths. All budgets are
+nonnegative integers and are upper bounds. We use synthetic examples
+throughout.
+
+\textbf{An example of the reporting convention.}
+If a visible window contains five arrivals, losing four paths leaves it
+visible. Losing the entire peak instead makes the window absent. In
+either case a comparison must keep the same wall, clock and emission
+time for all paths to which each parameter applies.
+
+\newpage
+\heading{2 \quad Unknown locations in a catalogue}
+Let $V_y$ be the displayed labels at receiver $y$, $P_y$ the labels it
+can hide, and $h_y$ its budget of suppressed peaks. No individual paths
+are discarded here. Suppose both receivers have the same set $U$ of
+occupied labels before suppression. Section 3 derives this property
+from (1) in a particular geometry. The observation is possible exactly
+when, at both receivers,
+\[
+ V_y\subseteq U,\quad U\setminus V_y\subseteq P_y,\quad
+ |U\setminus V_y|\le h_y.                                    \tag{2}
+\]
+Set $R=V_0\cup V_1$. If $R$ fails (2), every larger set fails.
+Otherwise subtract the compulsory charges to obtain
+\[
+ H=(P_0\cap P_1)\setminus R,\qquad
+ b=\min_{y=0,1}\bigl(h_y-|R\setminus V_y|\bigr).
+\]
+Then (2) holds precisely for $U=R\cup X$, where $X\subseteq H$ and
+$|X|\le b$. This follows by splitting each difference into the disjoint
+sets $R\setminus V_y$ and $X$.
+
+\textbf{One group.}
+Take finitely many sites. Each has a fixed mask $F_i$ of at most two
+labels. A selection $S$ occupies $\bigcup_{i\in S}F_i$. For a set $U$
+write $A(U)=\{i:F_i\subseteq U\}$. Call $U$ viable if (2) holds and
+the masks of $A(U)$ cover $R$. Let $\nu_R$ be the maximum number of
+pairwise disjoint two-label masks contained wholly in $R$.
+
+\begin{thm}
+If no viable set exists there is no count. Otherwise the counts form
+the integer interval
+\[
+ \boxed{\displaystyle |R|-\nu_R\ \le q\le\
+              \max_{U\ {\rm viable}} |A(U)|.}                 \tag{3}
+\]
+One maximizing set of allowed labels suffices for the whole interval.
+\end{thm}
+\textit{Proof.}
+Any feasible selection gives a viable occupied set. Expose its masks in
+any order and count newly covered labels in $R$. At most $\nu_R$ masks
+can each gain two, since they use disjoint pairs in $R$. The rest gain
+at most one, giving $|R|\le q+\nu_R$.
+
+Conversely fix any viable $U$. All pairs in a maximum matching on $R$
+remain available because $R\subseteq U$. Select those $\nu_R$ sites.
+For every remaining visible label select a site in $A(U)$ covering
+it. This uses at most $|R|-\nu_R$ sites, hence exactly that many by
+the lower bound. Fill to any count up to $|A(U)|$ using other available
+sites. The resulting occupancy lies between $R$ and $U$, so still
+satisfies (2). Taking the largest upper endpoint proves (3).
+\hfill$\square$
+
+\textbf{What makes the upper endpoint difficult?}
+Take two mandatory labels joined by one edge, and put an arbitrary
+simple graph on the possible hidden labels, with no edges between the
+two parts. Every choice of at most $b$ hidden labels is viable. For
+$b\ge2$ the upper endpoint reaches $1+\binom b2$ exactly when the
+hidden graph contains $b$ mutually adjacent vertices. Thus even a
+trivial visible matching can leave a substantial optimization problem.
+
+\newpage
+\heading{3 \quad A common wall selects a group}
+We recall a construction from [1]. Take $g\ge1$ simple graphs on
+$n\ge2$ ordinary labels. Let the increasing times $T_a$ have positive
+pair differences $D_{ab}=T_b-T_a$ all at least $8g+8$, with distinct
+pairs giving differences at least $8g+8$ apart. For $0\le j<g$ put
+\[
+ W_j=T_{n-1}-T_0+12+8j,\qquad
+ x_{j,ab}=(W_j-D_{ab})/2
+\]
+for each edge $ab$ of graph $j$, ordered by $a<b$. Use
+$W_0-2\le W\le W_{g-1}+2$. Additional late labels may be appended,
+each more than $W_{g-1}+6$ after its predecessor. The radius-one windows
+at each receiver have centres $T_a-y+\delta_{ay}$ with independent
+$|\delta_{ay}|<1$, including for labels that may be hidden.
+
+\textbf{Reduction to (3).}
+Every selected site supplies both paths at both receivers. Each hit
+lies less than two units from its nominal centre. Since $x\ge6$ and
+$W-2x\ge14$, the labels must be increasing, and no late label can be
+the second one. A hit on $a',b'$ at either receiver implies
+\[
+ |D_{a'b'}-D_{ab}-(W-W_j)|<4.
+\]
+The difference spacing and $|W-W_j|\le8(g-1)+2$ force
+$(a',b')=(a,b)$. Now $|W-W_j|<4$ forces the same group at every
+selected site. The two receiver occupancies coincide even when their
+displayed sets differ. Conversely, take any subset of a group and set
+$W=W_j$, $c=0$, $e_i=T_a-x_i$ for each edge $ab$. This realizes its
+masks at both receivers. Thus the exact count set is the union of (3)
+over groups. The empty selection is covered by the same rule.
+
+\textbf{Six labels.}
+Use a group of pairs $01,23,45$ and a group with all five edges
+from label 0 to the others. An entry $12$ in the table means labels
+1 and 2. Each budget is one unless indicated.
+\begin{center}
+\begin{tabular}{llccc}
+\toprule
+Displayed left & Displayed right & Pairs & Star & Union\\
+\midrule
+12345 & 12345 & $\{3\}$ & $\{5\}$ & $\{3,5\}$\\
+12345 & 02345 & $\{3\}$ & $\{5\}$ & $\{3,5\}$\\
+01 & 01, both budgets two & $\{1,2\}$ & $\{1,2,3\}$ & $\{1,2,3\}$\\
+\bottomrule
+\end{tabular}
+\end{center}
+All undisplayed labels may be hidden. In the second row each receiver
+must spend its allowance on a different label. The third row shows why
+masking cannot be implemented by requiring every permitted hidden slot
+to be occupied.
+
+\textbf{Computing the maximum.}
+Within a group, let $Q$ consist of the labels in $R$ without a neighbour
+in $R$. Write $e(B)$ for the number of edges induced by $B$, and $d_R(x)$
+for the number of neighbours of $x$ in $R$. A permitted $X\subseteq H$
+works precisely when every vertex of $Q$ has a neighbour in $X$. For
+such a choice the upper endpoint is
+\[
+       e(R)+\sum_{x\in X} d_R(x)+e(X).
+\]
+This partitions the available edges by the number of endpoints in $X$.
+If $Q$ is empty and $H$ induces no edges, choosing up to $b$ labels of
+largest $d_R(x)$ suffices. In particular, the star in the last row can
+add two hidden leaves and so has upper endpoint three.
+
+\newpage
+\heading{4 \quad Hidden windows with freely chosen centres}
+Now take the visible windows as given. Each receiver may use up to $h$
+extra closed intervals of radius $\varepsilon\ge0$ at arbitrary real
+centres, and discard at most $d$ individual paths. The budgets and
+radius may differ by receiver. Extra windows may overlap. Visible hits
+take precedence. The model imposes no separation rule on latent peaks.
+
+Fix a selection, emissions, wall and clock in (1). Reject if a required
+visible window lacks a predicted hit. Retain every path hitting a visible
+window, since this cannot increase either cost. At one receiver list the
+remaining times as $t_1\le\cdots\le t_m$, with repetitions. Write $D_h$
+for the minimum number of individual drops needed to cover the residual
+list by $h$ intervals of length $w=2\varepsilon$. The selection works for
+these parameters if and only if $D_h\le d$ at both receivers.
+
+\textbf{A recurrence.}
+For each $i$ let $L_i$ be the first index with $t_{L_i}\ge t_i-w$.
+Write $D_h(i)$ for the cost on the first $i$ entries. With
+$D_h(0)=0$ and $D_0(i)=i$, one has
+\[
+ D_h(i)=\min\{1+D_h(i-1),\, D_{h-1}(L_i-1)\},\qquad h,i\ge1.  \tag{4}
+\]
+Either discard the last indexed path or cover it. Any interval covering
+it may slide to $[t_i-w,t_i]$ without losing an earlier hit. This
+proves both directions. The reflected argument at the first entry
+appears in the Lean development. On sorted input a moving index gives
+all $L_i$ in linear time. Two rows suffice to compute $D_h(m)$.
+
+\textbf{A geometric distinction.}
+Forgetting a list of admissible hidden locations always preserves a
+solution. Just centre the extra intervals at the suppressed labels.
+The converse fails even with no individual drops. In Section 3 put
+$g=1$, use times $16,32,64$, and include only edge $01$. There is one
+site $x=22$. Display only label 2 at each receiver with zero shifts,
+and allow one hidden window per receiver. The catalogue cannot cover
+label 2 with any selection.
+
+With freely placed windows, take $W=60$, $c=0$ and $e=42$. The arrivals
+are $(64,80)$ and $(63,79)$. Both displayed windows are hit and one
+extra window at each echo suffices. The formal comparison also covers
+any isolated displayed label with at least one site in the catalogue.
+
+Equation (4) eliminates the unknown centres for \emph{fixed} predicted
+times. Searching over the shared parameters, emissions and sites is
+a separate problem. Independent choices of the wall for different
+receivers would change the feasibility condition.
+
+\textbf{A certificate when $d=0$.}
+Greedily place a window starting at the earliest remaining point and
+remove all its hits. The successive starting points are more than $w$
+apart, so no other width-$w$ window can cover two of them. Their number
+is both a lower bound and the number of windows used. If individual
+deletions are permitted, the same test works after choosing \emph{one}
+deletion set for all the remaining paths. Section 5 avoids the need to
+search over these sets to certify a lower bound.
+
+\newpage
+\heading{5 \quad A certificate for simultaneous losses}
+A separated subset of paths with all distances greater than $w$ forces
+distinct covering intervals. With individual losses this bound may be
+weak. For example, at $0,0,3,3$ with $w=2$ and $h=1$ the largest
+separated subset has size two, certifying just one necessary drop.
+In fact two drops are needed.
+
+For any subset $P$ of the path \emph{indices}, let $\omega(P)$ be the
+largest number of its times in a single closed interval of length $w$.
+Set $\omega(\varnothing)=0$.
+
+\begin{thm}
+For every nonnegative integer $h$,
+\[
+ \boxed{\displaystyle D_h=\max_{P\subseteq\{1,\ldots,m\}}
+          \bigl(|P|-h\,\omega(P)\bigr).}                       \tag{5}
+\]
+\end{thm}
+\textit{Proof.}
+Each interval covers at most $\omega(P)$ members of $P$, proving one
+inequality. We construct a matching lower certificate.
+
+First, $2D_j\le D_{j-1}+D_{j+1}$ for $j\ge1$. Take optimal interval
+families of sizes $j-1$ and $j+1$, padding if needed. Sort their combined
+multiset by left endpoint, and partition it into the odd and even
+positions. Any point covered by both original families lies in at least
+two consecutive intervals in this order because all intervals have the
+same length. It remains covered by both new families. A point covered
+once remains covered at least once. Summing over indices proves the
+inequality. Since $D_j$ is nonincreasing, the integer
+$\lambda=D_h-D_{h+1}$ is nonnegative. The successive differences imply
+\[
+              D_h+h\lambda=\min_{j\ge0}(D_j+j\lambda).
+\]
+
+Price every interval at $\lambda$ and each uncovered path at one.
+By the same last-entry argument as (4), the optimum prefix costs satisfy
+$C_0=0$ and $C_i=\min(C_{i-1}+1,C_{L_i-1}+\lambda)$.
+Removing a path cannot raise the optimum, so $C_i-C_{i-1}$ is zero or
+one. Put in $P$ exactly those indices where the increment equals one.
+Then $|P|=C_m=D_h+h\lambda$. Any length-$w$ interval containing indices
+and ending its list at $i$ contains at most
+$C_i-C_{L_i-1}\le\lambda$ selected indices. Hence
+$|P|-h\omega(P)\ge D_h$ as required. \hfill$\square$
+
+For the repeated times above, take all four paths. The load is two.
+In general a placement leaving $d$ paths outside and a subset proving
+the same lower bound certify optimality directly.
+
+\textbf{Computing one value without all the rows.}
+Let $C_m(k)$ denote the priced optimum at any nonnegative integer
+price $k$. The function
+\[
+          C_m(k)-hk=\min_{j\ge0}\{D_j+(j-h)k\}
+\]
+is concave as the lower envelope of affine functions. It never exceeds
+$D_h$ and attains it at the price $\lambda\in[0,m]$ above. Compare the
+values at a midpoint and its successor. If the second is larger, move
+to the right half. Otherwise keep the left half including the midpoint.
+For $m\ge1$ this takes $O(m\log(m+1))$ arithmetic and comparison steps
+with linear space. At any maximizing price the same increments give
+a certificate in (5). This calculation returns a value and a witness
+for the lower bound. To recover an actual placement one may backtrack
+through (4).
+
+\newpage
+\heading{6 \quad Verification and limits}
+\textbf{Lean 4.}
+The files use the namespace \texttt{IntervalCertificates.Acoustic.Hidden}.
+The proof of (3) in \texttt{Report.best} uses the disjoint-pair argument
+of [1] on masks intersected with $R$. The key step is that a pair
+remaining after intersection has no hidden endpoint. The result also
+allows singleton and empty masks. The theorem \texttt{exactCounts}
+starts at the timing equations of Section 3.
+
+For freely placed windows, \texttt{Residual.step} proves the leftmost
+drop-or-cover recurrence. The theorem \texttt{Residual.dual} says that
+without drops the maximum separated subset size is the minimum number
+of covering intervals. Equivalently, with drops there must exist one
+set of at most $d$ deletions after which \emph{every} separated subset
+has size at most $h$. The theorem \texttt{continuousIff} proves this
+reduction with the original shared parameters, and \texttt{strict}
+gives the isolated-label distinction. The stronger identity (5) has a
+written proof and finite checks. Its general proof is outside the present
+formalization.
+
+\textbf{Finite checks.}
+The accompanying Python program uses integers and bit masks. It compares
+all site subsets with the optimized interval on every four-label graph.
+For freely placed windows it compares unions of anchored intervals,
+prefix costs, the priced construction and all subsets of indices.
+\begin{center}
+\begin{tabular}{lr}
+\toprule
+Calculation & Cases\\
+\midrule
+Simple graphs on four labels & 64\\
+Graph, displays, pools and budgets & 294,912\\
+Nonempty intervals, including singletons & 56,420\\
+Intervals with at least two counts & 23,538\\
+Sorted time lists paired with widths & 13,728\\
+Time lists, widths and window budgets & 97,812\\
+Indexed subsets tested across lists and widths & 1,190,908\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Equation (3) still requires maximizing over viable sets. Equation (5)
+uses equal widths within one receiver. Neither model estimates the
+probability that a detector loses a peak. No field data or conclusions
+about the number of people are involved. We make no priority claim.
+
+\small
+\textbf{Reference}\par
+[1] M. G\"urcan. Source counts with missed arrivals and spurious windows.
+Research draft, 20 December 2026. Companion article in this collection.
+
+\textbf{Research disclosure.}
+Melikhan G\"urcan developed a proprietary AI research architecture at
+Dizzy Audio Yaz\i l\i m A.\c S. OpenAI ChatGPT and Codex assisted with
+mathematics, proofs, software, tests and writing. The accompanying checks
+run independently of the private system. This draft awaits peer review.
+
+\smallskip
+\textsf{CC BY 4.0 \quad / \quad Melikhan G\"urcan \quad / \quad creativecommons.org/licenses/by/4.0/}
+\end{document}

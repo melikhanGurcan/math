@@ -25,6 +25,11 @@ TABLES = (
     ("clock-paths", "check.py", "expected.json"),
     ("robust-shifts", "check.py", "expected.json"),
     ("robust-shifts", "quantization.py", "rounding.json"),
+    ("group-counts", "check.py", "expected.json"),
+    ("hidden-peaks", "check.py", "expected.json"),
+    ("joint-projections", "check.py", "expected.json"),
+    ("clock-rounding", "check.py", "expected.json"),
+    ("meeting-overlap", "check.py", "expected.json"),
     ("support-languages", "check.py", "expected.json"),
 )
 

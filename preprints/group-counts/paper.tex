@@ -1,0 +1,379 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=1in,headheight=15pt,headsep=18pt,footskip=30pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage{tikz}
+\pdfinfoomitdate=1
+\pdftrailerid{}
+\pdfsuppressptexinfo=15
+\pdfinfo{
+ /Title (How many delay groups realize a prescribed set of source counts?)
+ /Author <feff004d0065006c0069006b00680061006e0020004700fc007200630061006e>
+ /Creator () /Producer ()
+}
+\pagestyle{myheadings}
+\markright{\small\textsf{ACOUSTIC INVERSE PROBLEMS}\hfill\textsf{RESEARCH DRAFT}\qquad}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\setlength{\emergencystretch}{1em}
+\newcommand{\R}{\mathbb R}
+\newcommand{\ce}[1]{\left\lceil #1\right\rceil}
+\newcommand{\heading}[1]{\par\addvspace{9pt}{\large\bfseries #1\par}\nobreak}
+\newcommand{\A}{\mathsf A}
+\newcommand{\B}{\mathsf B}
+\newcommand{\C}{\mathsf C}
+\newtheorem{thm}{Theorem}
+\begin{document}
+\thispagestyle{plain}
+{\small\textsf{ACOUSTIC INVERSE PROBLEMS}\hfill\textsf{20 DECEMBER 2026 \quad / \quad RESEARCH DRAFT}}\par
+\vspace{4pt}\hrule\vspace{13pt}
+{\LARGE\bfseries How many delay groups realize a\\[2pt]prescribed set of source counts?\par}
+\vspace{5pt}
+{\large Melikhan G\"urcan}\hfill Dizzy Audio Yaz\i l\i m A.\c S. \enspace$\cdot$\enspace Istanbul, T\"urkiye\par
+\vspace{-3pt}
+{\small\textit{Correspondence}\enspace\texttt{team@dizzyaudio.com}\hfill\textit{Author}\enspace\texttt{melikhangurcan@hotmail.com}\par}
+\vspace{6pt}
+\textbf{Abstract.}
+An acoustic catalogue has candidate sites divided into delay groups.
+We ask for the fewest groups that realize a prescribed set of possible
+source counts when the total number of sites is fixed. For every
+nonempty target in a specified central interval, we give the exact
+answer. A group can consume many sites while contributing no count,
+or it can grow without extending the final run because that run already
+ends at the site cap. We quantify both effects with matching bounds.
+Adding a single candidate site can increase the minimum number of
+groups by an arbitrarily large amount.
+
+\heading{1 \quad Seven pulses from seven or eight sites}
+Take eight ordinary windows per receiver and allow four missed paths
+and no spurious windows at each receiver. Require that exactly seven
+pulses be possible. With seven sites a single group suffices. With
+eight sites at least three groups are needed.
+
+\begin{center}
+\begin{tikzpicture}[x=.83cm,y=.88cm,thick,draw=black!80,
+ v/.style={circle,draw=black!75,fill=white,minimum size=5mm,inner sep=1pt,font=\scriptsize}]
+\foreach \i in {1,...,7}{
+ \draw[blue!65!black] (0,0)--(90-360*\i/7:1.55);
+ \node[v] at (90-360*\i/7:1.55) {\i};}
+\node[v] at (0,0) {0};
+\foreach \i in {1,...,3}{
+ \draw[blue!65!black] (4,0)--++(90-120*\i:1.1);
+ \node[v] at ([shift={(4,0)}]90-120*\i:1.1) {\i};}
+\node[v] at (4,0) {0};
+\draw[orange!75!black] (6,-.55)--(7,1.1)--(8,-.55)--cycle;
+\draw[orange!75!black] (9,-.55)--(10,1.1)--(11,-.55);
+\foreach \i in {6,9}{
+ \node[v] at (\i,-.55) {0};
+ \node[v] at (\i+1,1.1) {1};
+ \node[v] at (\i+2,-.55) {2};}
+\draw[black!30] (2.1,-1.8)--(2.1,1.9);
+\node[font=\small] at (0,-2.15) {Seven sites};
+\node[font=\small] at (7.4,-2.15) {Eight sites in three groups};
+\end{tikzpicture}
+\end{center}
+Each edge is one candidate site. A group with fewer than four incident
+labels cannot cover the observations, even with four single hits. Such
+a group still supplies sites for single hits in another group. On the
+left, all seven star edges cover the eight labels. Any selection of
+$q$ sites can cover at most $q+1$ labels because all pairs share
+the centre. Thus the only feasible count is seven. On the right,
+three pairs in the star plus four single hits achieve seven. The remaining groups
+use at most three labels each. Theorem 1 proves optimality in both cases.
+
+\newpage
+\heading{2 \quad The separated model}
+We work with the two-receiver catalogue of [1,2]. The input has
+$N$ windows at each receiver, with $n$ ordinary labels and $N-n$
+late labels. A group is a simple graph on the $n$ ordinary labels.
+An edge is a distinct site. Graphs at different groups may repeat
+edges. There are $M$ sites in total. Each selected site emits a
+single pulse at a freely chosen time. An individual direct path or
+echo may be dropped using one unit of the receiver's budget. Several
+arrivals in the same window occupy it once. Every retained arrival
+must fall in a window.
+
+For clarity, to install $g$ graphs as a schedule, use ordinary centres
+$T_i=(8g+8)(2^i-1)$ for $0\le i<n$ and
+$W_j=T_{n-1}-T_0+12+8j$ for $0\le j<g$. Append the late centres in
+steps greater than $W_{g-1}+6$. At receiver $y=0,1$ the radius-one
+windows have centres $T_i-y+\delta_{iy}$ with $|\delta_{iy}|<1$.
+An edge $i\ell$ with $i<\ell$ in group $j$ gives a site at
+$x=(W_j-T_\ell+T_i)/2$. Its arrival times are
+$e+x-y+cy$ and $e+W-x-y+cy$, with site-specific $e$ and common
+$W\in[W_0-2,W_{g-1}+2]$, $c\in[-2,2]$. More generally the separated
+schedules in [2, Section 2] give the same reduction. Group count is a
+design variable. The times may be chosen anew for each design.
+
+Write $D,F$ for the respective minima across receivers of the
+missed-path and unoccupied-window budgets. Set
+\[
+ B=N-F,\qquad t=B-D,\qquad C=D+\ce{t/2}.
+\]
+We assume $2\le t\le n\le N$. For a group with $m$ edges,
+$v$ incident vertices and maximum matching size $\nu$, the counts
+it contributes are empty if $v<t$. Otherwise they are
+\[
+ \left[L,\ \min(M,m+D)\right]_{\mathbb Z},
+ \qquad L=B-\min\{\lfloor\min(B,v)/2\rfloor,\nu\}.                \tag{1}
+\]
+An interval with reversed bounds is empty. The union is the entire
+set of attainable counts. This is [1, Theorem 1] written by subtracting
+the smaller of two savings from $B$. The proof uses the fact that
+retained pairs must belong to a common group, while any unused site
+can supply one hit by dropping its echo.
+
+\textbf{Why the two caps matter.}
+When $v\ge t$, we have $L\le B-1$ and $L\le m+D$. Indeed
+$v\le 2m$ and $v\le m+\nu$, the latter by starting with a maximum
+matching and counting at least one further edge per unmatched
+incident vertex. Thus a group with $v\ge t$ can be empty only if $L>M$.
+
+\newpage
+\heading{3 \quad Exact group count}
+Prescribe a nonempty $K\subseteq[C,B-1]_{\mathbb Z}$. Write its
+maximal consecutive runs $[a_i,b_i]_{\mathbb Z}$ in increasing
+order, $1\le i\le r$. Put $S=\sum_i(b_i-D)$. At least $b_r$ sites
+are needed. Also each right endpoint requires its own group with
+at least $b_i-D$ edges. Henceforth assume $M\ge\max(b_r,S)$.
+
+The last run determines a forbidden count $H$ and an integer $k$.
+\[
+ H=\begin{cases}a_r-1 & M=b_r,\\ \min(M,B)&M>b_r,\end{cases}
+ \qquad k=\max(0,B-H-1).
+\]
+Then $0\le k\le\lfloor t/2\rfloor$. Define
+\[
+ P=\max\left\{t-1,\binom{t-1}2\right\},\qquad
+ U=\max(P,Q).
+\]
+For $k=0$ set $Q=0$. Otherwise take the maximum of the following
+numbers, including the third only when indicated.
+\[
+ \begin{aligned}
+ A_1&=n-1+\binom{2k-1}2,\\
+ A_2&=k(n-k)+\binom k2,\\
+ A_3&=\binom{\min(n,2k+1)}2\qquad (t\le2k+1).
+ \end{aligned}                                                   \tag{2}
+\]
+Let $R=S$ for $M>b_r$. For $M=b_r$ replace the last summand
+$b_r-D$ by $Q$, so $R=S-(b_r-D)+Q$.
+
+\begin{thm}
+The least number of groups realizing exactly $K$ at exactly $M$ sites is
+\[
+              \boxed{\displaystyle g_*=
+              r+\ce{\frac{\max(0,M-R)}{U}}.}                     \tag{3}
+\]
+\end{thm}
+When $M\ge B$, one has $k=0$, $R=S$ and $U=P$. For $t\ge4$ this
+recovers [2, Theorem 3]. The case $M=b_r$ is different. The final
+group may have many more than $b_r-D$ edges. The global cap fixes
+its upper endpoint.
+
+\newpage
+\heading{4 \quad Edge capacity with a matching constraint}
+For $1\le k\le\lfloor t/2\rfloor$, the largest number of edges
+among graphs on $n$ labels with $v\ge t$ and $\nu\le k$ is $Q$.
+We also need a graph of every intermediate size from $t-k$ to $Q$
+with $\nu=k$ and $v\ge t$.
+
+The maximum-edge problem at fixed order without isolated vertices
+was studied by Shi and Ma [3]. We give the argument here to account
+for the variable number of incident vertices and the intermediate
+sizes. Our application uses these bounds as inputs.
+
+\textbf{Upper bound.}
+Delete isolated vertices. By the Tutte--Berge formula [4] there
+is a set of $s$ vertices whose removal leaves components of orders
+$c_i$ such that
+\[
+         \nu=s+\sum_i u_i,\qquad u_i=\lfloor c_i/2\rfloor.
+\]
+If $s\ge1$, the edges meeting this set and the remaining edges
+give, respectively,
+\[
+ m\le sn-\frac{s(s+1)}2+\sum_i u_i(2u_i+1)
+   \le sn-\frac{s(s+1)}2+(k-s)(2(k-s)+1).
+\]
+The second inequality uses $\sum u_i^2\le(\sum u_i)^2$.
+The last expression is convex in $s$ on $[1,k]$, so its maximum
+is attained at $1$ or $k$, giving $A_1$ or $A_2$.
+
+For $s=0$ and $v\le2k+1$, the complete graph bound gives $A_3$.
+If $s=0$ and $v\ge2k+2$, there are at least two odd components.
+Each has at least three vertices, since isolates were removed.
+Thus at least two $u_i$ are positive. Moving all but one unit into
+the largest part maximizes the sum of squares subject to this
+constraint. Hence
+\[
+ m\le(k-1)(2k-1)+3\le A_1
+\]
+because $n\ge4$.
+
+\textbf{Attainment at every size.}
+For $A_1$ use one universal vertex and a clique of order $2k-1$
+among the remaining vertices. For $A_2$ take all edges meeting a
+fixed set of $k$ vertices. For $A_3$ use the indicated clique.
+Every graph has matching number at most $k$. Each contains $k$
+disjoint edges and $t-2k$ further leaves adjacent to one distinguished
+endpoint of the matching. For $A_1$ use the universal vertex as that
+endpoint, with the other $k-1$ pairs inside the clique. For $A_2$
+use the $k$ fixed vertices as centres. In $A_3$ use any $t$ vertices.
+These $t-k$ edges already cover $t$ vertices. Add edges one by one
+inside a maximizing construction to reach any desired size up to $Q$.
+
+\newpage
+\heading{5 \quad Proof of Theorem 1}
+\textbf{Necessity.}
+The count $H$ is absent, since it is either just before the last
+run or strictly above the target. Take a group with $v\ge t$ and
+$m+D\ge H$. Since $H\le M$, (1) forces $L>H$. If $H=B$ this
+is impossible. Otherwise $k=B-H-1$ and
+\[
+       \min\{\lfloor\min(B,v)/2\rfloor,\nu\}\le k.
+\]
+If $\nu\le k$, necessarily $k\ge1$ and Section 4 gives $m\le Q$.
+If $\nu>k$, then $v\ge2k+2$, so $B\le2k+1$. Since $H<B$
+implies $M<B$, we have $m\le M\le2k$. For $k>0$ this is at
+most $n-1\le Q$, and for $k=0$ it gives $m=0$. This deals with the
+possibility that the matching number exceeds the effective saving.
+
+Every other group has either $v<t$, hence at most $\binom{t-1}2$
+edges, or $m+D<H\le B$, hence at most $t-1$ edges. In particular
+all groups have at most $U$ edges. Choose one group ending at
+each $b_i$. If $b_i<M$, exactly $b_i-D$ edges are needed there.
+If $b_i=M$, this group has $v\ge t$ and $m+D\ge H$, so it has at
+most $Q$ edges. The chosen groups therefore contain at most $R$
+sites. Counting the rest yields $M\le R+(g-r)U$.
+
+\textbf{Sufficiency.}
+Write $l_i=B-a_i$ and $m_i=b_i-D$. Then
+$1\le l_i\le\lfloor t/2\rfloor$ and $t-l_i\le m_i\le t-1$.
+Use $l_i$ disjoint pairs and attach $t-2l_i$ further leaves to one
+centre as in Section 4. Add $m_i-(t-l_i)$ edges from that centre
+to leaves paired to other centres. There are $l_i-1$ available.
+The matching number stays $l_i$ because every edge meets a centre.
+With $v=t$, formula (1) gives precisely $[a_i,b_i]_{\mathbb Z}$.
+
+If $M=b_r$, then $l_r=k$. Instead choose any size from $m_r$
+to $Q$ for the last graph using Section 4. This may increase $v$,
+but $\lfloor\min(B,v)/2\rfloor\ge k$ and $\nu=k$, so its lower
+endpoint stays $a_r$. Its upper endpoint remains $M$. By choosing
+this size we can use exactly $\min(R,M)$ sites in the first $r$ groups.
+
+\newpage
+\heading{6 \quad Filling the remaining groups}
+We show how to add any number of sites between one and $U$ in a
+single extra group, preserving the target set. When $U=P$ and
+$t\ge4$, select the desired number of edges on $t-1$ vertices.
+The group contributes no counts. For $t=2,3$, the only nonempty
+central target is $\{B-1\}$. At capacity $P=t-1$ use the star on
+$t$ vertices. It contributes exactly the target. For fewer edges,
+the same star restricted to those edges contributes nothing.
+
+For $U>P$, take any subset of the desired size from a maximizing
+graph in Section 4. If $v\ge t$, then $\nu\le k$ gives
+$L\ge B-k$. When $M>b_r$, we have $k>0$ and $B-k=M+1$,
+so this group contributes nothing. When $M=b_r$, we have
+$B-k=a_r$, so every contribution lies in the last run. Groups with
+$v<t$ contribute nothing in either case. Fill as many extra groups
+as needed to capacity, with one smaller group if required. This
+proves (3). \hfill$\square$
+
+\textbf{One more site can force many more groups.}
+Fix any $t\ge2$ and let $n\ge t$ vary. Take $N=n$, $F=0$,
+$D=n-t$ and $K=\{n-1\}$. With $M=n-1$, a single star on $n$
+vertices has $L=n-1$ and attains this set. For $M=n$, (3) gives
+\[
+                  g_*=1+\ce{\frac{n-t+1}{P}} .
+\]
+The jump is unbounded even with $t$ fixed. For $t=2$ the minimum
+increases from one to $n$. This is a comparison of optimal designs.
+It allows all graphs and times to be chosen anew.
+
+\begin{center}
+\begin{tabular}{rrrrrr}
+\toprule
+$n$ & $t$ & $D$ & Target & $g_*$ at $M=n-1$ & $g_*$ at $M=n$\\
+\midrule
+8 & 4 & 4 & $\{7\}$ & 1 & 3\\
+16 & 6 & 10 & $\{15\}$ & 1 & 3\\
+40 & 4 & 36 & $\{39\}$ & 1 & 14\\
+40 & 2 & 38 & $\{39\}$ & 1 & 40\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+For $t=2$ there is a direct proof. Any group with at least two edges
+has $v\ge2$ and $m+D\ge n$. By (1) it admits the forbidden count
+$n$ when $M=n$. Thus every group has at most one edge. Taking $n$
+single-edge groups realizes exactly $\{n-1\}$.
+
+\textbf{An empty group with many edges.}
+Keep $n=N=16$, $D=10$, $F=0$, but require $K=\{13\}$ at $M=14$.
+Here $H=14$, $k=1$, $Q=15$ and $P=10$. Three disjoint pairs
+produce the target. A star with eleven edges has $L=15$ and hence
+contributes no count. This realizes the optimum of two groups.
+
+\newpage
+\heading{7 \quad Verification and scope}
+\textbf{Finite calculation.}
+We enumerated simple graphs on two through seven labels in
+nonincreasing degree order, retaining ties. Every graph has such
+a labelling. For each possible union of endpoints, a dynamic program
+records the fewest edges making it. Extending an edge set cannot
+decrease its coverage. This supplies the maximum coverage at each
+edge count without a matching formula. A second dynamic program combines
+groups, minimizing their number for each total site count and union
+of attainable counts. It applies the site cap after combining groups.
+
+The grid comprises $2\le t\le n\le7$, $0\le D\le64$, $1\le M\le100$
+and every nonempty target in the central block. All 344,500 tests
+agreed with the feasibility and minimum group formulas.
+
+\begin{center}
+\begin{tabular}{lr}
+\toprule
+Result & Cases\\
+\midrule
+Insufficient sites & 118,582\\
+Feasible with $M\ge B$ & 221,248\\
+Feasible with $b_r<M<B$ & 1,235\\
+Feasible with $M=b_r$ & 3,435\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\textbf{Formal verification.}
+The Lean development proves the group-count criterion for graph
+lists and its transfer to separated schedules at a fixed number of
+groups and a prescribed admissible perturbation. The criterion takes
+two explicit graph hypotheses, the numerical bounds and the existence
+of graphs of specified sizes. Their proofs in Sections 4 and 6 are
+written. Lean also proves the jump from one to $n$ groups for
+$t=2$ without those two hypotheses. We checked 34 edge maxima,
+4,852 intermediate graphs and 2,142 explicit pulse assignments
+for the jump. All inputs are synthetic. No claim about waveform
+recovery or human detection follows.
+
+\small
+\textbf{References}\par
+[1] M. G\"urcan. Source counts with missed arrivals and spurious
+windows. Research draft, 2026.\par
+[2] M. G\"urcan. Sharp resource bounds for gaps in acoustic source
+counts. Research draft, 2026.\par
+[3] C. Shi and T. Ma. A note on maximum size of a graph without
+isolated vertices under the given matching number. \textit{Applied
+Mathematics and Computation} 460 (2024), 128295.
+DOI 10.1016/j.amc.2023.128295.\par
+[4] C. Berge. Sur le couplage maximum d'un graphe.
+\textit{C. R. Acad. Sci. Paris} 247 (1958), 258--259.\par
+\textbf{Research disclosure.}
+Melikhan G\"urcan developed a proprietary AI research architecture at
+Dizzy Audio Yaz\i l\i m A.\c S. OpenAI ChatGPT and Codex assisted with
+mathematics, proofs, software, tests and writing. The accompanying checks
+run independently of the private system. This draft awaits peer review.
+
+\smallskip
+\textsf{CC BY 4.0 \quad / \quad Melikhan G\"urcan \quad / \quad creativecommons.org/licenses/by/4.0/}
+\end{document}

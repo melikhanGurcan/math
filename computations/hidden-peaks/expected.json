@@ -1,0 +1,67 @@
+{
+  "free": {
+    "budgets": 97812,
+    "records_by_width": 13728,
+    "subsets": 1190908,
+    "width_two": {
+      "0,0,3,3": [
+        4,
+        2,
+        0,
+        0,
+        0
+      ],
+      "0,1,2,3,4,5": [
+        6,
+        3,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    }
+  },
+  "indexed": {
+    "cases": 294912,
+    "examples": {
+      "different absent labels": [
+        3,
+        5
+      ],
+      "end pair visible": [
+        1,
+        2,
+        3
+      ],
+      "no allowance": [],
+      "silent centre": [
+        3,
+        5
+      ]
+    },
+    "graphs": 64,
+    "nonempty": 56420,
+    "nonsingleton": 23538
+  },
+  "strict": {
+    "clock": 0,
+    "emission": 42,
+    "free": [
+      1
+    ],
+    "indexed": [],
+    "paths": [
+      [
+        64,
+        80
+      ],
+      [
+        63,
+        79
+      ]
+    ],
+    "site": 22,
+    "wall": 60
+  }
+}

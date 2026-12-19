@@ -7,6 +7,8 @@
 
 Melikhan Gürcan developed a **proprietary AI research architecture** at Dizzy Audio Yazılım A.Ş. to investigate mathematical questions arising from acoustic inverse problems. The system supported this work on sparse certificates in linear optimization. The formal proofs and exact calculations can be checked without access to it.
 
+**Do overlapping words rule out a common timing shift?** The answer depends on the microphones. In three recorded meetings, the fraction of seconds labelled as overlapping that pass a two-sample shift test changes from 21% on one pair to over 99% on another. The comparison uses the same seconds and ten correlation estimates per second from each pair. [Read the study](preprints/meeting-overlap/paper.pdf) · [Check the counts](computations/meeting-overlap/)
+
 **Can three sources and five sources explain the same observations when four cannot?** Yes, in a synthetic model with one reflected arrival per source. Six time windows at each of two receivers suffice. The gap persists when each window centre moves by less than its radius. [Read the paper](preprints/acoustic-catalogues/paper.pdf) · [Check the example](computations/acoustic-catalogues/) · [Check the exact counts](lean/IntervalCertificates/PeakCounts.lean)
 
 **What if one peak is unreliable?** A late seventh window changes the result. Allow one missed arrival per receiver and the possible counts are four and six. Allow one spurious window instead and they are three and five. The same observations can lead to disjoint conclusions. [Read the paper](preprints/imperfect-peaks/paper.pdf) · [Check the examples](computations/imperfect-peaks/)
@@ -23,7 +25,7 @@ Melikhan Gürcan developed a **proprietary AI research architecture** at Dizzy A
 
 ## Reproduce the evidence
 
-From the repository root use Python 3.11 or later. The twenty-one checks use the standard library. For the formal proofs use the [pinned Lean environment](lean/).
+From the repository root use Python 3.11 or later. The 26 reference tables can be reproduced with the standard library. Repeating the optional signal extraction requires the original recordings and the dependencies listed with each study. For the formal proofs use the [pinned Lean environment](lean/).
 
 ~~~sh
 python3 -IB computations/verify.py
@@ -32,7 +34,7 @@ lake build
 lake env lean Audit.lean
 ~~~
 
-The audit reports the axioms of 561 selected declarations. It does not measure how much of each paper has been formalized. The [catalogue](CONTENTS.md) distinguishes machine-checked results, written proofs and finite computations.
+The audit reports the axioms of 694 selected declarations. It does not measure how much of each paper has been formalized. The [catalogue](CONTENTS.md) distinguishes machine-checked results, written proofs and finite computations.
 
 ## Acoustic inverse problems
 
@@ -48,11 +50,23 @@ We separate event loss from spurious detections and derive attainable counts for
 
 [Article and citation](preprints/imperfect-peaks/) · [Partial coverage](lean/IntervalCertificates/PartialCoverage.lean) · [Stopping rule](lean/IntervalCertificates/FrozenCoverage.lean)
 
+[**Source counts with hidden acoustic peaks**](preprints/hidden-peaks/paper.pdf)
+
+A single missing peak can conceal several arrivals. In a separated catalogue each group still gives either an interval of counts or no counts. One placement of the hidden labels works for the entire interval. Allowing hidden peaks at arbitrary times can change which counts are possible.
+
+[Article and citation](preprints/hidden-peaks/) · [Interval theorem](lean/IntervalCertificates/HiddenMasks.lean) · [Free centres](lean/IntervalCertificates/HiddenContinuous.lean) · [Calculations](computations/hidden-peaks/)
+
 [**Sharp resource bounds for gaps in acoustic source counts**](preprints/isolated-windows/paper.pdf)
 
 With one missed path and one spurious window allowed at each receiver, exactly four or six pulses can fit eight windows per receiver using eight candidate sites. Within the separated model, both resources are minimal for two runs of counts. We determine their joint minima for any prescribed number of runs greater than one.
 
 [Article and citation](preprints/isolated-windows/) · [Resource bounds](lean/IntervalCertificates/IsolatedSharp.lean) · [Prescribed counts](lean/IntervalCertificates/IsolatedInverse.lean) · [Examples](computations/isolated-windows/)
+
+[**How many delay groups realize a prescribed set of source counts?**](preprints/group-counts/paper.pdf)
+
+One additional site can raise the minimum number of delay groups from one to $n$. Take $n$ ordinary windows per receiver, allow $n-2$ missed arrivals and require every window to be hit. To make $n-1$ the only possible count, one group suffices with $n-1$ sites, while $n$ sites need $n$ groups. The design may change at each size.
+
+[Article and citation](preprints/group-counts/) · [One-site jump](lean/IntervalCertificates/GroupJump.lean) · [General criterion under two graph hypotheses](lean/IntervalCertificates/GroupSchedule.lean) · [Calculations](computations/group-counts/)
 
 [**Testing a common time shift on binaural room responses**](preprints/binaural-timing/paper.pdf)
 
@@ -66,13 +80,31 @@ A subset of events and a single displacement must work across multiple choices o
 
 [Article and citation](preprints/robust-shifts/) · [Fixed choices](lean/IntervalCertificates/ShiftRobust.lean) · [Timing features and exact calculations](computations/robust-shifts/)
 
+[**Clock rounding and worst-case timing shifts**](preprints/clock-rounding/paper.pdf)
+
+Rounding each timestamp separately at zero clock offsets admits six of the 96 seven-label records at radius two. Just one passes at every pair of offsets. For a fixed set of $n$ events, at most $n^2$ offset pairs suffice to test all real offsets when ties round to even. The displacement can change with the offsets.
+
+[Article and citation](preprints/clock-rounding/) · [Finite criterion](lean/IntervalCertificates/PhaseCriterion.lean) · [Sharp bounds](lean/IntervalCertificates/PhaseBounds.lean) · [Calculations](computations/clock-rounding/)
+
+[**Shared timing shifts in recorded meetings**](preprints/meeting-overlap/paper.pdf)
+
+Three AMI recordings provide 3,331 complete seconds. Using all ten correlation lags on channels 01 and 05, the two-sample test admits 745 of 1,642 seconds labelled solo and 83 of 391 labelled overlap. On channels 01 and 02 the rates exceed 99% in both groups. This sensitivity limits what the test can tell us about speaker overlap.
+
+[Article and citation](preprints/meeting-overlap/) · [Shift criterion](lean/IntervalCertificates/ShiftConsensus.lean) · [Calculations](computations/meeting-overlap/)
+
 ## Linear optimization
+
+[**Joint prescription of all and minimal support counts**](preprints/joint-projections/paper.pdf)
+
+In a chain of pentagons, suppose every inclusion-minimal support uses at most $k$ designated rows. Then every support uses at most $3k$ such rows. Both maxima occur together for every positive $k$. A finite test decides which two sets of counts can occur on the same input, allowing any positive chain length.
+
+[Article and citation](preprints/joint-projections/) · [Sharp bound](lean/IntervalCertificates/JointSharp.lean) · [Decision procedure](lean/IntervalCertificates/JointDecision.lean) · [Calculations](computations/joint-projections/)
 
 [**Counting optimal supports after clock-path expansion**](preprints/clock-paths/paper.pdf)
 
-Replacing one inequality by two parallel paths preserves the projected feasible set. Counting the new edges separately raises the largest number of optimal supports from 56 to 120. We classify all possible counts for every positive number of parallel paths.
+Replacing one inequality by two parallel paths preserves the projected feasible set. Counting the new edges separately raises the largest number of optimal supports from 56 to 120. We classify all possible counts for every positive number of parallel paths. In a directed network with positive lengths and the stated endpoint conditions, the number of distinct nonempty unions of shortest paths is odd exactly when a route exists.
 
-[Article and citation](preprints/clock-paths/) · [Edge labels and counts](lean/IntervalCertificates/ClockLabels.lean) · [Network examples](computations/clock-paths/)
+[Article and citation](preprints/clock-paths/) · [Edge labels and counts](lean/IntervalCertificates/ClockLabels.lean) · [Parity theorem](lean/IntervalCertificates/ParityTheorem.lean) · [Network examples](computations/clock-paths/)
 
 [**Gaps in seven-block certificate supports**](preprints/seven-block-gaps/paper.pdf)
 
@@ -122,11 +154,11 @@ For a simultaneous shift of two centres, the minimum support stays at six wherev
 
 ## Reading the collection
 
-The [catalogue](CONTENTS.md) maps claims to declarations. The [revision history](history.md) records changes in scope. Each paper has its own LaTeX source and citation. The collection includes exact computations on synthetic inputs and an exploratory timing study on measured room responses. They give no field performance or human detection guarantee.
+The [catalogue](CONTENTS.md) maps claims to declarations. The [revision history](history.md) records changes in scope. Each paper has its own LaTeX source and citation. The collection includes synthetic examples, measured room responses, labelled arrivals and aggregate statistics from recorded meetings. These studies do not validate human detection in the field.
 
 ## Research disclosure
 
-OpenAI ChatGPT and Codex assisted with mathematical arguments, counterexamples, formal proofs, software, tests and writing. The author is responsible for the claims and their presentation. The fourteen manuscripts await peer review. The results do not establish research priority, autonomous discovery or field performance. The private system is outside the scope of the [licenses](LICENSE.md).
+OpenAI ChatGPT and Codex assisted with mathematical arguments, counterexamples, formal proofs, software, tests and writing. The author is responsible for the claims and their presentation. The nineteen manuscripts await peer review. The results do not establish research priority, autonomous discovery or field performance. The private system is outside the scope of the [licenses](LICENSE.md).
 
 ## Research and collaboration
 

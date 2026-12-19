@@ -1,0 +1,496 @@
+{
+  "meetings": {
+    "ES2002a": {
+      "pairs": {
+        "01-02": {
+          "other": {
+            "n": 469,
+            "peak10": {
+              "median_radius": 265,
+              "pass_r2_count": 2
+            },
+            "peak8": {
+              "median_radius": 50,
+              "pass_r2_count": 45
+            },
+            "xc10": {
+              "median_radius": 1,
+              "pass_r2_count": 448
+            },
+            "xc8": {
+              "median_radius": 1,
+              "pass_r2_count": 466
+            }
+          },
+          "overlap": {
+            "n": 146,
+            "peak10": {
+              "median_radius": 226.5,
+              "pass_r2_count": 1
+            },
+            "peak8": {
+              "median_radius": 35.5,
+              "pass_r2_count": 29
+            },
+            "xc10": {
+              "median_radius": 1.0,
+              "pass_r2_count": 146
+            },
+            "xc8": {
+              "median_radius": 1.0,
+              "pass_r2_count": 146
+            }
+          },
+          "solo": {
+            "n": 657,
+            "peak10": {
+              "median_radius": 254,
+              "pass_r2_count": 4
+            },
+            "peak8": {
+              "median_radius": 50,
+              "pass_r2_count": 80
+            },
+            "xc10": {
+              "median_radius": 1,
+              "pass_r2_count": 648
+            },
+            "xc8": {
+              "median_radius": 1,
+              "pass_r2_count": 657
+            }
+          }
+        },
+        "01-05": {
+          "other": {
+            "n": 469,
+            "peak10": {
+              "median_radius": 323,
+              "pass_r2_count": 0
+            },
+            "peak8": {
+              "median_radius": 97,
+              "pass_r2_count": 2
+            },
+            "xc10": {
+              "median_radius": 2,
+              "pass_r2_count": 274
+            },
+            "xc8": {
+              "median_radius": 1,
+              "pass_r2_count": 416
+            }
+          },
+          "overlap": {
+            "n": 146,
+            "peak10": {
+              "median_radius": 338.5,
+              "pass_r2_count": 0
+            },
+            "peak8": {
+              "median_radius": 110.0,
+              "pass_r2_count": 0
+            },
+            "xc10": {
+              "median_radius": 3.5,
+              "pass_r2_count": 27
+            },
+            "xc8": {
+              "median_radius": 2.0,
+              "pass_r2_count": 96
+            }
+          },
+          "solo": {
+            "n": 657,
+            "peak10": {
+              "median_radius": 348,
+              "pass_r2_count": 0
+            },
+            "peak8": {
+              "median_radius": 122,
+              "pass_r2_count": 0
+            },
+            "xc10": {
+              "median_radius": 3,
+              "pass_r2_count": 293
+            },
+            "xc8": {
+              "median_radius": 2,
+              "pass_r2_count": 557
+            }
+          }
+        }
+      },
+      "seconds": 1272
+    },
+    "ES2005a": {
+      "pairs": {
+        "01-02": {
+          "other": {
+            "n": 234,
+            "peak10": {
+              "median_radius": 263.5,
+              "pass_r2_count": 2
+            },
+            "peak8": {
+              "median_radius": 44.0,
+              "pass_r2_count": 22
+            },
+            "xc10": {
+              "median_radius": 1.0,
+              "pass_r2_count": 231
+            },
+            "xc8": {
+              "median_radius": 1.0,
+              "pass_r2_count": 234
+            }
+          },
+          "overlap": {
+            "n": 59,
+            "peak10": {
+              "median_radius": 240,
+              "pass_r2_count": 0
+            },
+            "peak8": {
+              "median_radius": 41,
+              "pass_r2_count": 7
+            },
+            "xc10": {
+              "median_radius": 1,
+              "pass_r2_count": 59
+            },
+            "xc8": {
+              "median_radius": 1,
+              "pass_r2_count": 59
+            }
+          },
+          "solo": {
+            "n": 184,
+            "peak10": {
+              "median_radius": 237.5,
+              "pass_r2_count": 0
+            },
+            "peak8": {
+              "median_radius": 47.0,
+              "pass_r2_count": 30
+            },
+            "xc10": {
+              "median_radius": 1.0,
+              "pass_r2_count": 183
+            },
+            "xc8": {
+              "median_radius": 1.0,
+              "pass_r2_count": 184
+            }
+          }
+        },
+        "01-05": {
+          "other": {
+            "n": 234,
+            "peak10": {
+              "median_radius": 339.5,
+              "pass_r2_count": 0
+            },
+            "peak8": {
+              "median_radius": 104.5,
+              "pass_r2_count": 0
+            },
+            "xc10": {
+              "median_radius": 1.0,
+              "pass_r2_count": 181
+            },
+            "xc8": {
+              "median_radius": 1.0,
+              "pass_r2_count": 226
+            }
+          },
+          "overlap": {
+            "n": 59,
+            "peak10": {
+              "median_radius": 322,
+              "pass_r2_count": 0
+            },
+            "peak8": {
+              "median_radius": 113,
+              "pass_r2_count": 1
+            },
+            "xc10": {
+              "median_radius": 3,
+              "pass_r2_count": 19
+            },
+            "xc8": {
+              "median_radius": 2,
+              "pass_r2_count": 44
+            }
+          },
+          "solo": {
+            "n": 184,
+            "peak10": {
+              "median_radius": 331.0,
+              "pass_r2_count": 0
+            },
+            "peak8": {
+              "median_radius": 121.0,
+              "pass_r2_count": 0
+            },
+            "xc10": {
+              "median_radius": 2.0,
+              "pass_r2_count": 113
+            },
+            "xc8": {
+              "median_radius": 1.0,
+              "pass_r2_count": 171
+            }
+          }
+        }
+      },
+      "seconds": 477
+    },
+    "IS1000a": {
+      "pairs": {
+        "01-02": {
+          "other": {
+            "n": 595,
+            "peak10": {
+              "median_radius": 319,
+              "pass_r2_count": 0
+            },
+            "peak8": {
+              "median_radius": 92,
+              "pass_r2_count": 20
+            },
+            "xc10": {
+              "median_radius": 1,
+              "pass_r2_count": 583
+            },
+            "xc8": {
+              "median_radius": 1,
+              "pass_r2_count": 595
+            }
+          },
+          "overlap": {
+            "n": 186,
+            "peak10": {
+              "median_radius": 203.5,
+              "pass_r2_count": 0
+            },
+            "peak8": {
+              "median_radius": 41.0,
+              "pass_r2_count": 24
+            },
+            "xc10": {
+              "median_radius": 1.0,
+              "pass_r2_count": 185
+            },
+            "xc8": {
+              "median_radius": 1.0,
+              "pass_r2_count": 186
+            }
+          },
+          "solo": {
+            "n": 801,
+            "peak10": {
+              "median_radius": 282,
+              "pass_r2_count": 1
+            },
+            "peak8": {
+              "median_radius": 72,
+              "pass_r2_count": 42
+            },
+            "xc10": {
+              "median_radius": 1,
+              "pass_r2_count": 796
+            },
+            "xc8": {
+              "median_radius": 1,
+              "pass_r2_count": 799
+            }
+          }
+        },
+        "01-05": {
+          "other": {
+            "n": 595,
+            "peak10": {
+              "median_radius": 342,
+              "pass_r2_count": 0
+            },
+            "peak8": {
+              "median_radius": 126,
+              "pass_r2_count": 0
+            },
+            "xc10": {
+              "median_radius": 2,
+              "pass_r2_count": 380
+            },
+            "xc8": {
+              "median_radius": 1,
+              "pass_r2_count": 554
+            }
+          },
+          "overlap": {
+            "n": 186,
+            "peak10": {
+              "median_radius": 298.5,
+              "pass_r2_count": 0
+            },
+            "peak8": {
+              "median_radius": 105.5,
+              "pass_r2_count": 0
+            },
+            "xc10": {
+              "median_radius": 4.0,
+              "pass_r2_count": 37
+            },
+            "xc8": {
+              "median_radius": 2.0,
+              "pass_r2_count": 114
+            }
+          },
+          "solo": {
+            "n": 801,
+            "peak10": {
+              "median_radius": 335,
+              "pass_r2_count": 0
+            },
+            "peak8": {
+              "median_radius": 124,
+              "pass_r2_count": 1
+            },
+            "xc10": {
+              "median_radius": 3,
+              "pass_r2_count": 339
+            },
+            "xc8": {
+              "median_radius": 2,
+              "pass_r2_count": 678
+            }
+          }
+        }
+      },
+      "seconds": 1582
+    }
+  },
+  "pooled": {
+    "pairs": {
+      "01-02": {
+        "other": {
+          "n": 1298,
+          "peak10": {
+            "median_radius": 286.5,
+            "pass_r2_count": 4
+          },
+          "peak8": {
+            "median_radius": 68.5,
+            "pass_r2_count": 87
+          },
+          "xc10": {
+            "median_radius": 1.0,
+            "pass_r2_count": 1262
+          },
+          "xc8": {
+            "median_radius": 1.0,
+            "pass_r2_count": 1295
+          }
+        },
+        "overlap": {
+          "n": 391,
+          "peak10": {
+            "median_radius": 220,
+            "pass_r2_count": 1
+          },
+          "peak8": {
+            "median_radius": 38,
+            "pass_r2_count": 60
+          },
+          "xc10": {
+            "median_radius": 1,
+            "pass_r2_count": 390
+          },
+          "xc8": {
+            "median_radius": 1,
+            "pass_r2_count": 391
+          }
+        },
+        "solo": {
+          "n": 1642,
+          "peak10": {
+            "median_radius": 265.0,
+            "pass_r2_count": 5
+          },
+          "peak8": {
+            "median_radius": 61.0,
+            "pass_r2_count": 152
+          },
+          "xc10": {
+            "median_radius": 1.0,
+            "pass_r2_count": 1627
+          },
+          "xc8": {
+            "median_radius": 1.0,
+            "pass_r2_count": 1640
+          }
+        }
+      },
+      "01-05": {
+        "other": {
+          "n": 1298,
+          "peak10": {
+            "median_radius": 336.0,
+            "pass_r2_count": 0
+          },
+          "peak8": {
+            "median_radius": 113.5,
+            "pass_r2_count": 2
+          },
+          "xc10": {
+            "median_radius": 2.0,
+            "pass_r2_count": 835
+          },
+          "xc8": {
+            "median_radius": 1.0,
+            "pass_r2_count": 1196
+          }
+        },
+        "overlap": {
+          "n": 391,
+          "peak10": {
+            "median_radius": 321,
+            "pass_r2_count": 0
+          },
+          "peak8": {
+            "median_radius": 110,
+            "pass_r2_count": 1
+          },
+          "xc10": {
+            "median_radius": 3,
+            "pass_r2_count": 83
+          },
+          "xc8": {
+            "median_radius": 2,
+            "pass_r2_count": 254
+          }
+        },
+        "solo": {
+          "n": 1642,
+          "peak10": {
+            "median_radius": 338.0,
+            "pass_r2_count": 0
+          },
+          "peak8": {
+            "median_radius": 123.0,
+            "pass_r2_count": 1
+          },
+          "xc10": {
+            "median_radius": 3.0,
+            "pass_r2_count": 745
+          },
+          "xc8": {
+            "median_radius": 2.0,
+            "pass_r2_count": 1406
+          }
+        }
+      }
+    },
+    "seconds": 3331
+  }
+}
