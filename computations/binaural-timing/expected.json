@@ -1,0 +1,296 @@
+{
+  "measured": {
+    "0.0": {
+      "common_radius": 46,
+      "sites_passing_at_two": 12,
+      "pairs_passing_at_two": 21,
+      "pairs_primary_only_at_two": 57
+    },
+    "2.5": {
+      "common_radius": 46,
+      "sites_passing_at_two": 12,
+      "pairs_passing_at_two": 14,
+      "pairs_primary_only_at_two": 53
+    },
+    "5.0": {
+      "common_radius": 46,
+      "sites_passing_at_two": 12,
+      "pairs_passing_at_two": 13,
+      "pairs_primary_only_at_two": 52
+    },
+    "15.0": {
+      "common_radius": 67,
+      "sites_passing_at_two": 14,
+      "pairs_passing_at_two": 12,
+      "pairs_primary_only_at_two": 53
+    }
+  },
+  "radii": {
+    "two_samples": [
+      2,
+      2
+    ],
+    "rank_20": [
+      3,
+      10
+    ],
+    "maximum": [
+      5,
+      99
+    ]
+  },
+  "synthetic_unions": {
+    "two_samples": {
+      "5.0": {
+        "both": {
+          "true_support": 7,
+          "true_count": 7,
+          "only_true_count": 7,
+          "exact_by_size": [
+            3,
+            3,
+            1
+          ],
+          "empty": 1786,
+          "false_supports": 0,
+          "extra_false": 0
+        },
+        "primary": {
+          "true_support": 136,
+          "true_count": 447,
+          "only_true_count": 370,
+          "exact_by_size": [
+            9,
+            34,
+            327
+          ],
+          "empty": 1327,
+          "false_supports": 1038,
+          "extra_false": 1038
+        },
+        "left": {
+          "true_support": 92,
+          "true_count": 94,
+          "only_true_count": 91,
+          "exact_by_size": [
+            8,
+            27,
+            56
+          ],
+          "empty": 1699,
+          "false_supports": 8,
+          "extra_false": 8
+        }
+      },
+      "15.0": {
+        "both": {
+          "true_support": 0,
+          "true_count": 0,
+          "only_true_count": 0,
+          "exact_by_size": [
+            0,
+            0,
+            0
+          ],
+          "empty": 1793,
+          "false_supports": 0,
+          "extra_false": 0
+        },
+        "primary": {
+          "true_support": 8,
+          "true_count": 72,
+          "only_true_count": 55,
+          "exact_by_size": [
+            5,
+            6,
+            44
+          ],
+          "empty": 1718,
+          "false_supports": 132,
+          "extra_false": 132
+        },
+        "left": {
+          "true_support": 25,
+          "true_count": 37,
+          "only_true_count": 36,
+          "exact_by_size": [
+            5,
+            11,
+            20
+          ],
+          "empty": 1756,
+          "false_supports": 13,
+          "extra_false": 13
+        }
+      }
+    },
+    "rank_20": {
+      "5.0": {
+        "both": {
+          "true_support": 522,
+          "true_count": 527,
+          "only_true_count": 525,
+          "exact_by_size": [
+            14,
+            90,
+            421
+          ],
+          "empty": 1263,
+          "false_supports": 11,
+          "extra_false": 0
+        },
+        "primary": {
+          "true_support": 1054,
+          "true_count": 1390,
+          "only_true_count": 957,
+          "exact_by_size": [
+            11,
+            37,
+            909
+          ],
+          "empty": 393,
+          "false_supports": 5629,
+          "extra_false": 5618
+        },
+        "left": {
+          "true_support": 904,
+          "true_count": 1474,
+          "only_true_count": 1084,
+          "exact_by_size": [
+            12,
+            38,
+            1034
+          ],
+          "empty": 303,
+          "false_supports": 5462,
+          "extra_false": 5451
+        }
+      },
+      "15.0": {
+        "both": {
+          "true_support": 0,
+          "true_count": 0,
+          "only_true_count": 0,
+          "exact_by_size": [
+            0,
+            0,
+            0
+          ],
+          "empty": 1793,
+          "false_supports": 0,
+          "extra_false": 0
+        },
+        "primary": {
+          "true_support": 47,
+          "true_count": 480,
+          "only_true_count": 374,
+          "exact_by_size": [
+            8,
+            22,
+            344
+          ],
+          "empty": 1307,
+          "false_supports": 1457,
+          "extra_false": 1457
+        },
+        "left": {
+          "true_support": 74,
+          "true_count": 463,
+          "only_true_count": 335,
+          "exact_by_size": [
+            7,
+            16,
+            312
+          ],
+          "empty": 1321,
+          "false_supports": 1835,
+          "extra_false": 1835
+        }
+      }
+    },
+    "maximum": {
+      "5.0": {
+        "both": {
+          "true_support": 1462,
+          "true_count": 1792,
+          "only_true_count": 823,
+          "exact_by_size": [
+            8,
+            7,
+            808
+          ],
+          "empty": 0,
+          "false_supports": 30986,
+          "extra_false": 0
+        },
+        "primary": {
+          "true_support": 1462,
+          "true_count": 1792,
+          "only_true_count": 800,
+          "exact_by_size": [
+            5,
+            5,
+            790
+          ],
+          "empty": 0,
+          "false_supports": 35784,
+          "extra_false": 4798
+        },
+        "left": {
+          "true_support": 1462,
+          "true_count": 1793,
+          "only_true_count": 194,
+          "exact_by_size": [
+            0,
+            0,
+            194
+          ],
+          "empty": 0,
+          "false_supports": 406994,
+          "extra_false": 376008
+        }
+      },
+      "15.0": {
+        "both": {
+          "true_support": 1032,
+          "true_count": 1609,
+          "only_true_count": 724,
+          "exact_by_size": [
+            9,
+            7,
+            708
+          ],
+          "empty": 184,
+          "false_supports": 22765,
+          "extra_false": 0
+        },
+        "primary": {
+          "true_support": 1079,
+          "true_count": 1618,
+          "only_true_count": 690,
+          "exact_by_size": [
+            5,
+            2,
+            683
+          ],
+          "empty": 175,
+          "false_supports": 26206,
+          "extra_false": 3441
+        },
+        "left": {
+          "true_support": 1063,
+          "true_count": 1793,
+          "only_true_count": 198,
+          "exact_by_size": [
+            0,
+            0,
+            198
+          ],
+          "empty": 0,
+          "false_supports": 320118,
+          "extra_false": 297353
+        }
+      }
+    }
+  }
+}

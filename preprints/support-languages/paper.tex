@@ -264,6 +264,63 @@ single coordinate partition can be coarsened uniformly. Already at
 length seven, the 588,245 products give only 193,411 families.
 
 \newpage
+\heading{4.1 \quad Independent verification and optimal state counts}
+\textbf{A certificate for comparison.}
+After observation and folding there are seven possible masks per chain,
+including the empty mask. For a pair of masks, test 0 asks whether
+exactly one is empty. Close this test under the following operation
+for each pair of input digits $(a,b)$ and test $T$. Mark a pair if
+\emph{some} common observation sends it to a pair marked by $T$.
+This gives 58 tests on the $7^2$ pairs. Two empty masks never pass a test.
+
+Encode a set of pairs by the bitwise union of their 58-bit results.
+Each new bit under $(a,b)$ equals one old bit, namely the result of
+the corresponding predecessor test. Test 0 detects disagreement.
+The formal proof checks all $7^4$ local updates, then $25\cdot49$
+updates of the proposed comparison classes. It also checks the initial
+values and the seven transitions at each of the 54 lexical states,
+including both inclusions for the set of earlier candidates.
+This verifies the ten-state reduction without assuming the output
+of a partition refinement program.
+
+\textbf{Short experiments.}
+A suffix $w$ defines a column $v_w$ of final indicators, indexed by
+starting state. If a collection of columns separates every two rows,
+any deterministic machine agreeing on each access word followed by each suffix
+must retain distinct states after the access words.
+All 25 and 10 states have access words of length at most three.
+Lean verifies this lower bound with nine and six suffixes respectively,
+also of length at most three. Thus 225 and 60 input words, allowing
+repetitions, suffice to certify the respective state lower bounds.
+
+\textbf{How few suffixes suffice?}
+For the comparison alphabet let $a=(0,0)$, $b=(0,6)$ and $c=(6,0)$.
+The following sets are smallest possible when each suffix is tested
+from every state. The second set improves the six-column witness above.
+\[
+\begin{array}{ll}
+25\text{ states}& \varepsilon,\ a,\ aa,\ aab,\ aac,\ aba,\ aca,\ baa,\ caa\\
+10\text{ states}& \varepsilon,\ 6,\ 06,\ 000,\ 006
+\end{array}
+\]
+Here is a finite verification of this last claim, separate from Lean.
+Start with the final indicator column. For each known column $v$
+and each letter $x$, adjoin $(v_{D(i,x)})_i$ until stable.
+Prepending $x$ gives exactly this operation. The numbers of distinct
+columns through lengths $0,1,2,3,4$ are $1,6,12,20,21$ and $1,5,8,10,10$,
+with no further changes. The displayed suffixes give distinct rows.
+For the lower bound use these pairs of state indices in the order returned by the accompanying calculation.
+\[
+\begin{array}{ll}
+25& (2,1),(3,2),(7,4),(7,6),(10,3),(13,3),(16,7),(19,9),(22,9)\\
+10& (1,0),(5,1),(5,2),(7,2),(7,6)
+\end{array}
+\]
+For each resulting column the sum of $|v_i-v_j|$ over its listed
+pairs is at most one. Every pair needs a separating column, proving
+the bounds even for suffixes of unrestricted length.
+
+\newpage
 \heading{5 \quad Prescribing counts of active extra rows}
 Write $P(t)=\{|S\cap\{E_0,\dots,E_{m-1}\}|:S\in\mathcal S(t)\}$
 and define $P_{\min}(t)$ using only inclusion-minimal supports.
@@ -436,8 +493,8 @@ minimal supports separately at every word.
 \textbf{Evidence and scope.}
 Lean connects the real supports to the six-state paths, verifies paired
 comparison and lexical selection, and proves (3) for real certificates.
-The reduction to the ten-state counting table uses finite computation.
-Lean checks its recurrence separately. The prescribed-set construction
+Lean also verifies the reduction to the ten-state table and the counting
+recurrence for real support families. The prescribed-set construction
 is written. Exact arithmetic in \texttt{computations/support-languages}
 checks all 2,800 nonempty words through length four and 126 encoded
 subsets through $k=6$. Extra rows do not count sound sources.

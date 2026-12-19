@@ -1,0 +1,420 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=1in,headheight=15pt,headsep=18pt,footskip=30pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage{tikz}
+\pdfinfoomitdate=1
+\pdftrailerid{}
+\pdfsuppressptexinfo=15
+\pdfinfo{
+ /Title (Source counts with missed arrivals and spurious windows)
+ /Author <feff004d0065006c0069006b00680061006e0020004700fc007200630061006e>
+ /Creator () /Producer ()
+}
+\pagestyle{myheadings}
+\markright{\small\textsf{ACOUSTIC INVERSE PROBLEMS}\hfill\textsf{RESEARCH DRAFT}\qquad}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\setlength{\emergencystretch}{1em}
+\newcommand{\R}{\mathbb R}
+\newcommand{\ce}[1]{\left\lceil #1\right\rceil}
+\newcommand{\heading}[1]{\par\addvspace{9pt}{\large\bfseries #1\par}\nobreak}
+\newcommand{\A}{\mathsf A}
+\newcommand{\B}{\mathsf B}
+\newcommand{\C}{\mathsf C}
+\newtheorem{thm}{Theorem}
+\begin{document}
+\thispagestyle{plain}
+{\small\textsf{ACOUSTIC INVERSE PROBLEMS}\hfill\textsf{20 DECEMBER 2026 \quad / \quad RESEARCH DRAFT}}\par
+\vspace{4pt}\hrule\vspace{13pt}
+{\LARGE\bfseries Source counts with missed arrivals\\[2pt]and spurious windows\par}
+\vspace{5pt}
+{\large Melikhan G\"urcan}\hfill Dizzy Audio Yaz\i l\i m A.\c S. \enspace$\cdot$\enspace Istanbul, T\"urkiye\par
+\vspace{-3pt}
+{\small\textit{Correspondence}\enspace\texttt{team@dizzyaudio.com}\hfill\textit{Author}\enspace\texttt{melikhangurcan@hotmail.com}\par}
+\vspace{6pt}
+\textbf{Abstract.}
+A missed arrival and a spurious observation have different
+effects on source counts. We derive the full set of compatible counts
+for a family of synthetic two-receiver catalogues with direct arrivals
+and echoes. Each group of sites has a graph on the observed labels.
+Its edge count, number of incident labels and maximum matching size
+suffice, together with the total number of sites and the two error
+budgets. The formula holds throughout an open box of independent timing
+perturbations. We also give an interruption test for arbitrary disjoint
+windows and check it against continuous elimination.
+
+\heading{1 \quad When does a fourth source become possible?}
+Consider six windows at each receiver. For a first range of wall positions
+three sites are needed. For a disjoint range five are needed [1]. The
+following diagram connects the direct and echo labels of each site.
+A solid line represents a retained pair at both receivers.
+\begin{center}
+\begin{tikzpicture}[x=.96cm,y=1.3cm,thick,draw=black!80,
+ peak/.style={circle,draw=black!70,fill=white,inner sep=2.6pt,font=\small}]
+\foreach \i in {0,2,4}
+ \draw[blue!65!black] (\i,0) to[bend left=72] (\i+1,0);
+\foreach \i in {1,...,4}
+ \draw[blue!65!black] (8,0) to[bend left=46] (8+\i,0);
+\draw[dashed,black!45] (8,0) to[bend left=47] (13,0);
+\draw[blue!65!black,->] (3,-.9) -- (3,-.25);
+\foreach \i in {0,...,5}{
+ \node[peak] at (\i,0) {\i};
+ \node[peak] at (8+\i,0) {\i};}
+\node[font=\small] at (2.5,-1.16) {Add a pulse, lose its echo};
+\node[font=\small] at (10.5,-1.16) {Omit a pulse, leave label 5 empty};
+\end{tikzpicture}
+\end{center}
+Both changes permit four sources. On the left a fourth site can time
+its direct arrival to coincide with label 3. On the right a spurious
+window takes the place of an uncovered label. The distinction becomes
+particularly clear if we append a seventh window too late to be paired
+with any earlier one.
+
+\begin{center}
+\begin{tabular}{lcc}
+\toprule
+Allowance per receiver & Six windows & With late window\\
+\midrule
+No errors & $\{3,5\}$ & $\varnothing$\\
+One dropped arrival & $\{3,4,5,6\}$ & $\{4,6\}$\\
+One spurious window & $\{3,4,5\}$ & $\{3,5\}$\\
+One of each & $\{3,4,5,6\}$ & $\{3,4,5,6\}$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Each allowance is an upper bound. Counts refer to distinct pulsing
+sites in the catalogue. All numerical results here use synthetic data.
+
+\newpage
+\heading{2 \quad Observation model and separated groups}
+Let $W$ be twice the wall position and $c$ a clock offset. These two
+parameters are common to all selected sites. A site $x$ emits once at a
+free time $e$. With propagation speed one the times at receiver
+$y\in\{0,1\}$ are
+\[
+             e+x-y+cy,\qquad e+W-x-y+cy.                     \tag{1}
+\]
+At receiver $y$ we may discard up to $d_y$ predicted arrivals before
+checking the remaining times. Every retained arrival must fall in a
+closed observed window. At most $f_y$ windows can have no retained hit.
+Multiplicity is ignored. One drop concerns a single path of one site.
+Suppressing an entire peak formed by several paths may require several
+drops. Write $K$ for all feasible counts, including zero when possible.
+
+\textbf{Construction.}
+Choose $n\ge2$ ordinary labels and $g\ge1$ simple graphs $H_j$ on
+these labels, $0\le j<g$. Let $T_0<\cdots<T_{n-1}$ have positive
+differences $D_{ab}=T_b-T_a$, $a<b$, all distinct, at least $8g+8$
+and separated from one another by at least $8g+8$. For example, use
+$T_i=T_0+(8g+8)(2^i-1)$. Set
+\[
+ W_0=D_{0,n-1}+12,\qquad W_j=W_0+8j,\qquad
+ x_{j,ab}=(W_j-D_{ab})/2\quad(ab\in H_j).
+\]
+Use $W_0-2\le W\le W_{g-1}+2$ and $|c|\le2$.
+All sites are distinct, $x\ge6$, and $W-2x\ge14$.
+Optionally add $p$ late labels, each more than $W_{g-1}+6$ after
+its predecessor, starting after $T_{n-1}$. Denote all $N=n+p$ times
+by $T_i$. At receiver $y$, take radius-one windows about
+$T_i-y+\delta_{iy}$ with independent $|\delta_{iy}|<1$.
+
+\textbf{Why groups cannot mix.}
+Call a site paired if at least one receiver retains both paths.
+A retained path is less than two units from its nominal centre.
+A paired site cannot use a late label because its delay is at most
+$W_{g-1}+2$. If site $x_{j,ab}$ hits $a',b'$ then
+\[
+               |D_{a'b'}-D_{ab}-(W-W_j)|<4 .
+\]
+Since $|W-W_j|\le8(g-1)+2$, the difference separation forces
+$(a',b')=(a,b)$ and $|W-W_j|<4$. Thus all paired sites come from one
+group. A path retained at both receivers uses the same label at each,
+since $|c|\le2$ and distinct nominal times differ by at least $16$.
+
+Conversely, at $W=W_j$, $c=0$ any subset of $H_j$ may emit with
+$e=T_a-x$ on edge $ab$. This hits the nominal centres at both receivers.
+Any unused site from any group can also target one arbitrary label
+by the same direct timing if its echo is dropped at both receivers.
+
+\newpage
+\heading{3 \quad A count formula for arbitrary error budgets}
+For group $j$ let $m_j$ be the number of edges, $v_j$ the number of
+incident labels and $\nu_j$ the maximum matching size. Write
+\[
+ M=\sum_j m_j,\quad D=\min(d_0,d_1),\quad F=\min(f_0,f_1),\quad
+ B=\max(0,N-F).
+\]
+We allow isolated labels, unused groups and nonnegative integral budgets.
+Set $h_j=\max(0,B-v_j)$ and $b_j=B-h_j$. The first quantity counts
+the minimum number of sites needed outside the paired coverage.
+
+\begin{thm}
+Throughout the perturbation box of Section 2, the feasible count set is
+\[
+ K=\bigcup_{j:\,h_j\le D}
+ \left[h_j+\max\left\{\ce{b_j/2},b_j-\nu_j\right\},
+                    \ \min\{M,m_j+D\}\right]\cap\mathbb Z .    \tag{2}
+\]
+Read an interval with reversed endpoints as empty.
+\end{thm}
+\textit{Proof.}
+First consider partial edge coverage [2]. Exactly $r$ edges of a group
+can cover at most
+\[
+                 C_j(r)=\min(v_j,2r,r+\nu_j),\qquad 0\le r\le m_j.
+\]
+Indeed, expose the edges in any order. Edges gaining two new labels are
+disjoint, and each other edge gains at most one. For attainability take
+$r$ edges of a maximum matching if $r\le\nu_j$. Otherwise take the
+whole matching, then keep choosing an edge at an uncovered incident
+label until $r$ edges have been taken or all incident labels are covered.
+Any unused edges can fill the remaining places.
+
+Suppose a solution has $r$ paired sites from group $j$ and $h$
+unpaired sites. If $r=0$ take any $j$. Each unpaired site costs at
+least one drop per receiver and supplies at most one label at each.
+At the receiver requiring $B$ hits we obtain
+\[
+ h_j\le h\le D,\qquad B\le h+C_j(r),\qquad
+ r+h\le\min(M,m_j+D).
+\]
+In particular $r+h\ge B-\nu_j$ and
+$r+h\ge\ce{(B+h)/2}\ge h_j+\ce{b_j/2}$. This proves necessity even
+when the tighter drop and spurious budgets occur at different receivers.
+
+For any integer $q$ in the displayed interval choose
+$r=\min(m_j,q-h_j)$ and $h=q-r$. Then $h_j\le h\le D$.
+If $r=m_j$, all $v_j\ge b_j$ incident labels can be covered.
+Otherwise $r\ge\max(\ce{b_j/2},b_j-\nu_j)$ also gives
+$C_j(r)\ge b_j$. Use these $r$ paired sites at their nominal times.
+At least $h$ unused sites remain. Use their direct arrivals to meet any
+outstanding requirement at both receivers, repeating a label as needed,
+and drop their echoes. This also allows $q=0$ when $B=0$.
+\hfill$\square$
+
+\newpage
+\heading{4 \quad How many gaps survive?}
+For each member $k$ of a nonempty subset $S$ of
+$\{\ce{n/2},\ldots,n-1\}$, use one group with $n-k-1$ disjoint
+pairs and a star on all remaining labels. This is the construction
+of [1]. It has $m=k$, $v=n$ and $\nu=n-k$. With no late labels
+and $0\le F\le n$, Theorem 1 gives
+\[
+    K=\bigcup_{k\in S}
+        \left[\max\{\ce{(n-F)/2},\,k-F\},\,\min(M,k+D)\right]
+        \cap\mathbb Z.                                         \tag{3}
+\]
+Each interval contains its original $k$. For consecutive $k<k'$ of $S$
+the number of missing integers between their intervals is exactly
+\[
+                  \max(0,k'-k-F-D-1).
+\]
+Indeed the shared lower bound $\ce{(n-F)/2}$ is at most $k$ and the common
+cap $M$ is at least $k'$. Endpoints are nondecreasing, so other
+intervals cannot fill the gap.
+
+\textbf{Sharp number of runs within this family.}
+Select one original count from each run. Successive selections must
+differ by at least $F+D+2$. There are $\lfloor n/2\rfloor$ consecutive
+available positions. Hence the largest possible number of runs is
+\[
+                    \ce{\frac{\lfloor n/2\rfloor}{F+D+2}}.
+\]
+Start at $\ce{n/2}$ and advance in steps of $F+D+2$ to attain it.
+For example, with one allowance of each kind per receiver, ten windows
+suffice for two runs. Taking $S=\{5,9\}$ yields
+$\{5,6\}\cup\{8,9,10\}$. The bound concerns these groups only.
+
+\textbf{Six windows revisited.}
+Use nominal times $(500,524,596,740,788,908)$, so that
+$W_0=420$, $W_1=428$. The edges $01,23,45$ give sites $198,138,150$.
+The edges $01,02,03,04,05$ give $202,166,94,70,10$.
+At $D=F=0$ the two intervals are singletons. An allowance at just
+one receiver leaves each minimum budget unchanged. If $F=1$, omitting
+one star edge is allowed. If $D=1$, adding a site with only its direct
+path retained is allowed.
+
+Append $T_6=1400$. Now $h_j=\max(0,1-F)$ for both groups.
+One drop per receiver with $F=0$ must be spent on an unpaired site.
+The ordinary labels still require three or five paired sites, giving
+four or six in total. In contrast, with $F=1$ one may simply leave the
+last window empty. Formula (2) gives the entire table on page 1.
+
+\newpage
+\heading{5 \quad Stopping a search with imperfect observations}
+The preceding formula uses separation. For more general input, keep
+(1), a bounded closed parameter rectangle, disjoint windows of common
+radius $\varepsilon$ at each receiver and $W_{\min}-2x>2\varepsilon$.
+Allow $n_y$ windows at receiver $y$. Assume integral input after a
+common change of units, including receiver spacing. Fix a choice of
+dropped paths and a window assignment for retained paths.
+
+\textbf{A finite search.}
+At a given site, each retained path constrains the same emission time
+to an interval of radius $\varepsilon$ with centre of the form
+\[
+                  a,\quad b-W,\quad u-c,\quad v-W-c
+\]
+for integers $a,b,u,v$. Compare every pair of retained intervals to
+eliminate this time. A site with at most one retained path gives no
+restriction. The resulting joint region has integral bounds on
+$W,c,W+c,c-W$. Every nonempty such region inside the rectangle has
+a vertex with coordinates in $\frac12\mathbb Z$, since every independent
+pair of defining rows has absolute determinant one or two. Emission times
+can then be taken at largest lower endpoints, or arbitrarily if all paths
+are dropped. The half grid therefore preserves all feasible assignments.
+
+\textbf{Separate the sites using drops.}
+At each grid point a mask records all receiver--window pairs hit by one
+site together with its drop expenditure. Choose the sites with positive
+expenditure and fix one such mask per chosen site within both budgets.
+This branch has $s$ fixed sites covering $a_y$ labels at receiver $y$.
+Among remaining sites let $t$ have at least one mask requiring no drops.
+Every admissible solution in the branch can add any unused one of these
+$t$ sites. Thus the branch count set is empty or an integer interval
+from the minimum feasible count to $s+t$.
+
+\textbf{Before solving a branch.}
+If the union of fixed and available masks cannot meet both occupancy
+requirements, use the empty bound. Otherwise every count belongs to
+\[
+ P=\left[s+\max\left(0,\max_y\ce{(n_y-f_y-a_y)/2}\right),
+                            s+t\right]\cap\mathbb Z .
+\]
+Each further site can hit at most two new windows per receiver.
+Let $L$ be the union of solved intervals. After any prefix,
+\[
+ L\subseteq K\subseteq U=L\cup\bigcup_{\text{pending branches}}P.
+\]
+Consequently $L=U$ certifies all counts even when some masks have
+yet to be examined in detail. It need not certify any specific pattern
+of missed arrivals.
+
+The formal interruption lemma fixes one mask per available site.
+A branch with several options per site can be split over all such
+choices. Each resulting envelope lies inside the one above because
+fixing options can only reduce the union of possible hits.
+
+\newpage
+\heading{6 \quad Two independent finite calculations}
+For budgets $d_0,d_1,f_0,f_1\in\{0,1\}$ the accompanying program
+enumerates all sixteen choices for each input.
+
+\textbf{Grid calculation.}
+For fixed $c$, translate compatible receiver windows to the common
+time axis of receiver zero, separately for the direct arrival and echo.
+If both have retained copies, the difference of the two intervals must
+contain $W-2x$. If a path is discarded at both receivers, only the other
+path has to fit. This produces all feasible masks at each grid point.
+We keep first occurrences of identical lists, ordering by clock then wall.
+
+Once positive expenditures are fixed, only the fixed count, fixed union,
+spent budgets and multiset of remaining mask lists matter for counting.
+We merge identical branches on this basis. To compute a minimum, for
+each set of covered labels keep one shortest choice of sites after each
+successive site is processed. Future choices are independent of how
+that set was reached. A full product enumeration checks each interval.
+For every accepted count we recover times and test (1) directly.
+
+\textbf{Continuous calculation.}
+A separate traversal chooses absence or ordered path labels at each
+site, including all allowable drops. It intersects the strips of Section 5
+in the original units. To decide nonemptiness it eliminates $c$ by
+comparing each affine lower bound with every upper bound, leaving one
+interval in $W$. It visits 368,354 feasible assignments before testing
+occupancy, counting each input once across all budgets. Both searches
+give identical count sets.
+
+\begin{center}
+\begin{tabular}{lrrrr}
+\toprule
+Input panel & Inputs & Budget cases & Prefixes & Early closures\\
+\midrule
+Worked records & 5 & 80 & 650 & 8\\
+Every four-label graph & 64 & 1,024 & 20,488 & 819\\
+Interior shifts & 12 & 192 & 6,260 & 74\\
+Boundary shifts & 64 & 1,024 & 35,293 & 444\\
+\midrule
+Total & 145 & 2,320 & 62,691 & 1,345\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+We discard empty outer bounds. The remaining 60,371 branch appearances
+include repetitions across budgets. Prefix counts include the initial
+state. We compare every prefix with the continuous answer. An early
+closure means equality strictly before the last remaining branch.
+For six nominal windows and both allowances, equality holds after
+57 of 192 branches. These indices exclude all preprocessing.
+
+The four-label panel pairs each simple graph with one fixed matching.
+The interior panel uses cyclic shifts of six positive and six negative
+half-unit changes across the two receivers. At the boundary we apply
+all six-sign unit shifts equally at both receivers. Three of 64 patterns
+admit four sites with no errors. All 64 do so with either symmetric
+allowance alone.
+
+\newpage
+\heading{7 \quad Which constraints affect a decision?}
+For the nominal example, make two further inputs by changing only the
+second receiver's centres. The split input adds $(3,3,-3,-3,3,3)$.
+The offset input adds five to every centre. Release one equality at a
+time. Allow a separate wall per site, a separate clock per site, or a
+separate emission time per receiver for each site. For each of the
+sixteen budgets count every newly admitted integer once.
+
+\begin{center}
+\begin{tabular}{lrrr}
+\toprule
+Input & Separate walls & Separate clocks & Separate emission times\\
+\midrule
+Nominal & 53 & 0 & 0\\
+Split & 4 & 24 & 24\\
+Offset & 0 & 0 & 43\\
+\bottomrule
+\end{tabular}
+\end{center}
+These are extra acceptances relative to the stipulated joint model.
+For example, at zero budgets, independent walls add four, six, seven
+and eight sites to the nominal possibilities. A constant five-unit offset
+cannot be absorbed by any permitted clock with tolerance two. Independent
+emission times can absorb it. The table measures model sensitivity,
+without making a statistical claim about detection errors.
+
+\textbf{A merged peak.}
+Delete label zero from both nominal records, retaining five windows at
+each receiver. With one path drop at each receiver and no spurious
+windows, both searches give only three sites. If the instrument instead
+suppressed the entire occupied window at its known location, reinstating
+it as a required hidden window recovers $\{3,5\}$. Five coincident direct
+arrivals may disappear together under this second convention.
+An unknown suppressed time would require additional modelling.
+
+\textbf{Scope of verification.}
+The finite checks also enumerate all 1,098 simple labelled graphs on two
+through five vertices and their 59,808 edge subsets. They test 135,336
+choices of graph, additional labels and budgets. The Lean development
+proves the abstract partial coverage result used in Section 3. Formula
+(2) is a written deduction using the timing assumptions. Work on acoustic
+echoes includes missing observations and outliers in room estimation [3].
+Here no measured signals, attenuation model or field validation are used.
+
+\small
+\textbf{References}\par
+[1] M. G\"urcan. Gaps in source counts from direct and reflected arrivals.
+Research draft, 20 December 2026. Companion article in this collection.\par
+[2] J. Plesn\'ik. Constrained weighted matchings and edge coverings in graphs.
+\emph{Discrete Applied Mathematics} (1999). doi:10.1016/S0166-218X(99)00052-9.\par
+[3] M. Crocco, A. Trucco and A. Del Bue. Uncalibrated 3D room geometry
+estimation from sound impulse responses. \emph{J. Franklin Inst.} 354 (2017),
+8678--8709. doi:10.1016/j.jfranklin.2017.10.024.
+
+\textbf{Research disclosure.}
+Melikhan G\"urcan developed a proprietary AI research architecture at
+Dizzy Audio Yaz\i l\i m A.\c S. OpenAI ChatGPT and Codex assisted with
+mathematics, proofs, software, tests and writing. The accompanying checks
+run independently of the private system. This draft awaits peer review.
+
+\smallskip
+\textsf{CC BY 4.0 \quad / \quad Melikhan G\"urcan \quad / \quad creativecommons.org/licenses/by/4.0/}
+\end{document}

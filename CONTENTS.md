@@ -10,7 +10,25 @@
 | One union over common settings and a stopping rule | [unionIntervals, interrupted, earlyClosure](lean/IntervalCertificates/AcousticCounts.lean) |
 | At least 4r−2 labels for r runs | [separation](lean/IntervalCertificates/AcousticCounts.lean) assumes two-label masks. The physical reduction and converse construction are written. |
 | Realizations and boundary perturbations | [Exact synthetic examples and continuous elimination](computations/acoustic-catalogues/) |
-| Half and quarter grids | [halfGrid, quarterGrid](lean/IntervalCertificates/AcousticGrid.lean) for integral strips. Mask elimination and the general denominator criterion are written, with [finite checks](computations/signature-cells/). |
+| Half and quarter grids | [halfGrid, quarterGrid](lean/IntervalCertificates/AcousticGrid.lean) for integral strips. [Elimination](lean/IntervalCertificates/ArrivalBands.lean) and [the physical denominator criterion](lean/IntervalCertificates/ArrivalCatalogues.lean) have Lean proofs, with [finite checks](computations/signature-cells/). |
+
+The [real perturbation theorem](lean/IntervalCertificates/PeakCounts.lean) classifies all twelve independent shifts in the closed unit cube. [Witnesses](lean/IntervalCertificates/PeakWitness.lean) give the exact four-site sets and their emission times at the exceptional boundary.
+
+[Source counts with missed arrivals and spurious windows](preprints/imperfect-peaks/paper.pdf) · [LaTeX](preprints/imperfect-peaks/paper.tex) · [Article map](preprints/imperfect-peaks/)
+
+| Claim | Evidence |
+|---|---|
+| Partial coverage for masks of size at most two | [exactPartial](lean/IntervalCertificates/PartialCoverage.lean) |
+| Early closure under fixed choices and per-receiver quotas | [Branch.stop](lean/IntervalCertificates/FrozenCoverage.lean) |
+| Separated groups, gaps and imperfect observations | Written derivations and [exact cases](computations/imperfect-peaks/) |
+
+[Testing a common time shift on binaural room responses](preprints/binaural-timing/paper.pdf) · [LaTeX](preprints/binaural-timing/paper.tex) · [Research note](preprints/binaural-timing/)
+
+| Claim | Evidence |
+|---|---|
+| Common displacement and bounded endpoint errors | [commonShiftIff](lean/IntervalCertificates/TimingSpread.lean) |
+| Single-channel feature measurements and synthetic unions | [Timing data, source and calculations](computations/binaural-timing/) |
+| Sensitivity to a one-sample change in the search window | [Optional recalculation](computations/binaural-timing/sensitivity.py) using original responses |
 
 ## Linear optimization · Sensitivity of interval systems
 
@@ -180,7 +198,7 @@ The uniform theorem quantifies over the other slopes. Different product cells ne
 | Recurrence for the given ten-state accepting table | [initial, recurrence](lean/IntervalCertificates/LanguageCounts.lean) |
 | Construction for prescribed subsets | Written proofs and [rational regression cases](computations/support-languages/check.py) |
 | Four-step pattern and inverse threshold for that sixteen-state table | [cycle, worst, threshold](lean/IntervalCertificates/ProjectionBound.lean) |
-| Counting with ten states | [countOfRefinement](lean/IntervalCertificates/AutomatonReduction.lean) assumes a refinement. The finite minimizations are checked in [Python](computations/support-languages/). |
+| Counting with ten states | [countOfRefinement](lean/IntervalCertificates/AutomatonReduction.lean) uses [refines](lean/IntervalCertificates/MachineRefinement.lean), now proved for the real support families. [Minimal state counts](lean/IntervalCertificates/MachineMinimal.lean) and separate checks in [Python](computations/support-languages/). |
 | Sharp bound on the minimum over real certificates | [Relative costs](lean/IntervalCertificates/ReverseCosts.lean), [sharpPathBound](lean/IntervalCertificates/ReverseSweep.lean) and [realWorst, realThreshold](lean/IntervalCertificates/RealThreshold.lean) |
 
 ### [Gaps in seven-block certificate supports](preprints/seven-block-gaps/paper.pdf)
@@ -193,4 +211,4 @@ The uniform theorem quantifies over the other slopes. Different product cells ne
 | Exact condition on real slopes with two barriers | [Conditions](lean/IntervalCertificates/GapConditions.lean) and [gapIff](lean/IntervalCertificates/GapClassification.lean) |
 | Five profiles with gaps in the full projection | [Enumeration](computations/seven-block-gaps/check.py) and an optional integer check on all 6,256 gapped words |
 
-All nine papers are research drafts. Formal verification is limited to the specified definitions and statements. Independent peer review and an external comparison of the complete formal specification remain open.
+All eleven papers are research drafts. Formal verification is limited to the specified definitions and statements. Independent peer review and an external comparison of the complete formal specification remain open.

@@ -45,3 +45,9 @@ The [box paper](preprints/shortest-box-proofs/) proves the minimum sizes previou
 The new [acoustic paper](preprints/acoustic-catalogues/) gives a two-receiver example with three or five emitting sites and a construction for prescribed sets. The [seven-block paper](preprints/seven-block-gaps/) treats a different question about active rows. The two notions of count have separate models and proofs.
 
 The [shifted-box revision](preprints/shortest-box-proofs/) classifies all fourteen support counts. The [chain revision](preprints/support-languages/) connects real supports with finite paths and proves the sharp length threshold in Lean. The exact counts of families still use finite minimization in Python. The collection contains nine research drafts, fifteen calculation tables and an audit of 369 selected declarations.
+
+## 20 December 2026 · Missing arrivals, spurious peaks and measured timing features
+
+The direct and reflected arrival equations now lead to a complete Lean classification of the six-window example across twelve independent perturbations. The proofs include the exact four-site boundary cases and grid resolution for simultaneous alternatives. A second paper studies missed arrivals and spurious windows under separate budgets. A measurement note examines a common receiver-shift assumption on individual binaural room responses, then tests synthetic unions of measured features. Its sensitivity check varies the feature window by one sample.
+
+The count of support families on a chain now has a formal link to the ten-state recurrence. Separate state lower bounds use short distinguishing words. The new material contains no field validation.

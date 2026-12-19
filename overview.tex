@@ -20,7 +20,7 @@
 \newcommand{\checkdir}[2]{\folder{computations/#1}{#2}}
 \newcommand{\sep}{\enspace{\color{ink}$\cdot$}\enspace}
 \newcommand{\topline}[1]{%
-  {\small\sffamily\color{ink}LINEAR OPTIMIZATION\hfill 20 DECEMBER 2026\qquad OVERVIEW\enspace #1 / 4\par}
+  {\small\sffamily\color{ink}MATHEMATICS\hfill 20 DECEMBER 2026\qquad OVERVIEW\enspace #1 / 5\par}
   \vspace{4pt}{\color{ink}\hrule}\vspace{8pt}}
 \newcommand{\family}[2]{\par\addvspace{12pt}%
   {\Large\bfseries\color{ink}{\color{link}\sffamily #1}\enspace #2\par}\nobreak}
@@ -42,7 +42,7 @@
 In one delay model, widening an uncertainty interval leaves the optimum
 unchanged but adds a row to its shortest proof. The example on page~2
 raises a question. How much information does a proof of optimality need?
-Page~4 asks which source counts can explain the same arrival times.
+Pages 4 and 5 ask how timing errors affect the possible source counts.
 
 Consider inequalities $Mx\le b+wR$. Choose nonnegative weights
 $\lambda$ to cancel the unknowns $x$ and normalize the coefficient of $R$.
@@ -239,10 +239,64 @@ One example has 68 different lists on the half grid and 98 on the
 quarter grid. The latter represents them all.
 \par{\small\sffamily\lean{AcousticGrid}{Strip geometry}\sep
   \checkdir{signature-cells}{Grid checks}}\par
+\paper{Exactly when four sites fit}
+Move each window centre by at most one unit. The counts three and
+five always survive. Four is possible only if both receivers use
+the same shift vector
+\[
+ (1,-1,-1,s,-1,t),\qquad s,t\in\{-1,1\},\qquad \max(s,t)=1.
+\]
+All three patterns work. Within the closed twelve-dimensional cube,
+they are the only exceptions. In every four-site explanation the
+doubled wall coordinate is 424 and the clock offset is zero.
+\footline{\lean{PeakCounts}{Exact counts}\sep \lean{PeakWitness}{Emission times}\sep
+\lean{ArrivalCatalogues}{Grid criterion}}
+
+\newpage
+\topline{5}
+\family{05}{Which errors change the answer?}
+\paper{Source counts with missed arrivals and spurious windows}
+Add one late window at each receiver to the six on page 4. No
+complete pair of arrivals can use the new window. The possible
+counts now depend on the error budget at each receiver.
+
+\begin{center}
+\renewcommand{\arraystretch}{1.18}
+\begin{tabular*}{.92\linewidth}{@{\extracolsep{\fill}}ll@{}}
+\toprule
+Allowance per receiver & Possible counts\\
+\midrule
+No error & None\\
+One missed arrival & $4,6$\\
+One spurious window & $3,5$\\
+One of each & $3,4,5,6$\\
+\bottomrule
+\end{tabular*}
+\end{center}
+
+A missing arrival can hide one path of an extra source. A spurious
+window need not be explained by any source. The two single-error
+models lead to disjoint conclusions.
+\resources{imperfect-peaks}{\lean{PartialCoverage}{Coverage}\sep
+\lean{FrozenCoverage}{Early closure}\sep \checkdir{imperfect-peaks}{Cases}}
+
+\paper{Testing a common time shift on binaural room responses}
+Assume corresponding peaks should have one common delay between
+two receivers. If either endpoint can move by at most $r$, the
+observed lags must span at most $4r$. This condition is also sufficient.
+
+On individual room responses from Jon Francombe's IoSR dataset, 12
+of 22 channels at zero degrees fit a two-sample tolerance. Only 21 of
+231 pairs fit together. A one-sample change in the search window at
+15 degrees changes the required common radius from 67 to 34 samples.
+The later peak has no verified reflection label.
+\resources{binaural-timing}{\lean{TimingSpread}{Shift test}\sep
+\checkdir{binaural-timing}{Data credit and calculations}}
+
 \paper{Checking the results}
 The \file{CONTENTS.md}{proof catalogue} distinguishes written arguments,
 \folder{lean}{Lean~4 proofs} and \file{computations/verify.py}{exact computations}.
-The formal statements cover selected claims. The examples use synthetic inputs and provide no evidence of human detection in field conditions.
+The count examples combine synthetic inputs or features. None establishes human detection in field conditions.
 
 \small
 \textbf{Research disclosure.}

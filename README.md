@@ -7,7 +7,9 @@
 
 Melikhan Gürcan developed a **proprietary AI research architecture** at Dizzy Audio Yazılım A.Ş. to investigate mathematical questions arising from acoustic inverse problems. The system supported this work on sparse certificates in linear optimization. The formal proofs and exact calculations can be checked without access to it.
 
-**Can three sources and five sources explain the same observations when four cannot?** Yes, in a synthetic model with one reflected arrival per source. Six time windows at each of two receivers suffice. The gap persists when each window centre moves by less than its radius. [Read the paper](preprints/acoustic-catalogues/paper.pdf) · [Check the example](computations/acoustic-catalogues/) · [Check the interval argument](lean/IntervalCertificates/AcousticCover.lean)
+**Can three sources and five sources explain the same observations when four cannot?** Yes, in a synthetic model with one reflected arrival per source. Six time windows at each of two receivers suffice. The gap persists when each window centre moves by less than its radius. [Read the paper](preprints/acoustic-catalogues/paper.pdf) · [Check the example](computations/acoustic-catalogues/) · [Check the exact counts](lean/IntervalCertificates/PeakCounts.lean)
+
+**What if one peak is unreliable?** A late seventh window changes the result. Allow one missed arrival per receiver and the possible counts are four and six. Allow one spurious window instead and they are three and five. The same observations can lead to disjoint conclusions. [Read the paper](preprints/imperfect-peaks/paper.pdf) · [Check the examples](computations/imperfect-peaks/)
 
 **Can a shortest proof get longer while every optimal solution stays the same?** Yes. With an upper allowance of one, three model inequalities suffice. Any larger allowance forces a fourth inequality, even though precisely the same line segment stays optimal. [Read the proof](preprints/shortest-box-proofs/paper.pdf) · [Check the optimum](lean/IntervalCertificates/OptimalSegment.lean) · [Check the jump](lean/IntervalCertificates/ShiftMinimum.lean)
 
@@ -19,7 +21,7 @@ Melikhan Gürcan developed a **proprietary AI research architecture** at Dizzy A
 
 ## Reproduce the evidence
 
-From the repository root use Python 3.11 or later. The fifteen checks use the standard library. For the formal proofs use the [pinned Lean environment](lean/).
+From the repository root use Python 3.11 or later. The seventeen checks use the standard library. For the formal proofs use the [pinned Lean environment](lean/).
 
 ~~~sh
 python3 -IB computations/verify.py
@@ -28,7 +30,7 @@ lake build
 lake env lean Audit.lean
 ~~~
 
-The audit reports the axioms of 369 selected declarations. It does not measure how much of each paper has been formalized. The [catalogue](CONTENTS.md) distinguishes machine-checked results, written proofs and finite computations.
+The audit reports the axioms of 426 selected declarations. It does not measure how much of each paper has been formalized. The [catalogue](CONTENTS.md) distinguishes machine-checked results, written proofs and finite computations.
 
 ## Acoustic inverse problems
 
@@ -37,6 +39,18 @@ The audit reports the axioms of 369 selected declarations. It does not measure h
 Each active site contributes one pulse. The unknown reflecting wall and clock offset must fit all sites together. For fixed shared parameters, the possible counts form an integer interval whenever a cover exists. Changing these parameters can separate the intervals. We determine the fewest windows needed for a prescribed number of runs and give two exact ways to compute the counts. The model assumes complete observations and allows coincident arrivals. The examples use synthetic data.
 
 [Article and citation](preprints/acoustic-catalogues/) · [Interrupted computation](lean/IntervalCertificates/AcousticCounts.lean) · [Grid geometry](lean/IntervalCertificates/AcousticGrid.lean) · [Signature checks](computations/signature-cells/)
+
+[**Source counts with missed arrivals and spurious windows**](preprints/imperfect-peaks/paper.pdf)
+
+We separate event loss from spurious detections and derive attainable counts for separated groups. A matching argument determines the fewest sites required to hit a quota of observed windows. A second test can close the search while some branches remain unresolved.
+
+[Article and citation](preprints/imperfect-peaks/) · [Partial coverage](lean/IntervalCertificates/PartialCoverage.lean) · [Stopping rule](lean/IntervalCertificates/FrozenCoverage.lean)
+
+[**Testing a common time shift on binaural room responses**](preprints/binaural-timing/paper.pdf)
+
+A common receiver shift imposes a sharp bound on the range of observed lags. We test it on peak features from Jon Francombe’s IoSR listening room data. We then construct synthetic sets from those features to study errors and ambiguity. A change of one sample in the peak search can halve the required correction in one case.
+
+[Article and citation](preprints/binaural-timing/) · [Data source and calculations](computations/binaural-timing/) · [Spread theorem](lean/IntervalCertificates/TimingSpread.lean)
 
 ## Linear optimization
 
@@ -88,11 +102,11 @@ For a simultaneous shift of two centres, the minimum support stays at six wherev
 
 ## Reading the collection
 
-The [catalogue](CONTENTS.md) maps claims to declarations. The [revision history](history.md) records changes in scope. Each paper has its own LaTeX source and citation. The exact calculations use rational arithmetic on synthetic inputs. They give no field performance or human detection guarantee.
+The [catalogue](CONTENTS.md) maps claims to declarations. The [revision history](history.md) records changes in scope. Each paper has its own LaTeX source and citation. The collection includes exact computations on synthetic inputs and an exploratory timing study on measured room responses. They give no field performance or human detection guarantee.
 
 ## Research disclosure
 
-OpenAI ChatGPT and Codex assisted with mathematical arguments, counterexamples, formal proofs, software, tests and writing. The author is responsible for the claims and their presentation. The nine manuscripts await peer review. The results do not establish research priority, autonomous discovery or field performance. The private system is outside the scope of the [licenses](LICENSE.md).
+OpenAI ChatGPT and Codex assisted with mathematical arguments, counterexamples, formal proofs, software, tests and writing. The author is responsible for the claims and their presentation. The eleven manuscripts await peer review. The results do not establish research priority, autonomous discovery or field performance. The private system is outside the scope of the [licenses](LICENSE.md).
 
 ## Research and collaboration
 

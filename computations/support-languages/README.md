@@ -106,6 +106,6 @@ python3 -IB check.py | diff -u expected.json -
 python3 -IBO check.py | diff -u expected.json -
 ~~~
 
-## Scope of the two Lean proofs
+## Scope of the Lean proofs
 
-[LanguageCounts](../../lean/IntervalCertificates/LanguageCounts.lean) proves the recurrence for the explicit ten-state transition table. [ProjectionBound](../../lean/IntervalCertificates/ProjectionBound.lean) proves the worst-cost formula and its inverse threshold for the sixteen-state table. The reductions from real certificates to the finite tables and the construction realizing each prescribed set are written arguments, accompanied by the checks above.
+[LanguageCounts](../../lean/IntervalCertificates/LanguageCounts.lean) proves the recurrence for the explicit ten-state transition table. [ProjectionBound](../../lean/IntervalCertificates/ProjectionBound.lean) proves the worst-cost formula and its inverse threshold for the sixteen-state table. [MachineRefinement](../../lean/IntervalCertificates/MachineRefinement.lean) and [RealThreshold](../../lean/IntervalCertificates/RealThreshold.lean) link these tables to real certificates. [MachineMinimal](../../lean/IntervalCertificates/MachineMinimal.lean) gives the two state lower bounds. The construction realizing every prescribed projection remains a written argument.

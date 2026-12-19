@@ -19,6 +19,8 @@ TABLES = (
     ("seven-block-gaps", "check.py", "expected.json"),
     ("acoustic-catalogues", "check.py", "expected.json"),
     ("signature-cells", "check.py", "expected.json"),
+    ("imperfect-peaks", "check.py", "expected.json"),
+    ("binaural-timing", "check.py", "expected.json"),
     ("support-languages", "check.py", "expected.json"),
 )
 

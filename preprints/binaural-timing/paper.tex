@@ -1,0 +1,196 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=1in,headheight=15pt,headsep=18pt,footskip=30pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage{tikz}
+\pdfinfoomitdate=1
+\pdftrailerid{}
+\pdfsuppressptexinfo=15
+\pdfinfo{
+ /Title (Testing a common time shift on binaural room responses)
+ /Author <feff004d0065006c0069006b00680061006e0020004700fc007200630061006e>
+ /Creator () /Producer ()
+}
+\pagestyle{myheadings}
+\markright{\small\textsf{ACOUSTIC INVERSE PROBLEMS}\hfill\textsf{RESEARCH DRAFT}\qquad}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\setlength{\emergencystretch}{1em}
+\newcommand{\R}{\mathbb R}
+\newcommand{\ce}[1]{\left\lceil #1\right\rceil}
+\newcommand{\heading}[1]{\par\addvspace{9pt}{\large\bfseries #1\par}\nobreak}
+\newcommand{\A}{\mathsf A}
+\newcommand{\B}{\mathsf B}
+\newcommand{\C}{\mathsf C}
+\newtheorem{thm}{Theorem}
+\begin{document}
+\thispagestyle{plain}
+{\small\textsf{ACOUSTIC INVERSE PROBLEMS}\hfill\textsf{20 DECEMBER 2026 \quad / \quad RESEARCH DRAFT}}\par
+\vspace{4pt}\hrule\vspace{13pt}
+{\LARGE\bfseries Testing a common time shift on\\[2pt]binaural room responses\par}
+\vspace{5pt}
+{\large Melikhan G\"urcan}\hfill Dizzy Audio Yaz\i l\i m A.\c S. \enspace$\cdot$\enspace Istanbul, T\"urkiye\par
+\vspace{-3pt}
+{\small\textit{Correspondence}\enspace\texttt{team@dizzyaudio.com}\hfill\textit{Author}\enspace\texttt{melikhangurcan@hotmail.com}\par}
+\vspace{6pt}
+\textbf{Abstract.}
+A line model of direct and reflected sound assumes the same delay
+between receivers for every arrival. We test this restriction on two
+peak features of individual binaural room responses. At zero degrees,
+a tolerance of two samples per endpoint admits 12 of 22 loudspeaker
+channels individually, yet only 21 of 231 pairs share a shift.
+A separate experiment evaluates possible counts in synthetic unions of
+timing features. Widening the tolerance recovers excluded explanations
+at the cost of ambiguity.
+
+\heading{1 \quad A test with an exact threshold}
+Let $p_i,q_i$ be corresponding peak times at two receivers. We ask for
+a shift $d$ and independent adjusted times $t_i$ such that
+\[
+       |t_i-p_i|\le r,\qquad |t_i+d-q_i|\le r .
+\]
+The index $i$ may name a single feature or one of many across a set of
+channels. Pairings are fixed. The same $d$ must work throughout.
+
+\begin{thm}
+For a finite nonempty set of pairs with lags $\ell_i=q_i-p_i$, the least
+uniform adjustment radius is
+\[
+              r_*=\tfrac14(\max_i\ell_i-\min_i\ell_i).
+\]
+\end{thm}
+\textit{Proof.}
+For each $i$, the triangle inequality requires
+$\ell_i-2r\le d\le\ell_i+2r$. Conversely any such $d$ works for this
+pair with $t_i=(p_i+q_i-d)/2$. Intersection over all pairs gives
+$\max_i\ell_i-2r\le\min_i\ell_i+2r$, which is equivalent to $r\ge r_*$.
+At equality the midpoint of the two extreme lags is the unique shift.
+\hfill$\square$
+
+\textbf{What the test means.}
+If a model imposes a common receiver shift, a failure rules out that
+model for the selected pairings at this tolerance. It cannot tell whether
+the problem lies in geometry, peak selection or timing uncertainty.
+In particular, a strong later peak need not be a wall reflection.
+The quantities $t_i$ are real even when we report the ceiling of $r_*$ in
+integer samples.
+
+\textbf{Sensitivity check after analysis.}
+Shortening the later search window in Section 2 by one sample changes
+just one of 352 indices. At $15^\circ$, channel 2, the left later peak moves
+from 2061 to 1930. The common radius in Table 1 drops from 67 to 34.
+Extending the original window by one sample changes no index. This
+sensitivity limits the interpretation of the largest spread.
+
+\newpage
+\heading{2 \quad Measured single-channel responses}
+We use Jon Francombe's IoSR listening room data [1]. A head and torso
+simulator recorded two ears at 48\,kHz. The loudspeaker system included
+time alignment and equalization. We retain the 22 full-range channels,
+omitting channels 4 and 10, and use four head angles. Each
+channel-angle combination supplies a pair of measured impulse responses.
+The measurements come from a single room. The recording setup gives
+a common sample index for each pair. We have no calibration of the
+residual clock error for a deployment with separate devices.
+
+For each ear we take the first maximizer of absolute amplitude over
+samples 0 to 4095. We call it the primary peak. Starting 48 samples
+after this peak and ending 240 samples after it, we take the first
+maximizer again. This 1--5\,ms window defines the later peak. We
+pair primary with primary and later with later. Neither peak is
+independently labelled by propagation path.
+
+\begin{center}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}rrrrr@{}}
+\toprule
+Angle & $\lceil r_*\rceil$ over 22 & Single passes & Pair passes & Primary only\\
+\midrule
+$0^\circ$   &46 &12&21&57\\
+$2.5^\circ$ &46 &12&14&53\\
+$5^\circ$   &46 &12&13&52\\
+$15^\circ$  &67 &14&12&53\\
+\bottomrule
+\end{tabular*}
+\end{center}
+\textbf{Table 1.} Radius in samples. With $r=2$ we test each of 22
+channels and each of 231 unordered pairs for one shared shift across
+their features. The last column repeats the pair test after dropping
+the later peak. These are consistency checks across separately recorded
+responses. No audio signals were added.
+
+\heading{3 \quad Synthetic unions of measured features}
+For each nonempty subset $S$ of at most three channels, collect the
+times in each of four feature dimensions (two ears, two peak types).
+We ignore multiplicity and which channel supplied each time. The
+sets at $5^\circ$ and $15^\circ$ are the queries. The dictionary
+uses $0^\circ$. Each has $22+231+1540=1793$ possible subsets.
+
+Write $X_j(S)$ for query times and $Y_j(T)$ for times in a candidate
+dictionary subset. We accept $T$ when, for each retained dimension $j$,
+every point of either set lies within $r_j$ of some point of the other.
+Equivalently their one-dimensional Hausdorff distance is at most $r_j$.
+The choice of counterpart can vary by feature. We allow no additional
+time translation in this second experiment. This tests the information
+retained by the features under changed head angle, independently of
+the common-shift restriction in Table 1.
+
+\newpage
+\heading{4 \quad Tolerance and ambiguity}
+At $2.5^\circ$ we compare each channel with its own $0^\circ$ template.
+For each peak type take the larger absolute change over the two ears.
+Order these 22 changes separately by type. Rank 20 gives $(3,10)$
+samples for primary and later peaks. Taking the maxima gives $(5,99)$.
+We also report a fixed $(2,2)$ comparison. These exploratory choices
+carry no confidence or out-of-room coverage guarantee.
+
+\begin{center}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}crrrrrr@{}}
+\toprule
+Angle & Radii & Empty & Support & Count & Unique count & False fits\\
+\midrule
+$5^\circ$  & $(2,2)$  &1786&7&7&7&0\\
+           & $(3,10)$ &1263&522&527&525&11\\
+           & $(5,99)$ &0&1462&1792&823&30986\\
+\addlinespace
+$15^\circ$ & $(2,2)$ &1793&0&0&0&0\\
+           & $(3,10)$ &1793&0&0&0&0\\
+           & $(5,99)$ &184&1032&1609&724&22765\\
+\bottomrule
+\end{tabular*}
+\end{center}
+\textbf{Table 2.} Each row has 1,793 queries. Empty means no accepted
+subset. Support means the generating subset is accepted. Count means
+at least one accepted subset has the generating size. Unique count
+requires that size to be the only accepted size. False fits count all
+accepted query--candidate pairs with $T\ne S$, including those of the
+right size. Each row examines $1793^2$ pairs.
+
+At $5^\circ$ the widest tolerance gives the correct size alone for
+8 of 22 singles, 7 of 231 pairs and 808 of 1,540 triples. The cap at
+three affects this comparison. Removing the later features adds 4,798
+false fits. Keeping just the left ear adds 376,008. These relaxations
+can also recover true supports. The complete results include both effects.
+
+\textbf{Limits.} A union of peak indices omits interference and changes
+in peak order. No simultaneous source recording, known reflection path,
+rubble recording or human detection outcome was used. A field evaluation
+would require synchronized raw mixtures, source and path labels, measured
+clock error, detector uncertainty and separate rooms for testing.
+
+{\small
+[1] J. Francombe, \emph{IoSR Listening Room Multichannel BRIR dataset},
+University of Surrey, 2017.\hfill\break doi:10.15126/surreydata.00813511. CC BY 4.0.
+We selected four angles and 22 channels, extracted indices and formed
+synthetic sets. Source revision and checksums accompany the code.
+
+\textbf{Verification.} Lean checks the shift equivalence in
+\texttt{TimingSpread}. The tables use separate Python calculations.
+
+\textbf{Research disclosure.}
+Melikhan G\"urcan developed a proprietary AI research architecture at
+Dizzy Audio Yaz\i l\i m A.\c S. OpenAI ChatGPT and Codex assisted with
+mathematics, proofs, software, tests and writing. The accompanying checks
+run independently of the private system. This draft awaits peer review.
+
+\smallskip
+\textsf{CC BY 4.0 \quad / \quad Melikhan G\"urcan \quad / \quad creativecommons.org/licenses/by/4.0/}
+}\end{document}

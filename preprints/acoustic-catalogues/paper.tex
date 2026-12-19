@@ -34,9 +34,10 @@
 \vspace{6pt}
 \textbf{Abstract.}
 Six arrival windows at each of two receivers can be explained by three
-or five pulsing sites, but four are impossible. This gap persists under
-independent perturbations of every window centre up to a sharp open
-threshold. We consider one reflecting wall on a line, an unknown relative
+or five pulsing sites, but four are impossible. Among all independent
+shifts of the twelve centres by at most one window radius, precisely
+three vectors allow four sites. We recover all four-site explanations.
+We consider one reflecting wall on a line, an unknown relative
 clock offset and a finite set of possible sites. With sufficiently separated
 windows, the least number per receiver allowing $r$ runs of consecutive
 counts is $4r-2$. For integral data, half steps preserve assignments.
@@ -264,6 +265,72 @@ is at least 24. The star fails because edge $02$ requires incompatible
 offsets on its two labels.
 
 \newpage
+\heading{4.1 \quad All perturbations up to the closed threshold}
+Let $u,v\in[-1,1]^6$ shift the centres at receivers zero and one,
+respectively. The shifts are independent real numbers. We retain the
+eight sites of Section 4, indexed $0,\ldots,7$ in table order.
+
+\textbf{Classification.}
+Every perturbation admits three and five sites. The count set is exactly
+$\{3,5\}$ except when
+\[
+ u=v=(1,-1,-1,s,-1,t),\qquad
+ (s,t)\in\{(1,1),(1,-1),(-1,1)\}.
+\]
+In those three cases it is $\{3,4,5\}$. Every four-site explanation
+has $W=424$, $c=0$ and appears in the table. Entries in the last two
+columns correspond in order.
+\begin{center}
+\begin{tabular}{ccll}
+\toprule
+$s$ & $t$ & Site indices & Emission times\\
+\midrule
+$1$ & $1$ & $1,2,3,4$ & $456,636,300,336$\\
+$1$ & $1$ & $1,2,3,6$ & $456,636,300,432$\\
+$1$ & $-1$ & $1,3,6,7$ & $456,300,432,492$\\
+$-1$ & $1$ & $2,3,4,5$ & $636,300,336,408$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\textit{Proof.}
+Nominal emissions still hit the closed windows, giving both pure groups.
+At either receiver the direct and echo labels $a,b$ satisfy
+$414\le T_b-T_a+2x\le434$, since the clock cancels and the lag
+error is at most four. Each delay $W-2x$ is at least 14, so $a<b$.
+All positive differences of the nominal times are distinct multiples
+of 24. Only one can lie in an interval of length 20. The original
+pair gives $T_b-T_a+2x=420$ or $428$, so it is the unique choice at
+both receivers.
+
+A pure cover needs every site of its group. A mixed cover forces
+$W=424$ since $|W-W_j|\le4$ in each group. Equality requires
+$(-1,1)$ shifts on each first-group edge and $(1,-1)$ on each
+second-group edge at both receivers. In fact, write $r=e+x-T_a$ at receiver zero. At receiver one
+the corresponding direct deviation is $r+c$. Each direct deviation
+and the corresponding echo deviation must lie in $[-2,2]$. The
+echo deviation differs from the direct one by $424-W_j=\pm4$.
+Thus both direct deviations are $-2$ for the first group and $2$
+for the second. This forces $c=0$ and fixes the emission time as
+\[
+                 e=T_a-x+(W_j-424)/2.
+\]
+
+All second-group edges start at label 0. Its shift is therefore $1$,
+excluding site 0 and forcing site 3 to cover label 1. For labels $2,3$
+either site 1 is used, with shifts $(-1,1)$ and site 4 optional,
+or both sites 4 and 5 are required, with shifts $(-1,-1)$.
+The same alternatives apply to labels $4,5$ with sites $2,6,7$.
+At least one of sites 1 and 2 is used. Each pair needs one or two
+sites. Choosing four in total gives the table, and direct substitution
+verifies each row. \hfill$\square$
+
+\textbf{Formal scope.}
+The Lean results \texttt{exactCounts} and \texttt{exactFour} begin with
+(1) and independent choices of the four labels per selected site.
+They cover the full closed cube, including shifts between the endpoints.
+
+\newpage
 \heading{5 \quad Exact reduction for rational times}
 Use a common time and distance unit in which the inputs are integers,
 including the rectangle endpoints, window centres, site positions,
@@ -338,20 +405,15 @@ if and only if the positive integer $N$ is even and at least four.
 \end{thm}
 
 \textit{Proof.}
-Draw the lines where any of $W,c,W+c,c-W$ is integral. Each unit square
-has both diagonals. Every test of membership of a mask is constant on
-each open triangle, open edge and vertex by the strip description in
-Section 5. The parameter rectangle is a union of such pieces, including
-its boundary.
+Integer levels of $W,c,W+c,c-W$ divide every unit square along both
+diagonals. By Section 5 each mask test is constant on each open triangle,
+open edge and vertex. These pieces partition the parameter rectangle.
 
-For even $N\ge4$ every vertex belongs to the grid. Along a diagonal
-edge of length $\sqrt{2}/2$, advance $1/N$ in each coordinate in
-the appropriate direction from a vertex. A horizontal or vertical edge
-has length one and also contains a grid point in its interior.
-The bottom open triangle of the unit square at the origin contains
-$(1/2,1/N)$. Rotations and translations handle all other triangles.
-At each representative, the permitted emission times for any mask
-also have endpoints on the same grid.
+For even $N\ge4$ every vertex is on the grid. Moving from a vertex
+by $1/N$ in each varying coordinate along an edge reaches its interior.
+The lower open triangle of the unit square at the origin contains
+$(1/2,1/N)$. Rotations and translations give the rest. At each grid
+point the permitted emission intervals have endpoints on that grid.
 
 For odd $N$ the last example in Section 5 has no grid point admitting
 a cover. For $N=2$, use radius one, sites $2,3,4,5,6$, the rectangle
@@ -376,10 +438,17 @@ Signatures admitting a cover & 16 & 33 & 41 & 46\\
 \bottomrule
 \end{tabular}
 \end{center}
-For example, at $(75/4,-3/2)$ only site 5 is admissible and it hits
-labels 0 and 3 at both receivers. On the half grid this mask at site 5
-always permits some mask at site 6. Thus the half grid misses both
-signatures with and without a cover, although it preserves $K$.
+At $(75/4,-3/2)$ site 5 hits labels $0,3$ at both receivers.
+By the strips, site 6 cannot hit $0,b$ and $0,f$ with $b,f\in\{2,3\}$.
+
+On the half grid let $h=|c|$. Retaining the site 5 mask needs
+$17+h\le W\le21-h$. Site 6 can then use $b=f=2$ if $W\le20-h$,
+or $b=f=3$ if $W\ge19+h$. Otherwise $20-h<W<19+h$, so
+$h\ge1$ and $W>18.5$ by averaging the lower bounds. Hence
+$19\le W\le20$. Order the receivers by clock offset, correcting
+the unit separation. A direct deviation at the earlier clock in
+$[-1,1-h]\cap[20-W-h,19-W]$ permits echoes in labels 2 then 3.
+The intervals overlap.
 \hfill$\square$
 
 \newpage
