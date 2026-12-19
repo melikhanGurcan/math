@@ -1,0 +1,177 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm,headheight=14pt,headsep=15pt,footskip=24pt]{geometry}
+\usepackage{amsmath,amssymb,booktabs,tikz}
+\pdfinfoomitdate=1
+\pdftrailerid{}
+\pdfsuppressptexinfo=15
+\pdfinfo{
+ /Title (Shortest dual certificates along a delay axis)
+ /Author <feff004d0065006c0069006b00680061006e0020004700fc007200630061006e>
+ /Creator () /Producer ()
+}
+\definecolor{ink}{HTML}{13314A}
+\definecolor{teal}{HTML}{006B65}
+\definecolor{muted}{HTML}{425C6A}
+\definecolor{pale}{HTML}{ECF5F4}
+\pagestyle{myheadings}
+\markright{\color{muted}\small\sffamily LINEAR OPTIMIZATION \hfill RESEARCH DRAFT\quad / \quad 19 DEC 2026 \qquad}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5.5pt}
+\setlength{\emergencystretch}{1em}
+\newcommand{\head}[1]{{\color{ink}\bfseries\sffamily\Large #1\par}\vspace{2pt}}
+\newcommand{\sub}[1]{\par\vspace{3pt}{\color{teal}\bfseries\sffamily #1}\par}
+\newcommand{\tagg}[1]{{\small\sffamily\color{teal}\bfseries #1}}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\subt}{\scriptsize\sffamily}
+\begin{document}
+{\sffamily\bfseries\color{ink}\fontsize{24.88}{28}\selectfont
+Shortest dual certificates\\along a delay axis\par}
+\medskip
+{\large Melikhan G\"urcan}\hfill{\color{muted}Dizzy Audio Yaz{\i}l{\i}m A.\c S. \enspace$\cdot$\enspace Istanbul, T\"urkiye}\par
+\vspace{-3pt}
+{\small\color{muted}\textit{Correspondence}\enspace\texttt{team@dizzyaudio.com}\hfill\textit{Author}\enspace\texttt{melikhangurcan@hotmail.com}\par}
+\vspace{3pt}
+{\color{teal}\hrule height 1pt}
+\medskip
+\textbf{Abstract.} Can one recover the shortest certificate of an optimum by following the affine pieces of a value function? We give a six-variable interval system in which this procedure misses a unique shortest certificate. At a single breakpoint the minimum signed support drops from six to five and returns to six. We classify the optimal radius and shortest certificates over the entire real line. The two separate minima for radius and support coincide at exactly one parameter.
+
+\sub{1 \quad An interval model}
+Let \(x\in\RR^6\), with coordinates numbered from zero. For \(j=0,\ldots,12\) impose
+\[
+             |N_j x - d_j(t)| \le H_j+W_j R,\qquad R\ge 0.
+\]
+Write \(R(t)\) for the least feasible radius. The first six normals form the identity, with \(d_j=W_j=0\) and hard bounds \(H=(10,18,20,5,7,9)\). The remaining seven rows have \(H_j=0\). For \(j=6+i\), \(0\le i<7\), set
+\[
+  N_{6+i}x=x_{i\bmod 3}-x_3+\alpha_i x_4+\beta_i x_5.
+\]
+\begin{center}
+\begin{tabular}{@{}lrrrrrrr@{}}\toprule
+\(i\)&0&1&2&3&4&5&6\\\midrule
+\(\alpha_i\)&$-3$&3&$-1$&$-2$&3&2&1\\
+\(\beta_i\)&2&2&2&1&1&2&1\\
+\(d_{6+i}(t)\)&4&0&4&$3-t$&3&0&4\\
+\(W_{6+i}\)&5&3&3&1&1&3&3\\\bottomrule
+\end{tabular}
+\end{center}
+Split each absolute value into two inequalities \(Mx\le b(t)+wR\), negative sign first. For sign \(\sigma\) the row is \(\sigma N_j\), its right side \(H_j+\sigma d_j(t)\) and its weight \(W_j\). The two row numbers are \(2j,2j+1\).
+
+\sub{2 \quad What is counted}
+A normalized dual multiplier satisfies \(u\ge0,\ M^\top u=0,\ w^\top u=1\). Multiplying the inequalities by \(u\) yields \(R\ge-b(t)^\top u\). Call \(u\) attaining when equality holds at \(R(t)\). Write \(s(t)\) for the smallest number of nonzero signed rows of any attaining \(u\). Two different normalized vectors count separately. This is a statement about an explicit synthetic system.
+
+\newpage
+\head{3 \quad A complete classification}
+\textbf{Theorem 1.} On each open interval in Table 1 there is a single attaining multiplier. At the thirteen breakpoints there are exactly two shortest multipliers at the five entries marked \(2\) in the final column, and exactly one at every other entry.
+
+\sub{Table 1 \quad Reading from left to right}
+For the open interval \((l,r)\), use \(R(t)=mt+c\) and support \(s\). At its right endpoint, replace these by the three values in the last columns. The last row is unbounded.
+\begin{center}
+\setlength{\tabcolsep}{7pt}\renewcommand{\arraystretch}{1.22}
+\begin{tabular}{@{}rr|rrr|rrr@{}}\toprule
+\multicolumn{2}{c|}{Interval}&\multicolumn{3}{c|}{Open interval}&\multicolumn{3}{c}{At \(r\)}\\
+\(l\)&\(r\)&\(m\)&\(c\)&\(s\)&\(R(r)\)&\(s(r)\)&Count\\\midrule
+$-\infty$&$-45$&$-1$&$-35$&$5$&$10$&$5$&$2$\\
+$-45$&$-27$&$-2/7$&$-20/7$&$5$&$34/7$&$5$&$1$\\
+$-27$&$-50/3$&$-9/35$&$-73/35$&$6$&$11/5$&$6$&$2$\\
+$-50/3$&$-340/27$&$-6/25$&$-9/5$&$6$&$11/9$&$6$&$2$\\
+$-340/27$&$-21/2$&$-3/17$&$-1$&$6$&$29/34$&$5$&$1$\\
+$-21/2$&$-14/3$&$-2/17$&$-13/34$&$5$&$1/6$&$5$&$1$\\
+$-14/3$&$-61/15$&$-1/12$&$-2/9$&$6$&$7/60$&$6$&$2$\\
+$-61/15$&$-23/6$&$0$&$7/60$&$6$&$7/60$&$4$&$1$\\
+$-23/6$&$20/3$&$1/10$&$1/2$&$4$&$7/6$&$4$&$1$\\
+$20/3$&$39/2$&$2/17$&$13/34$&$5$&$91/34$&$5$&$1$\\
+$39/2$&$64/3$&$3/17$&$-13/17$&$6$&$3$&$5$&$1$\\
+$64/3$&$229/8$&$6/25$&$-53/25$&$6$&$19/4$&$5$&$1$\\
+$229/8$&$263/5$&$2/7$&$-24/7$&$5$&$58/5$&$5$&$2$\\
+$263/5$&$+\infty$&$1$&$-41$&$5$&$-$&$-$&$-$\\
+\bottomrule\end{tabular}
+\end{center}
+\textbf{Corollary.} The smallest possible radius is \(7/60\), attained exactly on
+\([-61/15,-23/6]\). The minimum number of rows is four, attained exactly on
+\([-23/6,20/3]\). Only \(t=-23/6\) minimizes both quantities.
+
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small]
+\fill[teal!7] (0,0) rectangle (14.65,2.05);
+\draw[teal,line width=2pt] (3.5,1.46)--(7,1.46);
+\draw[ink,line width=2pt] (7,.66)--(12.7,.66);
+\draw[muted,dashed] (7,.18)--(7,1.83);
+\foreach \x/\y/\c in {3.5/1.46/teal,7/1.46/teal,7/.66/ink,12.7/.66/ink}
+  \fill[\c] (\x,\y) circle[radius=2.5pt];
+\node[anchor=west,teal] at (.17,1.46) {$R(t)=7/60$};
+\node[anchor=west,ink] at (.17,.66) {$s(t)=4$};
+\node at (3.5,.99) {$-61/15$};
+\node[anchor=west] at (7.12,1.46) {$-23/6$};
+\node[anchor=west] at (12.8,.66) {$20/3$};
+\end{tikzpicture}
+\end{center}
+{\small\color{muted}Figure 1. The two sets of minimizers share one endpoint. Distances are schematic.}
+
+\sub{Why test the breakpoints separately?}
+An affine score meeting the upper envelope at a single point need never be the leading score on either neighboring interval. Table 1 shows the consequence at \(64/3\). The two open intervals each require six rows. The breakpoint itself requires five. We next exhibit the missing certificate.
+
+\newpage
+\head{4 \quad The exceptional breakpoint}
+Set \(t_0=64/3\). The point
+\[
+  x=(-10,-18,-40/3,5,14/3,9)
+\]
+is feasible at \(R=3\). Substitution gives precisely ten tight signed rows. Let \(a=u_{11}\), \(b=u_2\), \(c=u_{20}\) and \(d=u_{16}\). The following table gives all the potentially nonzero entries of an attaining multiplier.
+\begin{center}
+\renewcommand{\arraystretch}{1.21}
+\begin{tabular}{@{}rl@{\qquad\qquad}rl@{}}\toprule
+Row & Weight & Row & Weight\\\midrule
+0 & $a+5b+c+3d$ & 15 & $b+c$\\
+2 & $b$ & 16 & $d$\\
+7 & $a+6b+c+3d$ & 19 & $3a+12b+3c+6d$\\
+11 & $a$ & 20 & $c$\\
+12 & $2a+7b+2c+3d$ & 23 & $d$\\\bottomrule
+\end{tabular}
+\end{center}
+
+\textbf{Theorem 2.} The optimal face at \(t_0\) is a tetrahedron. Its unique shortest multiplier has weights \((1,1,1,2,3)/13\) on rows \((0,7,11,12,19)\). It is optimal at no other parameter.
+
+\textit{Proof.} The displayed weights satisfy balance and normalization for \(a=1/13\) and \(b=c=d=0\). Their score is three, proving optimality. Every attaining multiplier has zero pairing with the nonnegative slack vector at the stated primal point. Thus it vanishes outside the table. Solving the six balance equations leaves exactly the entries shown. The remaining conditions are
+\[
+   13a+50b+17c+27d=1,\qquad a,b,c,d\ge0.
+\]
+These conditions are sufficient by substitution. The four parameters are read back from separate rows. The support has size
+\[
+4+[a>0]+[b>0]+[c>0]+[b+c>0]+2[d>0],
+\]
+where brackets denote indicators. Its possible sizes are all the integers from five to ten. Only the \(a\)-vertex has size five.
+
+The score at \(t\) is \(3+(3a+12b+3c+6d)(t-t_0)\). Its slope is a convex combination of the four vertex slopes below.
+\begin{center}
+\begin{tabular}{@{}lrrrr@{}}\toprule
+Vertex & $a$ & $b$ & $c$ & $d$\\\midrule
+Slope & $3/13$ & $6/25$ & $3/17$ & $2/9$\\
+Support & 5 & 6 & 6 & 6\\\bottomrule
+\end{tabular}
+\end{center}
+To the left, the \(c\)-vertex strictly beats every other point of this face. To the right, the \(b\)-vertex does. Thus all remaining points are attaining only at \(t_0\), including the shortest multiplier. \hfill\(\square\)
+
+\newpage
+\head{5 \quad Proof of the classification}
+\textbf{Values.} The companion data provide thirteen rational primal points, one at each knot. On a bounded piece, interpolate its endpoint witnesses. Every slack is affine in the interpolation parameter and remains nonnegative. The dual vector listed for the piece attains both endpoint values, so it certifies the interpolated radius. On each exterior ray one may keep the nearest endpoint witness fixed. Each slack then has nonnegative derivative in the outward direction. The matching score has slope \(-1\) on the left or \(1\) on the right.
+
+\textbf{Exhaustion.} Write \(I\) for the active rows of a chosen primal witness. Every optimal multiplier vanishes outside \(I\). On an open bounded piece the active set of the interpolated witness is the intersection of the two endpoint sets. On an open ray retain the tight rows with zero outward slack derivative. In each case exact elimination on the remaining columns of the balance and normalization system determines the optimal multiplier uniquely.
+
+At each knot let \(q\) be the number of listed vertices. The supplied rational calculations verify
+\[
+ |I|-\operatorname{rank}([M_I\ w_I])=q-1.
+\]
+Each listed vertex has a positive coordinate absent from all the others. Thus they are affinely independent, and the balance and normalization equations put every solution in their affine hull. The distinguishing coordinates force nonnegative affine coefficients. All optima are therefore convex combinations of the listed vertices. A strict mixture of two or more vertices has the union of their supports, larger than each constituent support. Counting the shortest vertices gives the last column of Table 1. This proves Theorem 1. \hfill\(\square\)
+
+\sub{Scope and related work}
+Adler and Monteiro [1] separate breakpoints from open optimality intervals. Ghaffari Hadigheh and Terlaky [2] study preservation of a prescribed support. Our question minimizes signed support over the entire optimal face of one specified family. The circuit search uses the classical idea of support-minimal vectors [3]. The contribution claimed here is the explicit classification and its checkable witnesses. We make no claim of priority, universal speed improvement or field validation.
+
+{\small
+\textbf{Verification.} The companion Lean 4 development proves the profile, both minima, the shortest counts and the exceptional face. The full table of vertex ranks is also checked separately with rational arithmetic. The general rank argument above is a written proof. Independent review is pending.
+
+\textbf{Disclosure.} OpenAI ChatGPT, Codex and a custom AI-assisted research system contributed to mathematical reasoning, implementation, testing and drafting.\par}
+\vspace{1pt}
+{\footnotesize
+[1] I. Adler and R. D. C. Monteiro. A geometric view of parametric linear programming. \emph{Algorithmica} 8 (1992), 161--176.\par
+[2] A. Ghaffari Hadigheh and T. Terlaky. Sensitivity analysis in linear optimization: Invariant support set intervals. Revised preprint, June 2004.\par
+[3] S. M\"uller and G. Regensburger. Elementary vectors and conformal sums in polyhedral geometry and their relevance for metabolic pathway analysis. arXiv:1512.00267.\par}
+\end{document}

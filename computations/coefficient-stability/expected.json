@@ -1,0 +1,189 @@
+{
+  "single": {
+    "-2": [
+      "ABD",
+      "ACD",
+      "ADE"
+    ],
+    "-1": [
+      "ABD",
+      "ACD",
+      "DE"
+    ],
+    "-1/2": [
+      "ABD",
+      "ACD",
+      "BDE",
+      "CDE"
+    ],
+    "0": [
+      "ABD",
+      "ACD",
+      "BDE",
+      "CDE"
+    ],
+    "1/2": [
+      "ABD",
+      "ACD",
+      "BDE",
+      "CDE"
+    ],
+    "1": [
+      "ABD",
+      "ACD",
+      "BDE",
+      "CE"
+    ],
+    "2": [
+      "ABD",
+      "ACD",
+      "ACE",
+      "BCE",
+      "BDE"
+    ]
+  },
+  "representatives": [
+    [
+      "-2",
+      "-1",
+      "-1/2",
+      "0",
+      "1/2",
+      "1",
+      "2"
+    ],
+    [
+      "-4/3",
+      "-1",
+      "-7/8",
+      "0",
+      "1/6",
+      "1",
+      "12/11"
+    ]
+  ],
+  "cells": [
+    {
+      "blocks": 1,
+      "matrices": 14,
+      "minimal": 54,
+      "all_supports": 122,
+      "distinct_with_other_coefficients_two": [
+        5
+      ]
+    },
+    {
+      "blocks": 2,
+      "matrices": 98,
+      "minimal": 492,
+      "all_supports": 1762,
+      "distinct_with_other_coefficients_two": [
+        7,
+        5
+      ]
+    },
+    {
+      "blocks": 3,
+      "matrices": 686,
+      "minimal": 4808,
+      "all_supports": 27132,
+      "distinct_with_other_coefficients_two": [
+        7,
+        7,
+        5
+      ]
+    }
+  ],
+  "positive_parameters": [
+    "1000000000000000001/1000000000000000000",
+    "1000000000000",
+    "4/3",
+    "7/6",
+    "5/2",
+    "3",
+    "41/40"
+  ],
+  "stable": [
+    {
+      "blocks": 1,
+      "sizes": {
+        "3": 5
+      },
+      "primitive_vectors_changed": 3,
+      "boundary_tests": 1
+    },
+    {
+      "blocks": 2,
+      "sizes": {
+        "4": 1,
+        "5": 10
+      },
+      "primitive_vectors_changed": 10,
+      "boundary_tests": 2
+    },
+    {
+      "blocks": 3,
+      "sizes": {
+        "6": 4,
+        "7": 21
+      },
+      "primitive_vectors_changed": 25,
+      "boundary_tests": 3
+    },
+    {
+      "blocks": 4,
+      "sizes": {
+        "8": 14,
+        "9": 42
+      },
+      "primitive_vectors_changed": 56,
+      "boundary_tests": 4
+    },
+    {
+      "blocks": 5,
+      "sizes": {
+        "9": 1,
+        "10": 40,
+        "11": 85
+      },
+      "primitive_vectors_changed": 126,
+      "boundary_tests": 5
+    },
+    {
+      "blocks": 6,
+      "sizes": {
+        "11": 6,
+        "12": 107,
+        "13": 170
+      },
+      "primitive_vectors_changed": 283,
+      "boundary_tests": 6
+    },
+    {
+      "blocks": 7,
+      "sizes": {
+        "13": 27,
+        "14": 268,
+        "15": 341
+      },
+      "primitive_vectors_changed": 636,
+      "boundary_tests": 7
+    }
+  ],
+  "zero_wall": [
+    [],
+    [
+      108
+    ],
+    [
+      124
+    ]
+  ],
+  "rejected": [
+    "wrong mask",
+    "changed coefficient",
+    "negative weights",
+    "zero vector",
+    "truncation"
+  ]
+}

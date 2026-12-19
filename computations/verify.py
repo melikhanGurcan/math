@@ -1,0 +1,43 @@
+"""Recompute the accompanying tables. No third-party Python modules required."""
+from pathlib import Path
+import difflib
+import subprocess
+import sys
+
+TABLES = (
+    ("optimal-dual-certificates", "check.py", "expected.json"),
+    ("optimal-dual-certificates/endpoints", "check_endpoints.py", "endpoints.json"),
+    ("optimal-dual-certificates/endpoints", "verify_supports.py", "subsets.json"),
+    ("full-delay-axis", "profile.py", "expected.json"),
+    ("connected-pentagons", "check.py", "expected.json"),
+    ("shortest-vectors", "check.py", "expected.json"),
+    ("support-distribution", "distribution.py", "expected.json"),
+    ("coefficient-stability", "check.py", "expected.json"),
+    ("conditioned-delay", "check.py", "expected.json"),
+)
+
+
+def verify(root):
+    for folder, program, reference in TABLES:
+        cwd = root / folder
+        target = cwd / reference
+        cmd = [sys.executable, "-IB", "-X", "utf8"]
+        if sys.flags.optimize:
+            cmd.append("-O")
+        result = subprocess.run(cmd + [program], cwd=cwd, capture_output=True, timeout=240)
+        if result.returncode:
+            sys.stderr.buffer.write(result.stderr)
+            raise SystemExit(f"Calculation failed in {folder}/{program}")
+        expected = target.read_text(encoding="utf-8")
+        observed = result.stdout.decode("utf-8").replace("\r\n", "\n")
+        if expected != observed:
+            delta = difflib.unified_diff(expected.splitlines(), observed.splitlines(),
+                                         fromfile=reference, tofile=program, lineterm="")
+            print("\n".join(delta)[:1600], file=sys.stderr)
+            raise SystemExit(f"Mismatch in {folder}/{program}")
+        print(f"Matched {folder}/{reference}", flush=True)
+    print(f"Reproduced {len(TABLES)} tables. The Lean build is a separate check.")
+
+
+if __name__ == "__main__":
+    verify(Path(__file__).resolve().parent)

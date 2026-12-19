@@ -1,0 +1,150 @@
+{
+  "chains": [
+    {
+      "blocks": 1,
+      "legal_words": 8,
+      "minimum": 3,
+      "shortest_words": [
+        "AA",
+        "AC",
+        "BA",
+        "BB",
+        "CB"
+      ],
+      "support_search": {
+        "mixed_sign_or_zero": 2,
+        "multiple_dimensions": 0,
+        "positive": 5,
+        "sign_excluded": 16,
+        "tested": 25,
+        "trivial_kernel": 2
+      }
+    },
+    {
+      "blocks": 2,
+      "legal_words": 21,
+      "minimum": 4,
+      "shortest_words": [
+        "ACB"
+      ],
+      "support_search": {
+        "mixed_sign_or_zero": 1,
+        "multiple_dimensions": 0,
+        "positive": 1,
+        "sign_excluded": 149,
+        "tested": 162,
+        "trivial_kernel": 11
+      }
+    },
+    {
+      "blocks": 3,
+      "legal_words": 55,
+      "minimum": 6,
+      "shortest_words": [
+        "AACB",
+        "ACBA",
+        "ACBB",
+        "BACB"
+      ],
+      "support_search": {
+        "mixed_sign_or_zero": 8,
+        "multiple_dimensions": 1,
+        "positive": 4,
+        "sign_excluded": 1416,
+        "tested": 1485,
+        "trivial_kernel": 56
+      }
+    },
+    {
+      "blocks": 4,
+      "legal_words": 144,
+      "minimum": 8,
+      "shortest_words": [
+        "AAACB",
+        "AACBA",
+        "AACBB",
+        "ACACB",
+        "ACBAA",
+        "ACBAC",
+        "ACBBA",
+        "ACBBB",
+        "ACBCB",
+        "BAACB",
+        "BACBA",
+        "BACBB",
+        "BBACB",
+        "CBACB"
+      ],
+      "support_search": {
+        "mixed_sign_or_zero": 57,
+        "multiple_dimensions": 8,
+        "positive": 14,
+        "sign_excluded": 12569,
+        "tested": 12910,
+        "trivial_kernel": 262
+      }
+    },
+    {
+      "blocks": 5,
+      "legal_words": 377,
+      "minimum": 9,
+      "shortest_words": [
+        "ACBACB"
+      ],
+      "support_search": {
+        "mixed_sign_or_zero": 114,
+        "multiple_dimensions": 9,
+        "positive": 1,
+        "sign_excluded": 89191,
+        "tested": 89845,
+        "trivial_kernel": 530
+      }
+    },
+    {
+      "blocks": 6,
+      "legal_words": 987,
+      "minimum": 11,
+      "shortest_words": [
+        "AACBACB",
+        "ACBAACB",
+        "ACBACBA",
+        "ACBACBB",
+        "ACBBACB",
+        "BACBACB"
+      ],
+      "support_search": {
+        "mixed_sign_or_zero": 648,
+        "multiple_dimensions": 63,
+        "positive": 6,
+        "sign_excluded": 781276,
+        "tested": 784625,
+        "trivial_kernel": 2632
+      }
+    }
+  ],
+  "nonminimum": {
+    "blocks": 1,
+    "decoded": "CC",
+    "lifted": [
+      "1/6",
+      "1/4",
+      "1/6",
+      "1/4",
+      "1/6"
+    ],
+    "normalized": [
+      "3/8",
+      "1/8",
+      "1/8",
+      "3/8",
+      "0"
+    ]
+  },
+  "rejected": [
+    "shared pair reversed in last block",
+    "normalization doubled",
+    "middle block missing",
+    "permuted weights",
+    "forbidden transition"
+  ]
+}

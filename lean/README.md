@@ -1,0 +1,23 @@
+# Formal proofs of the interval results
+
+The library targets Lean 4.24.0. Lake reads the toolchain and locked dependency revisions in this folder. Use a clean directory and a trusted toolchain. The first build needs the pinned dependencies and access to the Mathlib cache or enough resources to build them.
+
+```sh
+lake exe cache get Mathlib.Data.Nat.Choose.Basic Mathlib.Data.Real.Basic Mathlib.Data.Fintype.BigOperators Mathlib.Algebra.Order.BigOperators.Group.Finset Mathlib.Algebra.BigOperators.Ring.Finset Mathlib.Tactic.Linarith Mathlib.Tactic.Ring Mathlib.Tactic.NormNum Mathlib.Tactic.FinCases Mathlib.Data.Fin.VecNotation Mathlib.Algebra.BigOperators.Fin Mathlib.Data.Rat.BigOperators
+lake build
+lake env lean Audit.lean
+```
+
+The audit prints the axioms of the central results. The local acceptance set is a subset of `propext`, `Classical.choice` and `Quot.sound`. Inspect the hypotheses as well as the output. This check does not compare the statements to an independently specified problem.
+
+[Certificate](IntervalCertificates/Certificate.lean) defines feasibility and cancellation. [Shared](IntervalCertificates/Shared.lean) gives the matrix, weights and support convention. [SharpBase](IntervalCertificates/SharpBase.lean) defines the seven shifts. The [catalogue](../CONTENTS.md) maps results to files. In [Geometry](IntervalCertificates/Geometry.lean), `region` requires the existence of a witness, with strict slack in all 19 rows outside the seven selected rows. A single particular witness need not work over this entire region.
+
+The same build includes the [level set](IntervalCertificates/Closed.lean), [endpoint classification](IntervalCertificates/Support.lean) and [minimum support and uniqueness](IntervalCertificates/Shortest.lean). In these statements, `good (together t) 6` includes optimality at the stated radius. The half-open interval in `uniqueShortest` does not characterize other optimal radii.
+
+For the one-centre family start with [AxisDiagram](IntervalCertificates/AxisDiagram.lean), [GlobalMinima](IntervalCertificates/GlobalMinima.lean), [Multiplicity](IntervalCertificates/Multiplicity.lean) and [Exceptional](IntervalCertificates/Exceptional.lean). For connected chains see [Pentagons](IntervalCertificates/Pentagons.lean), [Counting](IntervalCertificates/Counting.lean) and [Enumeration](IntervalCertificates/Enumeration.lean). The [proof map](../CONTENTS.md) links the main statements to the modules supplying each reduction.
+
+The audit covers 183 selected declarations, including the 27 region statements. The [linear-system theorem](IntervalCertificates/LinearSystem.lean) is the recommended entry point for the chain. The [distribution theorem](IntervalCertificates/Distribution.lean) handles all inclusion-minimal supports. This is a count of selected declarations. It does not measure the fraction of the manuscripts verified.
+
+For variable slopes start with [AllSupports](IntervalCertificates/AllSupports.lean). The definition of a certificate uses equality of the total mass to one. A support is a set of row labels with strictly positive entries. The comparison is with the same labelled matrix at constant slope two.
+
+For the 26-row model see [Conditioning](IntervalCertificates/Conditioning.lean). The exact interval concerns a specified set of tight rows at one optimal witness. Its existence does not force every optimal witness to have identical tight rows.

@@ -1,0 +1,24 @@
+cff-version: 1.2.0
+message: "For a specific result, cite the corresponding manuscript and identify the revision used."
+type: software
+title: "Mathematics: formal proofs and exact calculations"
+authors:
+  - family-names: "Gürcan"
+    given-names: "Melikhan"
+    affiliation: "Dizzy Audio Yazılım A.Ş."
+    email: "melikhangurcan@hotmail.com"
+version: "0.1.0"
+license:
+  - Apache-2.0
+  - CC-BY-4.0
+keywords:
+  - formal verification
+  - linear optimization
+  - sparse certificates
+  - sensitivity analysis
+  - Lean 4
+contact:
+  - family-names: "Gürcan"
+    given-names: "Melikhan"
+    affiliation: "Dizzy Audio Yazılım A.Ş."
+    email: "team@dizzyaudio.com"

@@ -1,0 +1,33 @@
+# Revision history
+
+## 19 December 2026 · Research draft
+
+The first manuscript studies a fixed 26-row interval model. It includes a description of all normalized attaining multipliers, three sharp error radii and an exact open interval for a two-centre shift. The calculation directory reconstructs witnesses without using the displayed formula for the primal point. No public release date has been assigned.
+
+## 19 December 2026 · Endpoint supplement
+
+The [supplement](computations/optimal-dual-certificates/endpoints/ENDPOINTS.md) treats the boundary cases omitted by the strict slack condition. For the simultaneous shift it separates uniqueness of the normalized optimal multiplier from uniqueness of a shortest such multiplier. The original PDF and its LaTeX source remain unchanged.
+
+## 19 December 2026 · Full delay axis and connected pentagons
+
+Two new research drafts treat distinct families. The [delay profile](computations/full-delay-axis/) includes all thirteen breakpoints and fourteen open intervals. The [pentagon chain](computations/connected-pentagons/) gives a growing gap between shortest support and rounded fractional packing. The first manuscript and its supplement retain their original scope. See the [proof map](CONTENTS.md) for the remaining written arguments.
+
+## 19 December 2026 · Normalized vectors on a chain
+
+The revised chain manuscript records the completed formal connection between the explicit primal matrix and the shortest-vector count. The proof now includes the deletion criterion, distinct cut counts, a Hamiltonian tour and the packing over all improving sets. A separate [coordinate comparison](computations/shortest-vectors/) uses exact elimination and word lifts. It also exhibits a larger feasible support missed by the word table.
+
+## 19 December 2026 · Size distribution
+
+Sections 5 and 6 of the [chain paper](preprints/connected-pentagons/paper.pdf) extend the shortest-vector calculation to every inclusion-minimal support. The [coefficient formula](lean/IntervalCertificates/Distribution.lean) counts normalized real certificates of each size. The [companion program](computations/support-distribution/) compares the formula, a four-state recurrence and small instances enumerated directly. The known univariate sequence is identified separately.
+
+## 19 December 2026 · Stability under independent changes of slope
+
+The [support theorem](lean/IntervalCertificates/AllSupports.lean) characterizes the entire region where every feasible support agrees with the original chain. A [separate calculation](computations/coefficient-stability/) investigates all real slopes. Its written partition theorem goes beyond the formal stability result.
+
+## 19 December 2026 · Conditioning a delay model
+
+The [fourth manuscript](preprints/certificate-stability/) joins the coefficient theorem to the synthetic model through a coordinate slice. The [new calculation](computations/conditioned-delay/) gives sharp endpoints and an obstruction to direct selection. A [single command](computations/verify.py) reproduces nine tables. [Licensing by material](LICENSE.md) applies to this revision.
+
+## 19 December 2026 · Correspondence and first public edition
+
+The four manuscripts now include both correspondence addresses. The [research contact](README.md) and [citation record](CITATION.cff) list the institutional mailbox and a direct address for the author. The statements, proofs, computations and numerical results are unchanged.

@@ -1,0 +1,397 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=1in,headheight=15pt,headsep=18pt,footskip=30pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage{tikz}
+\pdfinfoomitdate=1
+\pdftrailerid{}
+\pdfsuppressptexinfo=15
+\pdfinfo{
+ /Title (Shortest dual certificates on a chain of pentagons)
+ /Author <feff004d0065006c0069006b00680061006e0020004700fc007200630061006e>
+ /Creator () /Producer ()
+}
+\pagestyle{myheadings}
+\markright{\small\textsf{LINEAR OPTIMIZATION}\hfill\textsf{RESEARCH DRAFT}\qquad}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\setlength{\emergencystretch}{1em}
+\newcommand{\R}{\mathbb R}
+\newcommand{\ce}[1]{\left\lceil #1\right\rceil}
+\newcommand{\heading}[1]{\par\addvspace{9pt}{\large\bfseries #1\par}\nobreak}
+\newcommand{\A}{\mathsf A}
+\newcommand{\B}{\mathsf B}
+\newcommand{\C}{\mathsf C}
+\newtheorem{thm}{Theorem}
+\begin{document}
+\thispagestyle{plain}
+{\small\textsf{LINEAR OPTIMIZATION}\hfill\textsf{19 DECEMBER 2026 \quad / \quad RESEARCH DRAFT}}\par
+\vspace{4pt}\hrule\vspace{13pt}
+{\LARGE\bfseries Shortest dual certificates on a chain of pentagons\par}
+\vspace{5pt}
+{\large Melikhan G\"urcan}\hfill Dizzy Audio Yaz\i l\i m A.\c S. \enspace$\cdot$\enspace Istanbul, T\"urkiye\par
+\vspace{-3pt}
+{\small\textit{Correspondence}\enspace\texttt{team@dizzyaudio.com}\hfill\textit{Author}\enspace\texttt{melikhangurcan@hotmail.com}\par}
+\vspace{6pt}
+\textbf{Abstract.}
+How much can a fractional packing of row deletions underestimate the
+length of a shortest proof of optimality? We construct linear systems in
+which the improving pairs form a connected graph with a Hamiltonian cycle,
+yet the additive gap grows without bound. We count the shortest normalized certificates
+and derive a bivariate generating function giving the number of
+inclusion-minimal certificates at every support size.
+
+\heading{1 \quad The chain and its certificates}
+For an integer $m\ge1$ use $m$ disjoint pairs of columns. Label the rows
+$A_j,B_j$ for $0\le j\le m$ and $E_j$ for $0\le j<m$. In column pair $j$,
+the only nonzero entries of the matrix $M$ are
+\[
+\begin{array}{c@{\qquad}ccccc}
+\toprule
+\text{Row}& A_j & B_j & A_{j+1} & B_{j+1} & E_j\\
+\midrule
+\text{Vector}& (1,0)&(1,2)&(-1,1)&(-1,-1)&(1,-2)\\
+\bottomrule
+\end{array}
+\]
+These five labels in cyclic order define a pentagon. Successive pentagons
+share a complete edge. The diagram shows the chain for $m=3$.
+\begin{center}
+\begin{tikzpicture}[x=0.53cm,y=0.39cm,every node/.style={font=\small,inner sep=2pt}]
+  \node (a0) at (0,1) {$A_0$};
+  \node (b0) at (0,-1) {$B_0$};
+  \node (a1) at (6,-1) {$A_1$};
+  \node (b1) at (6,1) {$B_1$};
+  \node (a2) at (12,1) {$A_2$};
+  \node (b2) at (12,-1) {$B_2$};
+  \node (a3) at (18,-1) {$A_3$};
+  \node (b3) at (18,1) {$B_3$};
+  \node (e0) at (3,2.5) {$E_0$};
+  \node (e1) at (9,-2.5) {$E_1$};
+  \node (e2) at (15,2.5) {$E_2$};
+  \draw (a0)--(b0)--(a1)--(e1)--(b2)--(a3)--(b3)--(e2)--(a2)--(b1)--(e0)--(a0);
+  \draw[thick] (a1)--(b1) (a2)--(b2);
+\end{tikzpicture}
+\end{center}
+Each shared row uses one multiplier in both column pairs. The problem
+and the normalized certificates are
+\[
+ \min_{x\in\R^{2m},\,\rho\ge0}\{\rho\mid M_i x\le \rho-1\ \text{for all }i\},
+ \qquad u\ge0,\quad M^\top u=0,\quad \sum_i u_i=1 .
+\]
+A certificate gives $\rho\ge1$ by summation, and $x=0$ is feasible at one.
+Section 2 constructs a certificate for every $m$. Call a set of rows
+\emph{improving} if deleting it allows $\rho<1$. A fractional packing assigns
+nonnegative weights to improving sets so that each row carries total weight
+at most one. Write $p_m$ for its maximum total weight.
+
+\begin{thm}
+The minimum number $s_m$ of positive entries in a certificate and the
+number $N_m$ of distinct certificates of that size satisfy
+\[
+ s_m=\ce{\frac{5m+2}{3}},\qquad p_m=\frac{3m+2}{2},\qquad
+ N_m=\begin{cases}
+  2q+2 & m=3q,\\
+  (q+1)(2q+5)& m=3q+1,\\
+  1 & m=3q+2 .
+ \end{cases}
+\]
+\end{thm}
+For $m=6k$ the gap $s_m-\lceil p_m\rceil$ equals $k$. At length 60 the
+packing has value 91, while each of the 42 shortest certificates uses
+101 of the 182 rows.
+
+\newpage
+\section*{2 \quad The minimum support}
+Write $(a,b,c,d,e)$ for the five weights of block $j$ in the displayed
+cyclic order. The two column equations give
+\begin{equation}
+ c=\frac{a-b+3e}{2},\qquad d=\frac{a+3b-e}{2},\qquad c+d=a+b+e .
+ \label{link}
+\end{equation}
+Both pairs have positive sum. Indeed, $a=b=0$ implies $d=-e/2$, so
+nonnegativity forces $e=c=d=0$. Conversely $c=d=0$ forces $a=b=e=0$.
+A zero pair would thus propagate along the whole chain and violate
+normalization.
+
+\heading{A lower bound from one block}
+Put $z(x)=1$ if $x>0$ and $z(x)=0$ otherwise. For
+$\phi(a,b)=1+z(a)+2z(b)$ we claim
+\[
+ 5+\phi(a,b)\ \le\ 3\bigl(z(a)+z(b)+z(e)\bigr)+\phi(c,d).
+\]
+After cancellation this is $2z(a)+z(b)+3z(e)+z(c)+2z(d)\ge5$.
+If $e>0$, each pair contributes at least one additional unit.
+If $e=0$, equation~\eqref{link} forces $a,d>0$ and $b+c>0$,
+again giving the bound.
+
+Sum over the $m$ blocks. Each step charges its left pair and its private
+row $E_j$. The initial potential is at least two. The final potential
+is at most three times the number of positive entries in the terminal
+pair. Thus every certificate has at least $\lceil(5m+2)/3\rceil$
+positive entries.
+
+\heading{Attainment by a word}
+Represent the successive pairs by positive multiples of
+$\A=(1,0)$, $\B=(0,1)$ or $\C=(1,1)$. The table prescribes the weight
+$e$ when the incoming pair has scale one. Multiply this entry by the
+incoming scale at every step. Equation~\eqref{link} then gives a positive
+multiple of the specified outgoing pair.
+\[
+\begin{array}{c@{\qquad}ccc}
+\toprule
+\text{Incoming} & \text{To }\A & \text{To }\B & \text{To }\C\\
+\midrule
+\A & 1 & \text{impossible} & 0\\
+\B & 3 & 1/3 & 1\\
+\C & 4 & 0 & 1\\
+\bottomrule
+\end{array}
+\]
+Start the word of $m+1$ letters at scale one. Normalize by the total weight, counting
+each shared row once. Write $m=3q+r$ with $0\le r<3$. Use the word
+$\A(\C\B\A)^q$ followed by the empty word, $\A$, or $\C\B$ for
+$r=0,1,2$, respectively. The first letter costs one row. Each repeated
+triple adds five, and the endings add zero, two or three. This proves
+the formula for $s_m$.
+
+For example, the word $\A\C\B$ for $m=2$ has successive pairs
+$(1,0),(1/2,1/2),(0,1)$ before normalization. Both private weights
+vanish. The resulting support has size four and, as we show in Section~4,
+the normalized certificate is the only shortest one at this length.
+
+The table need not realize every support. At $m=1$ the certificate
+$(3,1,1,3,0)/8$ has both pairs positive and $e=0$, whereas the
+$\C$ to $\C$ transition uses $e>0$. Section 4 shows why the table
+nevertheless suffices to count the shortest certificates.
+
+\newpage
+\section*{3 \quad Improving deletions and their packing}
+A surviving certificate precludes improvement by the weighted sum
+argument. To test for improvement it suffices to seek an
+$x$ with $M_i x\le-1$ on all surviving rows. Such an $x$ works at zero. Rescale any
+feasible $x$ at $\rho<1$ by $1/(1-\rho)$ to obtain one.
+
+\heading{Minimal improving sets}
+We claim that the inclusion-minimal improving sets are precisely
+the $4m+1$ distinct pentagon edges and the $\max(0,m-2)$ triples
+$\{E_j,E_{j+1},E_{j+2}\}$. We give witnesses in both directions.
+
+\textbf{Deleting an edge or a triple.}
+Number the five rows of a block from 0 to 4 as in Section~1. For the
+five edges $01,12,23,34,40$, choose the respective block vectors
+\[
+ (3,2),\quad (-1,2),\quad (-1,0),\quad (-1,-2),\quad (3,-2).
+\]
+Each choice gives at most $-1$ on its three surviving rows. For a triple
+use $(-1,-4),(2,-4),(5,-4)$ on its three consecutive blocks. Adding the
+shared contributions gives the four surviving pairs of row values
+\[
+ (-1,-9),\quad (-1,-1),\quad (-1,-1),\quad (-9,-1).
+\]
+Multiply the chosen block or triple of blocks by $8^m$. At every block
+$i$ strictly to its left use $8^i(-1,0)$, and at every block strictly to
+its right use $8^{m-1-i}(3,2)$. At each shared row outside or adjacent to
+the chosen blocks, the farther contribution is at most seven times its
+scale. The nearer contribution is at most minus eight times that scale
+on each surviving row. All remaining inequalities hold directly.
+
+\textbf{Avoiding any other deletion.}
+Suppose $D$ contains no edge or triple. The deleted $E$ rows occur in runs
+of length one or two. A two-step run starting at $j$ forces $A_j,B_{j+1},A_{j+1},B_{j+2}$
+to survive. Assign $\A\C\B$ to the three incident pairs. For a one-step
+run at $j$ choose $\A\C$ if $A_{j+1}$ survives and $\C\B$ otherwise. In the
+latter case $B_j$ survives because it is adjacent to $A_{j+1}$.
+
+Different runs use disjoint pairs. The assigned letters put zero weight on
+each deleted $E$ and use only surviving pair coordinates. At every free
+pair choose the letter positive precisely on the surviving coordinates.
+At least one survives since the pair itself is an edge. A run never ends in $\A$ or
+starts in $\B$. Thus a forbidden $\A$ to $\B$ transition could occur
+only between two free pairs, requiring the excluded deletion
+$\{B_j,A_{j+1}\}$. The table now gives a certificate zero on $D$.
+This proves the claim since the listed sets are inclusion-incomparable.
+
+\heading{An exact packing}
+Every improving set has at least two rows. Summing the capacity bounds
+therefore gives $2p_m\le3m+2$. The outer perimeter is a Hamiltonian cycle.
+Starting from one pentagon, each extension replaces one perimeter edge
+by a path of four edges through three new vertices. Every perimeter edge
+is improving. Giving each weight $1/2$ saturates every row, proving equality.
+
+In the diagram on page 1, the two internal edges have weight zero.
+The perimeter visits all eleven vertices once, so $p_3=11/2$. In particular,
+the rounded bound is exact at length three, although its additive error
+grows along the subsequence $m=6k$.
+
+\newpage
+\section*{4 \quad How many shortest certificates are there?}
+Let $S$ be a minimum support. Its complement contains no improving
+set, so the avoidance construction produces a word supported inside
+$S$. Minimality forces equality. Distinct words have distinct patterns
+of positive pair coordinates.
+
+Each minimum support determines a unique normalized certificate.
+If $u\ne v$ have that support, $u-v$ has zero sum and some negative
+entry. Move from $u$ along $u-v$ until the first positive coordinate
+vanishes. Cancellation and normalization persist, contradicting
+minimality. Hence shortest words and shortest normalized certificates
+are in bijection.
+
+\heading{Counting by the final letter}
+For each final letter record the least cost and the number of words of
+that cost. Write $P\oplus Q$ for the entry of smaller cost, adding the
+counts when the costs tie. Write $P+d$ for adding $d$ to the cost alone.
+The initial entries $X,Y,Z$ for $\A,\B,\C$ are $(1,1),(1,1),(2,1)$.
+Conditioning on the preceding letter and using the transition table gives
+\[
+\begin{aligned}
+ X'&=(X\oplus Y\oplus Z)+2,\\
+ Y'&=(Y+2)\oplus(Z+1),\\
+ Z'&=(X+2)\oplus\bigl((Y\oplus Z)+3\bigr).
+\end{aligned}
+\]
+For $m=3q+r$ the following table subtracts $5q$ from every cost and
+leaves each count unchanged.
+\[
+\begin{array}{c@{\quad}ccc}
+\toprule
+r & X & Y & Z\\
+\midrule
+0 &(1,1)&(1,2q+1)&(2,(q+1)(2q+1))\\
+1 &(3,2q+2)&(3,(q+2)(2q+1))&(3,1)\\
+2 &(5,(q+1)(2q+5))&(4,1)&(5,2q+2)\\
+\bottomrule
+\end{array}
+\]
+At $q=0$ the first row is the initial condition. Substitution takes each
+row to the next and the last to the first at $q+1$, with the additional
+five units of cost restored. Induction and $X\oplus Y\oplus Z$ give
+the three counts in Theorem~1.
+
+\heading{Scope and verification of Theorem 1}
+The fractional packing here uses improving row deletions with unit
+capacities. For background on packing in set systems see [1]. Our
+calculation concerns this particular family. We make no priority claim.
+
+The revised Lean 4 proofs now relate the primal matrix to the local
+equations. They verify the improving deletions, the Hamiltonian tour,
+the packing bound and the exact number of shortest normalized real
+vectors. For $1\le m\le6$, a separate elimination check recovers all
+31 shortest vectors and agrees coordinate by coordinate with the word lifts.
+
+\small
+\textbf{Disclosure.} ChatGPT and Codex assisted with mathematics, proofs,
+software and writing. The work used a custom AI-assisted research system.
+Independent review remains open.
+
+\textbf{[1]} G.~Cornu\'ejols, B.~Guenin and F.~Margot, \emph{The Packing Property}.\\
+\texttt{www.andrew.cmu.edu/user/gc0v/webpub/packing.pdf}
+\newpage
+\section*{5 \quad Every inclusion-minimal certificate}
+Call a normalized certificate \emph{irreducible} if no normalized certificate
+has support properly contained in its support. With two blocks the unique
+shortest certificate uses four rows. Ten further irreducible certificates
+use five rows each.
+
+\begin{thm}
+Write $n=m+1$. Every integer from $\lceil(5m+2)/3\rceil$ through
+$2m+1$ occurs as an irreducible support size. For $0\le k\le\lfloor n/3\rfloor$
+put $r=n-3k$. The number of irreducible certificates of size $2m+1-k$ is
+\[
+ a_{n,k}=\sum_{j=0}^{\lfloor r/2\rfloor}
+ 2^{r-2j}\binom{k+j}{k}\binom{k+r-2j}{k}.
+\]
+These are all the sizes and count distinct normalized real vectors.
+\end{thm}
+
+\heading{Covers and their private edges}
+A cover meets each pair and triple of Section~3. A cover is minimal under
+inclusion precisely when every chosen row has a private edge, one which it
+alone meets. By Section~3 a cover contains the support of a certificate,
+and every certificate support is a cover. Minimal covers are therefore
+exactly the irreducible supports. The difference argument in Section~4
+uses only inclusion-minimality and gives uniqueness on each such support.
+
+The construction in Section~3 gives a legal word whose footprint lies
+in any cover. Its footprint consists of the selected pair rows and all
+$E_i$ except those at $\A\C$ and $\C\B$. Every minimal cover is thus
+a footprint, and its word is recovered from its pair rows.
+
+\textbf{Which words qualify?} Each $\C$ must immediately follow an $\A$
+or immediately precede a $\B$, or both. If neither holds, the first row
+of that pair has no private edge. Its vertical edge is shared with the
+second row, the incoming cross edge with the preceding second row, and
+the outgoing edge with $E_i$ whenever those edges exist.
+
+Conversely, each singleton has a private vertical edge. At $\A\C$ the
+two rows of $\C$ have private edges through the preceding missing second
+row and missing $E_i$. The argument reverses at $\C\B$. A chosen $E_i$
+has a private pair if the left letter is $\B$ or the right letter is $\A$.
+The only remaining paid step is $\C\C$. The condition then forces
+$\A\C\C\B$, so the two surrounding extra rows are missing and the
+middle one has a private triple.
+
+\textbf{The size statistic.} If $c$ letters are $\C$ and $k$ occurrences are
+$\A\C\B$, the word selects $n+c$ pair rows and omits $c+k$ extra rows.
+The size is $2m+1-k$. Occurrences of $\A\C\B$ are disjoint. Use $k$
+copies followed by $n-3k$ letters $\A$ to realize every allowed size.
+
+\newpage
+\section*{6 \quad Counting by size}
+Give every letter weight $z$ and every completed $\A\C\B$ one extra
+factor $y$. Let $X$ mark the initial position or a final $\B$, $P$ a final
+$\A$, $R$ a final $\A\C$ and $Q$ a $\C$ that still needs a $\B$. Use
+these names also for the generating series of allowed continuations.
+A word can stop in every state except $Q$.
+\[
+\begin{aligned}
+ X&=1+z(P+X+Q), & P&=1+z(P+R),\\
+ R&=1+z(P+yX+Q), & Q&=zX.
+\end{aligned}
+\]
+Substitution of $R=X+z(y-1)X$ and $Q=zX$ gives
+\[
+ X=\sum_{n,k\ge0} a_{n,k}z^n y^k
+ =\frac{1}{(1-2z)(1-z^2)-yz^3},\qquad
+ [y^k]X=\frac{z^{3k}}{(1-2z)^{k+1}(1-z^2)^{k+1}}.
+\]
+Here $a_{0,0}=1$ counts the empty word, and length one allows the two
+singletons. Expanding both denominator factors by the binomial theorem
+gives the coefficient in Theorem~2.\hfill$\square$
+
+\heading{Examples and specialization}
+\begin{center}
+\begin{tabular}{@{}rllr@{}}
+\toprule
+Blocks & Sizes in order & Multiplicities in that order & Total\\
+\midrule
+1 & 3 & 5 & 5\\
+2 & 4, 5 & 1, 10 & 11\\
+3 & 6, 7 & 4, 21 & 25\\
+4 & 8, 9 & 14, 42 & 56\\
+5 & 9, 10, 11 & 1, 40, 85 & 126\\
+6 & 11, 12, 13 & 6, 107, 170 & 283\\
+\bottomrule
+\end{tabular}
+\end{center}
+For 60 blocks, 42 out of $2{,}742{,}797{,}129{,}298{,}553{,}553{,}800$
+irreducible certificates have the shortest size, 101. The largest size is 121.
+
+\textbf{Prior work.} The correspondence between minimally infeasible
+subsystems and vertices of an alternative polyhedron is classical [2].
+At $y=1$, the series above is exactly the known generating function
+of OEIS A106805 [3], indexed by word length. Our calculation interprets
+its coefficients for this matrix family and separates them by support size.
+Priority for this refinement remains open.
+
+\textbf{Formal scope.} Lean proves the finite coefficient sum and the
+support-size range for normalized certificates. The series derivation
+above is a written argument. The formal proof uses the coefficient
+recurrence and Pascal's identity. Direct checks compare all row subsets
+through six blocks with the word description.
+
+\small
+\textbf{[2]} J.~Gleeson and J.~Ryan. Identifying minimally infeasible subsystems
+of inequalities. \emph{ORSA Journal on Computing} 2 (1990). DOI 10.1287/ijoc.2.1.61.\\
+\textbf{[3]} OEIS Foundation Inc. Entry A106805. \texttt{https://oeis.org/A106805}.
+\end{document}

@@ -1,0 +1,128 @@
+# Manuscripts and proofs
+
+## Linear optimization · Sensitivity of interval systems
+
+### [Optimal dual certificates under simultaneous measurement shifts](preprints/optimal-dual-certificates/paper.pdf)
+
+[LaTeX](preprints/optimal-dual-certificates/paper.tex) · [Model and citation](preprints/optimal-dual-certificates/README.md) · [Formal verification](lean/README.md) · [Rational check](computations/optimal-dual-certificates/README.md)
+
+| Result in the paper | Lean declaration in `IntervalCertificates.Room` |
+|---|---|
+| Three critical radii | [threeRadii](lean/IntervalCertificates/Sharp.lean) |
+| Inclusion of the closed boxes | [boxes](lean/IntervalCertificates/Face.lean), [fromBand](lean/IntervalCertificates/Geometry.lean) |
+| Optimal value and sign of the slack | [regionValue](lean/IntervalCertificates/Geometry.lean) |
+| All normalized multipliers and uniqueness | [allMultipliers, uniqueIff](lean/IntervalCertificates/Geometry.lean) |
+| Unique segment parameter on the boundary | [boundaryIff](lean/IntervalCertificates/Geometry.lean) |
+| Support sizes and minimum | [massFive, massSix, massSeven](lean/IntervalCertificates/Sizes.lean), [fullMinimum, interiorMass](lean/IntervalCertificates/Complete.lean) |
+| Exact open slice for the strict witness condition | [exactSlice, sliceUnique](lean/IntervalCertificates/Slice.lean) |
+
+**Status.** Local Lean checks and separate finite calculations are available. Independent comparison, human review and assessment of prior work remain open. The claims concern one explicit synthetic matrix. No general speed claim is made.
+
+### [Supplement on endpoint certificates](computations/optimal-dual-certificates/endpoints/ENDPOINTS.md)
+
+In this supplement only, centres 2 and 5 move together by $t$ and all other centres remain fixed. Write $a=-168/17$ and $c=540/17$. Each statement in the table concerns the level $R(t)=47/17$. The original manuscript has not been revised to include the supplement.
+
+| Condition | Exact set of shifts | Lean result in `IntervalCertificates.Room` |
+|---|---|---|
+| Optimal value $47/17$ | $[a,c]$ | [optimalClosedSlice](lean/IntervalCertificates/Closed.lean) |
+| Optimal value $47/17$ and a unique normalized optimal multiplier | $(a,c)$ | [optimalAndUnique](lean/IntervalCertificates/Closed.lean) |
+| Optimal value $47/17$ and minimum support six | $[a,c]$ | [closedMinimum](lean/IntervalCertificates/Shortest.lean) |
+| Optimal value $47/17$ and exactly one shortest normalized optimal multiplier | $(a,c]$ | [uniqueShortest](lean/IntervalCertificates/Shortest.lean) |
+
+The [endpoint proof](lean/IntervalCertificates/Support.lean) gives the full parametrization, possible support sizes and shortest multipliers at each end. Its declarations are under `Endpoints.Left` and `Endpoints.Right`. The [enumeration](computations/optimal-dual-certificates/endpoints/verify_supports.py) tests each nonempty proper subset of both active sets. Neither result asserts uniqueness of the primal solution.
+
+## [Shortest dual certificates along a delay axis](preprints/shortest-certificates/paper.pdf)
+
+[Source and citation](preprints/shortest-certificates/) · [Exact profile](computations/full-delay-axis/) · [The exceptional face](computations/full-delay-axis/EXCEPTIONAL.md)
+
+Only one measurement centre varies here. This axis is distinct from the simultaneous shift in the first paper. The declarations below are in the namespace `IntervalCertificates`.
+
+| Question | Result in Lean |
+|---|---|
+| What is the optimal radius and minimum signed support for every real delay? | [Axis.wholeLine and Axis.classification](lean/IntervalCertificates/AxisDiagram.lean) |
+| Which delays attain either minimum? | [Axis.ranges and Axis.jointMinimum](lean/IntervalCertificates/GlobalMinima.lean) |
+| Where are there two shortest multipliers? | [Axis.allCounts](lean/IntervalCertificates/Multiplicity.lean) |
+| Which multipliers attain at 64/3? | [Exceptional.parametrization and Exceptional.coordinates](lean/IntervalCertificates/Exceptional.lean) |
+| Can the shortest multiplier there attain anywhere else? | [Exceptional.shortestPointOnly](lean/IntervalCertificates/Exceptional.lean) |
+
+The affine rank argument for the full table is supplied in writing and in rational calculations. Lean proves the displayed profile and shortest counts through direct statements about the model.
+
+## [Shortest dual certificates on a chain of pentagons](preprints/connected-pentagons/paper.pdf)
+
+[Source and citation](preprints/connected-pentagons/) · [Model, written proofs and checks](computations/connected-pentagons/)
+
+| Object | Result in the Lean namespace `IntervalCertificates.Pentagons` |
+|---|---|
+| Normalized chain weights and the explicit packing hypergraph | [exactMinimum, exactFractional, everySix](lean/IntervalCertificates/Pentagons.lean) |
+| Counting recurrence | [wordCounts](lean/IntervalCertificates/Counting.lean) |
+| Expanded lists of word costs | [exactEnumeration and shortestCounts](lean/IntervalCertificates/Enumeration.lean) |
+
+### From the linear program to the count
+
+[Revised manuscript](preprints/connected-pentagons/paper.pdf) · [Exact comparison of vectors](computations/shortest-vectors/)
+
+The main statement [fullSystem](lean/IntervalCertificates/LinearSystem.lean) quantifies over the real row weights that annihilate every primal point. The support minimum is taken over the whole normalized dual set. For a chain of 60 blocks the result is 101 rows and exactly 42 shortest vectors. The proofs below use the namespace `IntervalCertificates.Pentagons`.
+
+| Step | Lean result |
+|---|---|
+| Row weights, support and legal words | [Definitions](lean/IntervalCertificates/Words.lean) |
+| Minimum and uniqueness on a minimum support | [normalLower, prune, normalUnique](lean/IntervalCertificates/Reduction.lean) |
+| Every certificate meets the cuts | [pairPositive, normalCovers](lean/IntervalCertificates/Supports.lean) |
+| Every cover contains a legal footprint | [coverWord, footprintCovers](lean/IntervalCertificates/Cover.lean) |
+| Every legal word yields a normalized certificate | [liftWord](lean/IntervalCertificates/Lift.lean) |
+| Enumeration without duplicate words | [wordEnumeration, wordCard](lean/IntervalCertificates/WordCounts.lean) |
+| The bijection and multiplicity | [supportBijection, certificateCount](lean/IntervalCertificates/Multipliers.lean) |
+| Matrix entries, cancellation and improving directions | [balancedValue, remainingBound, cutZero](lean/IntervalCertificates/Deletions.lean) |
+| Improving sets, packing and dual normalization | [minimalImprovement, exactImprovingPacking, normalIff](lean/IntervalCertificates/Improvement.lean) |
+| Distinct pair and triple counts | [cutPartition, cutCounts](lean/IntervalCertificates/CutCounts.lean) |
+| The perimeter as a Hamiltonian cycle | [boundaryHamiltonian, boundaryConnected](lean/IntervalCertificates/Perimeter.lean) |
+
+The manuscript assumes at least one block. Some counting results also cover the formal two-row, zero-block case. Proofs and exact tests do not establish priority, external review or performance on acoustic observations.
+
+### All inclusion-minimal certificates
+
+[Theorem 2 and its proof](preprints/connected-pentagons/paper.pdf) · [Full distribution and exact checks](computations/support-distribution/)
+
+An inclusion-minimal support admits no certificate on a proper subset. It may be larger than the smallest support in the system. The following results count normalized real certificates with this property. The deficit is defined by the equation $s+k=2m+1$, where $s$ is the support size. The word length is $n=m+1$.
+
+| Step | Lean result |
+|---|---|
+| Definitions and the local criterion | [Essential](lean/IntervalCertificates/Essential.lean), [minimalIffEssential](lean/IntervalCertificates/Critical.lean) |
+| The number of ACB occurrences determines the size | [sizeByTriples, realizeSize, essentialSizes](lean/IntervalCertificates/Spectrum.lean) |
+| Real certificates correspond bijectively to essential words | [uniqueIrreducible, irreducibleBijection, irreducibleSizes, fibreBijection](lean/IntervalCertificates/Irreducible.lean) |
+| Total recurrence | [essentialCount, wordTotalRecurrence](lean/IntervalCertificates/Total.lean) |
+| Marked states and exact multiplicities | [States](lean/IntervalCertificates/Marks.lean), [essentialFibreCount](lean/IntervalCertificates/Fibres.lean) |
+| Initial conditions and coefficient recurrence | [initialFrequencies, bivariateRecurrence](lean/IntervalCertificates/Series.lean) |
+| The finite binomial sum | [belowDegree, coefficientFormula](lean/IntervalCertificates/Coefficients.lean) |
+| Cardinalities of the real solution sets | [allIrreducibles, exactFibre, distributionFormula, emptyFibre](lean/IntervalCertificates/Distribution.lean) |
+
+The formal proof establishes the coefficient recurrence and the explicit sum using natural numbers. The manuscript's generating series derivation is a separate written argument. The specialization ignoring size is OEIS A106805 indexed by word length. No priority claim is made.
+
+## Changing every extra row
+
+In block $i$ replace the fifth row by $(1,-\tau_i)$ in its own pair of columns. All coefficients are real and may vary independently.
+
+| Result | Proof |
+|---|---|
+| Cancellation for the displayed matrix | [normalIffAt](lean/IntervalCertificates/MatrixAt.lean) |
+| Positive rescaling and surjective test maps | [rescalingIff](lean/IntervalCertificates/Rescaling.lean) |
+| Lifting and the necessary cuts | [liftAt](lean/IntervalCertificates/LiftAt.lean), [normalCoversAt](lean/IntervalCertificates/SupportsAt.lean) |
+| Minimal certificates and their size distribution | [stableBijection, stableFrequency](lean/IntervalCertificates/Stability.lean) |
+| Decomposition for arbitrary real coefficients | [supportDecompositionAt](lean/IntervalCertificates/DecompositionAt.lean) |
+| Sharp threshold for every support | [exactStability](lean/IntervalCertificates/AllSupports.lean) |
+| Finer partition outside the stable range | [Written proof and exact checks](computations/coefficient-stability/) |
+
+The sharp threshold concerns preservation of the indexed support family. It does not assert preservation of the multiplier values. The all-real partition into seven cells per internal block and five for the last is a separate written result.
+
+## Conditioning the delay model
+
+[Certificate supports under perturbation and conditioning](preprints/certificate-stability/) connects two previously separate examples. The sharp stability result above is Theorem 1. Theorem 2 is the written partition argument. For Theorem 3 see [Conditioning](lean/IntervalCertificates/Conditioning.lean).
+
+| Claim | Evidence |
+|---|---|
+| Feasible point, optimal radius and exactly five active rows on the open interval | `conditioningWitness`, `conditioningRange` |
+| Reflected one-block cancellation and weighted mass | `conditioningNormals`, `conditioningWeight` |
+| A normalized triple fails when the original columns are restored | `conditioningObstruction` |
+| Full list of triples, endpoints and direct row obstruction | [Written argument and enumeration](computations/conditioned-delay/) |
+
+All four papers are research drafts. Formal verification is limited to the specified definitions and statements. Independent peer review and an external comparison of the complete formal specification remain open.

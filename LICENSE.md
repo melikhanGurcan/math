@@ -1,0 +1,22 @@
+# Rights and reuse
+
+**Copyright © 2026 Melikhan Gürcan**  
+Licensor and author • Melikhan Gürcan  
+Affiliation • Dizzy Audio Yazılım A.Ş.
+
+These terms cover the original contributions in this revision. Each file has one applicable license according to its role.
+
+| Material | License |
+|---|---|
+| Original Lean proofs, Python programs and Lake project configuration | [Apache License 2.0](LICENSES/Apache-2.0.txt) |
+| Manuscripts, including their LaTeX sources and figures, explanatory text, original result tables in JSON and citation metadata | [Creative Commons Attribution 4.0 International](LICENSES/CC-BY-4.0.txt) |
+
+For code redistribution, retain the required notices, include the license and mark changed files as required by section 4. For adaptations of written work, credit the author, identify the source and license, and indicate changes. The full texts govern. This summary adds no conditions.
+
+Suggested attribution for the collection — Melikhan Gürcan, *Mathematics: formal proofs and exact calculations*, Dizzy Audio Yazılım A.Ş., 2026. Identify the specific paper, revision and applicable license when reusing a result.
+
+The proprietary AI research architecture used in this research is outside the distributed materials. No access to it is required for the supplied proofs and calculations. This notice does not curtail any rights granted in the included materials. No endorsement by the author, institution or software providers is implied.
+
+## Dependencies and third-party material
+
+The dependency manifest and toolchain pin identify separately obtained software. Lean, Mathlib, their dependencies and the Python interpreter are subject to their own terms. Their source trees and compiled libraries are not distributed here. The pinned package set includes eight Apache-2.0 packages and the MIT-licensed Lean CLI package. Consult each upstream revision for its terms. Bibliographic references, third-party names and the license texts themselves retain their respective status. These licenses apply only to rights the licensor can grant.

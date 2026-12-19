@@ -1,0 +1,177 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in,headheight=15pt,headsep=18pt,footskip=30pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\pdfinfoomitdate=1
+\pdftrailerid{}
+\pdfsuppressptexinfo=15
+\pdfinfo{
+ /Title (Optimal dual certificates under simultaneous measurement shifts)
+ /Author <feff004d0065006c0069006b00680061006e0020004700fc007200630061006e>
+ /Creator () /Producer ()
+}
+\pagestyle{myheadings}
+\markright{\small\textsf{LINEAR OPTIMIZATION}\hfill\textsf{RESEARCH DRAFT}\qquad}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\setlength{\emergencystretch}{1em}
+\newcommand{\R}{\mathbb R}
+\newcommand{\reg}{\mathcal D}
+\newcommand{\kk}{\mathcal K}
+\newtheorem{thm}{Theorem}
+\begin{document}
+\thispagestyle{plain}
+{\small\textsf{LINEAR OPTIMIZATION}\hfill\textsf{19 DECEMBER 2026 \quad / \quad RESEARCH DRAFT}}\par
+\vspace{4pt}\hrule\vspace{13pt}
+{\LARGE\bfseries Optimal dual certificates under\\[3pt] simultaneous measurement shifts\par}
+\vspace{5pt}
+{\large Melikhan G\"urcan}\hfill Dizzy Audio Yaz\i l\i m A.\c S. \enspace$\cdot$\enspace Istanbul, T\"urkiye\par
+\vspace{-3pt}
+{\small\textit{Correspondence}\enspace\texttt{team@dizzyaudio.com}\hfill\textit{Author}\enspace\texttt{melikhangurcan@hotmail.com}\par}
+\vspace{5pt}
+\textbf{Abstract.}
+We characterize all normalized optimal dual multipliers for a fixed system
+of thirteen real intervals under simultaneous translations of seven centres.
+A single affine slack separates a unique six-row certificate from a segment
+with endpoint supports of sizes six and five. Interior multipliers on the segment
+use seven rows. We give three sharp stability radii, and an exact slice of
+a larger domain on which the same characterization holds.
+
+\section*{1 \quad The signed system}
+Put $x=(x_0,x_1,x_2,o,u,v)$ and minimize $r\geq0$ over $x\in\R^6$ subject to
+\[
+ |x_i|\le H_i\quad(0\le i<6),\qquad
+ |a_jx-d_j-e_j|\le r\,q_j\quad(0\le j<7).
+\]
+Here the coordinate indices $3,4,5$ stand for $o,u,v$,
+$H=(10,18,20,5,7,9)$ and $e\in\R^7$ is an error vector. The table specifies
+each observation.
+\[
+\renewcommand{\arraystretch}{1.09}
+\begin{array}{c|rrrrrr|rr}
+j &x_0&x_1&x_2&o&u&v&d_j&q_j\\ \hline
+0&1&0&0&-1&-3& 2&4&5\\
+1&0&1&0&-1& 3& 2&0&3\\
+2&0&0&1&-1&-1& 2&4&3\\
+3&1&0&0&-1&-2& 1&-17&1\\
+4&0&1&0&-1& 3& 1&3&1\\
+5&0&0&1&-1& 2& 2&0&3\\
+6&1&0&0&-1& 1& 1&4&3
+\end{array}
+\]
+Write the inequalities as $Mx\le b(e)+rw$. Number signed rows from zero,
+using the lower side first in each pair. The first twelve rows encode the
+hard bounds and have $w_i=0$. Observation $j$ has rows $12+2j,13+2j$
+with normals $-a_j,a_j$, right sides $-(d_j+e_j),d_j+e_j$ and weight $q_j$.
+
+At the optimal radius $T$, a certificate is a multiplier $\lambda\ge0$ satisfying
+\[
+ M^\top\lambda=0,\qquad w^\top\lambda=1,\qquad -b(e)^\top\lambda=T.
+\]
+The support size counts positive entries of $\lambda$ in the original signed
+rows. It is a measure of proof size. The model is synthetic and makes no
+inference about actual sources or people.
+\newpage
+\section*{2 \quad All optimal multipliers}
+Set $S=(0,7,12,15,19,20,24)$ and define
+\[
+ T(e)=\frac{47+2e_0-e_1-3e_3+e_4}{17},\qquad
+ g(e)=1+e_0+e_1-2e_3-e_4-e_6.
+\]
+Let $\reg$ consist of shifts for which $T(e)\ge0$ and there exists a point $x$
+feasible at $T(e)$ with \emph{strict} inequalities outside $S$. This definition
+requires no prior knowledge of optimality. Define $C(A,G)$ to vanish off $S$
+and to have the following entries in the indicated order,
+\[
+ (A,A,2A+3G,A+3G,3A+4G,A+3G,G).
+\]
+
+\begin{thm}
+For every $e\in\reg$, the optimal radius is $T(e)$ and $g(e)\ge0$.
+The complete set of normalized attaining multipliers is
+\[
+ \kk(e)=\{C(A,G)\mid A,G\ge0,\ 17A+34G=1,\ Gg(e)=0\}.
+\]
+If $g(e)>0$ the multiplier is unique and its support has size six.
+If $g(e)=0$ the set is a line segment with minimum support size five.
+\end{thm}
+
+\begin{proof}
+Direct substitution gives $M^\top C=0$, $w^\top C=17A+34G$ and
+\[
+ -b(e)^\top C=(17A+34G)T(e)-Gg(e).
+\]
+The multiplier $C(1/17,0)$ supplies the lower bound $T(e)$, which is
+attained by the defining witness for $\reg$. The lower bound from
+$C(0,1/34)$ then forces $g(e)\ge0$.
+
+For any attaining multiplier, the weighted sum of all primal slacks vanishes.
+Every summand is nonnegative. Thus every positive entry is in $S$.
+Writing the seven entries as $(A,B,C_0,D,E,F,G)$, cancellation gives
+\begin{align*}
+ -A-C_0+E-G&=0,&D-F&=0,\\
+ B+C_0-D-E+F+G&=0,&3C_0+3D-2E-3F-G&=0,\\
+ -2C_0+2D+E-F-G&=0.
+\end{align*}
+Elimination gives precisely $C(A,G)$. Normalization and attainment give
+the two scalar equalities above, which also suffice.
+
+For $g>0$ one must have $G=0$. For $g=0$ write $A=(1-t)/17$ and
+$G=t/34$ with $0\le t\le1$. The last entry determines $t$ uniquely.
+The endpoints at $t=0,1$ have six and five positive entries respectively.
+Every interior point has seven.
+\end{proof}
+
+The minimum support therefore changes even though $T(e)$ remains affine.
+\newpage
+\section*{3 \quad Sharp error radii}
+Write $B_c(\rho)=\{e\mid |e_j|\le \rho c_j\}$ for $\rho\ge0$. A zero
+entry of $c$ fixes that centre.
+\begin{thm}
+In each row below every point of $B_c(\rho)$ has minimum certificate
+size six if and only if $\rho<\rho_*$. The final column gives one shift
+with minimum five in the critical closed box.
+\end{thm}
+\[
+\begin{array}{c|c|c}
+ c&\rho_*&e\\\hline
+ (1,1,1,1,1,1,1)&1/6&(-1,-1,0,1,1,0,1)/6\\
+ (5,3,3,1,1,3,3)&1/14&(-5,-3,0,1,1,0,3)/14\\
+ (0,0,0,1,0,0,0)&1/2&(0,0,0,1,0,0,0)/2
+\end{array}
+\]
+\begin{proof}
+Take $x_0=-10$, $o=5$ and
+\begin{align*}
+17x_1&=-234-19e_0-33e_1+54e_3+50e_4,\\
+17u&=62+3e_0+7e_1-13e_3-7e_4,\\
+17v&=137+8e_0+13e_1-12e_3-13e_4,\\
+2x_2&=14+e_2+e_5-u-4v.
+\end{align*}
+The first six rows of $S$ are tight. The remaining slack on $S$ is $g$.
+For an affine slack $a+p^\top e$ its minimum on the box is
+$a-\rho\sum_j c_j|p_j|$. Substitution gives minima over all 19 outside
+rows of $14/51$, $73/238$ and $35/68$ at the three critical radii, in table
+order. $T$ is positive there. The minimum of $g$ is
+$1-\rho(c_0+c_1+2c_3+c_4+c_6)$. It first reaches zero at the tabulated
+radius, and each displayed example remains in every larger box. Apply Theorem 1.
+\end{proof}
+
+\section*{4 \quad A larger two-centre slice}
+For $e=(0,0,t,0,0,t,0)$, membership in $\reg$ is equivalent to
+\[
+                    -168/17<t<540/17.
+\]
+Indeed the six positive entries of $C(1/17,0)$ force their rows tight,
+fixing all coordinates except $x_2$ at the values above for $e=0$.
+Rows 16 and 23 require $t-200/17<x_2<t-172/17$.
+Intersection with $-20<x_2<20$ gives the stated interval.
+Conversely, $x_2=(170t-1860)/177$ works throughout it.
+Here $g=1$. This is an exact slice of the strict witness condition.
+No conclusion outside the slice is required for uniqueness inside it.
+
+\small
+\textbf{Verification and disclosure.} Lean 4 proofs and a rational checker
+accompany this draft. ChatGPT and Codex assisted with the mathematics,
+proofs, software and writing. Independent review and priority assessment
+remain open.
+\end{document}
