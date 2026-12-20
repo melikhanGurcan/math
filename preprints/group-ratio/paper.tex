@@ -1,0 +1,270 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=1in,headheight=15pt,headsep=18pt,footskip=30pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage{tikz}
+\pdfinfoomitdate=1
+\pdftrailerid{}
+\pdfsuppressptexinfo=15
+\pdfinfo{
+ /Title (The sharp increase in delay groups from one extra site)
+ /Author <feff004d0065006c0069006b00680061006e0020004700fc007200630061006e>
+ /Creator () /Producer ()
+}
+\pagestyle{myheadings}
+\markright{\small\textsf{ACOUSTIC INVERSE PROBLEMS}\hfill\textsf{RESEARCH DRAFT}\qquad}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\setlength{\emergencystretch}{1em}
+\newcommand{\R}{\mathbb R}
+\newcommand{\ce}[1]{\left\lceil #1\right\rceil}
+\newcommand{\heading}[1]{\par\addvspace{9pt}{\large\bfseries #1\par}\nobreak}
+\newcommand{\A}{\mathsf A}
+\newcommand{\B}{\mathsf B}
+\newcommand{\C}{\mathsf C}
+\newtheorem{thm}{Theorem}
+\begin{document}
+\thispagestyle{plain}
+{\small\textsf{ACOUSTIC INVERSE PROBLEMS}\hfill\textsf{20 DECEMBER 2026 \quad / \quad RESEARCH DRAFT}}\par
+\vspace{4pt}\hrule\vspace{13pt}
+{\LARGE\bfseries The sharp increase in delay groups\\[2pt]from one extra site\par}
+\vspace{5pt}
+{\large Melikhan G\"urcan}\hfill Dizzy Audio Yaz\i l\i m A.\c S. \enspace$\cdot$\enspace Istanbul, T\"urkiye\par
+\vspace{-3pt}
+{\small\textit{Correspondence}\enspace\texttt{team@dizzyaudio.com}\hfill\textit{Author}\enspace\texttt{melikhangurcan@hotmail.com}\par}
+\vspace{6pt}
+\textbf{Abstract.}
+Consider a catalogue of possible pulse sites split into delay groups.
+At two consecutive site counts we prescribe the same set of feasible
+source counts and minimize the number of groups separately. For
+$n\ge2$ ordinary observation labels, the largest ratio of these minima
+is $n$ except at $n=3$, where a triangle gives four. We prove a
+stronger bound of $n-1$ when at least three ordinary labels must
+be covered by pairs. We also characterize equality in the general
+bound. The result concerns a separated acoustic model with synthetic
+window timings.
+
+\heading{1 \quad The exception at three labels}
+Suppose three ordinary windows and one late window must all be
+occupied at each of two receivers. Two missed paths per receiver are
+allowed. We want three to be the only possible number of pulsing sites.
+
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1.15cm,thick,draw=black!70,
+ v/.style={circle,draw=black!75,fill=white,minimum size=6mm,inner sep=1pt,font=\small}]
+\draw[blue!65!black] (0,0)--(1,1.4)--(2,0)--cycle;
+\node[v] at (0,0) {0};
+\node[v] at (1,1.4) {1};
+\node[v] at (2,0) {2};
+\draw[black!35] (3.3,-.4)--(3.3,1.8);
+\foreach \a in {4.6,6.3,8,9.7}{
+ \draw[blue!65!black] (\a,0)--(\a,1.4);
+ \node[v] at (\a,0) {0};
+ \node[v] at (\a,1.4) {1};}
+\node[font=\small] at (1,-.85) {One group};
+\node[font=\small] at (7.15,-.85) {Four groups with one site each};
+\end{tikzpicture}
+\end{center}
+Each edge represents a site that can hit a pair of labels. In the
+triangle, two pairs cover all three ordinary labels and the third
+site can hit the late window singly. Two sites cannot suffice since
+no pair can use the late label. Now require four sites in the catalogue.
+A group with two or more edges would allow four pulses. We must
+therefore use four groups. One site supplies a pair, two others hit
+the remaining windows singly, and the fourth stays silent.
+
+The comparison fixes the budgets and desired count set. The two
+designs may use different timings, sites and graphs. A ratio of four
+here is a statement about optimal designs under those constraints.
+
+\newpage
+\heading{2 \quad What stays fixed}
+We use the separated model of [1, Section 2]. Each selected site emits
+one pulse at a free time and supplies a direct path and an echo at
+each receiver. A missed path consumes one drop. Several retained
+arrivals may occupy one window. Spurious windows may be left empty.
+The receivers share a common wall parameter, with a single relative
+clock offset. The schedule permits independent shifts smaller than
+the window radius.
+
+There are $N$ windows per receiver, $n$ ordinary labels and $N-n$
+late labels. Each group is a simple graph on the ordinary labels.
+Every edge represents a distinct site. Full pairs use a common
+group. A single hit can come from any unused site by dropping its
+echo. Denote the smaller budgets across receivers for missed paths
+and spurious windows by $D,F$, respectively. Put
+\[
+ B=N-F,\qquad t=B-D,\qquad c=\ce{t/2},\qquad C=D+c .
+\]
+Assume $2\le t\le n\le N$. Require a nonempty set of counts
+$K\subseteq[C,B-1]_{\mathbb Z}$ with maximal consecutive runs
+$[a_i,b_i]_{\mathbb Z}$, $1\le i\le r$, in increasing order.
+Write $S=\sum_i (b_i-D)$ and assume $M\ge\max(S,b_r)$.
+By [1, Theorem 1] both $M$ and $M+1$ are feasible. Let $g(M)$
+denote the least number of groups achieving exactly $K$ with
+exactly $M$ sites.
+
+\begin{thm}
+For fixed $n\ge2$ the maximum over all admissible data is
+\[
+ \boxed{\displaystyle\max \frac{g(M+1)}{g(M)} = L(n)
+     =\begin{cases}4& n=3,\\ n& n\ne3.\end{cases}}                 \tag{1}
+\]
+If $t\ge3$, then $g(M+1)\le(n-1)g(M)$. Equality in the ratio
+bound (1) occurs precisely for
+\[
+                t=2,\qquad B=L(n),\qquad M=B-1,\qquad K=\{B-1\}.
+\]
+\end{thm}
+
+The distinction between $n$ and $N$ matters. At the exceptional
+order $n=3$, the value four requires at least four windows per
+receiver. With $N=n=3$ the triangle cannot produce the extremal jump.
+
+\newpage
+\heading{3 \quad Bounding the capacity of one group}
+First suppose $t\ge3$. Define
+\[
+         P=\max\{t-1,\tbinom{t-1}2\}.
+\]
+A design with $g$ groups has $M\le gU$ for the capacity $U$ of
+[1, Theorem 1 and Section 5]. For completeness, put
+$H=a_r-1$ if $M=b_r$ and $H=\min(M,B)$ otherwise.
+Then $k=\max(0,B-H-1)$ satisfies $2k\le t$. The capacity $U$
+is $P$ if $k=0$, and otherwise the maximum of $P$ and the following
+quantities, with the last one included only when $t\le2k+1$.
+\[
+ n-1+\binom{2k-1}2,\qquad k(n-k)+\binom{k}2,\qquad
+ \binom{e}2,\qquad e=\min(n,2k+1).
+\]
+We claim the uniform bound
+\[
+                            U\le(n-2)P+1.                         \tag{2}
+\]
+For $P$ itself this follows from $n\ge3$. For the first term use
+$2k-1\le t-1\le2(n-2)$ and $2k-2\le t-2$. Thus
+\[
+ n-1+\binom{2k-1}2\le n-1+(n-2)(t-2)=(n-2)(t-1)+1.
+\]
+For the second term use $k\le t-2$ and $k\le n-2$, which hold for
+$t\ge3$ and $2k\le t$. This gives
+\[
+ k(n-k)+\binom{k}2\le k(n-1)\le(k+1)(n-2)\le(t-1)(n-2).
+\]
+For the third term, $e\le3$ gives at most three, already covered by
+(2). If $e=4$ then $n\ge4$ and $t\ge4$, so six is covered as well.
+For $e\ge5$ use $(e-5)(e-2)\ge0$ to obtain
+\[
+ \binom e2\le(e-2)^2+1\le(n-2)(t-1)+1
+\]
+since $e\le n$ and $e\le t+1$. This proves (2).
+
+\textbf{Adding one site.}
+Write $g=g(M)\ge r$. At size $M+1$, the last target count is
+strictly below the site cap. A group for each right endpoint costs
+$S$ sites in total. Extra groups can each absorb up to $P$ sites,
+by [1, Section 6]. Thus
+\[
+               g(M+1)\le r+\ce{(M+1-S)/P}.                       \tag{3}
+\]
+
+\newpage
+\heading{4 \quad Proof of the factor and the equality case}
+For $t\ge3$ we have $2\le c\le P$ and $S\ge rc$. By (2) and
+$M\le gU$,
+\[
+ \begin{aligned}
+ M+1 &\le g(U+1)\\
+     &\le g\big((n-2)P+c\big)\\
+     &\le rc+\big((n-1)g-r\big)P .
+ \end{aligned}
+\]
+The last step uses $(g-r)c\le(g-r)P$. Subtract $S$, divide by
+$P$ and use (3). This gives $g(M+1)\le(n-1)g$. The general maximum
+can therefore only occur at $t=2$.
+
+\textbf{Two required labels.}
+Here the central block contains just $B-1=D+1$, so $S=1$ and
+$P=1$. For $M\ge B$, every nonempty group must have exactly one
+edge. Indeed any two edges in one group admit at least the forbidden
+count $B$ by [1, formula (1)]. Single-edge groups give the target
+and hence $g(M)=M$. The ratio $(M+1)/M$ is at most $3/2$ in this
+regime.
+
+When $M=B-1$, we have $k=1$. A star and a clique on at most three
+vertices give the capacity
+\[
+              Q=\max\left\{n-1,\binom{\min(n,3)}2\right\}
+               =L(n)-1.
+\]
+Thus $g(M)=\ce{M/Q}$ by [1, Theorem 1], while $g(M+1)=M+1$.
+It follows that
+\[
+          \frac{g(M+1)}{g(M)}\le Q+\frac1{g(M)}\le Q+1=L(n).
+\]
+Equality holds precisely when $g(M)=1$ and $M=Q$. This is
+equivalent to the stated conditions.
+
+\textbf{Simultaneous attainment.}
+For every $n\ge2$ take $N=L(n)$, $D=L(n)-2$, $F=0$ and
+$M=L(n)-1$. At $n=2$ one edge suffices. At $n=3$ use the triangle
+of Section 1. For $n\ge4$ use a star on all $n$ labels. At the next
+size, single-edge groups attain $g(M+1)=L(n)$. These choices work
+for every allowed perturbation of their nominal windows.
+\hfill$\square$
+
+\newpage
+\heading{5 \quad Schedules and verification}
+\textbf{A numerical example.}
+For the triangle in Section 1 the centres at the first receiver are
+$0,16,48,120$. Use wall parameter $W=60$. The sites $22,14,6$
+represent edges $01,12,02$. The first two sites emit at times
+$-22,2$. The third site emits at time $114$ and drops its echo.
+The direct and reflected times are $e+x$ and $e+W-x$.
+
+For the four-group design use centres $0,40,120,288$, sites
+$46,50,54,58$ and $W=132$. Site 46 emits at $-46$, giving the
+pair $0,40$. Sites 50 and 54 emit at $70,234$, each dropping its
+echo. Site 58 is silent. At the second receiver all nominal centres
+and arrivals are one unit earlier. The relative clock offset is zero.
+The retained paths hit the nominal centres exactly, so shifts of
+magnitude less than one preserve the hits in radius-one windows.
+
+\textbf{Enumeration.}
+A dynamic program built from the graph profiles of [1] minimizes
+group counts independently at successive site totals. It covers
+$2\le t\le n\le7$, $0\le D\le64$ and $1\le M\le99$ for every
+nonempty central target feasible at $M$. We compared integers by
+cross multiplication.
+
+\begin{center}
+\begin{tabular}{rrrrrrr}
+\toprule
+$n$ & 2 & 3 & 4 & 5 & 6 & 7\\
+\midrule
+Comparisons & 4,355 & 8,645 & 21,385 & 33,930 & 62,849 & 91,309\\
+Largest ratio & 2 & 4 & 4 & 5 & 6 & 7\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+All 222,473 comparisons passed, including 196,343 cases with $t\ge3$.
+The separate timing calculation checks 126 explicit schedules through
+64 ordinary labels. Lean proves both upper bounds and attainment for
+every $n\ge2$. The characterization of all equality cases is a
+written argument with finite checks. These synthetic results do not
+test any detector on real signals.
+
+\small
+\textbf{Reference}\par
+[1] M. G\"urcan. How many delay groups realize a prescribed set of
+source counts? Research draft, 20 December 2026. Companion paper in
+this collection.\par
+\textbf{Research disclosure.}
+Melikhan G\"urcan developed a proprietary AI research architecture at
+Dizzy Audio Yaz\i l\i m A.\c S. OpenAI ChatGPT and Codex assisted with
+mathematics, proofs, software, tests and writing. The accompanying checks
+run independently of the private system. This draft awaits peer review.
+
+\smallskip
+\textsf{CC BY 4.0 \quad / \quad Melikhan G\"urcan \quad / \quad creativecommons.org/licenses/by/4.0/}
+\end{document}

@@ -7,6 +7,10 @@
 
 Melikhan Gürcan developed a **proprietary AI research architecture** at Dizzy Audio Yazılım A.Ş. to investigate mathematical questions arising from acoustic inverse problems. The system supported this work on sparse certificates in linear optimization. The formal proofs and exact calculations can be checked without access to it.
 
+**How much can one extra candidate site change a design?** In the separated-window model the largest possible factor in the minimum number of delay groups is $n$ for $n$ ordinary labels, with one exception. For three labels the factor is four. Both the upper bound and designs attaining it are proved for the stated target class. [Read the theorem](preprints/group-ratio/paper.pdf) · [Check the bound](lean/IntervalCertificates/GroupRatio.lean) · [Check attainment](lean/IntervalCertificates/GroupRatioSharp.lean)
+
+**Does the microphone effect repeat?** In six further meetings across three rooms, changing the second microphone increased compatibility more during marked overlap than during single-track activity. The mean contrast was 22.21 percentage points. In one meeting three exchanges of annotation labels could erase the sign. [Read the paired study](preprints/microphone-pairs/) · [Inspect the fixed plan](computations/microphone-pairs/plan.md) · [Reproduce the numbers](computations/microphone-pairs/)
+
 **Do overlapping words rule out a common timing shift?** The answer depends on the microphones. In three recorded meetings, the fraction of seconds labelled as overlapping that pass a two-sample shift test changes from 21% on one pair to over 99% on another. The comparison uses the same seconds and ten correlation estimates per second from each pair. [Read the study](preprints/meeting-overlap/paper.pdf) · [Check the counts](computations/meeting-overlap/)
 
 **Can three sources and five sources explain the same observations when four cannot?** Yes, in a synthetic model with one reflected arrival per source. Six time windows at each of two receivers suffice. The gap persists when each window centre moves by less than its radius. [Read the paper](preprints/acoustic-catalogues/paper.pdf) · [Check the example](computations/acoustic-catalogues/) · [Check the exact counts](lean/IntervalCertificates/PeakCounts.lean)
@@ -25,7 +29,7 @@ Melikhan Gürcan developed a **proprietary AI research architecture** at Dizzy A
 
 ## Reproduce the evidence
 
-From the repository root use Python 3.11 or later. The 26 reference tables can be reproduced with the standard library. Repeating the optional signal extraction requires the original recordings and the dependencies listed with each study. For the formal proofs use the [pinned Lean environment](lean/).
+From the repository root use Python 3.11 or later. The 31 reference tables can be reproduced with the standard library. Repeating the optional signal extraction requires the original recordings and the dependencies listed with each study. For the formal proofs use the [pinned Lean environment](lean/).
 
 ~~~sh
 python3 -IB computations/verify.py
@@ -34,7 +38,7 @@ lake build
 lake env lean Audit.lean
 ~~~
 
-The audit reports the axioms of 694 selected declarations. It does not measure how much of each paper has been formalized. The [catalogue](CONTENTS.md) distinguishes machine-checked results, written proofs and finite computations.
+The audit reports the axioms of 866 selected declarations. It does not measure how much of each paper has been formalized. The [catalogue](CONTENTS.md) distinguishes machine-checked results, written proofs and finite computations.
 
 ## Acoustic inverse problems
 
@@ -66,7 +70,13 @@ With one missed path and one spurious window allowed at each receiver, exactly f
 
 One additional site can raise the minimum number of delay groups from one to $n$. Take $n$ ordinary windows per receiver, allow $n-2$ missed arrivals and require every window to be hit. To make $n-1$ the only possible count, one group suffices with $n-1$ sites, while $n$ sites need $n$ groups. The design may change at each size.
 
-[Article and citation](preprints/group-counts/) · [One-site jump](lean/IntervalCertificates/GroupJump.lean) · [General criterion under two graph hypotheses](lean/IntervalCertificates/GroupSchedule.lean) · [Calculations](computations/group-counts/)
+[Article and citation](preprints/group-counts/) · [One-site jump](lean/IntervalCertificates/GroupJump.lean) · [Exact minimum](lean/IntervalCertificates/GroupComplete.lean) · [Calculations](computations/group-counts/)
+
+[**The sharp increase in delay groups from one extra site**](preprints/group-ratio/paper.pdf)
+
+Hold the target counts and receiver budgets fixed as the site total goes from $M$ to $M+1$. Three ordinary labels, four windows, two allowed drops and no spurious windows give a sharp example. Requiring three as the sole count needs one group at three sites and four groups at four sites.
+
+[Article and citation](preprints/group-ratio/) · [Bound and schedule theorem](lean/IntervalCertificates/GroupRatio.lean) · [Calculations](computations/group-ratio/)
 
 [**Testing a common time shift on binaural room responses**](preprints/binaural-timing/paper.pdf)
 
@@ -85,6 +95,12 @@ A subset of events and a single displacement must work across multiple choices o
 Rounding each timestamp separately at zero clock offsets admits six of the 96 seven-label records at radius two. Just one passes at every pair of offsets. For a fixed set of $n$ events, at most $n^2$ offset pairs suffice to test all real offsets when ties round to even. The displacement can change with the offsets.
 
 [Article and citation](preprints/clock-rounding/) · [Finite criterion](lean/IntervalCertificates/PhaseCriterion.lean) · [Sharp bounds](lean/IntervalCertificates/PhaseBounds.lean) · [Calculations](computations/clock-rounding/)
+
+[**Paired lag tests across three meeting rooms**](preprints/microphone-pairs/paper.pdf)
+
+We compare both pairs in the same 7,108 seconds and give an exact test for how many exchanges of labels change the conclusion. Equal room weights preserve the distinction between meetings and seconds.
+
+[Article and citation](preprints/microphone-pairs/) · [Paired exchange criterion](lean/IntervalCertificates/PairedExchanges.lean) · [Joint frequencies](computations/microphone-pairs/)
 
 [**Shared timing shifts in recorded meetings**](preprints/meeting-overlap/paper.pdf)
 
@@ -158,7 +174,7 @@ The [catalogue](CONTENTS.md) maps claims to declarations. The [revision history]
 
 ## Research disclosure
 
-OpenAI ChatGPT and Codex assisted with mathematical arguments, counterexamples, formal proofs, software, tests and writing. The author is responsible for the claims and their presentation. The nineteen manuscripts await peer review. The results do not establish research priority, autonomous discovery or field performance. The private system is outside the scope of the [licenses](LICENSE.md).
+OpenAI ChatGPT and Codex assisted with mathematical arguments, counterexamples, formal proofs, software, tests and writing. The author is responsible for the claims and their presentation. The twenty-one manuscripts await peer review. The results do not establish research priority, autonomous discovery or field performance. The private system is outside the scope of the [licenses](LICENSE.md).
 
 ## Research and collaboration
 

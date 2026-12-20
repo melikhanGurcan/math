@@ -37,3 +37,34 @@ The smaller grids are subsets of the main grid. These are finite checks of the g
 ## Checking the jump at the arrival level
 
 For every $n$ from 2 to 64, take $N=n$, $F=0$ and $D=n-2$. In the first schedule one star uses $n-1$ sites. In the second, $n$ groups each contain one site with the same pair of labels. For each choice of active group the program retains its pair and adds $n-2$ sites making single hits. It tests both receivers with alternating window shifts of magnitude $3/4$ in exact integer arithmetic. All 2,142 assignments cover every window within budget. These are constructive checks. The impossibility of using fewer than $n$ groups at $n$ sites is proved in [GroupJump](../../lean/IntervalCertificates/GroupJump.lean).
+
+## Checking the second proof
+
+[Direct proof calculation](direct.py) · [Reference output](direct.json)
+
+From this directory, run both commands. They require the same Python environment as the main calculation. The program checks the digest of the adjacent graph generator before loading it. No other part of the main calculation is run.
+
+~~~sh
+python3 -IB direct.py
+python3 -IBO direct.py
+~~~
+
+This calculation follows Sections 7–9 of the paper. It minimizes the sum of degrees of matched vertices among all maximum matchings. To do this, it branches on the first remaining vertex and chooses whether to omit it or to pair it with each available neighbour. It reuses the result for each subset of remaining vertices. The proof is then tested using the selected matching.
+
+The first panel contains 17,800 graphs in nonincreasing degree order on two to seven vertices. Every isomorphism class is represented and some have several labellings. The second panel adds 77 constructions, including the two extremal families and examples with a disjoint triangle. It reaches fifteen vertices. The totals count tested inputs including repetitions.
+
+| Intermediate check | Number |
+|---|---:|
+| Inputs with at most one exposed incident vertex | 17,569 |
+| At least two exposed and no strong contact | 52 |
+| One strong contact | 183 |
+| Several strong contacts | 73 |
+| Single-edge switches satisfying (5) | 61,862 |
+| Choices of two partners in the case with no strong contact | 120 |
+| Pairs of exposed neighbours at strong contacts | 2,036 |
+| Equality in (7) | 88 |
+| Equality in (4) among the 308 inputs with at least two exposed vertices | 54 |
+
+The program also checks the exact polynomial identities following (7). Four inputs with several strong contacts use the first inequality and 69 use the second.
+
+A negative control uses two disjoint paths of orders five and three. A maximum matching of size three and degree sum ten violates the degree test. Switching one edge lowers the sum to nine, the optimum. This checks the need for care when selecting a matching for this proof.

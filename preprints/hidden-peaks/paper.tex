@@ -39,8 +39,9 @@ delay groups, each group contributes one integer interval or nothing.
 Its lower endpoint depends only on the visible labels and the group
 graph. For freely located hidden windows we give a different test. At
 fixed predicted times a subset of paths certifies the exact number
-of individual drops still needed after optimal placement. A one-site
-example distinguishes the two models.
+of individual drops still needed after optimal placement. We characterize
+all sizes of such certificates and the fewest paths needed to rule out
+a particular budget. A one-site example distinguishes the two models.
 
 \heading{1 \quad What disappears when a peak is lost?}
 Suppose five sites time their direct paths to coincide at one receiver.
@@ -336,51 +337,186 @@ for the lower bound. To recover an actual placement one may backtrack
 through (4).
 
 \newpage
-\heading{6 \quad Verification and limits}
+\heading{6 \quad Which certificate sizes are possible?}
+Write $S_h=D_h-D_{h+1}$ for the saving from one more window.
+Section 5 shows that these integers are nonincreasing. Call a subset $P$
+\emph{tight at $h$} when $|P|=D_h+h\omega(P)$. This is equality in
+ordinary integer arithmetic, even if $D_h=0$.
+
+\begin{thm}
+For $h\ge1$ the possible single-window loads of tight subsets are all
+integers $k$ with $S_h\le k\le S_{h-1}$. Their sizes are precisely
+\[
+ \boxed{\displaystyle D_h+h k,\qquad k=S_h,\ldots,S_{h-1}.}   \tag{6}
+\]
+For every $h\ge0$ a smallest tight subset has $D_h+hS_h$ members and is
+also tight at $h+1$.
+\end{thm}
+
+\textit{Proof.}
+If $P$ is tight at $h$, applying the weak bound (5) at $h+1$ gives
+$S_h\le\omega(P)$. At $h-1$ it gives $\omega(P)\le S_{h-1}$ when
+$h\ge1$.
+
+Conversely the priced optimum $C_m(k)$ of Section 5 satisfies
+\[
+ C_m(k)=\max\{|P|:\omega(P)\le k\}.
+\]
+Indeed, any feasible placement of $j$ windows leaves at least $|P|-jk$
+individual drops for a subset of load at most $k$. Adding $jk$ gives
+the upper bound on $|P|$. Marking unit increments in the priced
+recurrence gives that many indices, each interval containing at most
+$k$ marks, exactly as in Section 5.
+
+For $S_h\le k\le S_{h-1}$, the successive differences of $D_j+jk$
+change from nonpositive to nonnegative at $h$. Thus
+$C_m(k)=D_h+hk$. Take any largest set of load at most $k$. Since
+$h>0$, a load smaller than $k$ would violate (5). Every size in (6)
+therefore occurs. At $k=S_h$ we have
+\[
+          D_h+hS_h=D_{h+1}+(h+1)S_h,
+\]
+so the smallest certificate also proves the adjacent optimum. At
+$h=0$ the only tight set contains all paths. Its load is the saving
+from the first window, so the same assertion holds. \hfill$\square$
+
+\textbf{Finding the smallest certificate.}
+The leftmost maximizing price of $C_m(k)-hk$ is $S_h$. For $k<S_h$
+the option $j=h+1$ gives a value strictly below $D_h$. Concavity thus
+gives the comparison
+\[
+           C_m(k)+h<C_m(k+1)\quad\Longleftrightarrow\quad k<S_h .
+\]
+The midpoint rule in Section 5 returns this first price. Keeping the
+unit increments at that price gives a smallest tight set.
+
+For a verifier, the subset alone gives a lower bound. To establish
+the exact optimum, one must also exhibit a placement with that many
+uncovered paths or otherwise establish the matching upper bound.
+Certificate size here counts the indices in the lower bound alone.
+
+\newpage
+\heading{7 \quad A shorter witness for a rejected budget}
+Suppose that only $d$ individual drops are allowed and $d<D_h$.
+For a refutation it suffices to exhibit a subset $P$ with
+$|P|>d+h\omega(P)$. It need not determine the optimum.
+
+\begin{thm}
+Let $k_*$ be the first nonnegative integer price with
+$C_m(k_*)>d+hk_*$. A smallest refutation has exactly
+\[
+                         d+hk_*+1                             \tag{7}
+\]
+members. It can be chosen with load $k_*$.
+\end{thm}
+\textit{Proof.}
+The price exists because $C_m(S_h)=D_h+hS_h>d+hS_h$. Every refutation
+of load $k$ has at most $C_m(k)$ members by Section 6. Hence $k\ge k_*$
+and (7) is a lower bound. Trim a maximum set of load at most $k_*$
+to the size in (7). The load cannot increase, so the trimmed set
+refutes the budget. A smaller load would contradict the choice of $k_*$.
+\hfill$\square$
+
+The function $C_m(k)-hk$ increases up to $S_h$. A second midpoint
+search on $[0,S_h]$ therefore finds $k_*$. A verifier need only check
+the indices and the maximum occupancy of one window on that subset.
+Sliding a nonempty window until its left endpoint reaches its first
+hit preserves its hits. Thus it suffices to check windows starting at
+the selected times. In sorted order this takes a single scan with two
+moving endpoints.
+
+\textbf{Nine arrivals at three times.}
+Take four copies of 0, three of 3 and two of 6, and let $w=2$.
+A window can cover at most one of the three times. The priced
+optimum is $\min(4,k)+\min(3,k)+\min(2,k)$.
+\begin{center}
+\begin{tabular}{crrc}
+\toprule
+Windows $h$ & Drops $D_h$ & Saving $S_h$ & Tight subset sizes\\
+\midrule
+0 & 9 & 4 & 9\\
+1 & 5 & 3 & 8, 9\\
+2 & 2 & 2 & 6, 8\\
+3 & 0 & 0 & 0, 3, 6\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+For two windows, six indices, two at each time, certify the exact
+optimum of two drops. No seven-index subset can be tight. If zero
+drops are permitted, one path at each time already gives a shortest
+refutation. To reject an allowance of one drop, we need $k_*=2$ and
+six indices again.
+
+\begin{center}
+\begin{tikzpicture}[x=.56cm,y=.54cm]
+\foreach \x/\t in {1.5/0,6/3,9.5/6}
+ \node[font=\small] at (\x,1) {time \t};
+\foreach \y/\txt in {0/{Prove two drops},-1.15/{Reject zero drops}}
+ {
+ \node[anchor=east,font=\small] at (-.7,\y) {\txt};
+ \foreach \x in {0,1,2,3,5,6,7,9,10}
+   \draw[black!55] (\x,\y) circle (2.5pt);
+ }
+\foreach \x in {0,1,5,6,9,10}
+ \fill[blue!65!black] (\x,0) circle (2.65pt);
+\foreach \x in {0,5,9}
+ \fill[blue!65!black] (\x,-1.15) circle (2.65pt);
+\end{tikzpicture}
+
+{\small Filled dots are path indices used in the lower bound for two windows.}
+\end{center}
+
+\newpage
+\heading{8 \quad Verification and limits}
 \textbf{Lean 4.}
-The files use the namespace \texttt{IntervalCertificates.Acoustic.Hidden}.
-The proof of (3) in \texttt{Report.best} uses the disjoint-pair argument
-of [1] on masks intersected with $R$. The key step is that a pair
-remaining after intersection has no hidden endpoint. The result also
-allows singleton and empty masks. The theorem \texttt{exactCounts}
-starts at the timing equations of Section 3.
+The namespace \texttt{IntervalCertificates.Acoustic.Hidden}
+contains the mask and timing proofs. The theorem \texttt{Report.best}
+proves the interval assertion (3) and \texttt{exactCounts} applies it
+to (1). The theorem \texttt{strict} separates the two models.
 
-For freely placed windows, \texttt{Residual.step} proves the leftmost
-drop-or-cover recurrence. The theorem \texttt{Residual.dual} says that
-without drops the maximum separated subset size is the minimum number
-of covering intervals. Equivalently, with drops there must exist one
-set of at most $d$ deletions after which \emph{every} separated subset
-has size at most $h$. The theorem \texttt{continuousIff} proves this
-reduction with the original shared parameters, and \texttt{strict}
-gives the isolated-label distinction. The stronger identity (5) has a
-written proof and finite checks. Its general proof is outside the present
-formalization.
+In the subnamespace \texttt{Residual}, \texttt{exchange} proves the
+midpoint inequality by balancing two families of real centres.
+The theorem \texttt{increments} uses the equivalent right-to-left
+construction and retains the priced optimum on every strict time
+suffix. The theorem \texttt{minmax} proves (5) for any finite index set
+and any real radius $\varepsilon\ge0$. Natural subtraction in the
+finite maximum truncates at zero. The empty subset and the exact
+equality in \texttt{adjacent} justify this convention.
 
-\textbf{Finite checks.}
-The accompanying Python program uses integers and bit masks. It compares
-all site subsets with the optimized interval on every four-label graph.
-For freely placed windows it compares unions of anchored intervals,
-prefix costs, the priced construction and all subsets of indices.
+The results \texttt{sizeSpectrum}, \texttt{shortest} and
+\texttt{shortestRefutation} establish (6), the shared certificate and
+(7). The theorem \texttt{search} verifies the first price search using
+the mathematical price function. The result \texttt{continuousCertificates}
+eliminates both the unknown centres and deletion choices, retaining
+shared wall, clock and emission variables. It requires checking the
+displays and the subset inequalities separately for both receivers.
+
+\textbf{Finite calculations.}
+One program checks concrete times. A second enumerates all nondecreasing
+right endpoints of the blocks covered by intervals starting at the
+ordered times, through eight entries. It separately enumerates interval
+selections and path subsets. The last two rows count different budgets
+on these same patterns.
 \begin{center}
 \begin{tabular}{lr}
 \toprule
 Calculation & Cases\\
 \midrule
-Simple graphs on four labels & 64\\
-Graph, displays, pools and budgets & 294,912\\
-Nonempty intervals, including singletons & 56,420\\
-Intervals with at least two counts & 23,538\\
-Sorted time lists paired with widths & 13,728\\
-Time lists, widths and window budgets & 97,812\\
-Indexed subsets tested across lists and widths & 1,190,908\\
+Four-label graphs, displays, pools and budgets & 294,912\\
+Concrete time lists, widths and window budgets & 97,812\\
+Indexed subsets across concrete lists and widths & 1,190,908\\
+Ordered incidence patterns & 2,056\\
+Patterns and window budgets & 19,633\\
+Rejected pairs of window and drop budgets & 29,623\\
 \bottomrule
 \end{tabular}
 \end{center}
 
-Equation (3) still requires maximizing over viable sets. Equation (5)
-uses equal widths within one receiver. Neither model estimates the
-probability that a detector loses a peak. No field data or conclusions
-about the number of people are involved. We make no priority claim.
+The Python implementations and complexity estimates are outside the
+formal proofs. Equation (3) requires maximizing over viable sets.
+Equation (5) uses equal widths within a receiver and fixed predicted
+times. There are no field data, person counts or priority claims here.
 
 \small
 \textbf{Reference}\par

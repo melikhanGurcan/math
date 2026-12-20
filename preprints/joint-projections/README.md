@@ -15,6 +15,12 @@ If every member of $Q$ is at most $k$, all active extra rows lie within the fina
 
 The [table](../../computations/joint-projections/) gives all forty possible pairs for $Q$ contained in the range 0 through 3. Thirty-six of them occur at each length from nine onwards. The remaining four contain zero and occur only on short chains.
 
+## When do the pairs stabilize?
+
+The appendix extends the count to $1\le k\le 8$. At eight, 5,949 pairs occur over positive lengths. Of these, 5,945 occur at every length from 24 onwards. The set of pairs stabilizes exactly at $3k$ in these eight cases. Whether the same holds for larger bounds remains open here.
+
+A separate proposition in the appendix holds **without a bound on $Q$**. Every attainable pair without zero in $P$ occurs at every length from its own first appearance. The proof checks a finite inclusion of full record sets from lengths seven to eight, then uses induction. The four exceptional pairs with zero in $P$ can only occur at lengths one and two.
+
 ## Evidence
 
 The formal declarations below are in `IntervalCertificates.Pentagons.Projection.Joint`.
@@ -30,6 +36,7 @@ The formal declarations below are in `IntervalCertificates.Pentagons.Projection.
 | Theorem 2, decision at unrestricted and fixed lengths | [jointIff, stableTest](../../lean/IntervalCertificates/JointBound.lean) |
 | Boolean decision for finite targets with a valid upper bound on $Q$ | [testIff](../../lean/IntervalCertificates/JointDecision.lean) |
 | Section 4, classification for $k=3$ | Separate [finite calculation](../../computations/joint-projections/expected.json) using merged path records |
+| Appendix, persistence and counts through eight | [Python calculation](../../computations/joint-projections/growth.py) and [aggregate results](../../computations/joint-projections/growth.json) |
 
 The direct Lean test enumerates finite trajectories. The faster Python calculation uses a different method. The Lean theorem does not verify the Python implementation. Neither the length cutoff nor the cost of the decision procedure is claimed optimal.
 

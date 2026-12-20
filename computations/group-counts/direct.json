@@ -1,0 +1,29 @@
+{
+  "additional": 77,
+  "checks": {
+    "charge_equality": 88,
+    "dense": 17569,
+    "exposed_pairs": 2036,
+    "lower_slope": 4,
+    "one_strong": 183,
+    "several_strong": 73,
+    "sharp_sparse": 54,
+    "switches": 61862,
+    "thin": 52,
+    "two_partner_charges": 120,
+    "upper_slope": 69
+  },
+  "degree_control": {
+    "arbitrary_cost": 10,
+    "maximum_size": 3,
+    "minimum_cost": 9
+  },
+  "sorted_degree_graphs": {
+    "2": 2,
+    "3": 4,
+    "4": 16,
+    "5": 84,
+    "6": 936,
+    "7": 16758
+  }
+}

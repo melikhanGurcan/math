@@ -24,7 +24,18 @@ Two diamonds in series have four shortest paths, fifteen nonempty families of pa
 
 Give a union $X$ rank $|X|-v(X)$, where $v(X)$ counts internal vertices touched by its edges. If there is a route, the number of odd-rank unions exceeds the number of even-rank unions by one. If there is no route, both counts vanish. In particular the number of unions is odd exactly when the sink is reachable.
 
-Theorem 4 includes the empty union. Between any two strictly nested unions, the interval including both endpoints contains equally many members of each rank parity.
+Theorem 4 includes the empty union. Between any two strictly nested unions, the interval including both endpoints contains equally many members of each rank parity. Every cover increases rank by one. In particular, every interval of rank two contains exactly two intermediate unions.
+
+## Recovering values from upper totals
+
+Let $f(X)$ be an integer value recorded for each union. The interval identity recovers $f$ from totals $H(X)$ taken over unions containing $X$.
+
+$$
+H(X)=\sum_{Y\supseteq X}f(Y),\qquad
+f(A)=\sum_{X\supseteq A}(-1)^{\kappa(X)-\kappa(A)} H(X).
+$$
+
+Here $\kappa(X)=|X|-v(X)$. In the paper's three-path example the four totals above one path are 16, 10, 10 and 6. The signed sum $16-10-10+6=2$ gives the number of edges in that path. This inversion assumes the totals are available.
 
 ## Formal scope
 
@@ -40,7 +51,7 @@ The Lean declarations in `IntervalCertificates.Axis.DelayBox.Count.Clock` cover 
 | Projection and dual compression in the original six coordinates | [ClockSystem](../../lean/IntervalCertificates/ClockSystem.lean) |
 | Full edge labels, exact count and spectrum | [ClockLabels](../../lean/IntervalCertificates/ClockLabels.lean) |
 
-Theorem 3 uses the separate namespace `IntervalCertificates.PathParity`. Its proof constructs a shortest distance and a certifying potential. The input graph can have cycles. Every shortest walk in this setting is simple by strict positivity.
+Theorems 3 and 4 and both consequences in Section 8 use the separate namespace `IntervalCertificates.PathParity`. The proof of Theorem 3 constructs a shortest distance and a certifying potential. The input graph can have cycles. Every shortest walk in this setting is simple by strict positivity.
 
 | Claim | Source |
 |---|---|
@@ -51,8 +62,13 @@ Theorem 3 uses the separate namespace `IntervalCertificates.PathParity`. Its pro
 | Attaining walks and paths in the graph of tight edges | [ParityShortest](../../lean/IntervalCertificates/ParityShortest.lean) |
 | Shortest distances and potentials from finite edge sets | [ParityTrails](../../lean/IntervalCertificates/ParityTrails.lean) |
 | Theorem 3, including the unreachable case | [ParityTheorem](../../lean/IntervalCertificates/ParityTheorem.lean) |
+| Touched vertices and residual rank | [ParityResidual](../../lean/IntervalCertificates/ParityResidual.lean) |
+| Existence of an extension of relative rank one | [ParitySegment](../../lean/IntervalCertificates/ParitySegment.lean) |
+| Signed cancellation within an interval of balanced selections | [ParityInterval](../../lean/IntervalCertificates/ParityInterval.lean) |
+| Theorem 4, all intermediate ranks and the characterization of covers | [ParityGrading](../../lean/IntervalCertificates/ParityGrading.lean) |
+| Rank-two intervals and integer inversion | [ParityConsequences](../../lean/IntervalCertificates/ParityConsequences.lean) |
 
-The transfer to general network certificates in Theorem 2, its spectrum consequence and the interval argument of Theorem 4 are written proofs. [Exact computations](../../computations/clock-paths/) include 24,576 weighted network cases and 18,727 intervals. The model is synthetic. No field performance is claimed.
+The transfer to general network certificates in Theorem 2 and its spectrum consequence remain written proofs. [Exact computations](../../computations/clock-paths/) include 24,576 weighted network cases and 18,727 intervals. The model is synthetic. No field performance is claimed.
 
 ## Citation
 

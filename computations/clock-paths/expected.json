@@ -184,6 +184,8 @@
     },
     "distinct_families_including_empty": 178,
     "graphs": 8192,
+    "inversions": 2891,
+    "rank_two": 6760,
     "reachable": 6992,
     "strict_intervals": 18727,
     "unit": {

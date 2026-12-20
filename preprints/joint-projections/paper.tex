@@ -39,7 +39,8 @@ if every minimal support uses at most $k$ extra rows, every support uses
 at most $3k$. The factor is sharp for every positive $k$. We give a finite
 decision procedure for prescribing both sets of counts on the same real
 input, with no specified chain length. For $k=3$ there are exactly forty
-possible pairs over all positive lengths.
+possible pairs over all positive lengths. The appendix counts through $k=8$ and proves persistence
+without a bound on $Q$.
 
 \heading{1 \quad Two projections of the same family}
 A chain of length $m\ge1$ has real slopes $t_0,\dots,t_{m-1}$. Its
@@ -259,4 +260,80 @@ checks run independently of the private system. This draft awaits peer review.
 
 \smallskip
 \textsf{CC BY 4.0 \quad / \quad Melikhan G\"urcan \quad / \quad creativecommons.org/licenses/by/4.0/}
+\newpage
+\heading{Appendix \quad Counting pairs up to a bound of eight}
+
+For each $k$ call a pair \emph{persistent} if it occurs at every
+sufficiently large length. The table counts distinct pairs over all
+positive lengths under $Q\subseteq\{0,\ldots,k\}$. The last column
+gives the first length from which the set of attainable pairs is constant.
+\[
+\begin{array}{rrrr}
+\toprule
+k&\text{All pairs}&\text{Persistent}&\text{First stable length}\\
+\midrule
+1&7&4&3\\
+2&16&12&6\\
+3&40&36&9\\
+4&109&105&12\\
+5&301&297&15\\
+6&824&820&18\\
+7&2{,}228&2{,}224&21\\
+8&5{,}949&5{,}945&24\\
+\bottomrule
+\end{array}
+\]
+\textbf{Finite finding.}
+For $1\le k\le8$, the first stable length is $3k$. The extremal
+pair of Theorem~1 requires at least this many positions. The exact
+onset for larger $k$ remains open here.
+
+\textbf{Counting states.}
+The comparison in Section~4 generates 35 states consisting of a path
+state and a set of rivals. Use two acceptance rules, one for $P$ and
+one for $Q$. For each rule, delete states without an accepting
+continuation. Partition by acceptance, then repeatedly split classes
+according to the sets of successor classes for each digit and each
+payment bit. At stability, induction on suffix length shows that states
+in a class admit the same remaining payment sequences on each suffix.
+The two calculations give five and six classes respectively.
+
+\textbf{Proposition (persistence, with a finite computation).}
+Every attainable pair with $0\notin P$ occurs at all lengths from
+its first occurrence onwards. There is no restriction on $Q$.
+
+\emph{Proof.}
+Keep all counts at each class. Let $D_m$ be the set of these records
+on unrestricted words of length $m$. Apply all seven digits to every
+record, starting with the initial record. For $m=1,\ldots,8$ this
+gives respectively
+$4,13,32,90,244,608,1351,2846$ records.
+Direct comparison gives $D_7\subseteq D_8$. The map taking a set of
+records to the union of its successors preserves inclusion, so
+$D_m\subseteq D_{m+1}$ for all $m\ge7$. Each record determines its
+output pair. Comparing outputs at consecutive lengths from one through
+seven gives no losses except from two to three, when the lost pairs are
+$(\{0\},\{0\})$, $(\{0,1\},\{0,1\})$, $(\{0,1,2\},\{0,1\})$
+and $(\{0,1,2\},\{0,1,2\})$. None can recur, since a present start
+allows at most two successive free steps. The accompanying calculation
+checks the full record sets through length eight against the procedure
+of Section~4.\hfill$\square$
+
+\textbf{Finite search.}
+Store a set of counts at each class. Replace the entire set by an
+overflow marker if it contains a count above 24 for $P$ or eight
+for $Q$. A marker contributes a marker along every outgoing edge,
+because counts never decrease. Without an outgoing edge it contributes
+nothing. Thus the replacement commutes with all updates and unions.
+When $Q$ accepts no overflow, Theorem~1 bounds $P$ by 24.
+
+Breadth-first search retains the shortest representative of each record.
+Theorem~2 requires unrestricted lengths 1 through 26 and absent-start
+length 24. Shorter absent-start words can be padded on the left with
+zeros. The two searches visit $1{,}416{,}939$ and $1{,}040{,}917$
+records respectively, including the empty absent-start record.
+
+The search checks the first occurrence of every pair and verifies
+21,087 witness words by the original comparison without overflow.
+These computations are separate from the formal decision theorem.
 \end{document}

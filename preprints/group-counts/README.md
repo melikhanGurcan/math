@@ -18,9 +18,15 @@ Theorem 1 extends [the earlier group formula](../isolated-windows/) to all feasi
 | Allocation and exact group criterion | [GroupUpper](../../lean/IntervalCertificates/GroupUpper.lean) and [GroupOptimum](../../lean/IntervalCertificates/GroupOptimum.lean) |
 | Fixed group count and arrival schedules | [GroupSchedule](../../lean/IntervalCertificates/GroupSchedule.lean) |
 | Jump from one to $n$ groups for $t=2$ | [GroupJump](../../lean/IntervalCertificates/GroupJump.lean) proves this for every $n\ge2$ and every allowed shift without the two extremal graph hypotheses. |
-| Extremal graph inputs | Written proofs in Sections 4–6 and [finite calculations](../../computations/group-counts/) |
+| Upper bound on group size | [GroupBound](../../lean/IntervalCertificates/GroupBound.lean) combines the clique bound with the [direct matching proof](../../lean/IntervalCertificates/GroupCharge.lean) |
+| Graphs at every required size | [GroupSupply](../../lean/IntervalCertificates/GroupSupply.lean) proves the constructions, including intermediate edge counts and surplus sites. |
+| Theorem 1 | [GroupComplete](../../lean/IntervalCertificates/GroupComplete.lean) proves the exact criterion and the attained minimum for the arrival model. |
 
-The general Lean criterion assumes two explicit graph inputs. One bounds the number of edges for given matching and incidence restrictions. The other supplies graphs at specified sizes. The paper proves those inputs using the Tutte–Berge formula and concrete constructions. The graph bound is related to the work of [Shi and Ma](https://doi.org/10.1016/j.amc.2023.128295). Scientific priority remains open.
+The earlier Lean reduction took two graph hypotheses. Both now have Lean proofs. In the namespace `IntervalCertificates.Acoustic.Capacity`, `scheduleExact` proves that a separated schedule exists at a prescribed group count exactly when the count meets the formula. This includes the impossibility of zero groups. The theorem `exactMinimum` proves attainment and minimality. Both apply to any allowed perturbation under the stated label, target and site assumptions.
+
+Section 4 gives a proof of the extremal bound using the Tutte–Berge formula. Sections 7–8 give a second proof using local changes to a matching. The latter is the proof formalized in Lean. Section 9 shows why an arbitrary maximum matching can violate one of the degree inequalities. [Finite checks](../../computations/group-counts/) test the formula and the [matching argument](../../computations/group-counts/direct.py) separately.
+
+The graph bound is related to the work of [Shi and Ma](https://doi.org/10.1016/j.amc.2023.128295). Scientific priority remains open.
 
 The result concerns a separated model with synthetic window timings. It gives no estimate of the number of people in any real environment.
 

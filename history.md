@@ -69,3 +69,11 @@ The [clock rounding study](preprints/clock-rounding/) tests all pairs of clock o
 The [network paper](preprints/clock-paths/) now gives the signed count for distinct shortest-path unions. The [joint prescription paper](preprints/joint-projections/) proves a sharp factor of three between the largest counts on all and inclusion-minimal supports, and gives a finite decision procedure.
 
 The collection contains nineteen research drafts. The [calculation runner](computations/verify.py) compares 26 tables. The [Lean audit](lean/Audit.lean) lists 694 selected declarations. This revision adds 30 Lean modules.
+
+## 20 December 2026 · Exact group minima and paired observations
+
+[GroupComplete](lean/IntervalCertificates/GroupComplete.lean) closes the earlier two graph inputs with a direct matching argument and explicit constructions. A [new paper](preprints/group-ratio/) gives the sharp multiplicative effect of one more site, including the exception at three ordinary labels. A [paired comparison](preprints/microphone-pairs/) examines six further meetings in three rooms and checks the sensitivity to exchanges of labels.
+
+Five papers have additional results. [Hidden peaks](preprints/hidden-peaks/) gives tight and rejecting certificate sizes. [Group counts](preprints/group-counts/) includes a second proof. [Clock rounding](preprints/clock-rounding/) identifies a minimal five-label case. [Clock paths](preprints/clock-paths/) proves the interval sum and inversion. [Joint projections](preprints/joint-projections/) expands the finite count and investigates persistence.
+
+There are 21 research drafts, 31 reference tables and 866 selected Lean declarations in the axiom audit. Publication here records the current state of the work. Scientific priority, independent review and field performance remain open.

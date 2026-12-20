@@ -39,8 +39,9 @@ phase across all readings of the same clock. For a fixed set of $n$
 labels the worst spread over both phases is exactly the largest of
 $n^2$ explicit pair costs. Selecting the labels before the phases are
 known can cost up to half a sample of extra adjustment per timestamp.
-We give a sharp example and compare four processing rules on annotated
-path times.
+For zero adaptive span, one mandatory label and a quota of two, five
+labels are necessary and sufficient for this loss. We also compare
+processing rules on annotated times.
 
 \heading{1\quad Two clocks and one displacement}
 For a finite nonempty set $S$, let $p_i,q_i$ be real sample times for
@@ -135,34 +136,106 @@ values because changing either offset by two preserves every span.
 For nearest-even rounding, $0\le B_*-A_*\le2$. Both endpoints are
 attainable, even with a mandatory label and a quota.
 \end{thm}
-\begin{proof}
-Any fixed selection works at its own worst radius, so $A_*\le B_*$.
-Choose phases avoiding all ties, possible since there are only finitely
-many excluded values modulo two. Let $S$ minimize the rounded span at
-these phases. Each rounding increment $c$ of a difference $z$ between
-two readings now satisfies $z-1<c<z+1$. Since $A(z)\le z+1$, the
-integer $A(z)-c$ is at most one. Applying this to the two increments
-in an ordered pair shows $W(S)\le w_{s,t}(S)+2$. This bounds $B_*$.
-
-Equality at zero holds with only one possible selection. For the
-upper extreme require the first of these six pairs and one other:
+\textbf{A local test.}
+Start at any two prescribed offsets $s_0,t_0$. For all sufficiently
+small $u>0$, the rounded span at $s=s_0+u$, $t=t_0+u$ satisfies
 \[
- (0,0),\ (1,1),\ (7/4,1),\ (1,7/4),\ (2,1),\ (1,2).
+ W(S)\le w_{s,t}(S)+2 \quad\text{for every eligible }S.
 \]
-Each of the five choices has worst span at least two by Theorem 1.
-The second pair attains two. To verify $A_*=0$ define
-$D_x(c)=Q(x+c)-Q(x)$. If $D_s(1)=D_t(1)$, choose $(1,1)$.
-Otherwise, if either increment is two, choose the pair with two on
-the other clock since $D_x(2)=2$. The remaining case has increments
-zero and one. On the clock with increment zero we have
-$x=Q(x)-1/2$, so $D_x(7/4)=1$. Choose $7/4$ there and one on the
-other clock. In every case the two lags coincide.
-\end{proof}
-The maximal loss is therefore half a sample in radius. Requiring all
-labels leaves no selection freedom.
+In fact every timestamp on both clocks avoids ties after this change.
+For each reading, the next strictly larger half-integer is a positive
+distance away. Take $u$ smaller than all these distances.
+
+A rounding increment $c$ of a difference $z$ between two readings
+then satisfies $z-1<c<z+1$. Since $A(z)\le z+1$, integrality gives
+$A(z)-c\le1$. Applying this twice bounds each directed cost by its
+observed lag difference plus two. Maximizing gives the local test.
+
+\textbf{Proof of Theorem 2.}
+Any fixed selection works at its own worst radius, so $A_*\le B_*$.
+Choose $S$ minimizing the observed span at the local test. Then
+\[
+  B_*\le W(S)\le w_{s,t}(S)+2\le A_*+2.
+\]
+A unique eligible set gives equality at zero. For the opposite
+endpoint retain the first of the following labels and at least one other.
+\[
+\begin{array}{c|ccccc}
+\text{label}&0&1&2&3&4\\\hline
+p&0&5/4&3/4&5/4&3/4\\
+q&0&1&5/4&3/4&1
+\end{array}
+\]
+Write $D_x(a)=Q(a+x)-Q(x)$. For any phase $x$, set
+$L_x=D_x(3/4)$, $C_x=D_x(1)$ and $H_x=D_x(5/4)$.
+The rounding error bound and integrality give
+$L_x\in\{0,1\}$, $C_x\in\{0,1,2\}$, $H_x\in\{1,2\}$ and
+$H_x-L_x,H_x-C_x,C_x-L_x\le1$.
+
+If $C_t=H_s$ or $C_t=L_s$, retain label 1 or 4, respectively.
+Otherwise $C_t$ cannot be one. When $C_t=0$, we get $L_s=H_t=1$
+and use label 2. When $C_t=2$, we get $H_s=L_t=1$ and use label 3.
+So $A_*=0$. For every alternative, Theorem 1 gives a directed cost
+of two against the origin, in one direction or the other. Thus $B_*=2$.
+This is a half-sample loss in radius.\hfill$\square$
 
 \newpage
-\heading{4\quad Annotated path differences}
+\heading{4\quad Why five labels are necessary}
+\begin{thm}
+With one mandatory label and a quota of two, $A_*=0$ and $B_*\ge2$
+require at least five labels in total.
+\end{thm}
+Subtract the mandatory timestamps separately on each clock, absorbing
+them in the phases. The mandatory pair is now $(0,0)$. Dropping
+optional labels cannot increase the span. Thus each phase pair needs
+one alternative $(a,b)$ satisfying $D_s(a)=D_t(b)$.
+
+\textbf{Four offsets per clock.}
+In increasing order, use $-1/2,-1/2+u,1/2-u,1/2$, where $u>0$ is
+sufficiently small. Each rounds to zero. Put $l=Q(a-1/2)$ and
+$w=Q(a+1/2)-l$. The increments $D_x(a)$ at these offsets, minus $l$,
+have one of three patterns.
+\[
+\begin{array}{c|c|cccc}
+\text{condition}&w&0&1&2&3\\\hline
+a=l &0&0&0&0&0\\
+l<a<l+1&1&0&0&1&1\\
+a=l+1&2&0&1&1&2
+\end{array}
+\]
+Indeed $l\le a\le l+1$. At either endpoint the tie rule makes $l$
+even. In the interior, choose $u<\min(a-l,l+1-a,1/2)$. Finitely
+many timestamps permit a common $u$. For $(a,b)$ use the analogous
+width $v$ for $b$ and put $d=Q(b-1/2)-l$.
+By Theorem 1 the worst pair span is $\max(w-d,d+v)$, so this maximum
+must be at least two for every alternative.
+
+\textbf{Ten tests.}
+Use the eight ordered pairs of columns with one outer index in
+$\{0,3\}$ and one inner index in $\{1,2\}$. Add $(0,3)$ and $(3,0)$.
+Let $f_w$ be the row of the table for width $w$. A test $(i,j)$ is
+covered precisely if $f_w(i)=d+f_v(j)$. This requires $-2\le d\le2$.
+If $w=v=2$, $d$ is even. For each pair of widths, checking the five
+possible differences subject to these restrictions gives at most
+the following numbers of covered tests.
+\[
+\begin{array}{c|rrr}
+w\backslash v&0&1&2\\\hline
+0&0&0&3\\
+1&0&3&3\\
+2&3&3&1
+\end{array}
+\]
+At most three tests are covered by one alternative. Covering all ten
+requires four alternatives, in addition to the mandatory label.
+The five-label example therefore has minimum size.\hfill$\square$
+
+This minimum concerns the specified zero adaptive span and quota.
+It does not give a minimum for different quotas or a positive
+adaptive span.
+
+\newpage
+\heading{5\quad Annotated path differences}
 We revisit 96 rows of the dEchorate development table [1], each with
 seven matched path labels across adjacent microphones. Interpret the
 decimal seconds as exact rationals and multiply by 48,000 before
@@ -201,11 +274,12 @@ They establish neither path accuracy nor field performance.
 
 \small
 \textbf{Verification.}
-The Lean modules \texttt{PhaseExtremum}, \texttt{PhaseCriterion} and
-\texttt{PhaseBounds} prove the increment identity, Theorem 1, quota
-reduction, radius bounds and tight pairs assuming the nearest-even
-specification. The clique interpretation and Theorem 2 are written
-proofs. The program checks the six-point example and the numerical table.
+Lean proves existence and uniqueness of the rounding function, Theorem 1
+and the quota criterion. It establishes the integer span thresholds
+and Theorem 2, including both endpoints. For Theorem 3 it proves the
+five-label minimum with a mandatory origin. Translating any mandatory
+label to the origin is the written reduction above. The program tests
+a separate six-label example and the numerical table.
 
 [1] D. Di Carlo et al., dEchorate, 2021, doi:10.1186/s13636-021-00229-0.
 See \texttt{computations/clock-rounding} for source credits and transformations.

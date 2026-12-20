@@ -1,0 +1,132 @@
+{
+  "grid": [
+    {
+      "comparisons": 4355,
+      "equalities": 1,
+      "max_ratio": [
+        2,
+        1
+      ],
+      "n": 2,
+      "t_at_least_three": 0
+    },
+    {
+      "comparisons": 8645,
+      "equalities": 1,
+      "max_ratio": [
+        4,
+        1
+      ],
+      "n": 3,
+      "t_at_least_three": 4290
+    },
+    {
+      "comparisons": 21385,
+      "equalities": 1,
+      "max_ratio": [
+        4,
+        1
+      ],
+      "n": 4,
+      "t_at_least_three": 17030
+    },
+    {
+      "comparisons": 33930,
+      "equalities": 1,
+      "max_ratio": [
+        5,
+        1
+      ],
+      "n": 5,
+      "t_at_least_three": 29575
+    },
+    {
+      "comparisons": 62849,
+      "equalities": 1,
+      "max_ratio": [
+        6,
+        1
+      ],
+      "n": 6,
+      "t_at_least_three": 58494
+    },
+    {
+      "comparisons": 91309,
+      "equalities": 1,
+      "max_ratio": [
+        7,
+        1
+      ],
+      "n": 7,
+      "t_at_least_three": 86954
+    }
+  ],
+  "narrow": 196343,
+  "schedules": 126,
+  "total": 222473,
+  "triangle": [
+    {
+      "W": 60,
+      "assignments": [
+        [
+          0,
+          0,
+          1
+        ],
+        [
+          1,
+          1,
+          2
+        ],
+        [
+          2,
+          3,
+          null
+        ]
+      ],
+      "sites": [
+        22,
+        14,
+        6
+      ],
+      "times": [
+        0,
+        16,
+        48,
+        120
+      ]
+    },
+    {
+      "W": 132,
+      "assignments": [
+        [
+          0,
+          0,
+          1
+        ],
+        [
+          1,
+          2,
+          null
+        ],
+        [
+          2,
+          3,
+          null
+        ]
+      ],
+      "sites": [
+        46,
+        50,
+        54,
+        58
+      ],
+      "times": [
+        0,
+        40,
+        120,
+        288
+      ]
+    }
+  ]
+}

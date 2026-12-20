@@ -20,7 +20,7 @@
 \newcommand{\checkdir}[2]{\folder{computations/#1}{#2}}
 \newcommand{\sep}{\enspace{\color{ink}$\cdot$}\enspace}
 \newcommand{\topline}[1]{%
-  {\small\sffamily\color{ink}MATHEMATICS\hfill 20 DECEMBER 2026\qquad OVERVIEW\enspace #1 / 7\par}
+  {\small\sffamily\color{ink}MATHEMATICS\hfill 20 DECEMBER 2026\qquad OVERVIEW\enspace #1 / 8\par}
   \vspace{4pt}{\color{ink}\hrule}\vspace{8pt}}
 \newcommand{\family}[2]{\par\addvspace{12pt}%
   {\Large\bfseries\color{ink}{\color{link}\sffamily #1}\enspace #2\par}\nobreak}
@@ -360,7 +360,7 @@ no spurious windows. Require exactly $n-1$ to be the sole possible
 source count. With $n-1$ candidate sites, one delay group suffices.
 With $n$ candidate sites, the same target requires $n$ groups.
 \resources{group-counts}{\lean{GroupJump}{Sharp example}\sep
-\lean{GroupSchedule}{General conditions}\sep\checkdir{group-counts}{Tests}}
+\lean{GroupComplete}{Exact minimum}\sep\checkdir{group-counts}{Tests}}
 
 \paper{Source counts with hidden acoustic peaks}
 Several paths can share a single lost peak. Under separated delays
@@ -389,10 +389,58 @@ delay on one microphone pair and 390 on another. The same tolerance
 can give very different answers on the same recordings.
 \resources{meeting-overlap}{\checkdir{meeting-overlap}{AMI sources and measurements}}
 
+\footline{\lean{GroupComplete}{Exact minimum}\sep\lean{HiddenMinmax}{Mixed loss}\sep\lean{PhaseLeast}{Five labels}}
+
+\newpage
+\topline{8}
+\family{08}{When is the increase largest?}
+\paper{The sharp increase in delay groups from one extra site}
+In the separated model, fix the target set, the windows and the
+loss budgets. Allow the design to change. With $n$ ordinary labels and
+$M$ sites, let $g(M)$ be the least number of groups. In the paper's
+target class the largest possible ratio $g(M+1)/g(M)$ is $n$ for
+$n\ge 2$, except that three labels give a factor of four. The following
+designs attain the bound.
+\begin{center}
+\begin{tabular}{@{}rrrrrr@{}}
+\toprule
+Labels & Windows & Drops & Target & Sites & Groups\\
+\midrule
+2 & 2 & 0 & $\{1\}$ & $1\to2$ & $1\to2$\\
+3 & 4 & 2 & $\{3\}$ & $3\to4$ & $1\to4$\\
+8 & 8 & 6 & $\{7\}$ & $7\to8$ & $1\to8$\\
+\bottomrule
+\end{tabular}
+\end{center}
+No spurious window is allowed in these examples. The two graph
+inputs in the earlier reduction now have proofs. A direct matching
+argument bounds capacity. An explicit construction fills every
+required intermediate size.
+\resources{group-ratio}{\lean{GroupRatio}{Upper bound}\sep
+\lean{GroupRatioSharp}{Attainment}\sep\checkdir{group-ratio}{Tests}}
+
+\paper{Paired lag tests across three meeting rooms}
+In six further AMI meetings, changing one microphone affected the
+common-shift test more during marked word overlap. The contrast
+averaged 22.21 percentage points, weighting the rooms equally. Keeping
+eight of ten lags reduced the mean to 13.79 points. In one meeting
+three label exchanges could erase the direction of the first contrast.
+\resources{microphone-pairs}{\lean{PairedExchanges}{Swap criterion}\sep
+\checkdir{microphone-pairs}{Data and plan}}
+
+\paper{How small can an exact certificate be?}
+Take groups of four, three and two simultaneous arrivals separated
+by more than one window width. With two hidden windows, two drops
+remain necessary. An exact lower certificate can use six paths or
+eight, never seven. Proving that zero drops are impossible takes
+only three paths.
+\resources{hidden-peaks}{\lean{HiddenSpectrum}{Sizes}\sep
+\lean{HiddenRefutation}{Rejection}}
+
 \paper{Checking the results}
 The \file{CONTENTS.md}{proof catalogue} distinguishes written arguments,
 \folder{lean}{Lean~4 proofs} and \file{computations/verify.py}{exact computations}.
-The count examples combine synthetic inputs or features. None establishes human detection in field conditions.
+No study establishes human detection in field conditions.
 
 \small
 \textbf{Research disclosure.}

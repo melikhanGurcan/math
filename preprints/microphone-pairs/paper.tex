@@ -1,0 +1,198 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=1in,headheight=15pt,headsep=18pt,footskip=30pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage{tikz}
+\pdfinfoomitdate=1
+\pdftrailerid{}
+\pdfsuppressptexinfo=15
+\pdfinfo{
+ /Title (Paired lag tests across three meeting rooms)
+ /Author <feff004d0065006c0069006b00680061006e0020004700fc007200630061006e>
+ /Creator () /Producer ()
+}
+\pagestyle{myheadings}
+\markright{\small\textsf{ACOUSTIC INVERSE PROBLEMS}\hfill\textsf{RESEARCH DRAFT}\qquad}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\setlength{\emergencystretch}{1em}
+\newcommand{\R}{\mathbb R}
+\newcommand{\ce}[1]{\left\lceil #1\right\rceil}
+\newcommand{\heading}[1]{\par\addvspace{9pt}{\large\bfseries #1\par}\nobreak}
+\newcommand{\A}{\mathsf A}
+\newcommand{\B}{\mathsf B}
+\newcommand{\C}{\mathsf C}
+\newtheorem{thm}{Theorem}
+\begin{document}
+\thispagestyle{plain}
+{\small\textsf{ACOUSTIC INVERSE PROBLEMS}\hfill\textsf{20 DECEMBER 2026 \quad / \quad RESEARCH DRAFT}}\par
+\vspace{4pt}\hrule\vspace{13pt}
+{\LARGE\bfseries Paired lag tests across three meeting rooms\par}
+\vspace{5pt}
+{\large Melikhan G\"urcan}\hfill Dizzy Audio Yaz\i l\i m A.\c S. \enspace$\cdot$\enspace Istanbul, T\"urkiye\par
+\vspace{-3pt}
+{\small\textit{Correspondence}\enspace\texttt{team@dizzyaudio.com}\hfill\textit{Author}\enspace\texttt{melikhangurcan@hotmail.com}\par}
+\vspace{6pt}
+\textbf{Abstract.}
+Changing one microphone altered the fit of a common lag in an earlier
+three-meeting study. We test the direction of the effect on six other
+AMI meetings in three rooms. Each second supplies two paired outcomes.
+The contrast between overlapping and isolated word marks has the same
+sign in all six meetings. Its room-weighted mean is 22.21 percentage
+points. In one meeting, exchanging as few as three pairs of labels
+would erase the sign. We give a sharp finite-sample calculation of this
+sensitivity and formalize its arithmetic in Lean.
+
+\heading{1\quad A paired question}
+
+A timing check can appear to distinguish two annotation classes simply
+because of how the microphones were chosen. We ask whether switching
+from Array1 channels 01 and 05 to 01 and 02 changes the pass rate
+\emph{more} during marked overlap. We keep channel 01 and the recording
+second fixed. For each second write
+\[
+ Z = {\bf1}\{\text{01 and 02 pass}\}-{\bf1}\{\text{01 and 05 pass}\}.
+\]
+In each meeting we compute $\Delta=\overline Z_O-\overline Z_S$, where
+$O$ denotes marked overlap and $S$ single-track activity as defined below.
+The two kinds of agreement both have score zero.
+
+\textbf{A check on the interpretation.}
+If both pairs always pass, $\Delta=0$. A positive $\Delta$ can also
+occur when the first pair is almost always compatible, simply because the
+second pair fails more frequently in $O$. The contrast measures a change
+in compatibility. Neither the sign nor the size identifies a speaker.
+
+\heading{2\quad Fixed protocol}
+
+The public analysis plan lists six candidate series per room in order.
+We selected the first two with all required files available, excluding
+the three prior series. The list, exclusions, sign, lag search and
+sensitivity measure were recorded locally before processing the new
+audio. No independent registration time is claimed.
+
+For each complete second we use the midpoints of ten consecutive
+100\,ms blocks. Count distinct tracks with an active non-punctuation
+word at each midpoint, including the start and excluding the end.
+At least two midpoints with multiple tracks define $O$. No such midpoint
+and at least five with one track define $S$. The other seconds stay
+outside the contrast. Single-track activity can involve a change of
+speaker. Word times use automatic alignment. Two ES2008a words without usable times were omitted.
+
+\newpage
+\heading{3\quad Measurements on the same seconds}
+
+For each block of 1,600 samples, let $x$ be channel 01 and $y$ the
+other channel. Choose the smallest maximizing lag in
+\[
+ \mathop{\rm arg\,max}_{d\in\{-10,\ldots,10\}}
+   \sum_{i=10}^{1589} x_i y_{i+d}.
+\]
+The scores are signed integer dot products. We keep even quiet blocks.
+If all scores tie, the rule returns $-10$. This convention can create
+agreement in silent passages. No voice detector is used.
+
+For the primary outcome, all ten lags must have range at most eight
+samples. The sensitivity check retains any eight of ten within that
+same range. Under the convention of two independent endpoint errors
+of radius two per lag, this is the intersection test for a single shift.
+Indeed, the fitted value lies in every retained interval of radius
+four, precisely when the largest and smallest centres differ by at
+most eight. This convention does not describe the error distribution
+of a correlation estimator.
+
+\begin{center}
+\small
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+&\multicolumn{2}{c}{Seconds}&\multicolumn{2}{c}{Ten required}&
+\multicolumn{2}{c}{Eight required}\\
+Meeting& $S$ & $O$ & $\Delta$ (pp)&Swaps&$\Delta$ (pp)&Swaps\\
+\midrule
+ES2006a & 852 &151 &21.10&27&7.39&10\\
+ES2008a & 715 & 59 & 6.68& 3&5.54&4\\
+IS1004a & 548 & 37 &35.93&12&23.89&9\\
+IS1005a & 552 & 94 &32.94&27&19.85&16\\
+TS3007a & 904 &189 &17.03&26&13.44&22\\
+TS3008a & 685 &182 &19.57&29&12.62&19\\
+\midrule
+Equal-room mean & & &22.21&&13.79&\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+There are 4,256 seconds in $S$, 712 in $O$ and 2,140 in neither,
+for 7,108 in total. We average meetings within each room and give the
+three rooms equal weight. With all ten lags retained the mean contrasts
+are 13.89 points for Edinburgh, 34.43 for Idiap and 18.30 for TNO.
+The contrast decreases in every meeting when two lags can be dropped.
+
+\textbf{One meeting in detail.}
+For ES2008a the sum of scores in $O$ is 23. In $S$ the sum is
+$232-1=231$. Thus $\Delta=23/59-231/715$.
+An exchange that moves a $+1$ score out of $O$ and a $-1$ score
+into it reduces the difference by $2(1/59+1/715)$.
+Only one such change is possible. Two further exchanges with zero
+scores suffice. Section 4 shows why no two exchanges suffice.
+
+\newpage
+\heading{4\quad How many labels must change?}
+
+Hold the measured scores and both class sizes fixed. One swap exchanges
+the class labels of one second from each group. Consider $t$ disjoint
+swaps. For a class $A$ of size $n$ with $p$ positive and $q$ negative
+scores, write
+\[
+ B_A(t)=\min(t,p)-\max(0,t+q-n).
+\]
+This is the largest possible sum on $t$ of its seconds. Write $-A$
+for the class with all scores negated. Put $m=|S|$, $n=|O|$ and
+$D=m\sum_O Z-n\sum_S Z$.
+
+\begin{thm}
+For $0\le t\le\min(n,m)$ and $nm>0$, exactly $t$ disjoint swaps
+can make $\Delta$ nonpositive if and only if
+\[
+ D\le (m+n)\bigl(B_O(t)+B_{-S}(t)\bigr).
+\]
+\end{thm}
+\begin{proof}
+At most $\min(t,p)$ chosen scores can be positive, and at least
+$\max(0,t+q-n)$ must be negative. Taking positives first, then
+zeros, then negatives attains both bounds together. Moving a sum $u$
+out of $O$ and a sum $v$ into it reduces $D$ by $(m+n)(u-v)$.
+The two selections are independent and can be paired arbitrarily.
+The largest possible reduction is therefore the displayed right side.
+\end{proof}
+
+The smallest successful $t$ gives the table entry. It always exists.
+For a positive contrast, exchange the entire smaller class with an
+equal-sized subset of the larger class chosen to maximize the reduction.
+The selected mean in the larger class is at least as favorable to the
+exchange as its full mean. The reduction therefore reaches the original
+difference. Scanning $t$ avoids assuming that success is monotone.
+
+\textbf{Scope.}
+A swap is a stress test on labels, with no model for how words actually
+move under alignment error. Consecutive seconds are dependent. Meetings
+come from the same corpus. Missing files may influence selection. These
+six contrasts provide no population guarantee, ground truth on source
+counts or evidence of performance in disaster response.
+
+\small
+\textbf{Sources and verification.}
+AMI Consortium, \emph{AMI Meeting Corpus}, CC BY 4.0, and its meeting
+room, ID and transcription documentation. The earlier study is
+M.~G\"urcan, \emph{Shared timing shifts in recorded meetings} (2026).
+See \texttt{computations/microphone-pairs} for source links and exact
+frequencies. \texttt{Paired.exchangeIff} in the corresponding
+module checks the three-cell selection argument. The audio analysis
+and transcription labels are outside the proof.
+\textbf{Research disclosure.}
+Melikhan G\"urcan developed a proprietary AI research architecture at
+Dizzy Audio Yaz\i l\i m A.\c S. OpenAI ChatGPT and Codex assisted with
+mathematics, proofs, software, tests and writing. The accompanying checks
+run independently of the private system. This draft awaits peer review.
+
+\smallskip
+\textsf{CC BY 4.0 \quad / \quad Melikhan G\"urcan \quad / \quad creativecommons.org/licenses/by/4.0/}
+\end{document}

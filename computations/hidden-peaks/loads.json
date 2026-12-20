@@ -1,0 +1,59 @@
+{
+  "by_length": [
+    1,
+    1,
+    2,
+    5,
+    14,
+    42,
+    132,
+    429,
+    1430
+  ],
+  "example": [
+    {
+      "drops": 9,
+      "h": 0,
+      "saving": 4,
+      "sizes": [
+        9
+      ]
+    },
+    {
+      "drops": 5,
+      "h": 1,
+      "saving": 3,
+      "sizes": [
+        8,
+        9
+      ]
+    },
+    {
+      "drops": 2,
+      "h": 2,
+      "saving": 2,
+      "sizes": [
+        6,
+        8
+      ]
+    },
+    {
+      "drops": 0,
+      "h": 3,
+      "saving": 0,
+      "sizes": [
+        0,
+        3,
+        6
+      ]
+    }
+  ],
+  "grid": {
+    "multiple_sizes": 5091,
+    "patterns": 2056,
+    "shorter_than_tight": 22124,
+    "strict_budgets": 29623,
+    "subsets_per_side": 431059,
+    "window_budgets": 19633
+  }
+}

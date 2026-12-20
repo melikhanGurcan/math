@@ -30,6 +30,11 @@ TABLES = (
     ("joint-projections", "check.py", "expected.json"),
     ("clock-rounding", "check.py", "expected.json"),
     ("meeting-overlap", "check.py", "expected.json"),
+    ("microphone-pairs", "check.py", "expected.json"),
+    ("group-counts", "direct.py", "direct.json"),
+    ("group-ratio", "check.py", "expected.json"),
+    ("hidden-peaks", "loads.py", "loads.json"),
+    ("joint-projections", "growth.py", "growth.json"),
     ("support-languages", "check.py", "expected.json"),
 )
 

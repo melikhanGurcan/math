@@ -30,7 +30,8 @@ The [real perturbation theorem](lean/IntervalCertificates/PeakCounts.lean) class
 | Coverage and one placement for a complete interval | [covering](lean/IntervalCertificates/HiddenCoverage.lean), [disjunction, interval, best](lean/IntervalCertificates/HiddenMasks.lean) |
 | Separated arrival equations and a strict difference between models | [exactCounts](lean/IntervalCertificates/HiddenArrivals.lean), [relax, strict](lean/IntervalCertificates/HiddenComparison.lean) |
 | Dropping paths or covering them with hidden windows | [step, dual](lean/IntervalCertificates/HiddenResidual.lean) and [deleteIff, continuousIff](lean/IntervalCertificates/HiddenContinuous.lean) |
-| Mixed min-max formula and price search | Written arguments and [finite checks](computations/hidden-peaks/) |
+| Mixed min-max formula and price search | [minmax](lean/IntervalCertificates/HiddenMinmax.lean), [binary search](lean/IntervalCertificates/HiddenThreshold.lean) and [finite checks](computations/hidden-peaks/) |
+| Possible sizes of tight certificates and shortest strict rejection | [sizeSpectrum](lean/IntervalCertificates/HiddenSpectrum.lean) and [shortestRefutation](lean/IntervalCertificates/HiddenRefutation.lean) |
 
 [Sharp resource bounds for gaps in acoustic source counts](preprints/isolated-windows/paper.pdf) · [LaTeX](preprints/isolated-windows/paper.tex) · [Article map](preprints/isolated-windows/)
 
@@ -46,8 +47,15 @@ The [real perturbation theorem](lean/IntervalCertificates/PeakCounts.lean) class
 |---|---|
 | A one-site increase takes the minimum from one to $n$ groups | [jump](lean/IntervalCertificates/GroupJump.lean) for every allowed perturbation, independent of the two graph inputs |
 | Lower bound for a prescribed target at an exact site total | [Group capacities](lean/IntervalCertificates/GroupBarrier.lean) and [right endpoints](lean/IntervalCertificates/GroupLower.lean) |
-| Constructive allocation and sharp criterion | [GroupUpper](lean/IntervalCertificates/GroupUpper.lean), [criterion](lean/IntervalCertificates/GroupOptimum.lean) and [scheduleCriterion](lean/IntervalCertificates/GroupSchedule.lean), assuming the stated graph bound and supply of graphs |
-| Extremal graph bound and realizations used by that criterion | Written proofs and [finite checks](computations/group-counts/) |
+| Constructive allocation and sharp criterion | [GroupUpper](lean/IntervalCertificates/GroupUpper.lean), [criterion](lean/IntervalCertificates/GroupOptimum.lean) and [scheduleCriterion](lean/IntervalCertificates/GroupSchedule.lean) and [exactMinimum](lean/IntervalCertificates/GroupComplete.lean) |
+| Extremal graph bound and realizations used by that criterion | [Matching upper bound](lean/IntervalCertificates/GroupBound.lean), [construction](lean/IntervalCertificates/GroupSupply.lean) and [switches](computations/group-counts/direct.py) |
+
+[The sharp increase in delay groups from one extra site](preprints/group-ratio/paper.pdf) · [LaTeX](preprints/group-ratio/paper.tex) · [Article map](preprints/group-ratio/)
+
+| Claim | Evidence |
+|---|---|
+| Largest factor from one additional candidate site | [scheduleRatio](lean/IntervalCertificates/GroupRatio.lean), [ratioAttained](lean/IntervalCertificates/GroupRatioSharp.lean) and [cases](computations/group-ratio/) |
+| Stronger factor for at least three required labels after losses | [manyRatio](lean/IntervalCertificates/GroupRatio.lean) |
 
 [Testing a common time shift on binaural room responses](preprints/binaural-timing/paper.pdf) · [LaTeX](preprints/binaural-timing/paper.tex) · [Research note](preprints/binaural-timing/)
 
@@ -73,7 +81,16 @@ The [real perturbation theorem](lean/IntervalCertificates/PeakCounts.lean) class
 | Largest change in a rounded increment under the nearest-even rule | [Nearest, increment, extremum](lean/IntervalCertificates/PhaseExtremum.lean) |
 | One retained set for all pairs of clock offsets, with displacement fitted afterwards | [robust, sampled, quota](lean/IntervalCertificates/PhaseCriterion.lean) |
 | Sharp half-sample radius bounds for separate timestamp rounding | [original, forward, recover, tight](lean/IntervalCertificates/PhaseBounds.lean) |
+| Choosing labels before observing the offsets | [minimax](lean/IntervalCertificates/PhaseMinimax.lean) and [nearby phases](lean/IntervalCertificates/PhaseSelection.lean) |
+| Smallest sharp example with a required origin and quota two | [fiveSharp](lean/IntervalCertificates/PhaseQuota.lean) and [fiveNecessary](lean/IntervalCertificates/PhaseLeast.lean) |
 | Comparison with rounding a lag directly on 96 dEchorate records | [Finite calculation over clock phases](computations/clock-rounding/check.py) |
+
+[Paired lag tests across three meeting rooms](preprints/microphone-pairs/paper.pdf) · [LaTeX](preprints/microphone-pairs/paper.tex) · [Article map](preprints/microphone-pairs/)
+
+| Claim | Evidence |
+|---|---|
+| Minimal label exchanges within one meeting | [exchangeIff](lean/IntervalCertificates/PairedExchanges.lean), [aggregate check](computations/microphone-pairs/check.py) |
+| Six additional meetings, two pairs and two quotas | [Plan](computations/microphone-pairs/plan.md), [sources](computations/microphone-pairs/) and [extraction](computations/microphone-pairs/extract.py) |
 
 [Shared timing shifts in recorded meetings](preprints/meeting-overlap/paper.pdf) · [LaTeX](preprints/meeting-overlap/paper.tex) · [Article map](preprints/meeting-overlap/)
 
@@ -253,7 +270,7 @@ The uniform theorem quantifies over the other slopes. Different product cells ne
 | Number of possible counts and two largest values | [spectrumSizes, extremes](lean/IntervalCertificates/ClockExtrema.lean) |
 | Signed cancellation and distinct unions in an increasing network | [routeLive](lean/IntervalCertificates/ParityLive.lean), [signedZero](lean/IntervalCertificates/ParitySigned.lean), [signedNonempty](lean/IntervalCertificates/ParityCount.lean) and [unionsEq](lean/IntervalCertificates/ParityPaths.lean) |
 | Signed count and parity of distinct nonempty shortest-path unions | [familiesEq](lean/IntervalCertificates/ParityShortest.lean), [minimumExists, minimumPotential](lean/IntervalCertificates/ParityTrails.lean), [networkSum, networkSplit, oddIff](lean/IntervalCertificates/ParityTheorem.lean) |
-| Equal rank parities in each nontrivial interval of unions | Written argument and [finite checks](computations/clock-paths/) |
+| Equal rank parities in each nontrivial interval of unions | [interval sum](lean/IntervalCertificates/ParityGrading.lean), [rank-two intervals and inversion](lean/IntervalCertificates/ParityConsequences.lean), [examples](computations/clock-paths/) |
 
 ## Families of supports and possible row counts
 
@@ -281,6 +298,7 @@ The uniform theorem quantifies over the other slopes. Different product cells ne
 | Active positions and the sharp factor of three | [finalSegment, realWidth](lean/IntervalCertificates/JointWidth.lean), [thinBlock](lean/IntervalCertificates/JointBlocks.lean) and [sharpWidth](lean/IntervalCertificates/JointSharp.lean) |
 | Finite search across all positive lengths and stability for lengths at least $3k+3$ when minimal counts are at most $k$ | [jointIff, stableTest](lean/IntervalCertificates/JointBound.lean), [testIff](lean/IntervalCertificates/JointDecision.lean) |
 | Full intervals attained together and 40 possible pairs when minimal counts are at most three | Written construction and [finite classification](computations/joint-projections/) |
+| Counts through a minimal-support limit of eight and persistence | [State computation](computations/joint-projections/growth.py) with [witness checks](computations/joint-projections/growth.json) |
 
 ### [Gaps in seven-block certificate supports](preprints/seven-block-gaps/paper.pdf)
 

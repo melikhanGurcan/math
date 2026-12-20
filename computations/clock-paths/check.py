@@ -238,7 +238,7 @@ def weighted_graphs():
     }
     # Count a labelled family only once, even when many graphs have it.
     seen = set()
-    intervals = covers = 0
+    intervals = covers = diamonds = checks = 0
     def rank(X):
         return 2*X.bit_count()-degree[X]
     for name,weights in patterns.items():
@@ -278,7 +278,13 @@ def weighted_graphs():
             if frozenset(unions) not in seen:
                 seen.add(frozenset(unions))
                 U = unions|{0}
+                # Integer data with both signs.
+                def f(X): return ((7*X+13)%79)-39
+                total = {X:sum(f(Y) for Y in U if Y&X==X) for X in U}
                 for A in U:
+                    value = sum((-1)**(rank(X)-rank(A))*total[X] for X in U if X&A==A)
+                    check(value==f(A))
+                    checks += 1
                     for B in U:
                         if A==B or A&B!=A:
                             continue
@@ -286,6 +292,9 @@ def weighted_graphs():
                         delta = rank(B)-rank(A)
                         check(delta>0 and (delta==1)==(len(mids)==2))
                         check(sum((-1)**(rank(C)-rank(A)) for C in mids)==0)
+                        if delta==2:
+                            check(len(mids)==4)
+                            diamonds += 1
                         intervals += 1
                         covers += delta==1
             minus += odd
@@ -296,6 +305,8 @@ def weighted_graphs():
                          'multiple_unions':multiple,'largest':largest}
     results['distinct_families_including_empty'] = len(seen)
     results['strict_intervals'] = intervals
+    results['rank_two'] = diamonds
+    results['inversions'] = checks
     results['cover_relations'] = covers
     return results
 

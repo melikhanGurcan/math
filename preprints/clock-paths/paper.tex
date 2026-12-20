@@ -39,7 +39,9 @@ supports. For a synthetic delay model we determine every possible count
 after replacing one row by $n$ two-edge paths. The number of distinct
 counts is 14, 19 or 23 as $n=1$, $n=2$ or $n\ge3$. We derive an
 integer cancellation law for positive-length directed networks. The relevant
-objects are distinct unions of shortest paths. Their number is odd whenever a route exists.
+objects are distinct unions of shortest paths. Their number is odd
+whenever a route exists. Cancellation on every strict inclusion interval
+also recovers individual integer values from their upper totals.
 
 \heading{1 \quad What changes when a row is split?}
 Suppose the inequality $s-t\le3R$ is replaced by the constraints
@@ -421,13 +423,67 @@ The interval proof uses the same elementary cancellation as the global
 result. It makes no claim of priority for the parity or rank properties.
 
 \newpage
-\heading{8 \quad Verification and scope}
+\heading{8 \quad Recovering individual values from totals}
+The interval identity gives two useful consequences. Write
+$\mathcal L=\mathcal U\cup\{\varnothing\}$ and use the inclusion order.
+All sums in this section range over members of $\mathcal L$.
+
+\textbf{Intervals of rank two.}
+If $A\subsetneq B$ and $\kappa(B)=\kappa(A)+2$, there are exactly
+two members strictly between them. Indeed both endpoints have positive
+sign in Theorem 4. Every intermediate member must have rank
+$\kappa(A)+1$ and therefore negative sign. The signed total vanishes,
+forcing two such members. The two are incomparable by strict rank
+increase.
+
+\textbf{Inversion.}
+Let $f$ attach an arbitrary integer to each union. Suppose that for each
+$X$ we observe only the aggregate $H(X)$ over all unions containing $X$.
+Then the following form of M\"obius inversion recovers $f$.
+\[
+ H(X)=\sum_{Y\supseteq X}f(Y),\qquad
+ \boxed{f(A)=\sum_{X\supseteq A}(-1)^{\kappa(X)-\kappa(A)}H(X)} .
+\]
+Substitute the definition of $H$ and exchange the finite sums. Each
+$f(Y)$ with $Y\supseteq A$ receives the signed sum over $[A,Y]$ as
+its coefficient. That coefficient equals one for $Y=A$ and vanishes
+for every strict inclusion by Theorem 4. This proves the formula.
+
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,>=stealth,font=\small]
+\definecolor{accent}{RGB}{18,86,102}
+\foreach \name/\x/\y/\value in {a/0/0/1,b/-1.4/1.1/{1,2},c/1.4/1.1/{1,3},d/0/2.2/{1,2,3}}{
+  \node[draw=accent,fill=accent!6,rounded corners=2pt,inner sep=5pt]
+    (\name) at (\x,\y) {$\{\value\}$};
+}
+\foreach \i/\j in {a/b,a/c,b/d,c/d}{\draw[accent,->,thick] (\i)--(\j);}
+\node[anchor=west,text width=6.8cm,align=left] at (3,1.1)
+  {Each number denotes a whole two-edge path. The upper endpoint
+   contains all three paths. Both middle unions contain path 1 and
+   one other path. Arrows indicate covers.};
+\end{tikzpicture}
+\end{center}
+
+\textbf{Example.}
+In the three-path example of Section 7 take $f(X)$ to be the number of
+edges in $X$. In the displayed interval the four values are $2,4,4,6$,
+in increasing rank order. Their upper totals are $16,10,10,6$.
+The lower value follows from the four observed totals alone,
+\[
+                          16-10-10+6=2.
+\]
+The signs depend only on rank differences. The formula assumes access
+to the required aggregates and does not supply a bound on the cost of
+enumerating the family.
+
+\newpage
+\heading{9 \quad Verification and scope}
 \textbf{Formal scope.}
 Lean covers the parallel replacement in Section 3 for all admissible
 parameters and arbitrary real splits of the common coefficient.
-It also covers Theorem 3 independently of the interval model. The
-general transfer to certificates in Theorem 2, the resulting general
-spectrum and the interval argument of Theorem 4 are written proofs.
+It also covers Theorems 3 and 4 and both consequences in Section 8.
+The general transfer from networks to certificates in Theorem 2 and
+the resulting general spectrum remain written proofs.
 
 \begin{center}
 \small
@@ -443,6 +499,9 @@ Coverage by terminal paths & \texttt{coveredIff}, \texttt{unionsEq}\\
 Existence of minimum and potential & \texttt{minimumExists}, \texttt{minimumPotential}\\
 Tight-edge equivalence & \texttt{attainedIff}, \texttt{familiesEq}\\
 Theorem 3 & \texttt{networkSum}, \texttt{networkSplit}, \texttt{oddIff}\\
+Strict growth and covers & \texttt{networkRankStrict}, \texttt{networkCoverIff}\\
+Theorem 4 & \texttt{networkAllRanks}, \texttt{networkIntervalSum}\\
+Section 8 & \texttt{networkDiamond}, \texttt{networkInversion}\\
 \bottomrule
 \end{tabular}
 \end{center}
