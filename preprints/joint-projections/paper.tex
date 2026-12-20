@@ -468,4 +468,77 @@ uses either a witness with matching live coordinates or a violated credit
 bound. The empty filter is immediate. The final results
 \texttt{stableVerified}, \texttt{tailVerified} and \texttt{onsetIff}
 apply to real inputs, independently of the programs used for enumeration.
+\newpage
+\heading{Appendix D \quad Counting by reading the input backwards}
+
+For $k\ge2$ the all-length count exceeds the persistent count by
+exactly four. Appendix C identifies the four extra pairs. To count
+the others we need only length $3k$ with the initial pair absent.
+The calculation below builds its own two automata from the six ratio
+cells. It uses neither the quotient in Appendix A nor the five filters
+in Appendix B.
+
+\textbf{Reading visible labels.}
+At the left edge of a suffix store two sets of ratio cells, $U$ and
+$V$. The first permits exactly the selected suffix support. The second
+permits a proper subset. At the rightmost pair initialize them by
+equality and strict inclusion of nonempty pair labels. At each step
+prepend a payment bit and a pair label. For $U$ take the inverse image
+through a transition with exactly these observations. For $V$ allow
+any contained observations into $V$, or strictly contained observations
+into $U$. Thus the two sets have the stated meanings by induction.
+Discard an empty $U$. At the leftmost pair, the absent cell must lie in $U$ and,
+for minimality, outside $V$. For all supports omit $V$ entirely.
+
+\textbf{Counting costs.}
+At a fixed digit take every choice of new observations. A state carries
+the set of payments so far. Shift it by the new payment and take unions
+at each destination. If $R_i$ denotes the old counts in state $i$,
+then for digit $d$ and edge cost $b$ the update is
+\[
+   R'_j=\bigcup_{i\xrightarrow{d,b}j}\{a+b:a\in R_i\}.
+\]
+Trimming states with no path to acceptance leaves
+seven states for each calculation. In each, a single state accepts. It
+has an unpaid loop on every digit, and every edge entering it from a
+different state costs one. These facts are checked on the finite graphs.
+
+\textbf{Discarding irrelevant counts.}
+For any remaining input, mark the coordinates that can reach either
+accepting state. The two final coordinates give the first mark set.
+Closing under inverse digit transitions gives 19 sets. If the accepting
+minimal coordinate already exceeds the cap, discard the record.
+Otherwise flag each nonaccepting minimal coordinate containing a
+count $\ge k$. Any completion reading one of these flags must exceed
+the cap, since acceptance takes another payment. Keep the union of
+all mark sets avoiding the flags. Outside this union replace ordinary
+counts by the empty set and minimal counts by $\{k\}$.
+For example, let a suffix contribute $9$ in a flagged coordinate
+at $k=9$. A completion using it would contribute at least $10$ to
+$Q$, even if the same completion had cheaper paths.
+A completion avoiding the flags sees unchanged inputs. Every other
+completion still sees a flag and fails. Thus the replacement preserves
+all capped outcomes, even when applied after every digit.
+
+\begin{center}
+\small
+\begin{tabular}{rrrrr}
+\toprule
+$k$ & Length & Final records & Distinct persistent pairs & All lengths\\
+\midrule
+3 & 9 & 141 & 36 & 40\\
+9 & 27 & 62,773 & 15,694 & 15,698\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\textbf{Evidence.}
+The sorted output pairs give the same digests as the forward
+calculation. In Lean, \texttt{JointCount} proves that the forward
+filtered recurrence covers exactly the required outputs, identifies
+equal outputs once and gives the four-pair difference. The lemma
+\texttt{ReverseCount.trim\_correct} proves the abstract flag rule assuming
+context coverage and positive entry costs. The table is
+a numerical computation. Its large cardinalities have not been
+evaluated in the Lean kernel.
 \end{document}

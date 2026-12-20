@@ -2,6 +2,15 @@
 
 ## Acoustic inverse problems
 
+[Two forbidden counts determine local acoustic capacity](preprints/masked-capacity/paper.pdf) · [LaTeX](preprints/masked-capacity/paper.tex) · [Article map](preprints/masked-capacity/)
+
+| Claim | Evidence |
+|---|---|
+| One forbidden count can explain all larger failures | [single, minimum and uniform](lean/IntervalCertificates/GroupMaskSingle.lean) |
+| Two tests suffice simultaneously for every trial size of a slot | [sizeIff, crossing and two](lean/IntervalCertificates/GroupCross.lean) |
+| Small conflicts, disjoint deletions and exact search | [compact and packing](lean/IntervalCertificates/GroupMask.lean), [solveExact and enclose](lean/IntervalCertificates/GroupMaskSearch.lean), [exactCertificate](lean/IntervalCertificates/GroupMaskBound.lean) |
+| Two profile algorithms and complexity bounds | Written proofs in Sections 4 and 5. [Calculation and certificate checker](computations/masked-capacity/) and [extended comparison](computations/masked-capacity/full.json) |
+
 [Adding pulse sites without moving the original layout](preprints/anchored-sites/paper.pdf) · [LaTeX](preprints/anchored-sites/paper.tex) · [Article map](preprints/anchored-sites/)
 
 | Claim | Evidence |
@@ -13,8 +22,8 @@
 
 **Extensions to related studies**
 
-* [Shared centres, Section 5](preprints/shared-centers/). [All scores](lean/IntervalCertificates/SharedCenterSharp.lean) holds for at least two centres and arbitrary nonnegative radii. [Point histograms](lean/IntervalCertificates/SharedCenterPoint.lean) give the two-receiver classification at one centre. The mixed one-centre argument is written. [Enumeration](computations/shared-centers/point.py).
-* [Timing changes, Sections 5–7](preprints/timing-blocks/). [Budget threshold](lean/IntervalCertificates/PairedBudget.lean), [tradeoff](lean/IntervalCertificates/PairedTradeoff.lean), [single change](lean/IntervalCertificates/PairedJump.lean). The [measurements](computations/timing-blocks/robustness.md) use previously available recordings.
+* [Shared centres, Section 5](preprints/shared-centers/). [All scores](lean/IntervalCertificates/SharedCenterSharp.lean) holds for at least two centres and arbitrary nonnegative radii. [Point histograms](lean/IntervalCertificates/SharedCenterPoint.lean) give the two-receiver classification at one centre. The [mixed one-centre theorem](lean/IntervalCertificates/SharedMixSpectrum.lean) treats arbitrary nonnegative radii. For a shared shift see the [two-coefficient test](lean/IntervalCertificates/SharedMixClock.lean) and [three-coefficient obstruction](lean/IntervalCertificates/SharedMixBoundary.lean). [Enumeration](computations/shared-centers/point.py).
+* [Timing changes, Sections 5–7](preprints/timing-blocks/). [Budget threshold](lean/IntervalCertificates/PairedBudget.lean), [tradeoff](lean/IntervalCertificates/PairedTradeoff.lean), [single change](lean/IntervalCertificates/PairedJump.lean). The [measurements](computations/timing-blocks/robustness.md) use previously available recordings. Sections 8–9 add [bounded changes](computations/timing-blocks/bounded.md) and [proofs about thresholds and selecting cuts](lean/IntervalCertificates/PairedLimit.lean).
 
 [Gaps in source counts from direct and reflected arrivals](preprints/acoustic-catalogues/paper.pdf) · [LaTeX](preprints/acoustic-catalogues/paper.tex) · [Article map](preprints/acoustic-catalogues/)
 
@@ -332,6 +341,7 @@ The uniform theorem quantifies over the other slopes. Different product cells ne
 | Full intervals attained together and 40 possible pairs when minimal counts are at most three | Written construction and [finite classification](computations/joint-projections/) |
 | Counts through a minimal-support limit of eight and persistence | [State computation](computations/joint-projections/growth.py) with [witness checks](computations/joint-projections/growth.json) |
 | Exact onset at $3\max(1,k)$ | [Proof for all positive lengths](lean/IntervalCertificates/JointTriple.lean), [trajectory correspondence](lean/IntervalCertificates/JointBridge.lean), [short layers](lean/IntervalCertificates/JointFiniteShort.lean), [replacement](lean/IntervalCertificates/JointFiniteReplace.lean), [computational counts](computations/joint-projections/stability.py) |
+| Count the persistent pairs, then add four for caps at least two | [Finite images and cardinalities](lean/IntervalCertificates/JointCount.lean), [backward trimming under the stated hypotheses](lean/IntervalCertificates/JointCountReverse.lean). The [cap-nine result](computations/joint-projections/reverse-full.json) is computational. |
 | Counts through nine and check on the original 35 states | [Count table](computations/joint-projections/stability.json), [prefix check](computations/joint-projections/raw.py) |
 
 ### [Gaps in seven-block certificate supports](preprints/seven-block-gaps/paper.pdf)

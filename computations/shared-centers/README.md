@@ -38,3 +38,20 @@ The 1,316 profiles use 49,280 moves and realize 8,737 distinct pairs of profile 
 Run `python3 -IB point.py` or `python3 -IBO point.py`. Both commands should match the second reference output. For two point receivers, sort time columns by the pair of nonnegative arrival multiplicities and omit zero columns. This enumerates the possible histograms up to time relabelling. The top $h$ column sums give the pooled optimum. For each pair of record sizes $0 \le n_1 \le n_2 \le 9$ and each $h$ from one to four, group by both individual optima. The 82,984 histograms give 2,938 profiles and 10,926 pairs of profile and loss. All 230 profiles missing an intermediate loss have $h=1$.
 
 The transfer construction also runs on 252 three-receiver profiles with radii zero, zero and two. Use every nondecreasing triple of coverages from zero through six and two through four centres. Each row with at least $h$ hits gets two isolated extras. The minimum pitch of eight exceeds twice the largest radius. The 3,888 configurations include 512 checks by a second method that branches on a least right endpoint for records with at most five main hits in total. These are finite consistency checks and may revisit the same configurations.
+
+## One centre with mixed widths and shared shifts
+
+[Program](mixed.py) · [Reference output](mixed.json) · [Indexed real proof](../../lean/IntervalCertificates/SharedMixSpectrum.lean) · [Clock tests](../../lean/IntervalCertificates/SharedMixClock.lean)
+
+Run both commands and compare each output to the reference file.
+
+~~~sh
+python3 -IB mixed.py
+python3 -IBO mixed.py
+~~~
+
+**Freely chosen records.** A row is $(W,D,\varepsilon)$, with $W$ individual hits, $D$ drops and radius $\varepsilon$. Use the two empty forms $(0,0,0),(0,0,1)$ and the product of $W=1,\ldots,4$, $D=0,1$ and $\varepsilon=0,1,3$. Take all 3,276 triples in nondecreasing lexicographic order with repetition. For each integer sum in the one-centre test, retain a representative contribution vector and concentrate its positive-width total. Construct the indexed records and verify the individual maxima, pooled maximum and origin counts by inclusive interval depths. The 14,917 constructions include 7,587 with a divided positive-width row. In 106 triples an intermediate sum is unattainable. Necessity of the test follows from the proof, since the program only constructs predicted scores.
+
+**Shared shift.** Use the six nonempty closed intervals with integer endpoints in $[0,2]$, including singleton intervals. Each family is a multiset of zero through three intervals. Use all ordered pairs of families and the six shift intervals with integer endpoints in $[-1,1]$. Check the returned centre and shift directly. Compare the sweep with enumeration of each integer shift, recomputing the peak over all lower endpoints. Integer inputs admit integer witnesses by the endpoint reduction in Section 7. The reference tests membership directly without using the sweep or its depth routine. The pair tests independently check joint coverage. All 42,336 cases agree. In 11,940 cases every index can be covered. In 4,332 cases the shift interval includes zero and permitting a shift improves on the nominal score.
+
+All counts describe deterministic checks over related synthetic cases. The tests use exact integers, and do not measure running time on physical recordings.

@@ -33,6 +33,10 @@ Let $I_j=\{0,\ldots,j\}$ and suppose $Q\subseteq I_k$. Each attainable pair has 
 
 The least common threshold is $3\max(1,k)$. In particular it is three when $k=0$. The pair $(I_0,I_0)$ is present at length two and gone at length three.
 
+## Does a second enumeration give the same count?
+
+Yes. The [right-to-left calculation](../../computations/joint-projections/reverse.py) starts at the last visible pair, reconstructs possible suffixes and trims cells that cannot contribute to a capped solution. The [full run](../../computations/joint-projections/reverse-full.json) at length 27 reduces 62,773 distinct final records to 15,694 persistent outputs. Including short exceptions gives 15,698 over all positive lengths. The sorted outputs have the same digest as the forward enumeration. Appendix D describes the different states and pruning rule.
+
 ## Evidence
 
 The formal declarations below are in `IntervalCertificates.Pentagons.Projection.Joint`.
@@ -57,10 +61,12 @@ The formal declarations below are in `IntervalCertificates.Pentagons.Projection.
 | Prefix extension, replacement and short cases | [JointFiniteShort](../../lean/IntervalCertificates/JointFiniteShort.lean) and [JointFiniteReplace](../../lean/IntervalCertificates/JointFiniteReplace.lean) |
 | Theorem 4, pairs containing zero | [atOne, atTwo, zeroIff, zeroTargets](../../lean/IntervalCertificates/JointLengths.lean) |
 | Persistence, Theorems 3 and 4 | [persistenceVerified, stableVerified, singleVerified, tailVerified, onsetIff](../../lean/IntervalCertificates/JointTriple.lean) |
+| Filtered forward enumeration, deduplication and the four-pair difference | [JointCount](../../lean/IntervalCertificates/JointCount.lean) |
+| Backward pruning under context coverage and entry cost conditions | [JointCountReverse](../../lean/IntervalCertificates/JointCountReverse.lean) |
 
 In the nested namespace `Growth`, `cannotStartEarlier` gives the lower bound. `stableVerified` applies `stableAtTriple` after proving the correspondence with the original trajectories and all four finite comparisons. The proof checks the coverage of each layer and every witness in Lean. It uses full natural-number updates when a payment could move a count outside the stored byte.
 
-The direct Lean test enumerates finite trajectories. The faster Python calculation uses a different method. The Lean theorem does not verify the Python implementation or the enumeration totals. The cost of the decision procedure remains open.
+The Lean theorems prove the filtered forward recurrence and the identity between its output keys and the attainable pairs. They also justify the abstract pruning rule used for backward counting. The graph instantiation, program execution and large numerical totals remain computational checks. The cost of the decision procedure remains open.
 
 ## Citation
 

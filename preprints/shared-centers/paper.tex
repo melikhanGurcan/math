@@ -32,15 +32,11 @@
 {\small\textit{Correspondence}\enspace\texttt{team@dizzyaudio.com}\hfill\textit{Author}\enspace\texttt{melikhangurcan@hotmail.com}\par}
 \vspace{6pt}
 \textbf{Abstract.}
-Two receivers can each explain every missing arrival with a single
-hidden window and still disagree about its location. We characterize
-when a common placement attains the individual minima. Given only the
-record sizes, the individual optima and the window budget, we determine
-every attainable loss from sharing. The upper bound works for any finite
-number of receivers. The construction realizing every integer in the
-range allows any radii for at least two centres. We classify the one-centre exceptions. Separate drop quotas require a
-different test. Four arrivals suffice to defeat every nonnegative
-weighted comparison at once.
+We determine the loss in coverage when receivers share hidden windows.
+For freely chosen arrival times we classify all losses, including gaps
+at zero radius. For one centre and a common clock shift we prove when
+pairwise tests suffice. We give a sweep for two clock coefficients
+and obstructions for any three distinct coefficients.
 
 \heading{1 \quad When do the individual optima agree?}
 Fix all predicted times and remove arrivals explained by visible peaks.
@@ -256,9 +252,19 @@ prove the two-record criterion and bound for equal radii.
 \texttt{SharedCenterRows} verifies the row selection and balanced upper
 estimate for any finite number of rows. \texttt{SharedCenterQuota}
 proves the interval recurrence. \texttt{SharedCenterWall} checks the
-one-site example. Section 5 gives a formal station construction for $h\ge2$. The motion proof in Section 3 and the minimality arguments are written proofs. Exact computations compare
-24,752 frontiers and 1,316 coverage profiles. Actual acoustic geometry
-may constrain the residual times and preclude the extremal arrangements.
+one-site example. Section 5 gives a formal station construction for $h\ge2$.
+The motion proof in Section 3 and the minimality arguments are written
+proofs. Exact computations compare 24,752 frontiers and 1,316 coverage
+profiles. Actual acoustic geometry may preclude the extremal arrangements.
+
+\heading{A fixed geometry can remove an attainable score}
+Take a single arrival on each of two receivers, at $u$ and $u+3+c$,
+where $u$ is arbitrary and $|c|\le 1/2$. Give them radius one.
+With freely chosen times the shared score can be one or two, as
+Theorem 1 shows. With this common emission the distance is at least
+$5/2$, so the best shared score is always one. Widening the shift
+range to $|c|\le1$ makes two hits possible at the boundary $c=-1$.
+Section 6 describes the exact test for a finite family of such constraints.
 
 \small
 \newpage
@@ -300,17 +306,24 @@ The construction changes the data between instances and requires no
 continuous motion.
 
 \textit{One centre.}
-Count the hits $x_i$ at an optimal common centre. For a point receiver,
-if $x_i<W_i$, a different point has $W_i$ indices. Thus $x_i\le D_i$.
-Conversely, put $x_i$ point hits at the origin. If $x_i<W_i$, put
-$W_i$ more at a private point. Put any remaining indices at distinct
-private singletons. Place all positive-radius rows at separate main
-stations of size $W_i$ with private singleton extras, all positions
-well separated. The initial optimum is $\max(B,\sum_{\varepsilon_i=0}x_i)
-\le C$. Move the positive-radius stations to the origin by Section 3,
-keeping every extra far outside the motion region. Individual optima
-stay fixed. The final pooled optimum is at least $C$, so some step
-attains it.\hfill$\square$
+Count the hits $x_i$ at a pooled optimum. If a point receiver has
+$x_i<W_i$, a distinct location carries $W_i$ hits, so $x_i\le D_i$.
+For the converse, keep the point contributions fixed. Redistribute
+the positive-radius total greedily in any row order up to capacities
+$W_i$. At most one positive-radius row has $0<x_i<W_i$.
+
+On that row put $x_i$ indices at $-\varepsilon_i$ and the remaining
+$W_i-x_i$ main indices at $-3\varepsilon_i$. Its own centre
+$-2\varepsilon_i$ covers both. On every other row put $x_i$ at
+$+\varepsilon_i$. Any such row with $x_i<W_i$ has at least $W_i$
+indices left. On each row group up to $W_i$ remaining indices at a
+private location and isolate any others. For $R=\max_i\varepsilon_i$
+put all private locations beyond $3R$, separated by more than $2R$.
+
+The origin scores $C$. Only the divided row can score to the left.
+On $[0,2R]$ no row can improve its origin score. Farther right only
+one private location can contribute, giving at most $B$. The individual
+optima are exactly $W_i$. This proves sufficiency.\hfill$\square$
 
 \textbf{Two point receivers.}
 For $h=1$ and $a=W_1\le b=W_2$, setting $x_2=b$ gives all
@@ -326,11 +339,136 @@ With $h=2$ the same sizes and individual coverages give $0,1,2,3,4$.
 
 \small
 \textbf{Verification.}
-\texttt{poolWitnesses} proves the incidence guarantee. \texttt{allScores}
-constructs real weighted stations for $h\ge2$. \texttt{onePoint}
-proves the two-point-receiver formula in finite histograms. The mixed
-one-centre proof is written. Among 2,938 two-row profiles from 82,984
-histograms ($0\le n_1\le n_2\le 9$, $1\le h\le4$), all 230 with gaps had one centre. The three-row transfer tests covered 3,888 configurations.
+\texttt{poolWitnesses} proves the incidence guarantee,
+\texttt{allScores} the construction for $h\ge2$, and
+\texttt{Mix.oneWindow} the equivalence for indexed real times when
+$h=1$. The finite histogram formula for two point receivers is
+\texttt{onePoint}. The 14,917 mixed-width constructions across 3,276
+profiles include 106 profiles with gaps. These tests use synthetic data.
+
+\newpage
+\normalsize
+\heading{6 \quad A single shift shared across many arrivals}
+Let $z$ be a common centre. Each retained index in family $A$ requires
+$z\in[a_i,b_i]$ and each in $B$ requires $z\in[d_j+c,e_j+c]$. The
+shift $c$ lies in $[L,U]$, with $L\le U$. Intervals are nonempty and
+closed. For example, a shared additive emission can be subtracted
+from $z$ without changing the problem.
+
+\begin{thm}
+One centre and one shift serve all indices if and only if the
+intervals within each family intersect pairwise and
+\[
+    a_i\le e_j+U,\qquad d_j+L\le b_i
+       \quad(i\in A,\ j\in B).                                      \tag{3}
+\]
+Consequently the largest subset passing all pair tests gives the
+maximum coverage attainable with one shift.
+\end{thm}
+
+\textit{Proof.}
+Every placement satisfies the tests. Conversely, for each nonempty
+family, write $[a,b]$ and $[d,e]$ for its intersection. Each exists
+by taking the largest left and smallest right endpoint. If both
+families occur, the feasible shifts are precisely
+\[
+   [L,U]\cap[a-e,b-d].
+\]
+This is nonempty by (3) and $a-e\le b-d$. Choose any such shift
+and any point in the overlap. With one family, any shift works.
+Apply the result to each subset, retaining the original shift bounds.
+\hfill$\square$
+
+\textbf{The two coefficients matter.}
+For affine centres $u_i+s_i x$ with a common parameter $x$ in a
+bounded closed interval, subtracting $s_1 x$ from the common centre
+reduces any two distinct coefficients to the preceding model with
+$c=(s_2-s_1)x$. Constant coefficients require only the ordinary
+intersection test.
+
+\begin{thm}
+For any three distinct coefficients $p<q<r$, any nontrivial bounded
+closed parameter interval and any common radius $\rho\ge0$, there
+are three arrivals with pairwise feasible hits but no joint hit.
+\end{thm}
+
+\textit{Proof.}
+Translate the parameter interval to $[-T,T]$. Put
+$k=T\min(q-p,r-q)>0$. Take the arrival times
+\[
+   px,\qquad qx+2\rho+k,\qquad rx.
+\]
+The outer arrivals agree at zero. The middle one is at distance
+$2\rho$ from the first at $-k/(q-p)$ and from the last at
+$k/(r-q)$. Both parameters are allowed. Yet at every $x$ the
+smaller outer time is at most $qx$, more than $2\rho$ below the middle
+time. A common hit is impossible.\hfill$\square$
+
+\textbf{Numerical example.}
+Use the lines $0,x,2-x$ for $0\le x\le 2$, with radius $1/4$.
+The first pair has coincident times at $x=0$, the first and third at
+$x=2$, and the last two at $x=1$. Yet at each $x$ one of $x,2-x$
+is at least one unit from zero. The largest jointly coverable subset
+has size two.
+
+\newpage
+\heading{7 \quad Finding the maximum without enumerating subsets}
+Use $t=z-c$. The score is $A(z)+B(t)$, where each function counts
+covering intervals before translation, and $z-U\le t\le z-L$.
+
+\textbf{Endpoint reduction.}
+Take any nonempty set of hits, and write $a$ and $d$ for the largest
+left endpoints among its selected fixed and moving intervals.
+Replace the witness $(z,t)$ by
+\[
+     z'=\max(a,d+L), \qquad t'=\max(d,z'-U),
+\]
+omitting missing terms. These coordinates cannot increase, so right
+endpoints are respected. All left endpoints are respected by
+construction and $z'-U\le t'\le z'-L$. The reduction also works
+if exactly one family is empty. A zero score needs no witness search.
+
+\textbf{Sweep.}
+Sort the candidate centres $a_i$ and $d_j+L$. At each centre $z$,
+evaluate $A(z)$ and maximize $B$ on $[z-U,z-L]$. The reduction
+permits only $z-U$ and starts $d_j$ in this band as candidates for
+$t$. A depth at $x$ equals the number of starts at most $x$ minus
+the number of ends strictly below $x$. This convention includes
+singletons and repeated observations.
+
+\begin{center}
+\begin{tikzpicture}[x=.76cm,y=.39cm]
+\fill[blue!6] (3,0) rectangle (7,5.8);
+\foreach \x/\y/\h in {1/4/4,2/5/3,4/8/2,6/9/1,6/8/5}{
+ \draw[blue!65!black,line width=.8pt] (\x,\h)--(\y,\h);
+ \fill[blue!65!black] (\x,\h) circle (2pt) (\y,\h) circle (2pt);}
+\draw[->] (0,0)--(10,0) node[right] {$t$};
+\foreach \x/\s in {3/z-U,7/z-L}{
+ \draw[dashed] (\x,0)--(\x,5.8);
+ \node[below] at (\x,0) {$\s$};}
+\foreach \x/\s in {3/2,4/3,6/3}{
+ \node[above] at (\x,5.8) {$\s$};}
+\end{tikzpicture}
+
+{\small The three candidate times in the band give depths two, three and three.}
+\end{center}
+
+Keep a deque of starts in the moving band, increasing in time and
+decreasing in depth. When a start enters at the right, discard all
+weaker or equal entries at the back. The new start expires no earlier
+and has at least their score. Remove starts strictly below $z-U$
+from the front. The front gives the remaining maximum. Each entry
+enters and leaves at most once. Sorting and binary searches take
+$O(N\log(N+1))$ comparisons and storage is $O(N)$ for $N$ intervals.
+
+\small
+\textbf{Scope.}
+\texttt{SharedMixClock} proves the pair test and endpoint reduction.
+\texttt{SharedMixBoundary} verifies the three-coefficient construction
+on a centred interval. The sweep and its complexity have written
+proofs. The Python implementation agrees with direct integer shift
+enumeration on 42,336 small configurations. With integer endpoints
+the reduction yields integer witnesses. No operational timing is claimed.
 
 \par\textbf{Reference}\par
 [1] M. G\"urcan. Source counts with hidden acoustic peaks. Research draft,

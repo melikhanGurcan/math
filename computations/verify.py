@@ -45,6 +45,10 @@ TABLES = (
     ("anchored-sites", "check.py", "expected.json"),
     ("shared-centers", "point.py", "point.json"),
     ("timing-blocks", "robust.py", "robust.json"),
+    ("masked-capacity", "check.py", "expected.json"),
+    ("joint-projections", "reverse.py", "reverse.json"),
+    ("shared-centers", "mixed.py", "mixed.json"),
+    ("timing-blocks", "bounded.py", "bounded.json"),
     ("support-languages", "check.py", "expected.json"),
 )
 

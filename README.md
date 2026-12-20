@@ -7,6 +7,8 @@
 
 Melikhan Gürcan developed a **proprietary AI research architecture** at Dizzy Audio Yazılım A.Ş. to investigate mathematical questions arising from acoustic inverse problems. The system supported this work on sparse certificates in linear optimization. The formal proofs and exact calculations can be checked without access to it.
 
+**How many forbidden counts determine a local capacity?** At most two, once the graph profiles have been computed. The same two tests decide every proposed size of one delay group. In a six-label example, changing the total number of sites from seven to ten lowers the capacity of that group from five to four. [Read the paper](preprints/masked-capacity/) · [Check the crossing argument](lean/IntervalCertificates/GroupCross.lean) · [Run the calculations](computations/masked-capacity/)
+
 **Can a fixed layout accept another site?** Two sites can already prevent adding a third, however many empty groups remain. Planning for a known increase in advance costs at most one group beyond redesign. In a different model allowing new edges in occupied groups, one choice stops after three additions while another allows ten. [Read the paper](preprints/anchored-sites/) · [Inspect the installation test](lean/IntervalCertificates/GroupAnchoredSchedule.lean) · [Check the unbounded gap](lean/IntervalCertificates/GroupGreedy.lean)
 
 **At what chain length do support counts stabilize?** For a chain of pentagons, limit every inclusion-minimal support to at most $k$ designated rows. The pairs of count sets attainable at each length stop changing at exactly $3\max(1,k)$, including $k=0$. [Read the proof](preprints/joint-projections/) · [Check the onset theorem](lean/IntervalCertificates/JointTriple.lean)
@@ -37,7 +39,9 @@ Melikhan Gürcan developed a **proprietary AI research architecture** at Dizzy A
 
 ## Reproduce the evidence
 
-From the repository root use Python 3.11 or later. The 41 reference tables can be reproduced with the standard library. Repeating the optional signal extraction requires the original recordings and the dependencies listed with each study. For the formal proofs use the [pinned Lean environment](lean/).
+The [claim index](CONTENTS.md) separates the scope of each result. For example, the [support count](preprints/joint-projections/) has a formal recurrence, including a four-pair correction. Two implementations agree on all 15,694 persistent pairs at cap nine. The numerical evaluation remains a computation.
+
+From the repository root use Python 3.11 or later. The 45 reference tables can be reproduced with the standard library. Repeating the optional signal extraction requires the original recordings and the dependencies listed with each study. For the formal proofs use the [pinned Lean environment](lean/).
 
 ~~~sh
 python3 -IB computations/verify.py
@@ -46,9 +50,15 @@ lake build
 lake env lean Audit.lean
 ~~~
 
-The audit reports the axioms of 1,265 selected declarations. It does not measure how much of each paper has been formalized. The [catalogue](CONTENTS.md) distinguishes machine-checked results, written proofs and finite computations.
+The audit reports the axioms of 1,351 selected declarations. It does not measure how much of each paper has been formalized. The [catalogue](CONTENTS.md) distinguishes machine-checked results, written proofs and finite computations.
 
 ## Acoustic inverse problems
+
+[**Two forbidden counts determine local acoustic capacity**](preprints/masked-capacity/paper.pdf)
+
+With installed pairs held fixed and a mask of allowed additions, a forbidden count can rule out every larger trial size. We give two ways to compute the required graph profiles and a separate search with checkable upper bounds. The programs include a comparison against direct enumeration on 402,392 small queries.
+
+[Article and citation](preprints/masked-capacity/) · [Size tests](lean/IntervalCertificates/GroupCross.lean) · [Certified bounds](lean/IntervalCertificates/GroupMaskBound.lean) · [Calculation](computations/masked-capacity/)
 
 [**Adding pulse sites without moving the original layout**](preprints/anchored-sites/paper.pdf)
 
@@ -200,7 +210,7 @@ The [catalogue](CONTENTS.md) maps claims to declarations. The [revision history]
 
 ## Research disclosure
 
-OpenAI ChatGPT and Codex assisted with mathematical arguments, counterexamples, formal proofs, software, tests and writing. The author is responsible for the claims and their presentation. The twenty-four manuscripts await peer review. The results do not establish research priority, autonomous discovery or field performance. The private system is outside the scope of the [licenses](LICENSE.md).
+OpenAI ChatGPT and Codex assisted with mathematical arguments, counterexamples, formal proofs, software, tests and writing. The author is responsible for the claims and their presentation. The twenty-five manuscripts await peer review. The results do not establish research priority, autonomous discovery or field performance. The private system is outside the scope of the [licenses](LICENSE.md).
 
 ## Research and collaboration
 

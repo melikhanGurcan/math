@@ -20,7 +20,7 @@
 \newcommand{\checkdir}[2]{\folder{computations/#1}{#2}}
 \newcommand{\sep}{\enspace{\color{ink}$\cdot$}\enspace}
 \newcommand{\topline}[1]{%
-  {\small\sffamily\color{ink}MATHEMATICS\hfill 20 DECEMBER 2026\qquad OVERVIEW\enspace #1 / 10\par}
+  {\small\sffamily\color{ink}MATHEMATICS\hfill 20 DECEMBER 2026\qquad OVERVIEW\enspace #1 / 11\par}
   \vspace{4pt}{\color{ink}\hrule}\vspace{8pt}}
 \newcommand{\family}[2]{\par\addvspace{12pt}%
   {\Large\bfseries\color{ink}{\color{link}\sffamily #1}\enspace #2\par}\nobreak}
@@ -549,4 +549,58 @@ Dizzy Audio Yaz\i l\i m A.\c S. OpenAI ChatGPT and Codex assisted with
 mathematics, proofs, software, tests and writing. The accompanying checks
 run independently of the private system. This draft awaits peer review.
 \footline{\href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}\sep Melikhan G\"urcan}
+\newpage
+\topline{11}
+\family{11}{How many tests are enough?}
+
+\paper{Two forbidden counts determine local acoustic capacity}
+Take a group with six labels. All pairs are allowed, none is installed,
+and three single hits are permitted towards seven required hits.
+Only source counts 6 and 7 are allowed. The group need not produce
+both. Increasing the total number of available sites can reduce
+what fits in this group.
+\begin{center}
+\begin{tabular}{rccc}
+\toprule
+Total sites & Counts tested & Limiting count & Group capacity\\
+\midrule
+7  & 5       & 5 & 5\\
+10 & 5 and 8 & 8 & 4\\
+\bottomrule
+\end{tabular}
+\end{center}
+Two precomputed graph profiles suffice. The bound from too few edges
+increases with the forbidden count. The bound from insufficient label
+coverage or matching size can only decrease. Check the nearest missing
+count on either side of their crossing. These two tests work for every
+trial size. Computing the profiles can still be expensive.
+\resources{masked-capacity}{\lean{GroupCross}{Two tests}\sep
+\lean{GroupMaskSingle}{One obstruction}\sep\checkdir{masked-capacity}{Programs}}
+
+\paper{Every pair can agree, yet all three cannot}
+Suppose a clock variable $c$ can vary between $-1$ and $1$. A common
+time must be within $1/4$ of each prediction
+\[
+        y_1=0,\qquad y_2=c+3/4,\qquad y_3=2c.
+\]
+The predictions in pairs $(1,2)$, $(2,3)$ and $(1,3)$ are equal at $c=-3/4$,
+$3/4$ and $0$, respectively. If all three fit, the common time must
+also lie within $1/4$ of the average of $y_1$ and $y_3$.
+That average is $c$, always $3/4$ away from $y_2$.
+With only two distinct coefficients of $c$, pairwise compatibility
+does guarantee a common time. Every triple of distinct coefficients
+admits a counterexample.
+\resources{shared-centers}{\lean{SharedMixClock}{Two coefficients}\sep
+\lean{SharedMixBoundary}{Three}\sep\checkdir{shared-centers}{Checks}}
+
+\paper{Checking a finite answer from the other end}
+At cap nine the forward and reverse calculations give the same 15,694
+persistent pairs. Four additional pairs occur only at short
+lengths. The recurrence and the correction have formal proofs. The
+large numerical evaluation is a separate computation.
+\resources{joint-projections}{\lean{JointCount}{Counting}\sep
+\lean{JointCountReverse}{Trimming}\sep\checkdir{joint-projections}{Tables}}
+
+\footline{\file{CONTENTS.md}{Manuscripts and proofs}\sep
+\href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}\sep Melikhan G\"urcan}
 \end{document}

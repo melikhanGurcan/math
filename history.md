@@ -91,3 +91,9 @@ The [delay-group study](preprints/group-ratio/) now derives a sharp joint formul
 [Shared hidden times](preprints/shared-centers/) now cover any number of zero radii when at least two centres are available. A one-centre characterization describes the exceptional gaps. [Timing shifts](preprints/timing-blocks/) add an exchange budget and a single timing change. No new meeting triple was obtained on retry. The additional measurements are exploratory.
 
 The previous audit description retained a stale total. The current total counts the explicit queries in [Audit.lean](lean/Audit.lean), independently of the number of article statements.
+
+## 20 December 2026 · Capacity under installation masks
+
+[Local capacity](preprints/masked-capacity/) asks how many pairs a delay group can contain while keeping all its source counts in a prescribed set. Two forbidden counts suffice after preprocessing. A second approach produces a graph and an upper-bound certificate.
+
+[Joint support counts](preprints/joint-projections/) now include a proof of the four-pair correction and a reverse calculation of the cap-nine table. [Shared windows](preprints/shared-centers/) classify mixed radii for one centre and describe when pairwise tests for a shared clock suffice. [Bounded timing changes](preprints/timing-blocks/) study the seven existing recordings. A further acquisition attempt yielded no additional complete meeting.

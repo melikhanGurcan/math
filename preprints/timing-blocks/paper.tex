@@ -473,6 +473,141 @@ one meeting. The split lowers every listed minimum but changes none
 of their signs. The four-position reversal is a synthetic example.}
 
 
+\newpage
+\heading{8\quad How large a change in offset is necessary?}
+
+Fix a jump budget $B\in[0,1000]$ ms. Both offsets lie in $[-500,500]$
+and differ by at most $B$. We use the split model of Section 6, with no
+label exchanges. For fixed cells and split, the contrast is constant.
+
+\textbf{Open thresholds.}
+Equal cells are admissible at zero. For distinct cells let the earlier one
+be $[a,b)$ and let $c\ge b$ be the first point of the later one, which
+may be a singleton. The pair is admissible exactly when $B>c-b$.
+Every distance exceeds $c-b$. Conversely, use $c$ and
+$\max(a,c-B)$. Comparing left endpoints can therefore miss a change
+of the minimum even at arbitrarily small positive budgets.
+
+\textbf{A test for scanning fewer splits.}
+Write $L_i$ for the set of possible labels at position $i$ over all cells.
+For each $A\in\{O,S\}$ check
+\[
+ \sum_{L_i=\{A\}} Z_i
+ + \sum_{A\in L_i,\ |L_i|>1}\min(0,Z_i)>0,
+ \qquad \sum_{L_i=\{A\}}(1-Z_i)>0.
+\]
+These are lower bounds for the class sum and the size minus that sum,
+even if each position chooses its own offset. At a position with more
+than one possible label the bounds still hold after omitting it.
+
+\begin{thm}
+Assume both tests for each class. Fix an ordered cell pair. At each
+position rank the labels from low to high as $S,X,O$ for $Z_i=1$ and
+$O,X,S$ otherwise. With the earliest position in the highest bit, let
+$D$ mark positions where the prefix label ranks lower than the suffix
+label, and $U$ those where it ranks higher. The earliest minimizing split
+is zero or just after a set bit in
+\[
+ D\ \mathbin{\mathrm{AND}}\ \mathrm{NOT}(D-U-1).
+\]
+\end{thm}
+\begin{proof}
+As the split advances, the prefix label replaces the suffix label.
+Both means excluding this position lie strictly between zero and one
+whenever the labels differ. Adding a score of one increases either
+mean, while adding a nonpositive score decreases it. Since the contrast
+subtracts the second mean, the rankings give the exact directions
+of change. Thus $D$ marks drops and $U$ rises.
+
+If the earliest minimizing split is after position zero, it follows a strict drop. The next change,
+if any, must be a rise. At a drop of place value $p$, the lower bits
+of $D-U$ contribute some $z$ with $-p<z<p$. Its sign is set by
+the highest differing lower bit, or is zero if none exists.
+Modulo $2p$, the subtraction gives $p+z-1$, between zero and
+$2p-2$. The bit at $p$ vanishes exactly for $z\le0$, which selects
+precisely the specified drops. Higher digits have no effect.
+\end{proof}
+
+\textbf{Example.}
+Suppose the eight steps are
+$\uparrow,\downarrow,{=},\downarrow,{=},\uparrow,{=},\downarrow$.
+The drop after position two is followed by another drop before any rise.
+The mask keeps only the drops after positions four and eight.
+
+\begin{center}
+\small
+\begin{tabular}{@{}lrl@{}}
+\toprule
+& Eight low bits & Interpretation \\
+\midrule
+$D$ & \texttt{01010001} & Three drops \\
+$U$ & \texttt{10000100} & Two rises \\
+$D-U-1$ & \texttt{11001100} & Residue modulo $256$ \\
+Selected & \texttt{00010001} & Two candidates besides split zero \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\newpage
+\heading{9\quad Exact profiles for the seven retained meetings}
+
+Group the candidates by gap $c-b$. Keep the best in each group and
+scan the gaps in increasing order, starting with equal cells.
+At ties prefer the least gap (zero also for equal cells), then earliest
+split and smallest ordered cell indices. For split zero only equal or
+adjacent cells need testing, since using the suffix cell twice
+gives the same contrast at zero cost. For each pair, advancing past equal labels
+reproduces the preceding split. If a mean test fails, visit every
+change of label instead and flag any undefined contrasts.
+
+\begin{center}
+\small
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+& \multicolumn{3}{c}{Ten lags} & \multicolumn{3}{c}{Eight lags}\\
+\cmidrule(lr){2-4}\cmidrule(lr){5-7}
+Meeting & $0^+$ & First & Full & $0^+$ & First & Full \\
+\midrule
+ES2011a & 19.71 & 0 & 840 & 10.61 & 0 & 980\\
+\midrule
+ES2006a & 12.91 & 0 & 810 & 4.33 & 0 & 830\\
+ES2008a & $-5.54$ & 0 & 810 & $-0.51$ & 0 & 800\\
+IS1004a & 26.38 & 80 & 970 & 15.86 & 0 & 970\\
+IS1005a & 17.87 & 0 & 220 & 6.16 & 0 & 0\\
+TS3007a & 9.57 & 0 & 970 & 9.10 & 0 & 910\\
+TS3008a & 15.47 & 0 & 680 & 6.95 & 0 & 940\\
+\bottomrule
+\end{tabular}
+\end{center}
+{\small $0^+$ is the right limit of the minimum, in percentage points.
+First and Full are strict thresholds in milliseconds. Above First
+the minimum is below the constant minimum. Above Full it equals the
+unrestricted minimum. Neither change applies at the indicated threshold.}
+
+\textbf{An endpoint matters.}
+For ten lags in IS1004a, $80$ ms gives exactly the constant minimum.
+The first strict decrease occurs for every budget immediately above
+$80$ ms. In the other thirteen series any positive budget lowers
+the minimum. No series changes sign. With eight lags in IS1005a,
+adjacent cells already attain the unrestricted minimum.
+
+\textbf{Checks.}
+All fourteen series pass the strict mean tests. The masks leave
+5,086,143 contrast evaluations including initial splits. A separate
+integer calculation checked every profile and tie over all 172,727,840
+triples. These are counts of operations on dependent observations.
+With $N$ positions and $H$ cells, the worst case still has
+$O(NH^2)$ candidates. \texttt{PairedLimit.lean} proves the gap test,
+mean comparisons, signed digit test and earliest minimum implication.
+The recording calculations are separate.
+
+\textbf{Availability.}
+Before the third pass we fixed the retry and file matching rules
+locally, without an external timestamp. The manual archive matched.
+One of 45 channels was retrieved, yielding no additional complete
+meeting. We kept the earlier panels separate. Sections 8 and 9 explore
+sensitivity on previously known data.
+
 \small
 \textbf{Scope and sources.}
 Repeated seconds are dependent. These stresses do not estimate error

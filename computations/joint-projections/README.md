@@ -81,3 +81,38 @@ The optional `--bound` controls the counting pass from one through ten. The proo
 Run `python3 -IB raw.py` in this directory and compare with [raw.txt](raw.txt). This calculation reuses the original 35-state transitions from [check.py](check.py). It bypasses partition refinement, the nine-coordinate update and the live-set formulas. For each of the two final tests, pull its accepting set back through every sequence of payment bits for a given suffix. Keep the two families of nonempty preimages together. Closing under prepending digits produces 367 contexts using 20 distinct tests. A prefix agrees on one test when the unions of its count sets on that test agree. For a fixed suffix and payment sequence the same shift is added to either union, hence matching all the tests of a context suffices.
 
 The program checks the short layers, extensions of all 2,702 length-seven unrestricted records by signatures and 1,492,956 combinations of absent records with backward contexts. It finds an unrestricted replacement for each of the 185,182 combinations surviving the height test. This is a second implementation of the finite part using the same underlying graph.
+
+## A separate count from the right endpoint
+
+[Right-to-left calculation](reverse.py) · [Short run](reverse.json) · [Full run](reverse-full.json) · [Appendix D](../../preprints/joint-projections/paper.pdf)
+
+The second enumeration starts with the nonempty rightmost pair and reads the slope digits in reverse. It uses only the Python standard library. Neither the forward tables nor any of the other programs in this repository supply inputs.
+
+~~~sh
+python3 -IB reverse.py | diff -u reverse.json -
+python3 -IB reverse.py --full | diff -u reverse-full.json -
+python3 -IB reverse.py --full --pairs > pairs.json
+~~~
+
+The quick run imposes a minimal count cap of three. The full run uses nine and can take several minutes. The optional third invocation exports the distinct persistent mask pairs as a sorted array. Its compact JSON encoding, without a trailing newline, supplies the digest. Compare it with the row of the same cap in [the forward calculation](stability.json).
+
+| Cap | Length | Distinct final records | Persistent pairs | Total pairs |
+|---|---:|---:|---:|---:|
+| 3 | 9 | 141 | 36 | 40 |
+| 9 | 27 | 62,773 | 15,694 | 15,698 |
+
+The two full calculations share the six-cell geometric model, the stabilization theorem and the convention for encoding output sets. They process observations in opposite orders and derive different state graphs. Agreement of digests checks the serialized results computationally. It supplies no proof of exhaustive enumeration.
+
+### Construction and checks
+
+1. Work in coordinates scaled by four. An active cell undergoes a shift by two on a free step. For a paid step the new coordinate is a strict convex combination of the shifted coordinate with $2(1-t)$. A degenerate interval is a point. Nondegenerate intervals have open ends. If the pair is absent, a free step stays absent and a paid step lands at the point $2(1-t)$. The code intersects this image with each next active cell. This gives the same model as the forward calculation, implemented through interval intersection.
+2. Fix a visible sequence from the right. A state records the cells from which an exactly matching suffix can start, and for the minimal test also the cells from which a strictly contained suffix can start. When a payment and a pair label are prepended, the second set accepts either a strict loss now or a previous strict loss with contained new observations. At the end the absent initial cell must be in the first set and, under the minimal test, outside the second. The graphs have 7 and 20 states before trimming. Each has 7 states with a path to acceptance.
+3. The two machines carry 14 masks in total. In each component bit $a$ records that some path paid $a$ times. A distinct even bit identifies each incoming component during a test of all seven union-and-shift formulas. Every edge then deposits a distinct bit for its source and payment. A second check enumerates visible supports directly on 2,801 absent-start words of lengths zero through four and tests strict containment.
+4. Pull both final states back through any remaining digit sequence to identify its input coordinates. Closure under all digits gives 19 contexts. The accepting minimal state has a free loop for every digit. Once it contains a count greater than the cap no completion can succeed. Any other minimal state entering it must eventually pay. A count at least the cap in such a state therefore blocks every context reading it. Keep coordinates read by some unblocked context. At the others clear ordinary masks and set minimal masks to the singleton containing the cap. Every formerly blocked context still reads at least one of its original flags. Every unblocked context reads only unmodified coordinates.
+5. Each row of `layers` lists the number of distinct records after pruning and the number of distinct output pairs. At the target length $3k$ the latter counts persistent pairs by Theorem 3. Add four for the short exceptions in Appendix C at the two tested caps.
+
+### Formal scope
+
+[JointCount](../../lean/IntervalCertificates/JointCount.lean) proves soundness and completeness of the forward recurrence with live-coordinate projection and the credit filter. Taking two finite images first identifies identical records, then identical outputs. The map from paired masks to paired count sets is injective. For every cap of at least two, the spectrum over all positive lengths has four more elements than the filtered output set at the first stable length.
+
+[JointCountReverse](../../lean/IntervalCertificates/JointCountReverse.lean) proves that the flag replacement rule preserves capped answers for any completion covered by the contexts, assuming positive entry costs from the flagged coordinates. The graph construction checks these conditions computationally. The Lean results do not formally evaluate either Python program or certify the numerical table above.

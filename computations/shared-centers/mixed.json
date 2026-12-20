@@ -1,0 +1,13 @@
+{
+  "clock": {
+    "full_hits": 11940,
+    "profiles": 42336,
+    "shift_needed": 4332
+  },
+  "mixed": {
+    "constructions": 14917,
+    "divided": 7587,
+    "gaps": 106,
+    "profiles": 3276
+  }
+}

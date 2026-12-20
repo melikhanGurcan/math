@@ -19,13 +19,21 @@ $$
 
 hits in total. This guarantee is sharp for freely chosen real arrival times, keeping the record sizes, the individual coverages and the radii fixed. For $h\ge 2$, even when all radii vanish, every integer loss between $0$ and $\sum_i W_i-F$ occurs. For two records with five hits each, two windows and positive radii, this gives the five losses from zero through four. With just one centre, two or more zero radii can create gaps. Section 5 describes exactly which losses are possible.
 
+## A common clock shift
+
+For one centre $z$, take two families of closed intervals. An index in the first family requires $z$ in its interval. An index in the second requires $z-c$ in its interval, with $L \le c \le U$. If every pair can be served under some allowed shift, then all indices can be served under one shift. Sections 6 and 7 give the proof and a maximum-coverage sweep using $O(N\log(N+1))$ comparisons and $O(N)$ space.
+
+The same pair test applies to any two coefficients of a bounded affine time parameter after subtracting a common shift. For **any three distinct coefficients**, any nontrivial closed bounded parameter range and any common nonnegative radius, some triple passes every pair test while admitting no joint hit. For instance, take the times $0,x,2-x$ for $0\le x\le2$ at radius $1/4$.
+
 ## Evidence
 
 | Result | Verification |
 |---|---|
 | Individual minima and common centres | [SharedCenter](../../lean/IntervalCertificates/SharedCenter.lean) proves the equivalence with the pooled minimum and the finite subset criterion. |
 | Loss bound for two receivers with equal radii | [SharedCenterBound](../../lean/IntervalCertificates/SharedCenterBound.lean) uses two adjacent multiples of the window allowance. |
-| Any finite number of receivers | [SharedCenterRows](../../lean/IntervalCertificates/SharedCenterRows.lean) proves the combinatorial selection and balanced upper estimates. [SharedCenterSharp](../../lean/IntervalCertificates/SharedCenterSharp.lean) realizes all intermediate scores for at least two centres. [SharedCenterPooling](../../lean/IntervalCertificates/SharedCenterPooling.lean) gives a general lower guarantee. [SharedCenterPoint](../../lean/IntervalCertificates/SharedCenterPoint.lean) handles two zero radii and one centre in a histogram model. The mixed one-centre extension is a written proof. |
+| Any finite number of receivers | [SharedCenterRows](../../lean/IntervalCertificates/SharedCenterRows.lean) proves the combinatorial selection and balanced upper estimates. [SharedCenterSharp](../../lean/IntervalCertificates/SharedCenterSharp.lean) realizes all intermediate scores for at least two centres. [SharedCenterPooling](../../lean/IntervalCertificates/SharedCenterPooling.lean) gives a general lower guarantee. [SharedCenterPoint](../../lean/IntervalCertificates/SharedCenterPoint.lean) handles two zero radii and one centre in a histogram model. |
+| Mixed radii, one centre | [SharedMixProfile](../../lean/IntervalCertificates/SharedMixProfile.lean), [SharedMixRow](../../lean/IntervalCertificates/SharedMixRow.lean) and [SharedMixSpectrum](../../lean/IntervalCertificates/SharedMixSpectrum.lean) prove the exact equivalence for freely chosen indexed real times. At most one positive-width row needs to split its main arrivals across the two negative locations. |
+| Common shift | [SharedMixClock](../../lean/IntervalCertificates/SharedMixClock.lean) proves the two-family test and endpoint reduction. [SharedMixBoundary](../../lean/IntervalCertificates/SharedMixBoundary.lean) proves the obstruction on a centred parameter interval. The change of variables, sweep and comparison count have written proofs. [Finite checks](../../computations/shared-centers/mixed.py) test the separate implementation. |
 | Separate drop quotas | [SharedCenterQuota](../../lean/IntervalCertificates/SharedCenterQuota.lean) proves the recurrence for two arbitrary families of closed intervals. |
 | A common wall | [SharedCenterWall](../../lean/IntervalCertificates/SharedCenterWall.lean) checks the one-site obstruction and the successful individual placements. |
 | Calculations | [Reproducible examples and enumeration](../../computations/shared-centers/) use integer arithmetic. The implementation is separate from the Lean proofs. |

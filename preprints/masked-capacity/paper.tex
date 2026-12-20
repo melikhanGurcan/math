@@ -1,0 +1,427 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=1in,headheight=15pt,headsep=18pt,footskip=30pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage{tikz}
+\pdfinfoomitdate=1
+\pdftrailerid{}
+\pdfsuppressptexinfo=15
+\pdfinfo{
+ /Title (Two forbidden counts determine local acoustic capacity)
+ /Author <feff004d0065006c0069006b00680061006e0020004700fc007200630061006e>
+ /Creator () /Producer ()
+}
+\pagestyle{myheadings}
+\markright{\small\textsf{ACOUSTIC INVERSE PROBLEMS}\hfill\textsf{RESEARCH DRAFT}\qquad}
+\renewcommand{\baselinestretch}{1.08}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\setlength{\emergencystretch}{1em}
+\newcommand{\R}{\mathbb R}
+\newcommand{\ce}[1]{\left\lceil #1\right\rceil}
+\newcommand{\heading}[1]{\par\addvspace{9pt}{\large\bfseries #1\par}\nobreak}
+\newcommand{\A}{\mathsf A}
+\newcommand{\B}{\mathsf B}
+\newcommand{\C}{\mathsf C}
+\newtheorem{thm}{Theorem}
+\begin{document}
+\thispagestyle{plain}
+{\small\textsf{ACOUSTIC INVERSE PROBLEMS}\hfill\textsf{20 DECEMBER 2026 \quad / \quad RESEARCH DRAFT}}\par
+\vspace{4pt}\hrule\vspace{13pt}
+{\LARGE\bfseries Two forbidden counts determine\\[2pt]local acoustic capacity\par}
+\vspace{5pt}
+{\large Melikhan G\"urcan}\hfill Dizzy Audio Yaz\i l\i m A.\c S. \enspace$\cdot$\enspace Istanbul, T\"urkiye\par
+\vspace{-3pt}
+{\small\textit{Correspondence}\enspace\texttt{team@dizzyaudio.com}\hfill\textit{Author}\enspace\texttt{melikhangurcan@hotmail.com}\par}
+\vspace{6pt}
+\textbf{Abstract.}
+A delay group has fixed pulse sites and a list of permitted additions.
+We seek the greatest number of sites it can carry without producing
+an unwanted source count. The target may have arbitrarily many gaps.
+Two graph profiles reduce every size test to the same two forbidden
+counts, or fewer. A single forbidden count certifies any strict
+capacity loss. We give two ways to compute the profiles from label
+subsets and an alternative search that produces finite certificates.
+
+\heading{1 \quad Why capacity depends on sites elsewhere}
+Consider six ordinary labels and seven observation windows at each
+of two receivers. Allow three missed paths per receiver and require
+every window to be hit. Each site is an edge, and the edges within
+one group are distinct. All pairs are permitted. We seek to keep
+the feasible source counts within $K=\{6,7\}$.
+
+When seven sites are available in total, a five-edge star in the
+group is safe. When ten sites are available in total, the same star
+allows an eighth source. Three sites outside the group can each
+supply a single hit alongside the five paired hits. Four edges in
+a star still work. Section 3 shows that these two sizes are optimal.
+
+\begin{center}
+\begin{tikzpicture}[scale=.86,every node/.style={font=\small}]
+\foreach \x/\m/\s in {0/5/7,7/4/10}{
+ \begin{scope}[xshift=\x cm]
+ \node (v0) at (0,0) [circle,draw,inner sep=1.8pt] {0};
+ \foreach \i in {1,...,5}{
+  \node (v\i) at ({90+72*\i}:1.42) [circle,draw,inner sep=1.8pt] {\i};
+  \ifnum\i>\m\relax\else\draw[line width=1pt,blue!70!black] (v0)--(v\i);\fi}
+ \node at (0,-2.03) {Total $s=\s$ \qquad Capacity $\m$};
+ \end{scope}}
+\end{tikzpicture}
+\end{center}
+Each pulse site can supply two hits at each receiver. With one missed path
+it may instead provide one hit at a freely chosen time. Repeated hits
+are allowed. All full pairs must be drawn from one common group.
+We work with the graph rule for separated synthetic schedules in
+[1]. Counts represent compatible source numbers under that rule.
+The examples do not use field measurements.
+
+\newpage
+\heading{2 \quad One forbidden count for a failed size}
+Let $V$ be the $n$ ordinary labels and let $E\subseteq Z$ be simple
+edge sets on $V$. The installed edges $E$ must remain, and only edges
+of $Z$ may be used. Write $e=|E|$ and $M=|Z|$. Here $M$ is a local
+maximum. The proposed total $s$ covers all groups. Each receiver has
+$N$ windows. Let $D$ and $F$ be the smaller allowances across the
+receivers for missed paths and unoccupied windows respectively.
+Put $B=N-F$ and $t=B-D$, with $2\le t\le n\le N$.
+
+For $E\subseteq H\subseteq Z$, let $v(H)$ count incident labels and
+$\nu(H)$ be the maximum matching size. The group contributes an
+integer $q$ exactly when
+\[
+ \boxed{\quad \lceil B/2\rceil\le q\le\min(s,|H|+D),\qquad
+ v(H)\ge t,\qquad \nu(H)+q\ge B.\quad} \tag{1}
+\]
+Indeed $2\nu(H)\le v(H)$ simplifies the lower endpoint in [1].
+This local rule permits a trial mask larger than $s$. Only the
+joint installation must have exactly $s$ edges.
+
+Call $H$ safe if its entire contribution lies in a fixed set
+$K\subseteq\mathbb N$. Safety is preserved when optional edges are
+removed. Thus the possible local sizes form an integer interval
+starting at $e$, or the empty set if $E$ is unsafe. We keep the
+latter case distinct from a feasible optimum of zero.
+
+\begin{thm}
+If some size $m\in[e,M]$ is impossible, there is a single count
+outside $K$ contributed by every permitted graph of size at least $m$.
+\end{thm}
+\textbf{Proof.}
+Let $q_m$ be the largest count outside $K$ between $\lceil B/2\rceil$
+and $\min(s,m+D)$. If it does not exist, every graph of size $m$
+is safe. Otherwise, by (1), any graph of size $m$ that contributes
+a forbidden count also contributes $q_m$. All graphs of that size
+therefore contribute $q_m$. Each larger graph contains a permitted
+subgraph of size $m$ and inherits this count. \hfill$\square$
+
+Consequently, whenever the optimum is below $M$, excluding one
+count alone gives the same optimum. Use the first impossible size.
+If even $E$ fails, use $m=e$. A graph attaining the optimum is
+still needed for a lower bound in the feasible case.
+
+\textbf{Reassembling groups.}
+Suppose the original installed groups have union of contributions
+exactly $K$ at their original total $s_0\le s$. At $s$, each group
+must be feasible, and the sum of the local capacities must be at
+least $s$. These conditions suffice. Choose local sizes from their
+intervals summing to $s$. Their union avoids all forbidden counts
+and still includes $K$ by monotonicity in the edges and the total.
+Thus a single count can explain a local failure. Different groups
+may need different counts.
+
+The Lean results \texttt{Mask.cutoff}, \texttt{Mask.obstruction},
+\texttt{Mask.single} and \texttt{Mask.uniform} capture the graph tests. The numerical
+ceiling in \texttt{Fill} uses zero for an empty feasible family,
+so the separate installed-graph test matters.
+
+\newpage
+\heading{3 \quad Two tests for every size}
+Define profiles of installed subgraphs by
+\[
+ \Lambda=\max_{v(H)<t}|H|,\qquad
+ \Gamma_j=\max_{\nu(H)\le j}|H|,\qquad E\subseteq H\subseteq Z .
+\]
+Use $-1$ for an empty maximum, including $\Gamma_j$ for $j<0$.
+For each count $q$ define
+\[
+ L(q)=\max(0,q-D),\qquad
+ W(q)=1+\max\{\Lambda,\Gamma_{B-q-1}\},\qquad
+ T(q)=\max\{L(q),W(q)\}.
+\]
+The shift by one permits strict comparison even at zero. Put
+$Q=[\lceil B/2\rceil,\min(s,M+D)]_{\mathbb Z}\setminus K$.
+
+\begin{thm}
+Retain the largest $q\in Q$ with $L(q)<W(q)$ and the smallest
+$q\in Q$ with $L(q)\ge W(q)$, omitting missing choices. Call the
+result $P$. For every integer $e\le m\le M$, a safe graph of size
+$m$ exists exactly when $m<T(q)$ for all $q\in P$.
+\end{thm}
+\textbf{Proof.}
+First test all of $Q$. Avoiding $q$ requires $m+D<q$, or else
+$v(H)<t$ or $\nu(H)<B-q$. In the first case $m<L(q)$. In the
+remaining cases $m<W(q)$. Conversely, if all inequalities hold,
+use $q_m$ from Theorem 1. If absent, take any graph of size $m$.
+Otherwise $m\ge L(q_m)$, so $m<W(q_m)$. Take a graph from the
+larger profile and delete optional edges down to $m$. The resulting
+graph avoids $q_m$, hence every forbidden count by (1).
+
+Finally $W$ is nonincreasing and $L$ nondecreasing. On the left of
+the crossing $T=W$ attains its minimum at the last forbidden count.
+On the right $T=L$ attains its minimum at the first. \hfill$\square$
+
+Set $c=\min(\{M\}\cup\{T(q)-1:q\in P\})$. If $c<e$, the group
+is infeasible. Otherwise $c$ is its capacity. With profiles in hand,
+the crossing can be found by binary search. Among retained counts,
+one minimizing $T$ alone preserves the attainable sizes. It need
+not preserve the full collection of safe graphs. Looking
+up the gaps can itself require scanning a run of allowed counts.
+
+\textbf{Section 1 revisited.}
+For $E=\varnothing$ and all pairs allowed, $\Lambda=3$ and
+$\Gamma_1=5$. Pairwise intersecting edges lie in a star or a triangle.
+Here $B=7$ and $D=3$. The crossing is at seven. At $s=7$ the retained
+set is $\{5\}$ with $T(5)=6$. At $s=10$ it is $\{5,8\}$ with
+$T(8)=5$. The capacities are therefore five and four.
+\begin{center}
+\begin{tabular}{rcccccc}
+\toprule
+$q$ & 4 & 5 & 6 & 7 & 8 & 9\\
+\midrule
+$L(q)$ & 1 & 2 & 3 & 4 & 5 & 6\\
+$W(q)$ & 11 & 6 & 4 & 4 & 4 & 4\\
+$T(q)$ & 11 & 6 & 4 & 4 & 5 & 6\\
+\bottomrule
+\end{tabular}
+\end{center}
+The two smallest entries of the last row occur at allowed counts,
+so both must be skipped. In Lean, \texttt{Cross.sizeIff} proves
+the all-count test, \texttt{Cross.crossing} selects the two sides
+and \texttt{Cross.two} covers all trial sizes simultaneously.
+
+\newpage
+\heading{4 \quad Computing the profiles on label subsets}
+Write $Z[R]$ for the allowed edges with both endpoints in $R\subseteq V$
+and similarly for $E[R]$. To obtain $\Lambda$, maximize $|Z[R]|$
+over $|R|<t$ with $E\subseteq Z[R]$. Saturating the allowed edges
+inside $R$ introduces no further labels.
+
+For $\Gamma_j$, fix $X\subseteq V$ and partition $R=V\setminus X$
+into nonempty blocks $A$. The empty partition is allowed for
+$R=\varnothing$. Keep every permitted edge touching $X$ and every
+permitted edge within a block. Discard this choice if a compulsory
+edge of $E[R]$ crosses blocks. Define
+\[
+ b=|X|+\sum_A\lfloor |A|/2\rfloor,\qquad
+ w=M-|Z[R]|+\sum_A|Z[A]|.
+\]
+\begin{thm}
+$\Gamma_j$ is the greatest $w$ among retained choices with $b\le j$.
+\end{thm}
+\textbf{Proof.}
+At most $|X|$ matching edges meet $X$, and the other matching edges
+lie within blocks. Thus each choice qualifies. Conversely apply the
+Tutte--Berge formula [2] to any eligible $H$ on all $n$ labels,
+including isolated labels. Some $X$ and the components of $H-X$
+give $b=\nu(H)$. This partition respects all compulsory edges,
+and the retained graph contains $H$. \hfill$\square$
+
+\textbf{A shared recurrence.}
+For each $R$ let $f(R,h)$ be the largest internal edge sum over
+respecting partitions with $\sum_A\lfloor |A|/2\rfloor=h$.
+Start with $f(\varnothing,0)=0$. Ignore missing states. For
+nonempty $R$ try all $A\subseteq R$ containing its least label
+and having no compulsory edge to $R\setminus A$. Maximize
+\[
+ |Z[A]|+ f(R\setminus A,h-\lfloor |A|/2\rfloor).
+\]
+Every partition has exactly one such first block. The complement
+$X$ never enters the recurrence. All separators thus share one
+table. There are exactly $(3^n-1)/2$ candidate splits before checking
+compulsory edges, by summing $2^{|R|-1}$ over nonempty $R$. The
+work is $O^*(3^n)$ and storage $O^*(2^n)$, suppressing polynomial
+factors. Storing a maximizing graph per state gives witnesses.
+
+\textbf{Reusing the table.}
+For each separator, the entry with cost $h$ gives a candidate
+at matching bound $|X|+h$. Take prefix maxima over these bounds.
+This computes all $\Gamma_j$ together. Likewise, bucket the induced
+edge counts by the number of labels and take prefix maxima. Neither
+calculation uses $D$, $s$ or $K$. Both can be reused for different
+quotas and targets as long as $E$, $Z$ and $V$ stay fixed.
+
+\newpage
+\heading{5 \quad A second evaluation by inclusion and exclusion}
+The matching profile also admits an $O^*(2^n)$ evaluation. We apply
+the set partition method of Bj\"orklund, Husfeldt and Koivisto [3].
+Four exponents distinguish a partition respecting the installed
+mask from a cover or a partition that deletes required edges.
+
+For each $A\subseteq V$ form the polynomial
+\[
+ F_A=\sum_{\varnothing\ne J\subseteq A}
+ u^{|J|} y^{\lfloor|J|/2\rfloor} z^{|Z[J]|} w^{|E[J]|}.
+\]
+The ordered lists of blocks drawn from $A$ are counted by
+$G_A=\sum_{i=0}^n F_A^i$ through degree $n$ in $u$. Repeated and
+overlapping blocks are allowed at this stage. Compute
+\[
+ H_R=\sum_{A\subseteq R}(-1)^{|R|-|A|}G_A .
+\]
+For each $R$, read the coefficients
+\[
+ \left[u^{|R|}y^h z^k w^{|E[R]|}\right] H_R.
+\]
+\textbf{Why this works.}
+A list with union $U\subseteq R$ has total signed multiplicity
+$\sum_{U\subseteq A\subseteq R}(-1)^{|R|-|A|}$, equal to one
+when $U=R$ and zero otherwise. Degree $|R|$ in $u$ then forces
+disjointness. Each internal compulsory edge is counted once, so the
+specified degree in $w$ forces every compulsory edge in $R$ to be
+internal. Positive coefficients now describe precisely the possible
+costs $h$ and internal sizes $k$. With $X=V\setminus R$, add $|X|$
+to the cost and $M-|Z[R]|$ to the size as in Theorem 3.
+
+\textbf{Cost.}
+Build all $F_A$ by the subset zeta transform and all $H_R$ by its
+inverse applied to the family $G_A$. In each transform, process the
+labels one at a time. For each set containing that label, add or
+subtract the entry with the label removed. Each transform takes
+$n2^{n-1}$ polynomial additions or subtractions. There are only
+four variables, with polynomially bounded degrees. Even before
+cancellation, lists of at most $n$ subsets and the outer sum give
+coefficients of polynomial bit length. Thus exact integer work and
+storage are both $O^*(2^n)$. This is a bound for profile values.
+The direct recurrence gives explicit graphs and can be cheaper
+on small examples.
+
+\textbf{Why the mandatory-edge degree matters.}
+Suppose $R$ contains just the ends of one compulsory edge. Two
+singleton blocks have zero matching cost but delete that edge.
+Their exponent of $w$ is zero, whereas $|E[R]|=1$. Keeping both
+labels in one block has cost one and passes the test. With a larger
+mask the same check enforces every compulsory edge simultaneously.
+
+\newpage
+\heading{6 \quad Certificates by deleting optional edges}
+We can also work with edges directly. At a node, $A$ is forced
+and $U$ allowed, with $E\subseteq A\subseteq U\subseteq Z$.
+For any unsafe $J\subseteq U$, a safe solution must omit an edge
+of $J\setminus A$. If this set is empty, the node is impossible.
+
+Order $J\setminus A$ as $e_1,\dots,e_r$. Branch $i$ removes $e_i$
+from $U$ and forces $e_1,\dots,e_{i-1}$ into $A$. Every safe
+graph belongs to exactly one branch, determined by its first
+omitted edge. The number of optional edges decreases.
+
+\textbf{Small conflicts.}
+A forbidden $q$ can be witnessed by at most $q$ edges. Write $Y$
+for the sites used as full pairs. With $q-|Y|$ singles the test is
+\[
+ |Y|\le q\le |Y|+D,\qquad B\le v(Y)+q-|Y|,\qquad q\le s.
+\]
+For completeness, take a maximum matching in $H$. If its size is
+at least $B-q>0$, start with $B-q$ matching edges. Otherwise when
+$q\ge B$, start with no edges. Each extra edge reaching a fresh
+label preserves $v(Y)-|Y|\ge B-q$. Grow until $|Y|\ge q-D$ or all
+incident labels have been reached. The initial size is at most $q$
+by (1). If necessary, pad to $q-D$ using remaining edges of $H$.
+This is possible by (1), and reaching all labels gives $v(Y)\ge t$.
+The displayed test follows. Conversely any such $Y$ contributes
+$q$ by the pair and singleton rule [1]. An inclusion-minimal
+unsafe graph therefore has at most $s$ edges.
+
+\textbf{Closing branches.}
+A family of $r$ unsafe subgraphs whose optional portions are
+nonempty and pairwise disjoint forces at least $r$ deletions.
+Installed edges may be shared. To prove an upper bound $c$, close
+a node if $|U|\le c$, if $A$ fails, or if a packing proves
+$|U|-r\le c$. Otherwise branch. These proofs are sound by partition
+and complete by induction on the number of optional edges, since
+a safe upper mask is itself attainable. A safe graph of size $c$
+finishes an optimality certificate.
+
+The search can take exponentially many nodes. Small branching
+witnesses give no polynomial guarantee. The program checks the
+tree against (1) and uses the same matching routine as the search.
+The separate direct enumeration in Section 7 requires no matching
+routine.
+
+\textbf{Formal scope.}
+In the Lean namespace \texttt{Mask}, the theorems
+\texttt{compact} and \texttt{width} cover paired witnesses and
+conflict sizes. Theorems \texttt{partition} and \texttt{packing}
+justify branching and the deletion bound. Abstract search is
+treated in \texttt{solveExact} and \texttt{globalExact}.
+The inductive certificates in
+\texttt{GroupMaskBound} have soundness and completeness proofs.
+The implementation represents a failed mandatory mask by a
+blocked leaf, corresponding to a branch with no children.
+
+\newpage
+\heading{7 \quad Finite tests and scope}
+For $n=2,3,4$ we tried every $E\subseteq Z$, every $2\le t\le n$
+and $D=0,1,2$. The extended test uses $0\le s\le M+D+1$ and all
+subsets of the relevant count range as targets. These include
+abstract local tests that need not be realizable as joint schedules.
+Direct enumeration of the sites used for pairs and the possible
+numbers of singles agreed with the profile method on all 402,392
+queries. Of these, 227,988 had no feasible graph. Both partition
+algorithms agreed with direct matching enumeration on all 759 mask
+pairs. In 4,682 small queries we also checked an upper-bound tree
+or a failed mandatory graph. Fifteen invalid certificates were rejected.
+
+\begin{center}
+\small
+\begin{tabular}{rrrrr}
+\toprule
+Labels & Capacity & Edge subsets & Block splits & Search nodes\\
+\midrule
+6 & 10 & $2^{15}$ & 364 & 17\\
+7 & 15 & $2^{21}$ & 1,093 & 41\\
+10 & 36 & $2^{45}$ & 29,524 & ---\\
+12 & 55 & $2^{66}$ & 265,720 & ---\\
+\bottomrule
+\end{tabular}
+\end{center}
+Here $t=n$, $D=0$, $K=\{\lceil n/2\rceil\}$, $s=M$, all pairs
+are allowed and none is installed. The closed answer is
+$\binom{n-1}2$ by [1]. The edge column gives the size of a full
+enumeration. The program does not visit that many candidates.
+One block split can update several costs. The six-label search
+used 507 distinct graph tests. The dashes mark unrun searches.
+These counts do not compare elapsed time.
+
+An irregular eight-label mask with 18 edges and two installed edges
+has capacity nine for $t=6$, $D=3$, $s=18$ and
+$K=\{5,8,9,10,14\}$. The search used 52 nodes, with 25 blocked
+leaves. The calculation files specify the mask and returned graph.
+
+The Lean development covers the graph criteria, the crossing
+argument and abstract search certificates. The partition algorithms
+are justified above. Their Python implementations and enumeration
+totals have separate computational tests. Our matching subproblem
+is related to edge blockers [4] and matching interdiction [5].
+Here installed edges are protected. We make no priority claim.
+
+\small
+\textbf{References}\par
+[1] M. G\"urcan. Adding pulse sites without moving the original layout.
+Research draft in this collection, 2026.\par
+[2] C. Berge. Sur le couplage maximum d'un graphe.
+\textit{C. R. Acad. Sci. Paris} 247 (1958), 258--259.\par
+[3] A. Bj\"orklund, T. Husfeldt and M. Koivisto.
+Set partitioning via inclusion--exclusion.
+\textit{SIAM J. Comput.} 39 (2009). DOI 10.1137/070683933.\par
+[4] R. Zenklusen et al. Blockers and transversals.
+\textit{Discrete Math.} 309 (2009). DOI 10.1016/j.disc.2009.01.006.\par
+[5] R. Zenklusen. Matching interdiction.
+\textit{Discrete Appl. Math.} 158 (2010). DOI 10.1016/j.dam.2010.06.006.\par
+\textbf{Research disclosure.}
+Melikhan G\"urcan developed a proprietary AI research architecture at
+Dizzy Audio Yaz\i l\i m A.\c S. OpenAI ChatGPT and Codex assisted with
+mathematics, proofs, software, tests and writing. The accompanying checks
+run independently of the private system. This draft awaits peer review.
+
+\smallskip
+\textsf{CC BY 4.0 \quad / \quad Melikhan G\"urcan \quad / \quad creativecommons.org/licenses/by/4.0/}
+\end{document}

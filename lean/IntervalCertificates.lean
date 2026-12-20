@@ -244,3 +244,16 @@ import IntervalCertificates.SharedCenterPadding
 import IntervalCertificates.SharedCenterPoint
 import IntervalCertificates.SharedCenterPooling
 import IntervalCertificates.SharedCenterSharp
+import IntervalCertificates.GroupCross
+import IntervalCertificates.GroupMask
+import IntervalCertificates.GroupMaskBound
+import IntervalCertificates.GroupMaskSearch
+import IntervalCertificates.GroupMaskSingle
+import IntervalCertificates.JointCount
+import IntervalCertificates.JointCountReverse
+import IntervalCertificates.PairedLimit
+import IntervalCertificates.SharedMixBoundary
+import IntervalCertificates.SharedMixClock
+import IntervalCertificates.SharedMixProfile
+import IntervalCertificates.SharedMixRow
+import IntervalCertificates.SharedMixSpectrum

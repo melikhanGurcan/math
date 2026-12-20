@@ -1,0 +1,426 @@
+{
+  "cases": [
+    {
+      "allowed": 32767,
+      "capacity": 10,
+      "crossing": 11,
+      "cuts": 364,
+      "d": 0,
+      "edge_candidates": 32768,
+      "holes": [
+        10,
+        11
+      ],
+      "inclusion_exclusion": true,
+      "installed": 0,
+      "n": 6,
+      "name": "six",
+      "optimum": 5871,
+      "profiles": [
+        0,
+        5,
+        10,
+        15
+      ],
+      "proof": [
+        5871,
+        [
+          "split",
+          26896,
+          [
+            [
+              "split",
+              10504,
+              [
+                [
+                  "split",
+                  18692,
+                  [
+                    [
+                      "pack",
+                      [
+                        24834,
+                        7169
+                      ]
+                    ],
+                    [
+                      "pack",
+                      [
+                        18564,
+                        9284
+                      ]
+                    ],
+                    [
+                      "pack",
+                      [
+                        17668,
+                        4868
+                      ]
+                    ],
+                    [
+                      "pack",
+                      [
+                        6404,
+                        9476
+                      ]
+                    ]
+                  ]
+                ],
+                [
+                  "split",
+                  10376,
+                  [
+                    [
+                      "pack",
+                      [
+                        18504,
+                        12328
+                      ]
+                    ],
+                    [
+                      "pack",
+                      [
+                        9352,
+                        17032
+                      ]
+                    ],
+                    [
+                      "pack",
+                      [
+                        6280,
+                        17032
+                      ]
+                    ]
+                  ]
+                ],
+                [
+                  "pack",
+                  [
+                    9480,
+                    17160,
+                    4392
+                  ]
+                ],
+                [
+                  "pack",
+                  [
+                    6408,
+                    17160,
+                    3144
+                  ]
+                ]
+              ]
+            ],
+            [
+              "pack",
+              [
+                10384,
+                17488,
+                4656,
+                31
+              ]
+            ],
+            [
+              "pack",
+              [
+                9488,
+                17168,
+                4400,
+                450
+              ]
+            ],
+            [
+              "pack",
+              [
+                6416,
+                17168,
+                3152,
+                2436
+              ]
+            ],
+            [
+              "pack",
+              [
+                6416,
+                9488,
+                10384,
+                10504
+              ]
+            ]
+          ]
+        ]
+      ],
+      "s": 15,
+      "sparse": 10,
+      "t": 6,
+      "target": [
+        3
+      ],
+      "transitions": 548,
+      "tree": {
+        "blocked": 0,
+        "distinct_masks": 507,
+        "largest_pack": 4,
+        "nodes": 17,
+        "packed": 13,
+        "splits": 4,
+        "width": 5
+      }
+    },
+    {
+      "allowed": 2097151,
+      "capacity": 15,
+      "crossing": 16,
+      "cuts": 1093,
+      "d": 0,
+      "edge_candidates": 2097152,
+      "holes": [
+        15,
+        16
+      ],
+      "inclusion_exclusion": true,
+      "installed": 0,
+      "n": 7,
+      "name": "seven",
+      "optimum": 375775,
+      "profiles": [
+        0,
+        6,
+        11,
+        21
+      ],
+      "s": 21,
+      "sparse": 15,
+      "t": 7,
+      "target": [
+        4
+      ],
+      "transitions": 1824,
+      "tree": {
+        "blocked": 0,
+        "distinct_masks": 1825,
+        "largest_pack": 5,
+        "nodes": 41,
+        "packed": 32,
+        "splits": 9,
+        "width": 6
+      }
+    },
+    {
+      "allowed": 35184372088831,
+      "capacity": 36,
+      "crossing": 37,
+      "cuts": 29524,
+      "d": 0,
+      "edge_candidates": 35184372088832,
+      "holes": [
+        36,
+        37
+      ],
+      "installed": 0,
+      "n": 10,
+      "name": "ten",
+      "optimum": 6304466665215,
+      "profiles": [
+        0,
+        9,
+        17,
+        24,
+        36,
+        45
+      ],
+      "s": 45,
+      "sparse": 36,
+      "t": 10,
+      "target": [
+        5
+      ],
+      "transitions": 63972
+    },
+    {
+      "allowed": 73786976294838206463,
+      "capacity": 55,
+      "crossing": 56,
+      "cuts": 265720,
+      "d": 0,
+      "edge_candidates": 73786976294838206464,
+      "holes": [
+        55,
+        56
+      ],
+      "installed": 0,
+      "n": 12,
+      "name": "twelve",
+      "optimum": 13221424875890015231,
+      "profiles": [
+        0,
+        11,
+        21,
+        30,
+        38,
+        55,
+        66
+      ],
+      "s": 66,
+      "sparse": 55,
+      "t": 12,
+      "target": [
+        6
+      ],
+      "transitions": 664304
+    },
+    {
+      "allowed": 115043766,
+      "capacity": 9,
+      "crossing": 13,
+      "cuts": 3280,
+      "d": 3,
+      "edge_candidates": 262144,
+      "holes": [
+        12,
+        13
+      ],
+      "inclusion_exclusion": true,
+      "installed": 0,
+      "n": 8,
+      "name": "holes",
+      "optimum": 1124774,
+      "profiles": [
+        0,
+        6,
+        12,
+        16,
+        18
+      ],
+      "s": 18,
+      "sparse": 9,
+      "t": 6,
+      "target": [
+        5,
+        8,
+        9,
+        10,
+        14
+      ],
+      "transitions": 6016,
+      "tree": {
+        "blocked": 3,
+        "distinct_masks": 3626,
+        "largest_pack": 8,
+        "nodes": 107,
+        "packed": 63,
+        "splits": 41,
+        "width": 4
+      }
+    },
+    {
+      "allowed": 115043766,
+      "capacity": 9,
+      "crossing": 13,
+      "cuts": 3280,
+      "d": 3,
+      "edge_candidates": 65536,
+      "holes": [
+        12,
+        13
+      ],
+      "inclusion_exclusion": true,
+      "installed": 2050,
+      "n": 8,
+      "name": "installed",
+      "optimum": 1124774,
+      "profiles": [
+        -1,
+        -1,
+        11,
+        16,
+        18
+      ],
+      "s": 18,
+      "sparse": 9,
+      "t": 6,
+      "target": [
+        5,
+        8,
+        9,
+        10,
+        14
+      ],
+      "transitions": 3088,
+      "tree": {
+        "blocked": 25,
+        "distinct_masks": 1071,
+        "largest_pack": 6,
+        "nodes": 52,
+        "packed": 9,
+        "splits": 18,
+        "width": 4
+      }
+    },
+    {
+      "allowed": 26104534130423,
+      "capacity": 21,
+      "crossing": 24,
+      "cuts": 29524,
+      "d": 8,
+      "edge_candidates": 17179869184,
+      "holes": [
+        11
+      ],
+      "installed": 3,
+      "n": 10,
+      "name": "matching",
+      "optimum": 3884873145891,
+      "profiles": [
+        -1,
+        7,
+        14,
+        21,
+        31,
+        36
+      ],
+      "s": 12,
+      "sparse": 15,
+      "t": 7,
+      "target": [
+        8,
+        10,
+        12
+      ],
+      "transitions": 36453
+    }
+  ],
+  "rejected_mutations": 15,
+  "small": [
+    {
+      "edge_candidates": 80,
+      "labels": 2,
+      "mask_pairs": 3,
+      "queries": 57,
+      "raw_graphs": 45,
+      "rejected": 8,
+      "tree_checks": 57,
+      "two": 4
+    },
+    {
+      "edge_candidates": 6689,
+      "labels": 3,
+      "mask_pairs": 27,
+      "queries": 2438,
+      "raw_graphs": 2016,
+      "rejected": 764,
+      "tree_checks": 2438,
+      "two": 400
+    },
+    {
+      "edge_candidates": 36864,
+      "labels": 4,
+      "mask_pairs": 729,
+      "queries": 6561,
+      "raw_graphs": 36864,
+      "rejected": 0,
+      "tree_checks": 2187,
+      "two": 2850
+    }
+  ]
+}
