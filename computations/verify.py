@@ -68,6 +68,12 @@ TABLES = (
     ("timing-blocks", "slice.py", "slice.json"),
     ("timing-blocks", "slice-refine.py", "slice-refine.json"),
     ("support-languages", "check.py", "expected.json"),
+    ("timing-blocks", "ratio.py", "ratio.json"),
+    ("timing-blocks", "ratio-affine.py", "ratio-affine.json"),
+    ("clock-repair", "separation.py", "separation.json"),
+    ("clock-repair", "long-summary.py", "long-summary.json"),
+    ("joint-projections", "terminal.py", "terminal.json"),
+    ("masked-capacity", "weighted.py", "weighted.json"),
 )
 
 

@@ -230,3 +230,22 @@ LEAN
 ~~~
 
 The numerical outputs are `103`, `104`, `105`, `109` and `[(4094, 30), (8190, 30)]`. The last two commands show the dependencies of the proofs.
+
+## Rigidity at the largest two counts
+
+[Theorem 9, Appendix H](../../preprints/joint-projections/paper.pdf) · [Reconstruction](terminal.py) · [Checks](terminal.json) · [Formal statement](../../lean/IntervalCertificates/JointTerminalExact.lean)
+
+For any integer $k\ge2$, suppose the minimal counts are bounded by $k$. If any count on all supports reaches $3k-1$, both count sets are positive integer intervals. The maximal minimal count equals $k$. The largest all-support count is either $3k-1$ or $3k$, and the pair first appears at exactly that length.
+
+~~~sh
+python3 -IB terminal.py | diff -u terminal.json -
+python3 -IBO terminal.py | diff -u terminal.json -
+~~~
+
+Run from this directory with the repository layout intact. The program reads the Lean arrays as text. It starts from the 35 states of [check.py](check.py) and computes live classes, weighted transitions, the five filters and the remaining free-step allowances. It compares the arrays with [JointGrowth](../../lean/IntervalCertificates/JointGrowth.lean), then reconstructs each row list in the four data modules from the transitions. No external package is required.
+
+Each row of `attempts_low_excess_kept_sizes` gives the transition count, the rejections for low all-support counts, the remaining rejections for excess minimal counts, the number of retained edges and the numbers of distinct destination rows in each filter. At depth one, absence can still contribute to a qualifying path. At depth two and later an accepted path paying on all but at most one position must already have paid.
+
+The reconstruction tests 722 edges through depth twelve. The last three layers account for 124 of them. For these edges the source has equal bits 2 and 3 on every coordinate, which allows one to repeat bit 3 while commuting with the updates. The insertion has three times as many positions in the first projection. The [formal induction](../../lean/IntervalCertificates/JointTerminalLoop.lean) checks that the twelfth layer can restart from the ninth. It proves coverage for arbitrary caps. The program separately checks the cycle through cap 64.
+
+The [witness proof](../../lean/IntervalCertificates/JointTerminalWitness.lean) treats both shortest word families for all $k\ge2$. The program checks 252 word and start combinations at caps 2 through 64 using the unmerged states. For caps 2 through 4 it also enumerates visible supports directly. Five controls test the consequences of charging the first digit, reading a rejected coordinate, using a nonflat source, deleting a required row and inserting the wrong number of bits.

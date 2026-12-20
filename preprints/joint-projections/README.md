@@ -1,6 +1,6 @@
 # Joint prescription of all and minimal support counts
 
-Melikhan Gürcan · Dizzy Audio Yazılım A.Ş. · 20 December 2026 · Istanbul, Türkiye  
+Melikhan Gürcan · Dizzy Audio Yazılım A.Ş. · 21 December 2026 · Istanbul, Türkiye\
 Institutional correspondence · [team@dizzyaudio.com](mailto:team@dizzyaudio.com)  
 Direct author contact · [melikhangurcan@hotmail.com](mailto:melikhangurcan@hotmail.com)  
 Research draft · [PDF](paper.pdf) · [LaTeX](paper.tex) · [License](../../LICENSE.md)
@@ -14,6 +14,19 @@ For each fixed input, write $P$ for the set of counts on all supports and $Q$ fo
 If every member of $Q$ is at most $k$, all active extra rows lie within the final $3k$ positions. The bound is sharp for every positive $k$. For such $k$, to decide joint realizability over every positive length, test ordinary inputs of lengths 1 through $3k+2$ and inputs of length $3k$ whose initial pair is absent. Each digit takes one of seven possible values. The original decision theorem uses the second test alone from length $3k+3$. Appendix B sharpens this threshold to $3k$ for positive $k$. Appendix C includes the case $k=0$.
 
 The [table](../../computations/joint-projections/) gives all forty possible pairs for $Q$ contained in the range 0 through 3. Thirty-six of them occur at each length from nine onwards. The remaining four contain zero and occur only on short chains.
+
+## What does one large count force?
+
+**A count one below the largest possible already forces both sets to be intervals.** [Theorem 9](paper.pdf) covers every integer $k\ge2$ and every length $m$ under $Q\subseteq\{0,\ldots,k\}$. If some member of $P$ is at least $3k-1$, there are exactly two possibilities across lengths. Each row gives all permitted lengths in either start mode.
+
+| All supports $P$ | Minimal supports $Q$ | Lengths | A shortest word |
+|---|---|---|---|
+| $\{1,\ldots,3k-1\}$ | $\{1,\ldots,k\}$ | $m\ge3k-1$ | 31 followed by $k-1$ copies of 631 |
+| $\{1,\ldots,3k\}$ | $\{1,\ldots,k\}$ | $m\ge3k$ | 531 followed by $k-1$ copies of 631 |
+
+At $k=4$, a single count of eleven forces every minimal count from one to four and every all-support count from one to eleven. Only twelve remains optional. At $k=1$ a two-step unrestricted input can also include zero. For arbitrary larger caps it remains open here whether a pair whose largest count is smaller can first appear at one of these two lengths.
+
+Appendix H proves the restriction by [inserting repeated bits](../../lean/IntervalCertificates/JointTerminal.lean) in the count masks. A finite check covers one three-step cycle. Closure for unbounded lengths uses commutation with each update on the relevant rows. The [separate program](../../computations/joint-projections/terminal.py) rebuilds the rows and tests both word families.
 
 ## When do the pairs stabilize?
 
@@ -110,7 +123,7 @@ The formal declarations below are in `IntervalCertificates.Pentagons.Projection.
 | Retaining a row in a minimal support and forcing a silent initial step | [retain, forceSilent](../../lean/IntervalCertificates/JointHorizon.lean) |
 | Theorem 1, localization and factor three | [finalSegment, realWidth](../../lean/IntervalCertificates/JointWidth.lean) |
 | Theorem 1, both maxima attained simultaneously | [thinBlock](../../lean/IntervalCertificates/JointBlocks.lean) and [sharpWidth](../../lean/IntervalCertificates/JointSharp.lean) |
-| Theorem 1, every intermediate count for the extremal word | Additional written argument on page 2 and [exact examples](../../computations/joint-projections/check.py) |
+| Theorem 1, every intermediate count for the extremal word | Written argument on page 2, [formal witnesses for every cap from two](../../lean/IntervalCertificates/JointTerminalWitness.lean) and [exact examples](../../computations/joint-projections/check.py) |
 | Theorem 2, decision at unrestricted and fixed lengths | [jointIff, stableTest](../../lean/IntervalCertificates/JointBound.lean) |
 | Boolean decision for finite targets with a valid upper bound on $Q$ | [testIff](../../lean/IntervalCertificates/JointDecision.lean) |
 | Section 4, classification for $k=3$ | Theorem 6 and the [finite calculation](../../computations/joint-projections/expected.json) using merged path records |
@@ -134,13 +147,17 @@ The formal declarations below are in `IntervalCertificates.Pentagons.Projection.
 | Theorem 7, packed data and all twelve layers | [tables](../../lean/IntervalCertificates/JointLayersData.lean), [prefix](../../lean/IntervalCertificates/JointLayersPrefix.lean), [middle](../../lean/IntervalCertificates/JointLayersMiddle.lean), [late](../../lean/IntervalCertificates/JointLayersLate.lean) and [terminal checks](../../lean/IntervalCertificates/JointLayersEnd.lean) |
 | Theorems 7 and 8, distinct representatives and the two final increments | [selectors](../../lean/IntervalCertificates/JointLayersIndex.lean) and [witnesses at ten and eleven](../../lean/IntervalCertificates/JointLayersTen.lean) |
 | Theorems 7 and 8, fixed lengths, real membership and cardinalities at cap four | [width_filter](../../lean/IntervalCertificates/JointLayersLength.lean) and [totals, real_targets, sizes, last_iff](../../lean/IntervalCertificates/JointLayersExact.lean) |
+| Theorem 9, prefix restriction and repeating bits | [high_back, commute, high_reduce, bound_reduce](../../lean/IntervalCertificates/JointTerminal.lean) and [advance_rows](../../lean/IntervalCertificates/JointTerminalRows.lean) |
+| Theorem 9, candidate tables and transition checks | [steps 1–3](../../lean/IntervalCertificates/JointTerminalStart.lean), [4–6](../../lean/IntervalCertificates/JointTerminalMiddle.lean), [7–9](../../lean/IntervalCertificates/JointTerminalLate.lean), [10–12](../../lean/IntervalCertificates/JointTerminalCycle.lean) |
+| Theorem 9, extension to all caps | [restart, triples](../../lean/IntervalCertificates/JointTerminalLoop.lean) and [classify](../../lean/IntervalCertificates/JointTerminalRead.lean) |
+| Theorem 9, both shortest words, all lengths and real slopes | [words, attain](../../lean/IntervalCertificates/JointTerminalWitness.lean) and [both_starts, real_widths, word_widths](../../lean/IntervalCertificates/JointTerminalExact.lean) |
 
 In the nested namespace `Growth`, `cannotStartEarlier` gives the lower bound. `stableVerified` applies `stableAtTriple` after proving the correspondence with the original trajectories and all four finite comparisons. The proof checks the coverage of each layer and every witness in Lean. It uses full natural-number updates when a payment could move a count outside the stored byte.
 
-The Lean theorems prove the filtered forward recurrence and the identity between its output keys and the attainable pairs. Lean also evaluates the cases in Theorems 5 through 8 and justifies the abstract pruning rule for backward counting. The [separate calculation](../../computations/joint-projections/small.py) compares the two directions and checks witnesses. The backward graph instantiation, Python execution and numerical totals above cap four remain computational checks. The cost of the decision procedure remains open.
+The Lean theorems prove the filtered forward recurrence and the identity between its output keys and the attainable pairs. Lean also evaluates the cases in Theorems 5 through 8, proves the unbounded classification in Theorem 9 and justifies the abstract pruning rule for backward counting. The [separate calculation](../../computations/joint-projections/small.py) compares the two directions and checks witnesses. The backward graph instantiation, Python execution and numerical totals above cap four remain computational checks. The cost of the decision procedure remains open.
 
 ## Citation
 
-Gürcan, Melikhan (2026). *Joint prescription of all and minimal support counts*. Research draft, Dizzy Audio Yazılım A.Ş., 20 December 2026. Include the revision identifier used.
+Gürcan, Melikhan (2026). *Joint prescription of all and minimal support counts*. Research draft, Dizzy Audio Yazılım A.Ş., 21 December 2026. Include the revision identifier used.
 
 Build the PDF with two passes of pdfLaTeX on `paper.tex` with the AMS packages, geometry, booktabs and TikZ available.

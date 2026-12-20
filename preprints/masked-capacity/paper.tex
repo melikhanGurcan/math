@@ -25,7 +25,7 @@
 \newtheorem{thm}{Theorem}
 \begin{document}
 \thispagestyle{plain}
-{\small\textsf{ACOUSTIC INVERSE PROBLEMS}\hfill\textsf{20 DECEMBER 2026 \quad / \quad RESEARCH DRAFT}}\par
+{\small\textsf{ACOUSTIC INVERSE PROBLEMS}\hfill\textsf{21 DECEMBER 2026 \quad / \quad RESEARCH DRAFT}}\par
 \vspace{4pt}\hrule\vspace{13pt}
 {\LARGE\bfseries Two forbidden counts determine\\[2pt]local acoustic capacity\par}
 \vspace{5pt}
@@ -45,7 +45,8 @@ labels gives an exact worst-case trial count and a certificate
 with minimum support in a specified proof format. We also determine
 how many edges can vary independently while preserving every source
 count, and reduce simultaneous preservation over a range of
-parameters to one query.
+parameters to one query. For signed values, we bound the number of
+priced matchings needed for the lower endpoint.
 
 \heading{1 \quad Why capacity depends on sites elsewhere}
 Consider six ordinary labels and seven observation windows at each
@@ -1237,6 +1238,288 @@ agreed with Theorem 12 for both objectives. The restricted mask
 removed edges in 6,367 rectangles. In 414, the joint width was
 strictly below every individual width. The single-setting checks rejected 24 damaged inputs or proofs.
 The range checks rejected six more.
+
+
+\textbf{Which part of the optimization remains difficult?}
+A binary price measures how many optional edges must stay fixed.
+The cheapest number of such edges need not be the cheapest choice
+at unequal prices, as the four-cycle in Section 19 illustrates.
+With signed switch values, it can even be beneficial to leave a
+feasible switch permanently fixed. The next sections return to
+these two issues. They distinguish the number of subproblems needed
+to compute the lower endpoint from the number of records needed to
+justify a particular upper endpoint.
+
+\textbf{Reading the bounds.}
+All search bounds are for a single local graph after the parameter
+reduction. Integer prices have their ordinary binary encoding.
+In particular, a small number of matching calls does not assert a
+small cost per call. The results concern exact values, with no
+comparison of elapsed times.
+
+\newpage
+\heading{22 \quad Signed values and a short list of fillers}
+Let every edge have an integer value $w_e$ for being free to switch.
+The objective is the sum over $U\setminus L$. Apply Section 20 first
+if the interval must work for a range. The following changes preserve
+the optimum.
+\begin{itemize}
+\item[$\bullet$] Require every negative edge of $H$ in $L$ and forbid
+every negative edge outside $H$ in $U$. Use the resulting $E,Z$.
+\item[$\bullet$] Replace negative values by zero. In the upper search
+one may also discard optional edges of value zero.
+\end{itemize}
+Indeed moving either endpoint towards $H$ preserves feasibility.
+It increases the objective whenever a negative switch is removed.
+On the new masks, all switches have nonnegative value.
+Empty and rigid lower endpoints remain as in Section 16 and
+Section 14 respectively.
+
+In the capped nonempty case, minimize the weight of $L$. Give
+edges in $E$ residual price zero and all others their value. Write
+$c$ for this additive price. The constant $w(E)$ can be restored at
+the end. The constraints are $E\subseteq L\subseteq H$,
+$\nu(L)\ge r$, $v(L)\ge t$ and $|L|\ge q$, with
+\[
+  r=\min(\nu(H),\lfloor B/2\rfloor),\qquad
+  k=(t-2r)_+,\qquad p=r+k,\qquad
+  q=\begin{cases}s-D & s-D>|E|,\\0&\text{otherwise}.\end{cases}
+\]
+Here $p$ is a core size, unrelated to the budget endpoint of Section 20.
+
+\begin{thm}
+Let $Q$ be any $q$ cheapest edges of $H$ by residual price.
+For each $R\subseteq Q$ of size $(q-p)_+$, find a cheapest
+$p$-edge graph $C\subseteq H\setminus R$ with
+$\nu(C)\ge r$ and $v(C)\ge 2r+k$, skipping infeasible branches.
+A minimum of $c(R)+c(C)$ gives an optimal $L=E\cup R\cup C$.
+There are exactly $\binom{q}{\min(q,p)}$ branches.
+\end{thm}
+
+\textbf{Proof.}
+Every feasible $L$ contains an $r$-matching and $k$ further incident
+labels outside it. For each of those labels take any incident edge
+of $L$. These edges are distinct. Indeed, if $k>1$, then
+$r=\nu(H)$ because $t\le B$, and no edge joins two unmatched labels.
+This gives a core $C$. At least $(q-p)_+$ edges remain in $L\setminus C$.
+The same number can be chosen in $Q\setminus C$ at no greater price.
+Keep any selected edges already in $Q$, replacing those outside it
+by unused edges in $Q\setminus C$. Nonnegativity permits dropping
+all further edges outside $E$. Conversely, a branch solution contains
+the required number of distinct edges with all quotas met. Counting
+the choices of $R$ proves the formula. \hfill$\square$
+
+\newpage
+\heading{23 \quad Weighted incident labels by one matching}
+Fix a branch and put $A=H\setminus R$. Discard isolated labels and
+write $m=v(A)$. If $m<2r+k$, reject this branch. Otherwise define
+\[
+              d_x=\min\{c_e : e\in A,\ x\in e\}
+              \qquad (x\in S(A)).
+\]
+In contrast with Section 16, this price can differ from label to
+label. The matching size $r$ stays fixed when fillers are removed,
+even if $\nu(A)$ falls below $r$.
+
+\begin{thm}
+Adjoin $m-2r$ auxiliary vertices. Mark $k$ of them.
+Use the edges of $A$ at their residual prices. Join every auxiliary
+vertex to every original label $x$ at price $d_x$ for a marked
+auxiliary and zero otherwise. Add no auxiliary--auxiliary edges.
+The minimum perfect matching price equals the minimum core price,
+including simultaneous infeasibility.
+\end{thm}
+
+\textbf{Proof.}
+A perfect matching uses $r$ original edges. For the $k$ original
+labels paired with marked auxiliaries, add a cheapest incident edge
+of $A$. The added edges avoid the original matching as edges,
+and are distinct by the argument of Section 22. This constructs a
+core of the stated price.
+
+Conversely, choose $r$ disjoint edges in a core and $k$ more
+incident labels outside that matching. Choose one core edge at
+each additional label. Again these edges are distinct. They account
+for all remaining edges of the core because it has $p=r+k$ edges.
+Pair those labels with the marked auxiliaries and assign the rest
+bijectively. The resulting price cannot exceed the core price.
+\hfill$\square$
+
+\textbf{Computational consequence.}
+Each branch needs at most one minimum-cost perfect matching,
+on at most $2n$ vertices. Thus the capped lower endpoint has a
+polynomial algorithm for bounded $p$ or bounded $(q-p)_+$, using
+[7,8]. If $q\le p$ there is just one branch. This statement includes
+computing an optimizer. The upper endpoint is separate. For a
+growing middle binomial coefficient the enumeration can exceed
+the subset method in Section 19.
+
+\textbf{Formal scope.}
+\texttt{GroupWeightCore}, \texttt{GroupWeightPrefix} and
+\texttt{GroupWeightBranch} prove the extraction, exchange, branch
+count and equivalence at each price threshold.
+\texttt{GroupWeightOffer} and \texttt{GroupWeightLift} transport
+the costs. \texttt{GroupWeightCertificate} gives the matching
+equivalence and proves sufficient checks for both finite branches
+and failures by the certificates of Section 18.
+
+\textbf{Example.}
+Suppose $H$ is a star on 96 labels, $E$ is empty, $t=96$,
+$D=0$ and $s=95$. Then $r=1$, $k=94$ and $p=q=95$. The only
+filler set is empty.
+One original edge and 94 auxiliary choices recover all 95 star
+edges. For the complete graph on the same labels at $s=48$,
+we have $r=p=q=48$. No auxiliaries are necessary and the core is
+an ordinary minimum-cost perfect matching.
+
+\newpage
+\heading{24 \quad A smallest gap for one cardinality price}
+Can a single price on the total edge count always replace the
+fillers? Fix the required rank $r$, incidence $t$, mandatory edges
+and current graph. Let $\mathcal A$ consist of graphs between $E$
+and $H$ satisfying the rank and incidence tests. Before the
+size floor, define
+\[
+    D_j(\lambda)=\min_{L\in\mathcal A}
+      \bigl(c(L)+\lambda(j-|L|)\bigr),\qquad \lambda\ge 0.
+\]
+This is a lower bound for the optimum at floor $j$.
+
+\begin{thm}
+For the thresholds of Section 22, a strict gap after maximizing
+$D_j$ requires at least five labels and six edges of $H$.
+Both requirements can hold with equality.
+\end{thm}
+
+\textbf{Example.}
+Take $t=B=5$, $D=0$, $E=\{01,02\}$ and add four edges to obtain $H$.
+The edges $03,04,12,34$ have prices $3,3,4,6$ respectively.
+Here $r=2$. Without $34$, covering labels three and four forces
+$03$ and $04$. Reaching rank two then requires $12$. With $34$,
+the mandatory edges already suffice as companions.
+\begin{center}
+\begin{tabular}{ccl}
+\toprule
+Floor & Minimum & One minimizing set outside $E$\\
+\midrule
+3 & 6 & $34$\\
+4 & 9 & $34,03$\\
+5 & 10 & $03,04,12$\\
+\bottomrule
+\end{tabular}
+\end{center}
+At four, $D_4(\lambda)\le\min(6+\lambda,10-\lambda)\le 8$.
+The price $\lambda=2$ attains eight. This gap survives integer
+rounding. It concerns one scalar relaxation.
+
+\textbf{Minimality.}
+Take $X,Y\in\mathcal A$ differing in size by two, $Y$ larger.
+If $X\subset Y$, any edge of $Y\setminus X$ can move to $X$.
+Otherwise there are at least three such edges. For $p\le 2$ at
+least one avoids a core of $Y$ and can move. For $p\ge 3$ we have
+$|X|\ge3$ and $|H|\ge|Y|+1\ge6$. With at most four labels this
+forces the complete four-label graph and $r=2$ if $t=4$.
+For $t<4$ we also have $p\le2$ since $2\le t\le B$.
+Thus in the smaller instances an exchange preserving the sum
+of costs always exists. Exact-size minima are discretely convex
+on a consecutive range. The minimum over the tail from $j$ is
+supported by price zero if a global minimum is in the tail,
+and otherwise by the backward difference at $j$. This proves
+the claim for every feasible floor. \hfill$\square$
+
+\textbf{How the branch calculation resolves the example.}
+At floor four we have $p=3$ and $Q=\{01,02,03,04\}$. The branch
+with filler $03$ can use the three edges $01,02,34$ as its core.
+Together they cost nine. If the filler is $01$, any core must
+use $12$ to reach label one. It can then take $02,34$ at an overall
+cost of ten. Using $03,04$ instead of $34$ also costs six to reach
+labels three and four. Exchanging labels one and two, or three
+and four, accounts for the other branches. Mandatory edges have
+zero residual price.
+
+\newpage
+\heading{25 \quad Checking signed intervals}
+\textbf{The lower certificates.}
+The reader reconstructs the prefix and every filler set. It
+checks either a shortage of labels, an odd-set obstruction, or a
+priced perfect matching. A matching and the two remaining quotas
+establish feasibility of the returned lower graph. Its price must
+equal the best branch value after adding the compulsory cost.
+
+For signed matching costs, adding an integer $a$ to each cost
+shifts every perfect matching by $a$ times its fixed cardinality.
+Increase every doubled vertex potential by $a$ and keep all odd-cut
+prices unchanged. Both sides of every edge inequality increase by
+$2a$, and the primal and dual totals still agree. This translation
+allows a nonnegative-cost implementation. It applies only to the
+fixed-cardinality matching, since lower graphs can have different
+sizes. Negative odd-cut coefficients are never allowed.
+
+\textbf{The upper certificates.}
+Use only optional edges of strictly positive value above $H$.
+Given a feasible $U$, list all inclusion-minimal sets of those
+edges with value exceeding $w(U\setminus H)$. In descending order
+of edge values, the first excess along a subset occurs when its
+smallest selected value is added. Removing any edge from that
+prefix therefore restores the bound. Conversely every minimal
+excess occurs this way. Check by rank certificates that each
+listed extension of $H$ changes its count set. Monotonicity
+excludes every heavier extension. The family is an antichain,
+and enumerating it can be exponential.
+
+\textbf{Sharp record bound.}
+With $m$ positive optional edges above $H$, there are at most
+$\binom m{\lfloor m/2\rfloor}$ minimal excess records. Indeed a
+record of size $a$ occurs as an initial segment in $a!(m-a)!$
+permutations. No two records can occur in one permutation.
+Summing and dividing by $m!$ gives the bound.
+
+For equality take $m\ge2$ disjoint permitted edges, $H=E=\varnothing$,
+all values one, $j=\lfloor m/2\rfloor$, $t=2j$, $D=0$ and $s=j$.
+A graph with fewer than $j$ edges contributes no counts. Every
+$j$-edge graph contributes $j$. Thus the optimum is $j-1$ and the
+minimal excesses are exactly the $j$-subsets. At $m=12$ there
+are 924. Other certificate formats could compress these examples.
+
+\textbf{Formal scope.}
+\texttt{GroupWeightSign} proves the mask changes for one setting
+and the signed range reduction. \texttt{GroupWeightShift} proves
+translation of the dual. \texttt{GroupWeightSmall} proves the
+midpoint exchange and \texttt{GroupWeightGap} verifies the three
+floor values, the price two witness and the bound for rational
+multipliers. The supporting-price argument and the upper certificate
+enumeration are written arguments.
+
+\newpage
+\heading{26 \quad Signed interval checks}
+The extended tests compare both endpoints with direct enumeration
+of local counts. A rectangle includes all budgets and totals in the
+specified ranges. The counts below include repetitions across
+different value assignments. A branch with too few incident labels
+is rejected before solving a matching.
+\begin{center}\small
+\begin{tabular}{lrr}
+\toprule
+& Single settings & Rectangles\\
+\midrule
+Queries & 335,291 & 41,047\\
+At least one compulsory edge & 264,541 & 30,641\\
+At least one negative optional value & 219,988 & 24,972\\
+Lower branches & 232,242 & 26,911\\
+\quad Too few labels & 62,084 & 12,380\\
+\quad No perfect matching & 4,202 & 580\\
+\quad Finite matching price & 165,956 & 13,951\\
+Finite branches using positive odd cuts & 29,303 & 2,230\\
+Minimal excess records & 115,447 & 10,689\\
+\bottomrule
+\end{tabular}
+\end{center}
+Of 102,190 capped single queries, 69,832 have only one branch.
+The mask reduction changes 7,586 rectangles. The reader rejects
+23 deliberate corruptions and invalid inputs. Separate signed
+matching checks on 2,048 graphs include 546 negative optima.
+These finite tests use synthetic examples. The Python matching
+algorithm and proof reader have no claim of formal verification.
 
 \small
 \textbf{References}\par

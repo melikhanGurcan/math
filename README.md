@@ -7,7 +7,13 @@
 
 Melikhan Gürcan developed a **proprietary AI research architecture** at Dizzy Audio Yazılım A.Ş. to investigate mathematical questions arising from acoustic inverse problems. The system supported this work on sparse certificates in linear optimization. The formal proofs and exact calculations can be checked without access to it.
 
+**Can a larger correction take more steps?** Yes. In a family of [clock repair problems](preprints/clock-repair/), a rule that clears two batches at once needs $m-1$ updates. Clearing just the selected middle slope needs two. For $m=64$ the counts are 63 and 2. [Lean proof](lean/IntervalCertificates/ClockSplitSkipCounts.lean) · [Five-row example and timing data](computations/clock-repair/long-study.md).
+
+**When can two schedules decide a question about all mixtures?** For a difference of two class means with positive counts, a proposed lower bound holds over the convex hull exactly when it holds on every segment between two schedules. A discrete family can meet the bound even if a mixture fails it. [Read the three-position example](computations/timing-blocks/ratio.md) · [Finite certificates](lean/IntervalCertificates/PairedRatioComplete.lean).
+
 **Can every local source count survive a change of layout?** Consider three labels and a reference layout with one edge, with all pairs allowed and no edge compulsory. With a site cap of two and three required hits, allowing zero or one missed path separately gives one or two independent switches, respectively. Requiring the same switches to preserve the counts in both cases gives zero. The [interval result](preprints/masked-capacity/) gives the exact maximum even across a range of budgets and site totals. [Check the example](computations/masked-capacity/ranges-full.json).
+
+**Can one price certify the cost of a layout?** On [five labels](preprints/masked-capacity/) the exact minimum cost at a four-edge floor is 9. The best single multiplier for that floor gives only 8. [Check the gap](lean/IntervalCertificates/GroupWeightGap.lean) · [Reproduce the calculations](computations/masked-capacity/weighted.py).
 
 **How many times can a clock repair fail?** One method clears all comparisons with the same middle slope. With $g$ distinct slopes it needs at most $\max(g-2,0)$ failing middle-slope batches. Some examples need that many. [Proof and construction](preprints/clock-repair/) · [Comparison with linear programming](computations/clock-repair/lp-study.md). The stronger count bound does not guarantee a faster program.
 
@@ -53,9 +59,9 @@ Melikhan Gürcan developed a **proprietary AI research architecture** at Dizzy A
 
 ## Reproduce the evidence
 
-The [claim index](CONTENTS.md) separates the scope of each result. For example, the [support count](preprints/joint-projections/) has a formal recurrence, including a four-pair correction. Two implementations agree on all 15,694 persistent pairs at cap nine. The cap-nine evaluation remains a computation. The [evaluations for caps zero through two](lean/IntervalCertificates/JointSmallLengths.lean) cover all positive lengths in Lean. At cap four there are [105 persistent pairs and 109 overall](lean/IntervalCertificates/JointLayersExact.lean). The last new pair first occurs at length twelve. [Check the finite evidence](computations/joint-projections/twelve.py). At cap three the [exact count](lean/IntervalCertificates/JointNineExact.lean) is 36 persistent pairs and 40 pairs overall. [Inspect shortest witnesses](computations/joint-projections/nine.json).
+The [claim index](CONTENTS.md) separates the scope of each result. For example, the [support count](preprints/joint-projections/) has a formal recurrence, including a four-pair correction. Two implementations agree on all 15,694 persistent pairs at cap nine. The cap-nine evaluation remains a computation. The [evaluations for caps zero through two](lean/IntervalCertificates/JointSmallLengths.lean) cover all positive lengths in Lean. For every cap $k\ge2$, [two terminal pairs](lean/IntervalCertificates/JointTerminalExact.lean) account for all cases in which some support reaches $3k-1$ or more. At cap four there are [105 persistent pairs and 109 overall](lean/IntervalCertificates/JointLayersExact.lean). The last new pair first occurs at length twelve. [Check the finite evidence](computations/joint-projections/twelve.py). At cap three the [exact count](lean/IntervalCertificates/JointNineExact.lean) is 36 persistent pairs and 40 pairs overall. [Inspect shortest witnesses](computations/joint-projections/nine.json).
 
-From the repository root use Python 3.11 or later. The 63 reference tables can be reproduced with the standard library. The [enumeration comparison](computations/clock-repair/compare.py) and the [LP study](computations/clock-repair/lp-study.md) use archived timings. Each timed answer in the LP panels can be checked exactly without SciPy. Fresh LP runs require SciPy. A fresh timing run can give different durations. Repeating the optional signal extraction requires the original recordings and the dependencies listed with each study. For the formal proofs use the [pinned Lean environment](lean/).
+From the repository root use Python 3.11 or later. The 69 reference tables can be reproduced with the standard library. The [enumeration comparison](computations/clock-repair/compare.py) and the [LP study](computations/clock-repair/lp-study.md) use archived timings. Each timed answer in the LP panels can be checked exactly without SciPy. Fresh LP runs require SciPy. A fresh timing run can give different durations. Repeating the optional signal extraction requires the original recordings and the dependencies listed with each study. For the formal proofs use the [pinned Lean environment](lean/).
 
 ~~~sh
 python3 -IB computations/verify.py
@@ -64,7 +70,7 @@ lake build
 lake env lean Audit.lean
 ~~~
 
-The audit reports the axioms of 1,906 selected declarations. It does not measure how much of each paper has been formalized. The [catalogue](CONTENTS.md) distinguishes machine-checked results, written proofs and finite computations.
+The audit reports the axioms of 2,199 selected declarations. It does not measure how much of each paper has been formalized. The [catalogue](CONTENTS.md) distinguishes machine-checked results, written proofs and finite computations.
 
 ## Acoustic inverse problems
 

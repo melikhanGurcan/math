@@ -92,3 +92,24 @@ The extended check reuses the 9,946 cases from the full scalar comparison, with 
 Twelve staircase tests use one to 64 moving rows. Each ends at the predicted radius, with as many failed groups as moving rows. The 64-step case is an example of the general tight bound in [ClockCentreSharp](../../lean/IntervalCertificates/ClockCentreSharp.lean). Six deliberately corrupted traces must be rejected. The checker enumerates many comparisons that the grouped solver avoids. Its run time does not measure the speed of the solver.
 
 For the separate numerical comparison and a faster endpoint implementation see [LP study](lp-study.md).
+
+## When a larger jump misses a useful slope
+
+[Sections 12–16](../../preprints/clock-repair/paper.pdf) compare the pivot, the middle-slope group and their union. [separation.py](separation.py) reconstructs the three paths from a complete list of scalar thresholds. It enumerates every strictly ordered pair to find the clock at each failure and rejects tied maximizers on these examples. A failing left comparison selects the first pivot row's slope in preference to the second. The union takes the larger of the two batch thresholds, with both evaluated at the same pivot. These finite checks require a positive finite optimum and no initial endpoint jump.
+
+~~~sh
+python3 -IB separation.py | diff -u separation.json -
+python3 -IB separation.py --full | diff -u separation-full.json -
+~~~
+
+The [short](separation.json) and [full](separation-full.json) runs overlap. The full check covers 41 systems and 123 routes. For each system it also replays the pivot and group implementations and compares their certificates with the scalar optimum. An independent clock elimination checks all 23 systems with parameter at most eight or in the separate five-row example.
+
+| At parameter 64 | Pivot | Group | Combined |
+|---|---:|---:|---:|
+| One interior slope | 64 | 1 | 1 |
+| Reflected staircase | 2 | 64 | 2 |
+| Skipped slope | 63 | 2 | 63 |
+
+In the last family a group jump to radius one reveals a repeated slope that forces the optimum. Jumping instead to $7/3$ bypasses that opportunity. The [formal count theorem](../../lean/IntervalCertificates/ClockSplitSkipCounts.lean) applies for every integer parameter at least three. The five-row example gives counts 3, 2 and 3 even with distinct slopes. These comparisons count failed batches only.
+
+[Combined steps and the longer panel](long-study.md) compares measured costs on a separate set of inputs.

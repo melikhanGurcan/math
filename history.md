@@ -123,3 +123,11 @@ At cap four the [support counts](preprints/joint-projections/) are 103 and 104 a
 For [clock repair](preprints/clock-repair/) a new method removes a whole middle slope at each failure. We give the sharp count and a faster endpoint test. [Two separate comparisons](computations/clock-repair/lp-study.md) include losses against the LP interface and two missing numerical proposals on ill-scaled stress cases.
 
 For [timing shifts](preprints/timing-blocks/) we give sharper bounds and a separate exploratory calculation of the minima on the existing meeting series. No new recording was added.
+
+## 21 December 2026 · When separate tests suffice
+
+The [timing paper](preprints/timing-blocks/) gives a pair-segment criterion for mixtures and exact piece counts for a family of certificates. The discrete search handles 27 earlier unresolved examples. Two of them require splitting in this calculation. In a separate synthetic panel 724 of 1,024 profiles have both means defined on every path. All 724 were certified.
+
+The [clock paper](preprints/clock-repair/) separates active pairs, middle slopes and their union. Simultaneous clearing can miss a shortcut by an unbounded factor in update count. The [long panel](computations/clock-repair/long-study.md) compares step counts and process times with exact output checks.
+
+The [joint projections paper](preprints/joint-projections/) classifies the final two possible widths for every cap at least two and gives their first lengths. The [local capacity paper](preprints/masked-capacity/) treats signed prices and shows why a single multiplier can underestimate the cost. The accompanying manuscripts remain research drafts.

@@ -1,6 +1,6 @@
 # Timing shifts and the shortest interval that can erase a contrast
 
-Melikhan Gürcan · Dizzy Audio Yazılım A.Ş. · 20 December 2026 · Istanbul, Türkiye  
+Melikhan Gürcan · Dizzy Audio Yazılım A.Ş. · 21 December 2026 · Istanbul, Türkiye\
 Institutional correspondence · [team@dizzyaudio.com](mailto:team@dizzyaudio.com)  
 Direct author contact · [melikhangurcan@hotmail.com](mailto:melikhangurcan@hotmail.com)  
 Research draft · [PDF](paper.pdf) · [LaTeX](paper.tex) · [License](../../LICENSE.md)
@@ -52,3 +52,11 @@ At ten lags the smallest contrast for ES2011a is 6629/37760 over all triples of 
 The planned partitions certified ten of fourteen continuous minima. In an exploratory follow-up, splitting at a candidate's ratio and translating the centres separately on either side certified all fourteen. A four-position example shows why stationarity is insufficient. The data come from the same seven meetings and two lag quotas.
 
 [Sections 15–19](paper.pdf) · [Plan](../../computations/timing-blocks/slice-plan.md) · [Reproduction and example certificate](../../computations/timing-blocks/slice.md) · [Count bounds](../../lean/IntervalCertificates/PairedSlice.lean) · [Optimality](../../lean/IntervalCertificates/PairedTilt.lean)
+
+## Pair mixtures and the size of a certificate
+
+For a finite family with positive counts, a target holds on all convex mixtures exactly when it holds on every pair segment. This is equivalent to a finite affine Bernstein certificate on the full ratio interval. Lifting the statistics to dimension three gives a bound of $6M-12$ pieces for $M\ge3$ rows. A rational family of $k+2$ rows requires exactly $2k$ affine pieces or $k+1$ pieces with fractional centres.
+
+A separate search discovers minima from labels and scores. Of 27 previously unresolved synthetic cases, 25 have a global certificate and two require a split. A direct enumeration checks all 27 and all 724 defined profiles in an additional panel. There are no new recordings in this calculation.
+
+[Sections 20–26](paper.pdf) · [Examples and reproduction](../../computations/timing-blocks/ratio.md) · [Pair criterion](../../lean/IntervalCertificates/PairedRatio.lean) · [Affine completeness](../../lean/IntervalCertificates/PairedRatioComplete.lean) · [Lower bounds](../../lean/IntervalCertificates/PairedRatioSize.lean) · [Attainment and exact counts](../../lean/IntervalCertificates/PairedRatioExact.lean)

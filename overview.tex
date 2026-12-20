@@ -20,7 +20,7 @@
 \newcommand{\checkdir}[2]{\folder{computations/#1}{#2}}
 \newcommand{\sep}{\enspace{\color{ink}$\cdot$}\enspace}
 \newcommand{\topline}[1]{%
-  {\small\sffamily\color{ink}MATHEMATICS\hfill 20 DECEMBER 2026\qquad OVERVIEW\enspace #1 / 14\par}
+  {\small\sffamily\color{ink}MATHEMATICS\hfill 21 DECEMBER 2026\qquad OVERVIEW\enspace #1 / 15\par}
   \vspace{4pt}{\color{ink}\hrule}\vspace{8pt}}
 \newcommand{\family}[2]{\par\addvspace{12pt}%
   {\Large\bfseries\color{ink}{\color{link}\sffamily #1}\enspace #2\par}\nobreak}
@@ -758,6 +758,58 @@ from the two sides of a count ratio reached the same value in all
 28 settings. The settings reuse the same underlying observations.
 \resources{timing-blocks}{\lean{PairedTilt}{Bounds}\sep
 \checkdir{timing-blocks}{Calculations}}
+
+\footline{\file{CONTENTS.md}{Manuscripts and proofs}\sep
+\href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}\sep Melikhan G\"urcan}
+\newpage
+\topline{15}
+\family{15}{What a single comparison can miss}
+
+\paper{Two schedules can expose a missing lower bound}
+For two class means with positive counts, testing every segment
+between schedules is sufficient for a lower bound on all mixtures.
+An equivalent certificate uses affine functions on finitely many
+ratio intervals. When a mixture violates the proposed bound, separate
+the paths before repeating the test. This resolved 27 previously
+unsettled examples, two of which required a split in this calculation.
+\resources{timing-blocks}{\lean{PairedRatioComplete}{Equivalence}\sep
+\checkdir{timing-blocks}{Certificates}}
+
+\paper{Clearing two batches can take more steps}
+For the same failed clock test, one rule clears an active pair,
+another a middle slope. A third clears both. One family of inputs
+gives the following numbers of updates.
+\begin{center}
+\begin{tabular}{lrrr}
+\toprule
+Parameter & Pair & Slope & Both\\
+\midrule
+$8$ & 7 & 2 & 7\\
+$64$ & 63 & 2 & 63\\
+$m\geq 3$ & $m-1$ & 2 & $m-1$\\
+\bottomrule
+\end{tabular}
+\end{center}
+A larger first move can skip the slope that would have ended the
+search at the next step. Timings are a separate question.
+\resources{clock-repair}{\lean{ClockSplitSkipCounts}{Step counts}\sep
+\checkdir{clock-repair}{Timings}}
+
+\paper{Two possible ends for support counts}
+Suppose the minimal supports have counts at most $k\geq2$ and
+some support reaches at least $3k-1$. The two sets of counts
+are then initial positive intervals. The minimal counts end at
+$k$, the others at $3k-1$ or $3k$. Either pair occurs from the
+length given by its larger endpoint onward.
+\resources{joint-projections}{\lean{JointTerminalExact}{Classification}\sep
+\checkdir{joint-projections}{Examples}}
+
+\paper{A price that leaves a gap}
+A five-label instance has minimum costs $6,9,10$ when the required
+edge counts are $3,4,5$. At four edges a single multiplier certifies
+at most $8$. A finite family of matching problems recovers the exact cost.
+\resources{masked-capacity}{\lean{GroupWeightGap}{Gap}\sep
+\lean{GroupWeightBranch}{Branches}\sep\checkdir{masked-capacity}{Prices}}
 
 \footline{\file{CONTENTS.md}{Manuscripts and proofs}\sep
 \href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}\sep Melikhan G\"urcan}

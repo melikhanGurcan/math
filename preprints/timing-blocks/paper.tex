@@ -24,7 +24,7 @@
 \newtheorem{thm}{Theorem}
 \begin{document}
 \thispagestyle{plain}
-{\small\textsf{ACOUSTIC INVERSE PROBLEMS}\hfill\textsf{20 DECEMBER 2026 \quad / \quad RESEARCH DRAFT}}\par
+{\small\textsf{ACOUSTIC INVERSE PROBLEMS}\hfill\textsf{21 DECEMBER 2026 \quad / \quad RESEARCH DRAFT}}\par
 \vspace{4pt}\hrule\vspace{13pt}
 {\LARGE\bfseries Timing shifts and the shortest interval\\[2pt]that can erase a contrast\par}
 \vspace{5pt}
@@ -44,6 +44,7 @@ either direction. A separate analysis of six earlier meetings finds an
 example with two disjoint ranges of offsets that erase the sign.
 With two changes, a split at the ratio of the two class counts
 certifies all fourteen minima on the full offset interval. Twelve are positive.
+For general finite families we prove a linear bound on certificate pieces.
 
 \heading{1\quad Scores and two kinds of error}
 
@@ -1173,6 +1174,414 @@ linear minima. The Lean files \texttt{PairedSlice} and
 \texttt{PairedTilt} cover the bounds and optimality criteria.
 The data, search code and numerical results have separate checks.
 
+\textbf{A limitation of fixed centres.}
+Consider rows $OSOS$ and $OSSO$ with scores $(1,-1,0,0)$ and up
+to two changes. Then $n=1,2,3$ are possible, $m=4-n$, $v=1,w=-1$.
+The minimum is one even over mixtures. For this target write the
+centres as $(1+z,z)$. At ratio $r=1$ the two extreme counts force
+$z=-1/2$. With that value their costs are $(1-r)/2$ and $(r-1)/2$.
+No nondegenerate closed interval touching one can use a constant
+centre. Thus finitely many such intervals cannot certify the entire
+ratio range, although one could test the three actual ratios
+separately. The varying choice $z=-1/(1+r)$ makes every cost
+$(r-1)^2/(1+r)$. The following sections characterize when varying
+centres can succeed.
+
+\newpage
+\heading{20\quad When can centres prove the discrete minimum?}
+
+Take any finite nonempty family of $M$ rows $x_i=(n_i,m_i,v_i,w_i)$
+with $n_i,m_i>0$. A mixture averages all four entries \emph{before}
+taking $\Delta=v/n-w/m$. Write $s_i=n_i/m_i$, $R=[\min s_i,\max s_i]$,
+and, for target $\tau$,
+\[
+ G_i(r)=v_i-\tau n_i-rw_i,\qquad d_i(r)=rm_i-n_i.
+\]
+At ratio $r$ use centres $(\tau+z,z)$. The row cost is
+$G_i(r)+z d_i(r)$. For a centre $z=(a+br)/(c+dr)$ on $[l,u]$
+require $c+dr>0$ throughout. An affine centre uses $c=1,d=0$.
+
+\textbf{A finite check.}
+Write the cleared cost $(c+dr)G_i(r)+(a+br)d_i(r)=Ar^2+Br+C$.
+Require nonnegative Bernstein coefficients
+\[
+ Q(l),\qquad Alu+B(l+u)/2+C,\qquad Q(u),
+ \quad Q(r)=Ar^2+Br+C.
+\]
+They multiply $(1-t)^2,2t(1-t),t^2$ at $r=l+t(u-l)$.
+On a singleton this repeats one value three times.
+
+\begin{thm}
+The following are equivalent.
+\begin{enumerate}
+\setlength{\itemsep}{1pt}
+\item All mixtures have $\Delta\ge\tau$.
+\item Every mixture of at most two rows has $\Delta\ge\tau$.
+\item At each $r\in R$ one centre makes all row costs nonnegative.
+\item A finite partition of $R$ into closed intervals carries an affine
+centre on each interval passing every Bernstein check.
+\end{enumerate}
+At a shared endpoint the centres may differ. For $M\ge3$ at most
+$6M-12$ pieces suffice. Rational inputs and target allow rational
+coefficients and cuts.
+\end{thm}
+
+The first assertion implies the second. Section 16 proves that the
+second implies the third by cancelling opposite slopes. The fourth
+implies the third by the Bernstein formula. For the third to imply
+the first, take the mixture's own ratio $r$. It belongs to $R$ by
+averaging the $s_i$ with weights proportional to mixture weights
+times $m_i$. The mixed cost is $n(\Delta-\tau)$ regardless of $z$.
+Section 22 proves the remaining implication and the piece bound.
+
+\textbf{A direct pair test.}
+Let $F(x)=mv-nw-\tau nm$ and
+$F(x+t(y-x))=At^2+Bt+C$. Then $A=F(y-x)$ and $B=F(y)-F(x)-A$.
+With nonnegative endpoints, a strict violation occurs exactly when
+$A>0$, $-2A<B<0$ and $B^2>4AC$. The vertex gives a witness.
+
+\newpage
+\heading{21\quad The ordering that can obstruct a certificate}
+
+A difference in counts alone need not be problematic.
+Suppose $\Delta_i\ge\tau$ individually. Put
+\[
+ b_i=w_i/m_i,\qquad e_i=s_i(\Delta_i-\tau),\qquad
+ \kappa_{ij}=(s_j-s_i)(b_i-b_j).
+\]
+Then a global certificate exists exactly when
+\[
+ \kappa_{ij}\le(\sqrt{e_i}+\sqrt{e_j})^2\qquad
+ \text{for every pair }i,j.
+\]
+In particular the minimum over the rows is also the minimum over
+all mixtures whenever the $S$ means are nondecreasing with the
+count ratios. Tied ratios impose no condition on those means.
+
+\textbf{Proof.}
+For a mixture of two rows, renormalize the weights by multiplying
+them by their respective $m_i,m_j$ and dividing by their sum.
+Every pair of normalized weights $(1-t,t)$ is thus possible.
+Now $r=(1-t)s_i+ts_j$. Using $v_i/m_i=s_i(\Delta_i+b_i)$ gives
+\begin{align*}
+ r(\Delta_{\rm mix}-\tau)
+ &= (1-t)e_i+te_j-t(1-t)\kappa_{ij}\\
+ &= \big((1-t)\sqrt{e_i}-t\sqrt{e_j}\big)^2\\
+ &\qquad +t(1-t)\big[(\sqrt{e_i}+\sqrt{e_j})^2-\kappa_{ij}\big].
+\end{align*}
+If both $e$ values are positive the square vanishes at an interior
+point. If just one is zero the square divided by $t(1-t)$ tends
+to zero towards that endpoint. If both are zero the square vanishes
+throughout. This proves necessity. Sufficiency follows directly
+and Section 20 extends the result to every mixture.
+
+\textbf{How much can mixing cost?}
+Let $D_{ij}$ be the positive part of
+$\kappa_{ij}-(\sqrt{e_i}+\sqrt{e_j})^2$. Then every mixture satisfies
+\[
+ \Delta_{\rm mix}\ge\tau-\max_{i,j}
+ \frac{D_{ij}}{(\sqrt{s_i}+\sqrt{s_j})^2}.
+\]
+Indeed $r-t(1-t)(\sqrt{s_i}+\sqrt{s_j})^2$ is the square of
+$(1-t)\sqrt{s_i}-t\sqrt{s_j}$. This proves the bound on each
+segment and Section 20 applies at the reduced target.
+The factor is exact on two rows of equal contrast $\tau$
+when $\kappa_{ij}>0$. Choose the weights that make this last square
+zero. Section 24 gives a loss of $1/6$ by this mechanism.
+
+For rational inputs the order criterion needs no rounding.
+Only when $K=\kappa_{ij}-e_i-e_j>0$ need one check $K^2\le4e_i e_j$.
+
+\newpage
+\heading{22\quad A linear bound from a three-dimensional hull}
+
+Normalize the row costs by $m_i$. Set
+\[
+ g_i(r)=C_i+D_i r=G_i(r)/m_i,\qquad
+ q_i(r)=g_i(r)+(r-s_i)z(r).
+\]
+Assume pointwise feasibility. If all ratios coincide, $z=0$ works
+there. Otherwise consider an interior $r$ distinct from all $s_i$.
+In the plane take the lower convex hull of the points $(s_i,g_i(r))$.
+A lower edge spans $r$. For endpoints $s_i<r<s_j$ its slope is
+\[
+ p_{ij}(r)=\frac{g_j(r)-g_i(r)}{s_j-s_i}.
+\]
+The support inequalities are
+$h_k=g_k-g_i-(s_k-s_i)p_{ij}\ge0$ for every $k$.
+With $z=p_{ij}$ we have $q_i=q_j$ and $q_k=q_i+h_k$.
+This equalizer maximizes the smaller of the two costs since their
+slopes in $z$ have opposite signs. Thus $q_i\ge0$. The same conclusion
+holds at $s_i,s_j$ whenever the support inequalities hold, because
+one of the two costs is then independent of $z$.
+
+\textbf{Why only linearly many pairs are needed.}
+Lift the points once to $(s_i,C_i,D_i)$ and take their convex hull $P$.
+Minimizing the linear functional with coefficients $(-p_{ij},1,r)$
+exposes a face containing both lifted endpoints. The face is a segment
+or a polygon, possibly all of $P$ in lower dimension. Its vertices
+include points strictly on each side of the plane $s=r$.
+A boundary edge therefore crosses this plane, using the segment
+itself in dimension one. Its endpoints give the same slope and
+support. We can use only such edges of $P$ throughout.
+
+For a fixed edge with $s_i<s_j$, intersect $[s_i,s_j]$ with all the
+conditions $h_k(r)\ge0$. The slope function $p_{ij}$ and the slacks
+$h_k$ are affine, so this gives a closed interval or the empty set.
+These finitely many intervals cover $R$ by closure. Sweep from left
+to right, always choosing a covering interval reaching furthest.
+An interval cannot be used twice.
+
+\textbf{Only one further cut per chosen edge.}
+Split its assigned part at the interior stationary point of the common
+quadratic $q_i$ if there is one, ignoring constants. On each part
+$q_i$ is monotone. Its consecutive Bernstein differences equal half
+the interval width times its endpoint derivatives. Its middle
+coefficient lies between its nonnegative endpoint values.
+Adding any nonnegative affine slack $h_k$ preserves all three checks.
+
+For $V$ vertices in dimension three, the identity $V-E+F=2$ and three or
+more edges per facet give $E\le3V-6$ [3]. A polygon has $V$ edges
+and a segment one. Thus $2E\le6M-12$ for $M\ge3$. All cuts above
+come from affine equations, proving the rationality statement.
+
+\newpage
+\heading{23\quad Families that force linearly many pieces}
+
+\begin{thm}
+For each $k\ge1$ a family of $M=k+2$ rational rows attaining target
+zero needs exactly $2k$ affine Bernstein pieces. Allowing a ratio
+of affine functions gives a minimum of $k+1$, smaller for $k\ge2$.
+\end{thm}
+\begin{proof}
+Choose rational $1<t_1<\cdots<t_k<3/2$ and set
+$b_i=(2-t_i)^{-2}$, $e_i=(t_i-1)^2 b_i$.
+Use the two rows $(1,1,0,0),(2,1,1,0)$ and the $k$ rows
+$(1,1,e_i+b_i,b_i)$. All contrasts are nonnegative and the first
+is zero. On $1<r<2$ the bounds are
+\[
+ 0\le z(r)\le U(r)=1/(2-r),\qquad
+ z(r)\ge b_i-e_i/(r-1).
+\]
+The $i$th lower curve touches $U$ only at $t_i$. Indeed the gap
+times $(2-r)(r-1)$ is $b_i(r-t_i)^2$.
+Both corresponding costs must vanish at $t_i$.
+If this point lies inside a piece, all three Bernstein weights there
+are positive. Both cleared costs would vanish identically, impossible
+away from $t_i$. Every contact forces a cut. An affine piece joining
+consecutive contacts would exceed the strictly convex upper curve
+between them. Thus affine centres require an extra cut in each gap.
+
+For attainment use the maximum of the tangents
+$p_i(r)=b_i(r+2-2t_i)$ to $U$ at $t_i$.
+They are positive on $[1,2]$ and each dominates strictly at its own
+contact. Their increasing slopes give $k$ successive affine intervals,
+switching once between consecutive contacts. Split each interval at
+its contact. Where $p_i$ is active the upper cost is
+$b_i(r-t_i)^2$. The lower row indexed by $j$ costs
+\[
+ b_j(r-t_j)^2+(r-1)(p_i-p_j).
+\]
+A square passes the check on either side of its root. A product of
+two nonnegative affine functions passes since the middle coefficient
+averages their two cross-products at the ends. This also covers the
+zero row's cost $(r-1)p_i$. Hence $2k$ pieces suffice.
+
+Alternatively use $U$ up to $t_k$, splitting at every earlier contact.
+Its denominator stays positive there. After clearing, the costs are
+$r-1$, zero and $b_j(r-t_j)^2$. Use $p_k$ from $t_k$ to $2$.
+This realizes $k+1$ pieces.
+\end{proof}
+
+The example concerns finite families. One can scale both sums by
+$1/5$, clear each row's denominators by positive integer multiplication
+and realize the rows on separate blocks of common binary scores,
+using $X$ outside each block. Restrict the choices to these rows.
+Adding every possible switch could change the problem.
+\begin{center}
+\begin{tikzpicture}[x=15cm,y=2.6cm,font=\small]
+\draw[->] (0,.75) -- (.58,.75) node[right] {$r$};
+\draw[->] (0,.75) -- (0,2.31) node[above] {$z$};
+\draw[black!45] (.1,.75) -- (.1,1.11111);
+\draw[black!45] (.45,.75) -- (.45,1.81818);
+\node[below] at (.1,.75) {$1.10$};
+\node[below] at (.45,.75) {$1.45$};
+\draw[semithick] plot[domain=0:.55,samples=80] (\x,{1/(1-\x)});
+\draw[thick,dashed] (.1,1.11111) -- (.45,1.81818);
+\draw[very thick,black!55] (0,.98765) -- (.317241,1.37931) -- (.55,2.14876);
+\fill (.1,1.11111) circle (1.75pt);
+\fill (.45,1.81818) circle (1.75pt);
+\draw[semithick] (.63,1.85) -- (.69,1.85) node[right] {Upper bound $U$};
+\draw[thick,dashed] (.63,1.48) -- (.69,1.48) node[right] {Infeasible chord};
+\draw[very thick,black!55] (.63,1.11) -- (.69,1.11);
+\node[right] at (.69,1.11) {Maximum of tangents};
+\end{tikzpicture}
+\end{center}
+{\small Between the two forced values the chord exceeds the bound. The tangents meet below it.}
+
+
+
+\newpage
+\heading{24\quad Discovering the target using linear minima}
+
+We now return to the full two-change model with arbitrary integer
+scores. Four scans minimize $n,m,-n,-m$. Stop if either class can
+be empty. Otherwise all ratios lie between
+$L=n_{\min}/m_{\max}$ and $U=n_{\max}/m_{\min}$.
+
+\textbf{Maintain a finite list of observed rows.}
+Initialize it with the attaining schedules from those scans.
+Let $\tau$ be their least contrast, keeping an attaining path.
+For the current list, find a violating mixture or a Bernstein
+certificate on $[L,U]$. Section 22 gives one method. Intersect all
+spanning pair intervals with their support conditions and sweep the
+resulting cover. The sweep uses at most as many intervals as any
+cover from the list, by replacing its first interval by one reaching
+furthest and repeating. A failed minimum of the common quadratic
+on a chosen interval gives a pair by cancelling the slopes there.
+
+Outside the observed ratio range extend the certificate by constants.
+Indeed the normalized cost is
+\[
+ s_i(\Delta_i-\tau)+(r-s_i)(z-w_i/m_i).
+\]
+Use the smallest observed $w_i/m_i$ to the left and the largest to
+the right. The check now covers even unobserved ratios.
+
+\textbf{Test all paths without listing them.}
+Each of the three coefficients per piece is a linear functional of
+$(n,m,v,w)$ at fixed target and centre. Minimize it by the linear scan.
+A negative result adds an unseen row to the list. Restart with the
+new least contrast. If all tests pass, evaluating at each path's own
+ratio certifies the current path as globally optimal.
+
+\textbf{A pair need not settle the discrete question.}
+If the trial target fails on a mixture of two observed rows,
+choose a position where the corresponding labels differ. Partition
+the family by its label there and solve each nonempty child.
+A prescribed label can be enforced in a scan by a mismatch penalty
+larger than the sum of all positionwise price ranges. A minimizing
+path still paying a penalty proves that child empty.
+
+If a child improves the trial target, insert its path and restart.
+Otherwise the child proofs certify the parent and the pair rules
+out a global centre certificate at its true minimum. Each restart
+adds a new statistics vector. Every split fixes a new position.
+This proves termination on a finite family. The number of scans
+can be large and the splitting tree can grow exponentially.
+
+\textbf{A smallest split example.}
+For rows $OSO,OSS$ with scores $(1,-1,0)$ the two contrasts are
+$3/2$. Their midpoint has contrast $4/3$. Fixing the last label
+gives two nonempty children, each having one possible ratio. With only two positions, positive counts force $n=m=1$, so mixing cannot lower the least contrast.
+
+\newpage
+\heading{25\quad An alternative using fractional centres}
+
+An affine certificate always suffices when the pair test passes.
+Section 23 suggests trying fractional functions to reduce the number
+of pieces. The following procedure also terminates for rational data.
+
+Start with cuts at all observed ratios. For every pair with
+$F(x+t(y-x))$ having an interior zero at a strict quadratic minimum,
+insert the ratio at that minimum. Section 20 gives rational cuts.
+Assume all pairs pass, including individual rows.
+
+On each interval try a constant $z$ by intersecting the constraints
+at its endpoints. If that fails, try every $-G_i/d_i$ whose denominator
+has constant nonzero sign on the closed interval. Flip signs if
+needed. Accept a function only if all three coefficients pass for
+every observed row. Otherwise bisect and repeat.
+
+\textbf{Interior points.}
+Away from the initial cuts all row slopes are nonzero. If the
+permitted centres form a nondegenerate interval or ray, a strictly
+feasible constant works on a neighbourhood. If a lower and an upper
+bound coincide, their slopes have opposite signs. Mixing the two
+rows to cancel their slopes gives an interior zero of the pair
+quadratic. Since strict interior minima have already been cut, this
+quadratic vanishes identically. Both rows then have contrast $\tau$.
+Their cost inequalities reduce to
+$(r-s_i)(z-w_i/m_i)\ge0$ after normalization, so their two means
+$w_i/m_i$ coincide at the contact. This constant is forced throughout
+the open interval and works on its closure.
+
+\textbf{Initial endpoints.}
+On a sufficiently short one-sided neighbourhood the signs of
+$G_i,d_i$ and the ordering of $-G_i/d_i$ are fixed, by taking the
+roots of finitely many nonzero linear and quadratic polynomials.
+If zero is feasible, it works up to the endpoint. Otherwise take
+the active bound closest to zero. Its row has $G_i<0$.
+If the denominator vanishes at that endpoint, feasibility and
+continuity give $G_i=0$ there. The quotient simplifies to the
+constant $w_i/m_i$. In every case we have a candidate valid right
+up to the endpoint.
+
+After shortening the neighbourhood if needed, every cleared cost
+is monotone there. Thus every sufficiently short adjacent interval
+passes its Bernstein tests. Infinite subdivision would give a nested
+sequence of failing intervals with widths tending to zero. Its limit
+point is covered by one of the preceding arguments, a contradiction.
+
+This procedure has no stated uniform depth bound. Its use of
+rational midpoints needs no computation of irrational crossing points.
+
+\newpage
+\heading{26\quad Checking both kinds of certificate}
+
+We reconstructed 640 short synthetic profiles from a fixed seed.
+Of these, 239 allowed an empty class and the earlier two-interval
+search certified 374 minima. The remaining 27 had been studied
+using their known minima. Here the search receives only labels and
+scores. Both variants recover all 27 from linear minima.
+
+\begin{center}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Search & Global & Split & Pieces & Scans\\
+\midrule
+Affine support, 27 selected &25&2&148&937\\
+Fractional search, same 27 &25&2&127&844\\
+Fractional search, additional profiles &714&10&3,093&37,943\\
+\bottomrule
+\end{tabular}
+\end{center}
+{\small A split records a violating pair at the actual discrete optimum.
+Pieces count all final leaves. Scans count distinct linear directions
+per search node, including discarded subtrees, on defined profiles.}
+
+The fractional method used fewer scans on sixteen of the selected
+cases, more on eight and the same number on three.
+The worst single counts were 194 for fractional and 189 for affine.
+On the ten tested contact families, with $k$ from 1 to 32, the
+greedy supporting-pair construction took $2k+1$ pieces.
+Section 23 gives affine certificates with one fewer.
+
+\textbf{Additional profiles.}
+The locally fixed design used 1,024 new draws with lengths 3--13,
+two to five rows and integer scores from $-2$ to $2$.
+In 300 profiles an empty class was possible. The earlier method,
+extended to these scores, certified 601 of 724 defined minima.
+The fractional search certified all 724, including 622 negative
+and 25 zero minima. It encountered 960 violating pairs during
+search, including tentative targets and nested calls. Only ten
+profiles required a root split at the final value.
+One search used 2,340 scans. This is no general speed comparison.
+
+\textbf{Direct checks.}
+Replay enumerated 423,282 earlier and 2,288,389 additional paths,
+checked attaining examples, child partitions, mixtures and cleared
+quadratics, and rejected nine altered proofs. A separate check on
+240 finite families gave 217 affine certificates and 23 strict
+obstructions at the least row contrast. These are synthetic tests.
+They add no recorded meetings.
+
+\textbf{Verification boundary.}
+The \texttt{PairedRatio} modules formalize the pair criterion,
+quadratic test and affine completeness. In Section 23 the exact piece
+counts, including attainment, are formalized by \texttt{exactSizes}.
+The hull edge count and rationality arguments are given in the paper. The implementations and
+reported results have separate computational checks.
 \small
 \textbf{Scope and sources.}
 Repeated seconds are dependent. These stresses do not estimate error
@@ -1180,6 +1589,8 @@ probabilities, source counts or rescue performance.
 [1] M.~G\"urcan, \emph{Paired lag tests across three meeting rooms} (2026).
 [2] AMI Consortium, \emph{AMI Meeting Corpus}, CC BY 4.0.
 See \texttt{computations/timing-blocks} for source links and exact results.
+[3] M.~de Berg, O.~Cheong, M.~van Kreveld and M.~Overmars,
+\emph{Computational Geometry}, 3rd ed., Theorem 11.1 (2008).
 \textbf{Research disclosure.}
 Melikhan G\"urcan developed a proprietary AI research architecture at
 Dizzy Audio Yaz\i l\i m A.\c S. OpenAI ChatGPT and Codex assisted with

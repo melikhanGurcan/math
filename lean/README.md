@@ -16,7 +16,7 @@ The same build includes the [level set](IntervalCertificates/Closed.lean), [endp
 
 For the one-centre family start with [AxisDiagram](IntervalCertificates/AxisDiagram.lean), [GlobalMinima](IntervalCertificates/GlobalMinima.lean), [Multiplicity](IntervalCertificates/Multiplicity.lean) and [Exceptional](IntervalCertificates/Exceptional.lean). For connected chains see [Pentagons](IntervalCertificates/Pentagons.lean), [Counting](IntervalCertificates/Counting.lean) and [Enumeration](IntervalCertificates/Enumeration.lean). The [proof map](../CONTENTS.md) links the main statements to the modules supplying each reduction.
 
-The audit covers 1,906 selected declarations, including the 27 region statements. The [linear-system theorem](IntervalCertificates/LinearSystem.lean) is the recommended entry point for the chain. The [distribution theorem](IntervalCertificates/Distribution.lean) handles all inclusion-minimal supports. This is a count of selected declarations. It does not measure the fraction of the manuscripts verified.
+The audit covers 2,199 selected declarations, including the 27 region statements. The [linear-system theorem](IntervalCertificates/LinearSystem.lean) is the recommended entry point for the chain. The [distribution theorem](IntervalCertificates/Distribution.lean) handles all inclusion-minimal supports. This is a count of selected declarations. It does not measure the fraction of the manuscripts verified.
 
 For variable slopes start with [AllSupports](IntervalCertificates/AllSupports.lean). The definition of a certificate uses equality of the total mass to one. A support is a set of row labels with strictly positive entries. The comparison is with the same labelled matrix at constant slope two.
 
@@ -98,3 +98,10 @@ For [counts at cap three](IntervalCertificates/JointNineExact.lean), the numeral
 - [PairedSlice](IntervalCertificates/PairedSlice.lean) and [PairedTilt](IntervalCertificates/PairedTilt.lean) concern algebraic bounds. The [schedule calculations](../computations/timing-blocks/slice.md) use derived observations. Executable code, data and measurements are outside the scope of the Lean theorems.
 
 Allow additional time for the finite computations in the cap-four proof. The full build, axiom report and numerical reproduction are distinct checks.
+
+## Mixtures, clock updates, support sets and prices
+
+* [PairedRatioComplete](IntervalCertificates/PairedRatioComplete.lean) equates a lower bound for every mixture with finite certificates over the full range of count ratios. [PairedRatioExact](IntervalCertificates/PairedRatioExact.lean) gives the exact minimum number of pieces in a contact family. The geometric edge bound is a written proof.
+* [ClockCombined](IntervalCertificates/ClockCombined.lean) proves the normalized maximization and decreasing ranks for a middle-slope test. [ClockSplitCounts](IntervalCertificates/ClockSplitCounts.lean) and [ClockSplitSkipCounts](IntervalCertificates/ClockSplitSkipCounts.lean) concern specific selection rules. The timings are separate observations.
+* [JointTerminalExact](IntervalCertificates/JointTerminalExact.lean) treats real slopes and finite words. The hypotheses cap the minimal counts at $k\ge2$ and require an all-support count at least $3k-1$.
+* [GroupWeightCertificate](IntervalCertificates/GroupWeightCertificate.lean) addresses the cost of a lower endpoint. [GroupWeightGap](IntervalCertificates/GroupWeightGap.lean) shows a gap for one multiplier. These results do not verify the Python solver.

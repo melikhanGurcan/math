@@ -1,6 +1,6 @@
 # Two forbidden counts determine local acoustic capacity
 
-Melikhan Gürcan · Dizzy Audio Yazılım A.Ş. · 20 December 2026 · Istanbul, Türkiye\
+Melikhan Gürcan · Dizzy Audio Yazılım A.Ş. · 21 December 2026 · Istanbul, Türkiye\
 Institutional correspondence · [team@dizzyaudio.com](mailto:team@dizzyaudio.com)\
 Direct author contact · [melikhangurcan@hotmail.com](mailto:melikhangurcan@hotmail.com)\
 Research draft · [PDF](paper.pdf) · [LaTeX](paper.tex) · [License](../../LICENSE.md)
@@ -25,20 +25,28 @@ For example, take six ordinary labels, seven required hits, three permitted sing
 | Can the lower size avoid a search over supports? | Section 16 uses [auxiliary assignments](../../lean/IntervalCertificates/GroupCountAssign.lean) and [binary prices](../../lean/IntervalCertificates/GroupCountDummy.lean). The [forward](../../lean/IntervalCertificates/GroupCountLift.lean) and [reverse](../../lean/IntervalCertificates/GroupCountProject.lean) constructions give the perfect matching equivalence. Section 17 uses [connected pieces](../../lean/IntervalCertificates/GroupCountPiece.lean), [exchanges](../../lean/IntervalCertificates/GroupCountSwap.lean), [priorities](../../lean/IntervalCertificates/GroupCountLex.lean) and [a common price](../../lean/IntervalCertificates/GroupCountPrice.lean). |
 | How are the answers checked? | Section 18 proves [price inequalities](../../lean/IntervalCertificates/GroupCountDual.lean), [odd-set obstructions](../../lean/IntervalCertificates/GroupCountDeficit.lean), [binary price certificates](../../lean/IntervalCertificates/GroupCountDirect.lean) and [optimal lower graphs](../../lean/IntervalCertificates/GroupCountCertificate.lean) with a [separate proof reader](../../computations/masked-capacity/switchproof.py). Section 19 optimizes nonnegative switch weights. |
 | Can one interval work across different budgets and totals? | Section 20 [reduces the whole range](../../lean/IntervalCertificates/GroupCountRange.lean) to one [restricted query](../../lean/IntervalCertificates/GroupCountUniform.lean). Section 21 reports [single-setting](../../computations/masked-capacity/switches.py) and [joint checks](../../computations/masked-capacity/ranges.py). |
+| Can switch values be negative? | Section 22 fixes every adverse edge at its current status. [Signed range reduction](../../lean/IntervalCertificates/GroupWeightSign.lean) also applies to a single setting. |
+| How many priced matchings suffice for the lower endpoint? | Sections 22 and 23 give [small cores](../../lean/IntervalCertificates/GroupWeightCore.lean), [cheapest fillers](../../lean/IntervalCertificates/GroupWeightPrefix.lean), the [exact branch count](../../lean/IntervalCertificates/GroupWeightBranch.lean), [incidence prices](../../lean/IntervalCertificates/GroupWeightOffer.lean), [auxiliary construction](../../lean/IntervalCertificates/GroupWeightLift.lean) and [matching equivalence and checks](../../lean/IntervalCertificates/GroupWeightCertificate.lean). |
+| Does a price on the minimum edge count always work? | Section 24 gives a [midpoint exchange](../../lean/IntervalCertificates/GroupWeightSmall.lean) for small inputs and a [five-label gap](../../lean/IntervalCertificates/GroupWeightGap.lean). |
+| How are signed prices checked? | Sections 25 and 26 cover [price translation](../../lean/IntervalCertificates/GroupWeightShift.lean), the [producer](../../computations/masked-capacity/core.py), the [reader](../../computations/masked-capacity/corecheck.py) and [signed checks](../../computations/masked-capacity/weighted.py). |
 | What about multiple delay groups? | The [installed layout test](../anchored-sites/) combines the local capacities and checks the original mandatory graphs at the proposed total. |
 
 At a fixed matching limit `j`, the sweep visits at most polynomially many states in the label count. For `j = 1` on the six-label example it tries 71 first blocks. To rule out six edges, the threshold test reduces this to 59 trials and 28 recorded scores. The least-table claim concerns only this certificate format.
 
-The original conditional Lean results remain available. `Berge.attained` constructs a matching and a separator bound of equal size. `exactProfile`, `exactWidth`, `exactSafe` and `exactExclusion` discharge the barrier hypothesis on finite simple graphs. The formal proofs also include the general trial bound and a reachability criterion. The exact sum, its asymptotic evaluation, the inclusion–exclusion algorithm and the weighted count-preserving prefix algorithm are written arguments. The Python programs and enumerations have separate checks.
+The original conditional Lean results remain available. `Berge.attained` constructs a matching and a separator bound of equal size. `exactProfile`, `exactWidth`, `exactSafe` and `exactExclusion` discharge the barrier hypothesis on finite simple graphs. The formal proofs also include the general trial bound and a reachability criterion. The exact sum, its asymptotic evaluation, the inclusion–exclusion algorithm and the Section 19 weighted prefix algorithm are written arguments. The Python programs and enumerations have separate checks.
 
 On four labels with all pairs allowed, no installed edges and no missed paths, a three-edge star has two free edges at fixed matching size. At four required hits and three total sites it has zero free edges preserving all counts. Both widths are local. The joint installation still needs the proposed total.
 
 For a second example, take three labels, one current edge, no compulsory edges and two sites in total. With three required hits, the budgets of zero and one missed hit separately allow one and two switches. Together they allow none. The interval for the entire range follows from a single restricted query.
 
+For a signed query, giving an edge a negative value discourages leaving it free. Fix it at its current status, then solve with the remaining values. After compulsory costs are removed, the capped lower problem needs a matching of size `r` and `k = max(0,t−2r)` additional incident labels. Its core has `p = r+k` edges. Let `q` be the edge-count floor, taken as zero when already met by compulsory edges. The search tries exactly `binom(q,min(q,p))` filler sets, with at most one priced matching per set. This can be exponential. Checking upper optimality by minimal overweight extensions also has exponential worst cases.
+
+On five labels retain 01 and 02. The optional current edges 03, 04, 12 and 34 cost 3, 3, 4 and 6 respectively. With five required hits and no misses, the minimum costs at three, four and five sites are 6, 9 and 10. At four, even the best scalar multiplier for the size floor gives only 8. Section 24 gives the smallest label and edge counts for a gap of this type.
+
 The two-count result concerns a single slot and fixed target. It does not assert that two counts describe every candidate graph or that finding the profiles is easy. The model uses separated synthetic schedules.
 
 ## Citation
 
-Gürcan, Melikhan (2026). *Two forbidden counts determine local acoustic capacity*. Research draft, Dizzy Audio Yazılım A.Ş., 20 December 2026. Include the revision identifier used.
+Gürcan, Melikhan (2026). *Two forbidden counts determine local acoustic capacity*. Research draft, Dizzy Audio Yazılım A.Ş., 21 December 2026. Include the revision identifier used.
 
 Build with two passes of pdfLaTeX on `paper.tex` using the AMS packages, geometry, booktabs and TikZ.

@@ -24,7 +24,7 @@
 \newtheorem{thm}{Theorem}
 \begin{document}
 \thispagestyle{plain}
-{\small\textsf{LINEAR OPTIMIZATION}\hfill\textsf{20 DECEMBER 2026 \quad / \quad RESEARCH DRAFT}}\par
+{\small\textsf{LINEAR OPTIMIZATION}\hfill\textsf{21 DECEMBER 2026 \quad / \quad RESEARCH DRAFT}}\par
 \vspace{4pt}\hrule\vspace{13pt}
 {\LARGE\bfseries Joint prescription of all and minimal support counts\par}
 \vspace{5pt}
@@ -40,8 +40,9 @@ at most $3k$. The factor is sharp for every positive $k$. We give a finite
 decision procedure for prescribing both sets of counts on the same real
 input, with no specified chain length. Over all positive lengths there are
 $40$ possible pairs for $k=3$ and $109$ for $k=4$. The attainable
-pairs stabilize at exactly $3k$ for every positive $k$. Lean verifies
-the prefix argument and the counts through cap four.
+pairs stabilize at exactly $3k$ for every positive $k$. For $k\ge2$, if
+$P$ reaches $3k-1$ or higher, both sets are positive integer intervals
+with just two possible endpoint pairs. Lean checks this for every $k\ge2$.
 
 \heading{1 \quad Two projections of the same family}
 A chain of length $m\ge1$ has real slopes $t_0,\dots,t_{m-1}$. Its
@@ -805,5 +806,130 @@ membership for real inputs. Separately, \texttt{twelve.py} reconstructs
 the tables, compares untrimmed forward calculations with a reverse count
 at twelve, and checks shortest words by enumerating visible supports.
 The printed witness words come from this last calculation.
+
+\newpage
+\heading{Appendix H \quad Rigidity at the two largest counts}
+
+Write $J_b=\{1,\ldots,b\}$. A single count close to the largest
+possible value determines both projections, up to a choice of endpoint.
+
+\begin{thm}
+Let $k\ge2$, let $Q\subseteq I_k$, and require that $P$ contain a
+count at least $3k-1$. At length $m$, in either start mode, the exact
+list of possible pairs is
+\[
+\begin{array}{ccc}
+\toprule
+P & Q & \text{Condition}\\
+\midrule
+J_{3k-1} & J_k & m\ge3k-1\\
+J_{3k} & J_k & m\ge3k\\
+\bottomrule
+\end{array}
+\]
+\end{thm}
+
+\textbf{Proof.}
+The large count forces $m\ge3k-1\ge5$. In the unrestricted mode
+there is no zero in $P$, so Appendices B and C reduce existence to
+an absent start at length $3k$. From an absent start, prefixing zeros
+preserves the output. A longer absent-start word reduces to its last
+$3k$ digits by Theorem~1. Thus we can prove necessity at $3k$.
+
+Use the projected rows of Appendix G for all five filters. At depth
+$r\ge2$ keep only rows with a live $P$ coordinate carrying a count
+$c\ge r-1$. Indeed, on the chosen path there is at most one free
+step. By depth two it has paid, so it occupies a nonconstant live
+class. At depth one it can still be absent. We also keep the credit
+test $3c\le r+a_i$ on every count in each live $Q$ class $i$.
+
+Start with a blank row per filter. For each target filter and each digit,
+update every row from its predecessor, erase the unread coordinates,
+apply both tests and discard duplicates within the target filter.
+The table shows all these finite checks, with the filters ordered as
+on page 6. The two rejection columns count the large-count failure
+first and the credit failure among the remaining edges.
+\[
+\begin{array}{r|rrr|rrrrr}
+\toprule
+r&\text{Edges}&\text{Low}&\text{Excess}&0&1&2&3&4\\
+\midrule
+1&35&0&10&1&2&2&2&2\\
+2&57&21&14&0&6&6&6&1\\
+3&112&5&52&0&8&14&3&0\\
+4&148&2&105&0&3&9&0&2\\
+5&74&3&34&0&0&0&11&1\\
+6&48&7&4&0&5&5&1&0\\
+7,10&74&2&65&0&1&1&0&2\\
+8,11&22&3&10&0&0&0&6&1\\
+9,12&28&7&2&0&5&5&1&0\\
+\bottomrule
+\end{array}
+\]
+The last three lines give the figures for each indicated depth.
+At six and nine, the five rows of filter 2 each give one of the two
+stated pairs. The next step explains why the same pattern suffices
+for all larger caps. The restriction $k\ge2$ matters. At $k=1$ an
+unrestricted chain of length two can have $(P,Q)=(I_2,I_1)$,
+including zero in both projections, by Theorem~4.
+
+\newpage
+\heading{Appendix H continued \quad A repeatable three-step proof}
+
+For a count set use its bit sequence $x(c)$, indexed from zero.
+Define $T_e$ by replacing each sequence by
+\[
+ c\longmapsto x(\sigma_a(c)),\qquad
+ \sigma_a(c)=
+ \begin{cases}c&c<3,\\ \max(3,c-a)&c\ge3,\end{cases}
+ \quad
+ a=\begin{cases}3e &\text{on }P,\\ e &\text{on }Q.\end{cases}
+\]
+This inserts $a$ copies of bit 3. We have $T_eT_1=T_{e+1}$.
+Call a row flat when bits 2 and 3 agree in every coordinate.
+
+\textbf{Commutation.}
+On any flat source row, updating by a digit commutes with $T_e$.
+The update takes unions, uses a possible singleton at 1, and moves
+each contributing count up by zero or one within its projection.
+Unions, the singleton and the zero shift commute directly. For the
+unit shift, compare $\sigma_a(c-1)$ with $\sigma_a(c)-1$ when
+$c\ge1$. They agree except in the repeated part where the two indices
+are 3 and 2. Flatness gives the same value there. Erasing coordinates
+also commutes with $T_e$.
+
+\textbf{Closure.}
+Write $D_r$ for the finite rows, by filter, in the table. All source
+rows used for the steps to depths $10,11,12$ are flat, and every
+row of $D_{12}$ is the image under $T_1$ of a row of $D_9$ in the
+same filter. These are finite comparisons of the masks, also checked
+in \texttt{JointTerminalLoop} and its imports. For example, when only
+coordinates 3 and 6 are nonempty, the masks $(510,14)$ at nine
+become $(4094,30)$ at twelve, writing $\sum_{c\in X}2^c$ for a mask.
+
+For $r=9,10,11,12$, the rows $T_eD_r$ suffice at depth $r+3e$.
+To see the induction step, apply commutation. A large count in the
+expanded row contracts by at most $3e$. A violation $3c>r+a_i$
+in the original destination has $c\ge3$, and $c+e$ violates the
+expanded credit test. Thus every needed successor comes from a
+retained transition. Restart at nine using $T_eT_1=T_{e+1}$. Reading
+filter 2 excludes every pair outside the two stated alternatives.
+
+\textbf{Attainment.}
+The respective shortest words are $31(631)^{k-1}$ and
+$531(631)^{k-1}$. In both modes at $k=2$ the only nonempty
+coordinates are 3 and 6, carrying $(62,6)$ and $(126,6)$ respectively.
+At $k=3$ these become $(510,14)$ and $(1022,14)$. For either row
+at three the successive sources before digits $6,3,1$ are flat and
+the final row is its $T_1$ image. Commutation now proves both families
+for every $k$. Persistence or prefixing zeros gives every later length.
+The count itself forbids an earlier occurrence.\hfill$\square$
+
+\textbf{Checks and scope.}
+The Lean theorem \texttt{real\_widths} in \texttt{JointTerminalExact}
+applies to real slopes at any length. Separately, \texttt{terminal.py}
+reconstructs the projected updates from the 35 states and compares
+the listed tables. The theorem leaves open whether a pair of smaller
+maximum can first appear at either of these two lengths for a larger cap.
 
 \end{document}

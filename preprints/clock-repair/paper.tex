@@ -28,7 +28,7 @@
 \newcommand{\up}[1]{b_{#1}+s_{#1}c}
 \begin{document}
 \thispagestyle{plain}
-{\small\textsf{ACOUSTIC INVERSE PROBLEMS}\hfill\textsf{20 DECEMBER 2026 \quad / \quad RESEARCH DRAFT}}\par
+{\small\textsf{ACOUSTIC INVERSE PROBLEMS}\hfill\textsf{21 DECEMBER 2026 \quad / \quad RESEARCH DRAFT}}\par
 \vspace{4pt}\hrule\vspace{13pt}
 {\LARGE\bfseries How much extra timing tolerance\\[2pt]restores agreement?\par}
 \vspace{5pt}
@@ -46,7 +46,7 @@ attaining comparison identifies at most three choices to explore when
 discarding observations to improve a positive optimum. The result
 includes ties, one-point clock ranges and empty families. We also prove strict descent of pivot rates. Grouping triples by their
 middle slope gives a sharp bound of $\max(0,g-2)$ failed groups for
-$g$ distinct slopes.
+$g$ distinct slopes. The two failure counts can differ by unbounded factors in either direction. Resolving both batches can also be arbitrarily costly relative to the better count.
 
 \heading{1 \quad A discrepancy invisible in every pair}
 Let $-1\le c\le 1$. Three predictions of the same time are
@@ -648,6 +648,226 @@ sharpness for every staircase size. \texttt{ClockCentreEnvelope} and
 the decision on both rays and the deletion estimate. Selection,
 the full program and its operation count are separate from the Lean
 proofs. The LP note documents the endpoint extension and \texttt{ClockEdgePrefix}.
+
+\textbf{A common scan for three rules.}
+The two algorithms can start from the same state and choose different
+jumps. Fix the following priority after (2) has passed. At a failed
+pivot $p,q$, take $v=s_p$ if \emph{any} exterior comparison on the
+left fails. Otherwise take $v=s_q$. These are precisely the choices
+made when the scan inspects exterior slopes in increasing order.
+At a tie for the maximizing pair, allow any maximizer.
+
+Write $P$ for the complete pivot batch of Section 6 and $G$ for the
+whole group at $v$ in Section 10. A third rule $C$ resolves their
+union at the same failure, using the larger of the two finite thresholds.
+If either family yields a permanent obstruction, the union does too.
+Each rule counts one failure per batch and omits the final successful
+scan. Taking both thresholds can save steps on some inputs. Section 15
+shows how this choice can also skip a useful slope.
+
+\newpage
+\heading{13 \quad Two restrictions on a combined jump}
+
+\begin{thm}\label{thm:combined}
+Let $D$ count the distinct numbers $\sigma_{pq}$ over all strictly
+ordered pairs of slopes in the input. After the endpoint stage the
+combined rule $C$ uses at most
+\[
+          \boxed{\min\{D,\max(0,g-2)\}}
+\]
+failures, including a final permanent obstruction. With the method of
+Section 11, its arithmetic work is $O(n^2)$ for $n\ge1$.
+\end{thm}
+
+\textbf{Proof.}
+Each finite jump enforces the whole pivot batch. The secant argument
+of Section 6 needs only this fact, so a later failed pivot must have
+strictly smaller rate. At the same jump the chosen slope was failing
+and all of its comparisons now hold permanently. Thus each failure
+uses a fresh rate and a fresh interior slope. If no finite jump is
+possible the failing pivot and slope still count once. A finite jump
+comes with an attaining comparison in the union, so the certificate
+argument of Section 6 applies unchanged. The extra pivot work over
+Section 12 is at most linear per batch. \hfill$\square$
+
+\textbf{A local comparison.}
+At a fixed failed scan let $p_*$ and $g_*$ denote the new radii
+proposed by the two separate rules, using infinity for a permanent
+obstruction. If every exterior failure has
+its middle row at the selected slope, then $p_*\le g_*$. Indeed
+every such failed comparison belongs to the group, and the remaining
+pivot comparisons already pass. This condition holds whenever all
+failures are on one side of the pivot. If both sides fail, the
+opposite ordering can occur.
+
+\begin{thm}\label{thm:separation}
+For every integer $m\ge3$ there are instances with optimum
+$(r,c,z)=(m,0,0)$ and the following exact failure counts under the
+stated priority. Every maximizing pair at a failure is unique.
+\begin{center}
+\begin{tabular}{lrrrr}
+\toprule
+Family & Rows & $P$ & $G$ & $C$\\
+\midrule
+One interior slope & $m+2$ & $m$ & $1$ & $1$\\
+Reflected staircase & $m+3$ & $2$ & $m$ & $2$\\
+Skipped slope & $m+4$ & $m-1$ & $2$ & $m-1$\\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{thm}
+
+In particular neither separate count is within a constant factor
+of the other. The combined rule can use arbitrarily many times the
+smaller count, despite satisfying both general upper bounds.
+
+\newpage
+\heading{14 \quad Two ways to separate the counts}
+
+\textbf{Proof of Theorem~\ref{thm:separation}, first two families.}
+As in Section 8 set $U=m^2 3^m$, $L=-U$, $B_j=3^{m-j}$ for
+$1\le j\le m$. Both point rows in each construction have weight
+zero. They force $c=z=0$ in any fit, where indexed row $j$ requires
+exactly $r\ge j$. The additional rows also pass at $m$.
+
+\textbf{One interior slope.}
+Fix $z=0$ and $z=2c$. Use the indexed rows
+\[
+  (-(m+1)U,-jB_j,1,B_j).
+\]
+At zero, two indexed windows share a lower endpoint. They meet the
+first point at $U$ and the second at $-U$. The two points agree at
+zero. Hence the endpoint stage passes. The only positive clock
+candidates come from $z=0$ against indexed upper bounds. At $r=j-1$
+the unique maximizer of $B_i(i-r)$ is $i=j$ by the strict ratio
+$(d+1)/3^d<1$ at distance $d\ge1$. The only exterior row requires
+$r\ge j$. Thus $P$ takes unit steps. Slope one includes every indexed
+row and $G$ and $C$ both reach $m$ at once.
+
+\textbf{Reflected staircase.}
+Negate the windows of Section 8. The two points now have slopes
+$-(m+1)$ and zero. Add one extra row, giving
+\[
+  (j^2B_j,(m+1)U,-j,jB_j),\qquad (U,U,1,W),\quad W=U/m.
+\]
+The extra row has lower endpoint zero at $-U$ and upper endpoint
+$2U$ at $U$. All old upper endpoints at $-U$ are nonnegative and
+all old lower endpoints at $U$ are at most $U$, so (2) holds.
+The extra row adds no positive clock candidate. Its slope is largest
+and its upper intercept dominates the other lower intercepts.
+At $r=j-1$ the unique pivot has slopes $(-j,0)$ as before.
+The left point fails, selecting slope $-j$ and requiring $r\ge j$.
+At $j$ that middle row has lower intercept zero and upper intercept
+at least $U$. Every outer upper intercept is nonnegative and every
+outer lower intercept is at most $U$. Both triple orientations pass.
+This proves the unit steps of $G$.
+
+At the first pivot the intersection is $z=0$, $c=B_1(1-r)$.
+All exterior comparisons on the left pass at 1. The extra row
+requires $c\le W(r-m)$, forcing $P$ and $C$ to
+\[
+ t=\frac{B_1+mW}{B_1+W}=\frac{1+3m^2}{1+3m}
+   =m-\frac{m-1}{1+3m}\in(m-1,m).
+\]
+Now only index $m$ gives a positive clock bound. The left point
+forces $m$ and the fit there clears both batches.
+
+\newpage
+\heading{15 \quad Why a larger first jump can cost more}
+
+\textbf{Proof of Theorem~\ref{thm:separation}, last family.}
+Keep the two points and indexed rows of the reflected staircase.
+Replace its extra row with the following two rows
+\[
+ E=(6B_1,U,1,2B_1),\qquad T=(m,(m+1)U,-2,1).
+\]
+The lower intercepts are at most $U$. Row $T$ meets the zero point
+at $U$ and the left point at $-U$, and overlaps all indexed rows
+at zero clock. The same endpoint argument as for the previous extra
+row applies to $E$. At zero clock and time, $T$ requires $r\ge m$
+and $E$ requires $r\ge3$.
+
+The only additional positive clock candidate is $(m-r)/2$ from $T$
+against the zero point. At $r=j-1$ this is strictly smaller than
+$B_j$, since $m-j+1\le 3^{m-j}$. The left point still fails and
+the group threshold remains $j$ whenever $j\ne 2$. The slope $-2$
+also contains $T$. The upper comparison on the left point, $T$
+and the zero point is $(m+1)(m-r)\le0$, so the threshold is $m$.
+Rule $G$ goes from zero to 1, then to $m$.
+
+The first pivot alone requires $r\ge1$ on the left. On the right,
+$E$ requires $B_1(1-r)\le 2B_1(r-3)$. Thus $P$ and $C$ both jump
+to $7/3$. Here index 3 uniquely wins with clock $2B_3/3$.
+Earlier terms are negative. Later terms lose by $3d+2<2\cdot 3^d$
+for $d\ge1$, by induction. Row $T$ loses by
+$(m-7/3)/2 < 2\cdot3^{m-3}/3$.
+For pivot $(-j,0)$ with $j\ge3$, the left point forces $j$, and
+all comparisons in its slope group pass at $j$. At the pivot
+intersection for this radius, $c=z=0$ also passes $E$.
+The remaining jumps therefore reach $3,4,\ldots,m$ in turn.
+This gives $m-1$ failures for both rules. \hfill$\square$
+
+\begin{center}
+\begin{tikzpicture}[x=.76cm,y=.67cm,font=\small]
+\foreach \h/\name in {2/G,1/P,0/C}{
+  \node[left] at (-.28,\h) {$\name$};
+  \draw[black!40] (0,\h)--(10,\h);
+}
+\foreach \x in {0,1,10}{\fill[teal!75!black] (\x,2) circle (2.9pt);}
+\foreach \h in {0,1}{
+  \foreach \x in {0,2.33333,3,4,5,6,7,8,9,10}{\fill (\x,\h) circle (2.3pt);}
+}
+\foreach \x in {0,1,3,4,5,6,7,8,9,10}{\node[below] at (\x,-.18) {$\x$};}
+\node[below] at (2.23,-.18) {$\frac73$};
+\end{tikzpicture}\\
+\small Visited radii for $m=10$. Only $G$ visits radius one, where
+the repeated slope reveals the full threshold.
+\end{center}
+
+\textbf{A different way to use both rules.}
+Keep two separate radii and alternate one batch of each algorithm
+after a common endpoint stage. Never advance one radius by a jump
+proposed on the other path. Stop at the first certificate. For
+specified tie choices this uses at most twice the smaller separate
+failure count. Indeed by the end of $k$ rounds each unfinished path
+has been allowed $k$ failures. Check for a fit at startup and
+immediately after each jump. The same argument covers a permanent
+obstruction encountered in the last batch. This observation concerns
+counts only. Alternating whole batches can still spend most of the
+time on a single expensive slope group.
+
+\newpage
+\heading{16 \quad Checking the comparisons}
+
+\textbf{A five-row check.}
+The combined rule can lose even without a repeated slope.
+Take $[-300,300]$ and the rows
+\[
+\begin{array}{rrrr}
+ a & b & s & w\\ \hline
+ -19&55&0&5\\34&98&5&5\\-97&-91&6&8\\61&111&7&5\\-76&-24&8&4
+\end{array}
+\]
+The successive positive radii are $277/26$, $237/22$, $984/91$
+for $P$ and $C$, and $604/75$, $984/91$ for $G$. The optimum
+has clock $-80/7$ and common time $-6649/91$. Its attaining lower
+comparison uses the three slopes $0,6,7$.
+
+\textbf{Evidence.}
+The \texttt{ClockSplit} modules formalize the scan priority, the
+combined bound and the three exact counts. Their route statements
+characterize every possible length to the optimum for the specified
+rules. Other priorities can choose a different middle slope.
+The Python implementations, the five-row example, alternating
+paths and the work estimates are outside this formalization.
+
+The full \texttt{separation.py} check enumerates scalar comparisons
+and reconstructs all three routes on 41 instances, including sizes
+through $m=64$. It checks 123 traces and repeats clock elimination
+on 23 small inputs. The separate
+\pdfstartlink attr{/Border [0 0 0]} user{/Subtype /Link /A << /S /URI /URI (https://github.com/melikhanGurcan/math/blob/main/computations/clock-repair/long-study.md) >>}%
+\textcolor{teal!75!black}{longer timing study}\pdfendlink{}
+reports implementation costs. Failure counts alone cannot rank those costs.
 
 \small\textbf{References}\par
 {\small

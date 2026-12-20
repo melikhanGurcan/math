@@ -1,6 +1,6 @@
 # How much extra timing tolerance restores agreement?
 
-Melikhan Gürcan · Dizzy Audio Yazılım A.Ş. · 20 December 2026 · Istanbul, Türkiye\
+Melikhan Gürcan · Dizzy Audio Yazılım A.Ş. · 21 December 2026 · Istanbul, Türkiye\
 Institutional correspondence · [team@dizzyaudio.com](mailto:team@dizzyaudio.com)\
 Direct author contact · [melikhangurcan@hotmail.com](mailto:melikhangurcan@hotmail.com)\
 Research draft · [PDF](paper.pdf) · [LaTeX](paper.tex) · [License](../../LICENSE.md)
@@ -41,8 +41,31 @@ For one orientation of one middle row, the decision reduces to the sign of a sum
 
 The [LP comparison and endpoint study](../../computations/clock-repair/lp-study.md) describes the separate numerical experiments and [endpoint lemmas](../../lean/IntervalCertificates/ClockEdgePrefix.lean). The LP route won all 30 comparisons on the first 256-row panel. The second panel used different inputs and an additional endpoint step. The timings do not give a universal ranking.
 
+## Can a larger jump cost more?
+
+Sections 12–16 compare three rules after the endpoint stage. At a failed pivot, select the first pivot row's slope if there is any failed exterior comparison on the left. Otherwise select the second row's slope. The combined rule resolves the pivot and the selected group from the **same scan**, jumping to the larger required radius. Every finite jump clears a middle slope and rules out the current rate at future failures.
+
+For $m \ge 3$ the examples give the following exact failure counts. The final successful scan is excluded. Every example has optimum radius $m$ and common time and clock zero.
+
+| Family | Pivot | Group | Combined |
+|---|---:|---:|---:|
+| One interior slope | $m$ | 1 | 1 |
+| Reflected staircase | 2 | $m$ | 2 |
+| Skipped slope | $m-1$ | 2 | $m-1$ |
+
+In the third family, the group rule visits radius 1. At that radius a second row at the selected slope exposes the optimum immediately. The combined jump to $7/3$ skips that choice. Thus taking the larger jump can cost arbitrarily many times the smaller count. The example depends on the stated priority. It gives no universal ranking of running times.
+
+| Result | Lean evidence |
+|---|---|
+| Unique active pairs, strict envelope, selected slope and forced routes | [ClockSplit](../../lean/IntervalCertificates/ClockSplit.lean), [ClockSplitPolicy](../../lean/IntervalCertificates/ClockSplitPolicy.lean) |
+| Combined steps use at most the smaller of the distinct-rate and interior-slope bounds | [ClockSplitBound](../../lean/IntervalCertificates/ClockSplitBound.lean) |
+| First two families, including both directions of unbounded separation | [Merged](../../lean/IntervalCertificates/ClockSplitMerged.lean), [Mirror](../../lean/IntervalCertificates/ClockSplitMirror.lean), [Group](../../lean/IntervalCertificates/ClockSplitGroup.lean), [Pivot](../../lean/IntervalCertificates/ClockSplitPivot.lean), [Counts](../../lean/IntervalCertificates/ClockSplitCounts.lean) |
+| Skipping a useful slope and the resulting unbounded loss | [Skip](../../lean/IntervalCertificates/ClockSplitSkip.lean), [SkipGroup](../../lean/IntervalCertificates/ClockSplitSkipGroup.lean), [SkipPivot](../../lean/IntervalCertificates/ClockSplitSkipPivot.lean), [SkipCounts](../../lean/IntervalCertificates/ClockSplitSkipCounts.lean) |
+
+The formal routes specify the mathematical choice rule. The [exact trace checks](../../computations/clock-repair/separation.py) cover implementations and the separate five-row example on finite inputs. The [longer timing study](../../computations/clock-repair/long-study.md) compares implementation costs.
+
 ## Citation
 
-Gürcan, Melikhan (2026). *How much extra timing tolerance restores agreement?* Research draft, Dizzy Audio Yazılım A.Ş., 20 December 2026. Include the revision identifier used.
+Gürcan, Melikhan (2026). *How much extra timing tolerance restores agreement?* Research draft, Dizzy Audio Yazılım A.Ş., 21 December 2026. Include the revision identifier used.
 
 Build with two passes of pdfLaTeX on `paper.tex` using the AMS packages, geometry, booktabs and TikZ.

@@ -190,3 +190,55 @@ print(proof[:2], check_range(*query, proof))  # [1, 1] 0
 `ranges.py` checks both objectives directly at every setting. The short run covers 885 rectangles. The extended run takes all triples on two through four labels and the five-label family above. For each it sets `B` to `n` and `n+1`, budgets from `B-n` through `B-2` and totals from zero up to each distinct choice among `floor(B/2)`, `ceil(B/2)`, `B` and `|Z|+B-1`. The 36,253 rectangles contain 707,454 settings, including repeated settings across ranges. The reduction removed permitted edges in 6,367 cases. In 414 cases every separate budget gave a strictly larger width than the common width. Six malformed or incompatible proofs and inputs were rejected.
 
 All checks here concern finite synthetic local models. A graph satisfying the local rule can still be inadmissible under a joint installation constraint.
+
+## Signed values and exact lower prices
+
+Sections 22–26 allow a signed integer value for each edge that can vary. Negative switches can always be fixed at their original status. Among unused permitted edges of value zero, the new producer also keeps them fixed. The existing nonnegative routines above retain their original conventions.
+
+~~~sh
+python3 -IB weighted.py > repeated-weighted.json
+cmp repeated-weighted.json weighted.json
+python3 -IBO weighted.py > optimized-weighted.json
+cmp optimized-weighted.json weighted.json
+python3 -IB weighted.py --full > extended-weighted.json
+cmp extended-weighted.json weighted-full.json
+~~~
+
+For the five-label example in Section 24 run the following here. The returned mask 519 has edges 01, 02, 03 and 34. These cost nine in total, leaving seven units free.
+
+~~~python
+from core import issue, issue_range
+from corecheck import check, check_range
+from windows import Window
+
+x = Window(5, 3, 543, 543)
+v = (0, 0, 3, 3, 4, 0, 0, 0, 0, 6)
+proof = issue(x, 5, 0, 4, v)
+print(proof[0], len(proof[4]))                  # 519 4
+print(check(5, 3, 543, 543, 5, 0, 4, v, proof))  # 7
+
+y = Window(3, 0, 1, 7)
+settings = (3, 0, 1, 0, 2, (2, 1, 3))
+joint = issue_range(y, *settings)
+print(joint[:2])                                # [1, 1]
+print(check_range(3, 0, 1, 7, *settings, joint)) # 0
+~~~
+
+### Certificate format
+
+`core.py` returns `[L, U, rank_H, seed, branches, rank_U, excess]`. A range prepends the restricted mask and selected budget, giving `[mask, budget, proof]`. The rank fields use the same matching and separator certificates as above. The seed lists single-edge bit masks for disjoint edges in the lower graph. It and the branch list are empty for the empty and rigid cases.
+
+- Every branch is `[filler_mask, proof]`. Sort the current edges by residual price and then by increasing bit index. Pinned edges have residual price zero. Take the first `q` as in Theorem 13 and use combinations in lexicographic order of their positions. Delete the filler edges only while finding the disjoint core.
+- Retain the remaining incident labels in increasing order, renumbered consecutively from zero. With `m` retained labels, the proof is null if `m < 2r+k`. Otherwise append `m−2r` auxiliary vertices, marking the first `k`. A marked auxiliary pays the cheapest remaining price incident to its partner. In particular the floor does not reduce the required matching size. A branch proof is either an odd-set obstruction or the perfect matching certificate of Section 18.
+- Every excess record is `[graph_mask, rank_proof]`. It covers a minimal positive optional set above the upper optimum. The graph mask includes the current graph. The reader regenerates all such sets, checks that each changes the contribution and rejects omitted, duplicate or extra rows. There can be exponentially many.
+- `corecheck.py` uses only `dual.py` and the standard library. It checks the supplied lower graph by the seed, incidence, size and equality of prices. It checks the upper contribution and all excess records. It returns the free value. Invalid data raise `ValueError`. `signed_perfect` and `checked_signed` separately exercise signed matching prices, using different additive shifts and the same nonnegative odd-cut condition.
+
+### Reproduction scope
+
+The [short table](weighted.json) includes 6,755 single queries and 5,592 rectangles. Both tables include the scalar-price example, a fixed negative switch, a narrowed mask and 23 rejected corruptions or invalid inputs. The short test limits four-label cases to current graphs identical to the permitted graph, at drop budget one and totals two and current size plus one, dropping duplicate totals.
+
+The [extended table](weighted-full.json) covers all nested masks on two through four labels. For each triple the single settings use every quorum from two through the label count, drop budgets zero through two and totals zero through permitted size plus budget plus one. The two- and three-label cases use every assignment from −1, 0, 1. Four labels use one deterministic price pattern per permitted mask. The short test uses the same pattern for every label count. Rectangles use the Section 20 family above, with the corresponding repetitions across value assignments. Both tests add seeded cases on five through ten labels with six to nine permitted edges. The short test adds 32 such cases and the extended test adds 384.
+
+For every query `Direct` from `switches.py` tries all sets of paired hits and all possible numbers of single hits. All lower and upper candidates are compared with the desired count sets. The extended run checks 335,291 single settings and 41,047 rectangles containing 601,280 settings. There are 232,242 single-query branch records. Of these 62,084 fail the incident-label test, 4,202 have no perfect matching and 165,956 have finite prices. Among finite branches 29,303 use positive odd-cut prices.
+
+The larger stars and complete graphs use a single branch at each of 12, 24, 48 and 96 labels in the extended test. The separate signed matching panel compares with an independent subset recurrence on 2,048 graphs of order zero through fourteen, including prices of magnitude up to 2^70. The `middle` rows are triples of permitted disjoint edges, optimum width and minimal excess count for the sharp Section 25 family. Twelve disjoint edges require 924 records in this format. None of these counts measures physical performance.

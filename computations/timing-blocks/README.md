@@ -59,3 +59,9 @@ Two linear forms at the extremes of a count ratio interval certify a strictly po
 The [planned interval comparison](slice-plan.md) gives exact minima in ten of fourteen continuous cases and thirteen grid cases. A separate exploratory calculation splits at the ratio of a candidate's two class counts. It certifies every minimum under two changes on the full interval and the eleven-point grid. The search starts from zero offset. A stationary candidate alone can fail.
 
 [Method and reproduction](slice.md) · [Planned results](slice-full.json) · [Standalone search](slice-refine.py) · [Exact certificates](slice-refine.json) · [Independent check](slice-direct.py) · [Lean bounds](../../lean/IntervalCertificates/PairedSlice.lean) · [Lean optimality](../../lean/IntervalCertificates/PairedTilt.lean)
+
+## When a mixture defeats a single certificate
+
+A three-position profile has discrete minimum 3/2 and a mixture at 4/3. Fixing one label recovers the minimum. On the 27 previously unresolved synthetic profiles, a search using only labels and scores certified 25 minima globally and two by splitting. A further 724 defined profiles were also solved. These are synthetic checks.
+
+[Criterion and reproduction](ratio.md) · [Plan](ratio-plan.md) · [Certificates](ratio.json) · [Additional profiles](ratio-full.json) · [Affine construction](ratio-affine.json) · [Direct checks](ratio-direct.py) · [Formal equivalence](../../lean/IntervalCertificates/PairedRatioComplete.lean)
