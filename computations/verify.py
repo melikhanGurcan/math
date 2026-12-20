@@ -54,6 +54,11 @@ TABLES = (
     ("shared-centers", "triples.py", "triples.json"),
     ("clock-repair", "check.py", "expected.json"),
     ("timing-blocks", "double.py", "double.json"),
+    ("masked-capacity", "intervals.py", "intervals.json"),
+    ("joint-projections", "nine.py", "nine.json"),
+    ("clock-repair", "batches.py", "batches.json"),
+    ("clock-repair", "compare.py", "compare.json"),
+    ("timing-blocks", "sign.py", "sign.json"),
     ("support-languages", "check.py", "expected.json"),
 )
 

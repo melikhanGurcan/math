@@ -45,6 +45,43 @@ Theorem 5 gives the following exact counts. The last column counts distinct pair
 
 At cap zero, the unique pair changes from $(\{0\},\{0\})$ at length two to $(\varnothing,\varnothing)$ at length three. Looking only at the number of pairs would miss the change. At any cap, the number of short exceptions is the number of entries of the list $0,1,1,2$ at most $k$, counting both occurrences of one. The [witness table](../../computations/joint-projections/small.json) gives explicit words for every persistent pair in the three rows.
 
+## Which pairs first appear at lengths eight and nine?
+
+At cap three the unrestricted and absent-start lists coincide from length seven through nine. Theorem 6 gives the following counts.
+
+| Start | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| Unrestricted | 1 | 4 | 7 | 14 | 20 | 24 | 34 | 35 | 36 |
+| Absent | 2 | 5 | 11 | 16 | 23 | 29 | 34 | 35 | 36 |
+
+Only one pair joins the list at each of the last two steps. The word `31631631` realizes $P=\{1,\ldots,8\}$, and `531631631` realizes $P=\{1,\ldots,9\}$. Both have $Q=\{1,2,3\}$ in either mode. No shorter input can attain the corresponding largest count. Adding the four short exceptions to 36 gives **40 distinct pairs** over all positive lengths in the unrestricted model.
+
+The [independent enumeration](../../computations/joint-projections/nine.py) gives [shortest words](../../computations/joint-projections/nine.json). The formal proof uses a different certificate. For each output it gives a seven-letter record and a suffix, separately for each starting mode. To rule out missing outputs it checks that every admissible absent-start prefix has a matching representative for the suffix's filter. The four nonempty filters require 3,107 suffix comparisons altogether. Section 4 decodes the masks into ordinary sets.
+
+### Running the witnesses
+
+After building the [Lean project](../../lean/), run this from its directory. The first two commands inside Lean print the counts through length seven. The next two give 35 each. Both nine-letter lists contain 36 distinct keys, and the final numerical expression gives 40.
+
+~~~sh
+lake env lean --stdin <<'LEAN'
+import IntervalCertificates.JointNineExact
+import IntervalCertificates.JointNineShort
+open IntervalCertificates.Pentagons.Projection.Joint.Growth
+open FiniteMasks Counting.Third
+#eval sizes [a1,a2,a3,a4,a5,a6,a7]
+#eval sizes [b1,b2,b3,b4,b5,b6,b7]
+#eval (outputs a7 false free8).length
+#eval (outputs b7 false fixed8).length
+#eval outputs a7 true free9
+#eval outputs b7 true fixed9
+#eval (outputs a7 true free9).eraseDups.length + Counting.Small.extras 3
+#print axioms Counting.Third.counts
+#print axioms Counting.Third.eight_iff
+LEAN
+~~~
+
+The Boolean in `outputs` selects a one-letter or two-letter suffix. The table argument selects the starting mode. The executable examples display witnesses. Exhaustion and the connection to real inputs come from the proofs below.
+
 ## Does a second enumeration give the same count?
 
 Yes. The [right-to-left calculation](../../computations/joint-projections/reverse.py) starts at the last visible pair, reconstructs possible suffixes and trims cells that cannot contribute to a capped solution. The [full run](../../computations/joint-projections/reverse-full.json) at length 27 reduces 62,773 distinct final records to 15,694 persistent outputs. Including short exceptions gives 15,698 over all positive lengths. The sorted outputs have the same digest as the forward enumeration. Appendix D describes the different states and pruning rule.
@@ -63,7 +100,7 @@ The formal declarations below are in `IntervalCertificates.Pentagons.Projection.
 | Theorem 1, every intermediate count for the extremal word | Additional written argument on page 2 and [exact examples](../../computations/joint-projections/check.py) |
 | Theorem 2, decision at unrestricted and fixed lengths | [jointIff, stableTest](../../lean/IntervalCertificates/JointBound.lean) |
 | Boolean decision for finite targets with a valid upper bound on $Q$ | [testIff](../../lean/IntervalCertificates/JointDecision.lean) |
-| Section 4, classification for $k=3$ | Separate [finite calculation](../../computations/joint-projections/expected.json) using merged path records |
+| Section 4, classification for $k=3$ | Theorem 6 and the [finite calculation](../../computations/joint-projections/expected.json) using merged path records |
 | Appendix A, persistence and counts through eight | [Python calculation](../../computations/joint-projections/growth.py) and [aggregate results](../../computations/joint-projections/growth.json) |
 | Theorem 3, witness generation and counts through nine | [Prefix calculation](../../computations/joint-projections/stability.py) and [results](../../computations/joint-projections/stability.json) |
 | Theorem 3, local credits, suffix substitution and sharp lower bound | [JointGrowth](../../lean/IntervalCertificates/JointGrowth.lean) |
@@ -77,10 +114,13 @@ The formal declarations below are in `IntervalCertificates.Pentagons.Projection.
 | Backward pruning under context coverage and entry cost conditions | [JointCountReverse](../../lean/IntervalCertificates/JointCountReverse.lean) |
 | Theorem 5, executable scan, exact correction at every cap and totals at caps zero through two | [scan_spec, all_lengths, exact_total, verified_tally, counts](../../lean/IntervalCertificates/JointSmall.lean) |
 | Theorem 5, fixed-length spectra and sizes at every positive length for these three caps | [fixed_length, size_eq, beyond, fixed_counts](../../lean/IntervalCertificates/JointSmallLengths.lean) |
+| Theorem 6, exact scan of both starts through seven and four short exceptions | [JointNineShort](../../lean/IntervalCertificates/JointNineShort.lean) |
+| Theorem 6, witnesses at eight and nine and their validity | [JointNine](../../lean/IntervalCertificates/JointNine.lean) and [JointNineSound](../../lean/IntervalCertificates/JointNineSound.lean) |
+| Theorem 6, filter coverage and final cardinalities | [JointNineCover](../../lean/IntervalCertificates/JointNineCover.lean) and [JointNineExact](../../lean/IntervalCertificates/JointNineExact.lean) |
 
 In the nested namespace `Growth`, `cannotStartEarlier` gives the lower bound. `stableVerified` applies `stableAtTriple` after proving the correspondence with the original trajectories and all four finite comparisons. The proof checks the coverage of each layer and every witness in Lean. It uses full natural-number updates when a payment could move a count outside the stored byte.
 
-The Lean theorems prove the filtered forward recurrence and the identity between its output keys and the attainable pairs. Lean also evaluates the small cases in Theorem 5 and justifies the abstract pruning rule for backward counting. The [separate calculation](../../computations/joint-projections/small.py) compares the two directions and checks witnesses. The backward graph instantiation, Python execution and numerical totals for larger caps remain computational checks. The cost of the decision procedure remains open.
+The Lean theorems prove the filtered forward recurrence and the identity between its output keys and the attainable pairs. Lean also evaluates the small cases in Theorems 5 and 6 and justifies the abstract pruning rule for backward counting. The [separate calculation](../../computations/joint-projections/small.py) compares the two directions and checks witnesses. The backward graph instantiation, Python execution and numerical totals above cap three remain computational checks. The cost of the decision procedure remains open.
 
 ## Citation
 

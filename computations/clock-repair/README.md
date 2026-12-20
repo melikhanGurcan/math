@@ -25,3 +25,33 @@ The certificate records the expansion, clock, common time and an attaining scala
 Both runs take every multiset of zero through three rows from 24 choices. Centres are −2 or 2, slopes are −1, 0 or 1, radii and expansion rates are 0 or 1. The two clock ranges are [−2, 2] and [1, 1]. The extended run increases the seeded general tests from 128 to 4,096 and the deletion questions from 32 to 512. Deletion tests compare the branch optimum and its retained witness with exhaustive choice of removed rows for budgets of one and two. Ties can return different optimal row sets. Deleting a constraint cannot spoil an existing fit, so testing exactly the deletion budget suffices for the reference. Each deletion removes both bounds of an observation.
 
 The 5,850 shared grid cases and seeded prefixes are repeated across runs. Do not add the two runs together. The certificate counts report the first attaining comparison in the enumeration. They do not measure the minimum number of observations among all certificates.
+
+## Adaptive batches
+
+[The extended article](../../preprints/clock-repair/paper.pdf) gives the algorithm and an example with many successive radii. [pivot.py](pivot.py) uses the [fixed-radius scan](../shared-centers/triples.py). Run from this directory in a trusted copy of the complete repository. The reader in [check.py](check.py) accepts the same certificate format for both methods.
+
+~~~sh
+python3 -IB batches.py | diff -u batches.json -
+python3 -IB batches.py --full | diff -u batches-full.json -
+python3 -IB compare.py | diff -u compare.json -
+python3 -IB measure.py > fresh.jsonl
+~~~
+
+The first two commands compare the full list, the batch solver and a separate elimination. The trace reader rebuilds all candidate clock bounds directly, checks that no former pivot returns at a later failure, verifies the secant inequalities and checks the largest ratio in each completed batch. A permanent obstruction can stop the inspection before the end of a batch. Six altered traces must fail. The short run uses a subset of the grid and a prefix of the same random cases. The full run repeats the 9,946 cases of Section 5 and adds twelve cases with deliberately many pivots. These two runs overlap.
+
+For a hand check, use the following with Python in this directory.
+
+~~~python
+from batches import staircase, solve, base
+rows, lo, hi = staircase(4)
+trace = []
+answer = solve(rows, lo, hi, trace)
+base["verify"](rows, lo, hi, answer)
+print(answer)
+for pair, count, old, new, key in trace:
+    print(pair, count, old, new, key)
+~~~
+
+The four jumps reach 1, 2, 3 and 4. The last radius works at clock zero and time zero. Each trace entry identifies its pivot (empty for an endpoint batch), comparisons examined, old and new radii and the supporting comparison.
+
+[The timing plan](plan.md) describes the 60 inputs and order of measurement. [compare.py](compare.py) reproduces the summary from [archived readings](readings.jsonl), regenerates the cases and checks certificates, radii and work counts. Times are process CPU nanoseconds. Counted tests are scalar pair and triple comparisons outside the fixed-radius scans. A fresh invocation of [measure.py](measure.py) repeats both timed algorithms with certificate checks and will have different times. The recorded execution used Python on Linux. The deterministic summary does not rerun the timer. Do not replace the original readings with a new run when verifying the published table.

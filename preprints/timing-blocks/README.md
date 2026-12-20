@@ -35,6 +35,12 @@ Use two passes of pdfLaTeX with AMS packages, geometry, TikZ and booktabs.
 
 If three consecutive offset cells touch in pairs, both individual jumps can have infimum zero. The same middle offset must serve them both. Theorem 5 gives the exact total variation threshold as the larger of the outer gap and the sum of consecutive gaps. Equality is possible only for a common point under the stated endpoint convention.
 
-At 80 ms total variation, a second change lowered the minimum in all fourteen meeting and quota series with at least 60 retained seconds between cuts. In IS1004a with ten lags, a single change still gave 2713/10286 at the boundary. Offsets 430, 429.75 and 500 ms at cuts 36 and 243 attained 146/555. No tested setting changed a recorded sign. A five-position synthetic example changes from a positive minimum to a negative one.
+At 80 ms total variation, a second change lowered the minimum in all fourteen meeting and quota series with at least 60 retained seconds between cuts. In IS1004a with ten lags, a single change still gave 2713/10286 at the boundary. Offsets 430, 429.75 and 500 ms at cuts 36 and 243 attained 146/555. In the tested settings the one-change and two-change minima always agreed in sign. A five-position synthetic example changes from a positive minimum to a negative one.
 
 [Sections 10–11](paper.pdf) · [Real threshold and share comparisons](../../lean/IntervalCertificates/PairedDouble.lean) · [Plan](../../computations/timing-blocks/double-plan.md) · [Calculations, units and checks](../../computations/timing-blocks/double.md)
+
+## A certificate for every schedule
+
+At zero offset all fourteen comparisons are positive. With up to two changes anywhere on the continuous offset interval, twelve remain positive for every schedule. ES2008a has both signs at both lag quotas, even at 100 ms total variation. The certificate uses eight linear scans. It succeeds on a synthetic case where no common threshold strictly separates the means, and fails on another even when its centre is optimized.
+
+[Sections 12–14](paper.pdf) · [Plan](../../computations/timing-blocks/sign-plan.md) · [Bounds, examples and independent checks](../../computations/timing-blocks/sign.md) · [Lean](../../lean/IntervalCertificates/PairedSign.lean)

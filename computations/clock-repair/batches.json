@@ -1,0 +1,58 @@
+{
+  "grid": 910,
+  "seeded": 128,
+  "results": {
+    "cases": 1038,
+    "zero": 332,
+    "positive": 414,
+    "permanent": 292,
+    "edge_batches": 698,
+    "pivot_batches": 39,
+    "max_pivots": 2,
+    "lower": 16,
+    "upper": 23
+  },
+  "staircase": [
+    [
+      1,
+      1,
+      1
+    ],
+    [
+      2,
+      2,
+      3
+    ],
+    [
+      3,
+      3,
+      6
+    ],
+    [
+      4,
+      4,
+      10
+    ],
+    [
+      5,
+      5,
+      15
+    ],
+    [
+      6,
+      6,
+      21
+    ],
+    [
+      7,
+      7,
+      28
+    ],
+    [
+      8,
+      8,
+      36
+    ]
+  ],
+  "rejected": 6
+}

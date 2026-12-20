@@ -1,0 +1,57 @@
+[
+  {
+    "n": 4,
+    "runs": 12,
+    "full_ns": 133752.0,
+    "pivot_ns": 273330.5,
+    "wins": 0,
+    "ties": 0,
+    "full_tests": 288,
+    "pivot_tests": 192,
+    "max_pivots": 2
+  },
+  {
+    "n": 8,
+    "runs": 12,
+    "full_ns": 717270.5,
+    "pivot_ns": 1191247.5,
+    "wins": 4,
+    "ties": 0,
+    "full_tests": 2112,
+    "pivot_tests": 845,
+    "max_pivots": 3
+  },
+  {
+    "n": 16,
+    "runs": 12,
+    "full_ns": 9677149.5,
+    "pivot_ns": 4358474.5,
+    "wins": 12,
+    "ties": 0,
+    "full_tests": 16512,
+    "pivot_tests": 3252,
+    "max_pivots": 2
+  },
+  {
+    "n": 32,
+    "runs": 12,
+    "full_ns": 62272988.5,
+    "pivot_ns": 11763190.0,
+    "wins": 12,
+    "ties": 0,
+    "full_tests": 131328,
+    "pivot_tests": 12824,
+    "max_pivots": 3
+  },
+  {
+    "n": 64,
+    "runs": 12,
+    "full_ns": 676138887.5,
+    "pivot_ns": 46813323.5,
+    "wins": 12,
+    "ties": 0,
+    "full_tests": 1049088,
+    "pivot_tests": 50418,
+    "max_pivots": 3
+  }
+]

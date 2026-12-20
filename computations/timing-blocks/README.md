@@ -47,3 +47,9 @@ The AMI Consortium distributes the [AMI Meeting Corpus](https://groups.inf.ed.ac
 The [two-change calculation](double.md) uses three consecutive lookup offsets, a minimum middle duration and a bound on the sum of both jump sizes. It reuses the existing scores and labels. The full calculation covers the seven meetings, both lag quotas, three dwell bounds and seven budget settings, including a separate eleven-point grid. The short run checks zero budget and its right limit on the continuous interval.
 
 [Plan](double-plan.md) · [Short table](double.json) · [Full table](double-full.json) · [Lean](../../lean/IntervalCertificates/PairedDouble.lean) · [Optional independent check](double-direct.py)
+
+## Is the original sign uniform?
+
+Two linear forms at the extremes of a count ratio interval certify a strictly positive contrast on twelve of the fourteen series under any two timing changes on the full offset interval. Both ES2008a series have schedules of either sign. The earlier sign comparison concerned the minima under one and two changes. Here we compare each schedule with the zero offset.
+
+[Plan](sign-plan.md) · [Method and reproduction](sign.md) · [Short table](sign.json) · [Full table](sign-full.json) · [Lean](../../lean/IntervalCertificates/PairedSign.lean) · [Independent check](sign-direct.py)

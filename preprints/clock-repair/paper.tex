@@ -44,7 +44,7 @@ ratios. Each ratio uses at most three observations. A positive numerator
 with zero denominator certifies permanent incompatibility. A single
 attaining comparison identifies at most three choices to explore when
 discarding observations to improve a positive optimum. The result
-includes ties, one-point clock ranges and empty families.
+includes ties, one-point clock ranges and empty families. We also give an adaptive algorithm, prove strict descent of its pivot rates and bound the number of failed batches geometrically.
 
 \heading{1 \quad A discrepancy invisible in every pair}
 Let $-1\le c\le 1$. Three predictions of the same time are
@@ -273,6 +273,210 @@ and Python implementation have separate checks. For the decision-only
 scan see the companion manuscript \emph{The cost of sharing hidden time
 windows}.
 
+\newpage
+\heading{6 \quad Increasing the radius without listing every triple}
+
+For $s_p<s_q$ define the affine function and its rate of decrease
+\[
+ f_{pq}(r)=\frac{a_p-b_q}{s_q-s_p}-\sigma_{pq}r,
+ \qquad \sigma_{pq}=\frac{w_p+w_q}{s_q-s_p}.
+\]
+Thus $x(r)$ in (5) is the upper envelope of these functions and $L$.
+A \emph{batch} resolves a list of inequalities $d\le tr$ by increasing
+$r$ to the largest required ratio, or stopping if $t=0<d$.
+Keep the indices of an attaining comparison at every increase.
+
+\textbf{Algorithm.}
+Start at zero. Enforce (2) in a single batch. Skip that enumeration
+if the fixed-radius pair test already passes. Once (2) holds, it
+continues to hold. Compute $x=x(r)$. If $x=L$, recover a solution by
+Section 3. Otherwise choose any pair $p,q$ attaining $x$ and set
+$z=A_p+s_p x=B_q+s_q x$. Its batch consists precisely of
+\[
+ \text{(3) on }i,p,q\text{ when }s_i<s_p,
+ \qquad
+ \text{(4) on }p,q,i\text{ when }s_i>s_q .
+\]
+If all pass, return $r,x,z$. Otherwise resolve this entire batch
+and repeat at the new radius, unless a permanent obstruction ends the run.
+Call a maximizing pair used for a failing batch a \emph{failed pivot}.
+Count a failing terminal batch once.
+
+\begin{thm}\label{thm:speed}
+The method returns a certificate of Theorem 1. The rates $\sigma_{pq}$
+of successive failed pivots decrease strictly, with arbitrary choices
+at ties. In particular the number of failed pivots is bounded by the
+number of distinct rates.
+\end{thm}
+
+\textbf{Proof.}
+At the chosen pair, the excess $d-tr$ for the two exterior cases is
+$(s_q-s_p)(z-h_i)$ and $(s_q-s_p)(l_i-z)$, respectively.
+The remaining inequalities follow from (2) and (5), as in Section 3.
+After its batch has been resolved, the pair can never be maximizing
+at another failed test. Indeed its batch will still pass, and even
+one such maximizing pair proves feasibility.
+
+Take failed pivots $p,q$ and $i,j$ at $r<v$. The later pair was a
+candidate at $r$. The earlier pair must now be strictly below $x(v)$.
+Subtract the two affine values to obtain
+\[
+ \boxed{\displaystyle
+ \sigma_{ij}\le \frac{x(r)-x(v)}{v-r}<\sigma_{pq}.}
+\]
+This proves termination. Every increase is necessary for any solution
+and comes from an actual comparison. When a fit is found, the last such
+comparison and that fit certify optimality. At zero use $(0,1)$.
+A permanent obstruction is already conclusive. \hfill$\square$
+
+\newpage
+\heading{7 \quad Bounding the number of batches geometrically}
+
+Let $g$ be the number of distinct slopes. For $g\le1$ no triple is
+needed. For a common expansion rate and $g\ge2$ equally spaced
+distinct slopes, there are at most $g-1$ rates. With $k$ distinct
+expansion rates this becomes at most $(g-1)k(k+1)/2$, by counting
+possible weight sums and positive slope differences.
+
+\begin{thm}\label{thm:geometry}
+For arbitrary rates and $g\ge2$, the number of failed pivots is at most
+\[
+ 4n\lceil\log_2 g\rceil+17(g-1).
+\]
+\end{thm}
+
+\textbf{Proof.}
+Split the sorted list of distinct slopes into two contiguous halves
+as evenly as possible. Recurse down to single slopes, keeping equal
+slopes together. Charge a failed pivot to the unique split separating
+its two slopes for the first time. At this split, let $P,Q$ be the
+rows in the left and right child and let $m=|P|+|Q|$. Consider
+\[
+ h(r)=\max_{p\in P,\,q\in Q} f_{pq}(r).
+\]
+The chosen pair attains this local maximum at its failing radius.
+We bound the number of corners of $h$ even when all intercepts,
+slopes and rates have degeneracies.
+
+The epigraph of $h$ is exactly the projection onto $(r,c)$ of the
+polyhedron in $(r,c,z)$ given by
+\[
+ z\ge a_p+s_p c-w_p r\quad(p\in P),\qquad
+ z\le b_q+s_q c+w_q r\quad(q\in Q).
+\]
+Indeed all cross differences have positive slope gap. For each fixed
+$r$, taking $c$ sufficiently large allows strict inequalities, so the
+polyhedron has interior. There are finitely many corners since $h$ is
+a maximum of finitely many lines. Clip the polyhedron by a box containing
+an interior point and a lift of every corner in its interior. Each
+original corner is still extreme in the projected polygon, and hence
+is the projection of at least one vertex of the clipped polyhedron.
+Writing $V,E,F$ for its vertex, edge and facet counts, we have
+$V-E+F=2$, $2E\ge 3V$ and $F\le m+6$. Hence $V\le 2F-4\le 2m+8$.
+
+If there are $b$ corners, each of the $b+1$ open pieces can receive
+at most one failed pivot. Lines attaining the maximum inside one piece
+have the same rate, excluded from repeating by Theorem~\ref{thm:speed}. Each corner
+itself can receive at most one failure since radii strictly increase.
+Thus this split receives at most $2b+1\le4m+17$ failures.
+There are $g-1$ splits and each row occurs at most
+$\lceil\log_2 g\rceil$ times. Summing proves the claim. \hfill$\square$
+
+\newpage
+\heading{8 \quad Work and a family requiring many steps}
+
+The split tree in Section 7 is only a counting device. The code
+needs no three-dimensional hull. Sort the rows by slope once. Each
+fixed-radius test takes linear arithmetic work after sorting using
+the scan in Sections 9--10 of \emph{The cost of sharing hidden time
+windows}. The same order applies to all radii. The Python scan receives sorted rows and its stable sort sees a single run. Processing a pivot
+adds at most one test per other row. The initial ordered pairs need
+at most $n^2$ tests. With $J$ failed pivots this gives
+$O(n^2+nJ)$ arithmetic operations for $n\ge1$, hence
+$O(n^2(1+\log g))$ for nonempty input. If $J$ is bounded by the
+smaller count in Theorem~\ref{thm:speed}, use that bound instead. A streaming
+implementation can discard earlier batches. The example code keeps
+past pivot indices as a consistency check. Bit costs and optional
+recording are separate.
+
+\textbf{Many steps are possible.}
+Take $m\ge1$, $U=m^2 3^m$, $L=-U$. Fix $z=0$ and $z=(m+1)c$
+with rows of slopes 0 and $m+1$. For each $j=1,\ldots,m$ add
+\[
+ (a_j,b_j,s_j,w_j)=\big(-(m+1)U,-j^2 B_j,j,jB_j\big),
+ \qquad B_j=3^{m-j}.
+\]
+All pair tests pass at zero. The moving rows contain zero at $U$.
+Each contains the value $-(m+1)U$ at $-U$, since
+$(m+1-j)U\ge j^2 B_j$. The two fixed rows agree at zero.
+The only positive candidates in (5) come from the first fixed row
+and a moving upper bound. They have values $B_j(j-r)$ whenever
+positive. At $r=j-1$, index $j$ uniquely wins. Earlier indices give
+nonpositive values and later indices score a fraction
+$(d+1)/3^d<1$ of the winning value at distance $d\ge1$.
+Only the last fixed row violates the pivot test. Its comparison gives
+$r\ge j$. Thus the successive radii are $0,1,\ldots,m$.
+At $m$, $c=z=0$ works. The $m$ failing batches use exactly
+$m(m+1)/2$ exterior comparisons in total. The implementation returns
+on the final successful scan before forming another batch.
+
+\textbf{Scope.}
+This is a bound for a specific algorithm that returns the same
+short certificates as the scalar list. The original problem is
+a linear program in three variables. Fixed-dimensional linear
+programming already has linear-time algorithms in the arithmetic
+model [4]. We make no claim of a better general complexity bound.
+
+\textbf{Formal results.}
+\texttt{ClockRepairPivot}, \texttt{ClockRepairJump} and
+\texttt{ClockRepairPass} cover the pivot test, batch step and
+nonreturn. \texttt{ClockRepairSpeed} and \texttt{ClockRepairRun}
+cover the secant inequalities, the distinct-rate bound and finite
+certified resolution. Theorem~\ref{thm:geometry}, the many-step family and complexity
+analysis are written proofs. Python is checked separately.
+
+\newpage
+\heading{9 \quad Paired measurements}
+
+The extended test reuses the 9,946 examples in Section 5. The batch
+method agreed with the scalar list on the minimum, earliest clock
+and time, and with direct elimination on the minimum, including all
+2,964 permanent obstructions. The traces used 7,644 endpoint batches
+and 915 failed pivots, at most three on a single input. A separate
+family in Section 8 attained 64 failed pivots on 66 rows. The reader
+recomputes the earliest event directly, checks all batch inequalities
+and verifies the strict rate decrease. Six damaged traces were rejected.
+
+\textbf{Timing design.}
+The comparison plan was saved locally before timing. Each size has
+12 generated inputs with consecutive slopes and positive integer rates.
+Five calls per method follow a warm-up. Both implementations include
+the same certificate check. Values below are medians over the 12
+per-input median process CPU times. Runs used Python on one shared Linux
+host. Test counts are totals of scalar endpoint and triple comparisons
+over the 12 inputs, excluding the floor, the fixed-radius scans, clock
+reconstruction and certificate verification. A win means a strictly
+lower per-input median. The timed cases are separate from Section 5.
+
+\begin{center}
+\begin{tabular}{rrrrrr}
+\toprule
+Rows & List tests & Batch tests & List (ms) & Batch (ms) & Batch wins\\
+\midrule
+4  & 288 & 192 & 0.134 & 0.273 & 0/12\\
+8  & 2,112 & 845 & 0.717 & 1.191 & 4/12\\
+16 & 16,512 & 3,252 & 9.677 & 4.358 & 12/12\\
+32 & 131,328 & 12,824 & 62.273 & 11.763 & 12/12\\
+64 & 1,049,088 & 50,418 & 676.139 & 46.813 & 12/12\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+At 64 rows the ratio of medians was $14.44$. At four rows the scan
+overhead outweighed the saved comparisons on every input. No other
+LP code was timed. The archived readings permit recomputation of the
+summaries. A fresh timing run need not reproduce these durations.
+
 \textbf{References}\par
 {\small
 [1] S. Boyd and L. Vandenberghe. \emph{Convex Optimization}.
@@ -280,7 +484,9 @@ Cambridge University Press, 2004. Chapter 6.\par
 [2] R. Seidel. Small-dimensional linear programming and convex hulls made easy.
 \emph{Discrete Comput. Geom.} 6 (1991). DOI 10.1007/BF02574699.\par
 [3] T. M. Chan. Low-dimensional linear programming with violations.
-\emph{SIAM J. Comput.} 34 (2005). DOI 10.1137/S0097539703439404.\par}
+\emph{SIAM J. Comput.} 34 (2005). DOI 10.1137/S0097539703439404.\par
+[4] N. Megiddo. Linear programming in linear time when the dimension is fixed.
+\emph{Journal of the ACM} 31 (1984), 114--127.\par}
 \smallskip
 {\small
 \textbf{Research disclosure.}

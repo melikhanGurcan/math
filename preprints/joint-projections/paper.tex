@@ -40,7 +40,7 @@ at most $3k$. The factor is sharp for every positive $k$. We give a finite
 decision procedure for prescribing both sets of counts on the same real
 input, with no specified chain length. For $k=3$ there are exactly forty
 possible pairs over all positive lengths. The attainable pairs stabilize at exactly $3k$ for every
-positive $k$. Lean verifies the prefix argument and the counts at caps zero, one and two.
+positive $k$. Lean verifies the prefix argument and the counts through cap three.
 
 \heading{1 \quad Two projections of the same family}
 A chain of length $m\ge1$ has real slopes $t_0,\dots,t_{m-1}$. Its
@@ -248,7 +248,7 @@ visible supports agrees on all 2,800 words of lengths one to four.
 \textbf{Scope.}
 Lean verifies the bound, attainment of both maxima, the decision
 procedure and stabilization. The interval witnesses on page 2 use the additional
-written argument. The table is a separate exact Python computation.
+written argument. Appendix F verifies this classification in Lean.
 The rows counted here carry no interpretation as physical sources.
 
 \textbf{Disclosure.} Melikhan G\"urcan developed a proprietary AI research
@@ -406,7 +406,7 @@ gives 15,694 persistent pairs for $k=9$, and 15,698 in total.
 \textbf{Verification scope.}
 Appendix~C gives the link between the prefix computation and the
 real chain. Lean checks persistence and Theorem~3 including the finite
-comparisons. Appendix E verifies counts through $k=2$ in Lean. Larger
+comparisons. Appendices E and F verify counts through $k=3$ in Lean. Larger
 counts come from separate calculations. The proof requires neither
 these counts nor minimality of the quotient sizes.
 
@@ -539,8 +539,8 @@ filtered recurrence covers exactly the required outputs, identifies
 equal outputs once and gives the four-pair difference. The lemma
 \texttt{ReverseCount.trim\_correct} proves the abstract flag rule assuming
 context coverage and positive entry costs. The table is
-a numerical computation. Its large cardinalities have not been
-evaluated in the Lean kernel.
+a numerical computation. Appendix F certifies the first row's output
+counts. The second row remains computational evidence.
 \newpage
 \heading{Appendix E \quad Exact counts at the three smallest caps}
 
@@ -607,4 +607,80 @@ the six unrestricted tables to the real-input predicate at every length.
 The kernel evaluates the small cases. A separate computation checks
 both forward and reverse outputs and materializes support witnesses.
 No numerical evaluation at $k=9$ is needed here.
+
+\newpage
+\heading{Appendix F \quad The last two increments at cap three}
+
+\begin{thm}
+At cap three the unrestricted and absent-start outputs agree at
+lengths seven through nine. The common sets have sizes $34,35,36$.
+The only new pair at length eight is $(\{1,\ldots,8\},\{1,2,3\})$.
+At length nine the only new pair is $(\{1,\ldots,9\},\{1,2,3\})$.
+The unrestricted union over all positive lengths has size forty.
+\end{thm}
+
+\begin{center}
+\begin{tabular}{lrrrrrrrrr}
+\toprule
+Length &1&2&3&4&5&6&7&8&9\\
+\midrule
+Unrestricted &1&4&7&14&20&24&34&35&36\\
+Absent start &2&5&11&16&23&29&34&35&36\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\textbf{Proof.}
+The scan of Appendix E gives the first seven columns in each mode.
+We give separate checks of existence and exhaustion for the last
+two columns. For existence use the certified seven-letter records
+and append one or two letters. The lists in \texttt{JointNine} encode
+a record index $i$ and two digits $d,e$ as $49i+7d+e$. Ignore $e$
+at length eight. Reading the witnesses in the two modes gives the
+same list of distinct pairs at each length. For example,
+$31631631$ gives the new pair at eight and $531631631$ gives the
+new pair at nine, in both modes. These two examples can also be
+checked by enumerating the visible supports directly.
+
+\textbf{Exhaustion at nine.}
+Consider any successful absent-start word. Its last two letters
+select a subset of the nine coordinates used at length seven, as
+in Appendix B. The necessary credit inequality applies to those
+coordinates. The checked replacement for the prefix therefore
+points to an unrestricted record agreeing on the selected subset.
+The following counts use the filter indices of the formal proof.
+\begin{center}
+\begin{tabular}{lrrrr}
+\toprule
+Filter &1&2&3&4\\
+\midrule
+Suffixes &25&6&10&8\\
+Representative indices &85&88&35&13\\
+Suffix checks &2,125&528&350&104\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+For each filter, check all 2,317 entries of the replacement table.
+Every entry naming a valid record must point into its indicated
+index set. For each such index test every suffix with that filter.
+Each of the 3,107 combinations either exceeds the cap or yields
+one of the 36 listed pairs. Agreement on the selected coordinates
+preserves the output, proving exhaustion. Theorem~3 transfers
+the conclusion to unrestricted inputs.
+
+\textbf{Exhaustion at eight.}
+An unrestricted output persists by Appendix A. In the other mode,
+prepend digit zero, which preserves the absent start. Thus every
+output at eight occurs at nine. No trajectory of eight steps can
+pay nine times. This rules out precisely the last listed pair,
+whose masks are $(1022,14)$. At seven the scan drops just one
+further pair, $(510,14)$. Theorem~5 adds the four short exceptions
+to $36$, giving $40$.\hfill$\square$
+
+\textbf{Scope.}
+Lean checks both lists of witnesses and the coverage test.
+The last row of the table counts suffix comparisons after filtering.
+It excludes the work of checking the index sets.
+
 \end{document}

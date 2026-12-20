@@ -2,6 +2,16 @@
 
 ## Acoustic inverse problems
 
+**Proofs and calculations by question**
+
+| Question | Formal statements | Measurements and scope |
+|---|---|---|
+| Does a largest matching have a partition of equal cost? | [Exchange](lean/IntervalCertificates/GroupBergeExchange.lean), [classes](lean/IntervalCertificates/GroupBergeClass.lean), [attainment and unconditional profiles](lean/IntervalCertificates/GroupBergeBarrier.lean) | [Sections 12–15](preprints/masked-capacity/) and [finite checks](computations/masked-capacity/intervals-full.json) |
+| Which edges may be changed independently? | [Matching size](lean/IntervalCertificates/GroupBergeInterval.lean), [weighted optimum](lean/IntervalCertificates/GroupBergeWeighted.lean), [count endpoints](lean/IntervalCertificates/GroupBergeCounts.lean) | The lower endpoint optimization for preserving every count is a written argument. |
+| Which triples determine the clock radius? | [Pivot](lean/IntervalCertificates/ClockRepairPivot.lean), [jumps](lean/IntervalCertificates/ClockRepairJump.lean), [progress](lean/IntervalCertificates/ClockRepairPass.lean), [decreasing rates](lean/IntervalCertificates/ClockRepairSpeed.lean), [termination](lean/IntervalCertificates/ClockRepairRun.lean) | [Geometric bound and examples](preprints/clock-repair/) are written proofs. [Timing plan](computations/clock-repair/plan.md) and [readings](computations/clock-repair/readings.jsonl). |
+| What does cap three allow? | [Lists](lean/IntervalCertificates/JointNine.lean), [soundness](lean/IntervalCertificates/JointNineSound.lean), [coverage](lean/IntervalCertificates/JointNineCover.lean), [short lengths](lean/IntervalCertificates/JointNineShort.lean), [counts](lean/IntervalCertificates/JointNineExact.lean) | [Both starts and 76 witnesses](computations/joint-projections/nine.json). Larger caps still have separate numerical evidence. |
+| Is the contrast positive for every permitted timing schedule? | [Two ratios and recurrences](lean/IntervalCertificates/PairedSign.lean) | [Conditions, counterexamples and seven meetings](computations/timing-blocks/sign.md). The tests give sufficient conditions. |
+
 [How much extra timing tolerance restores agreement?](preprints/clock-repair/paper.pdf) · [LaTeX](preprints/clock-repair/paper.tex) · [Article map](preprints/clock-repair/)
 
 | Claim | Evidence |
@@ -19,7 +29,7 @@
 | Two tests suffice simultaneously for every trial size of a slot | [sizeIff, crossing and two](lean/IntervalCertificates/GroupCross.lean) |
 | Small conflicts, disjoint deletions and exact search | [compact and packing](lean/IntervalCertificates/GroupMask.lean), [solveExact and enclose](lean/IntervalCertificates/GroupMaskSearch.lean), [exactCertificate](lean/IntervalCertificates/GroupMaskBound.lean) |
 | Two profile algorithms and complexity bounds | Written proofs in Sections 4 and 5. [Calculation and certificate checker](computations/masked-capacity/) and [extended comparison](computations/masked-capacity/full.json) |
-| Partition tables and the matching condition | [Decomposition](lean/IntervalCertificates/GroupCut.lean), [entries](lean/IntervalCertificates/GroupCutTable.lean), [profiles](lean/IntervalCertificates/GroupCutProfile.lean) and [matching](lean/IntervalCertificates/GroupCutMatching.lean). Completeness uses existence of Tutte–Berge barriers as a hypothesis. |
+| Partition tables and the matching condition | [Decomposition](lean/IntervalCertificates/GroupCut.lean), [entries](lean/IntervalCertificates/GroupCutTable.lean), [profiles](lean/IntervalCertificates/GroupCutProfile.lean) and [matching](lean/IntervalCertificates/GroupCutMatching.lean). The original conditional form is retained. Section 12 discharges its hypothesis for finite simple graphs. |
 | Trial count and certificates | [Bound](lean/IntervalCertificates/GroupCutSparse.lean), [reachability](lean/IntervalCertificates/GroupCutReach.lean), [least prefix table](lean/IntervalCertificates/GroupCutFrontier.lean) and [reader](computations/masked-capacity/reader.py). Exact worst-case sum and asymptotics are written proofs. |
 
 [Adding pulse sites without moving the original layout](preprints/anchored-sites/paper.pdf) · [LaTeX](preprints/anchored-sites/paper.tex) · [Article map](preprints/anchored-sites/)

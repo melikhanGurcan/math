@@ -42,7 +42,9 @@ counts, or fewer. A single forbidden count certifies any strict
 capacity loss. We give two ways to compute the profiles from label
 subsets. For a fixed matching limit $j$, a sweep over skipped
 labels gives an exact worst-case trial count and a certificate
-with minimum support in a specified proof format.
+with minimum support in a specified proof format. We also determine
+how many edges can vary independently while preserving every source
+count in the group.
 
 \heading{1 \quad Why capacity depends on sites elsewhere}
 Consider six ordinary labels and seven observation windows at each
@@ -421,7 +423,8 @@ hypothesis. For the converse, \texttt{Cut.Barriers} asks that each
 $E\subseteq H\subseteq Z$ admit a separator and partition respecting
 $H$ with charge at most $\nu(H)$. This follows on paper from [2].
 The Lean theorems \texttt{matchingIff}, \texttt{widthEq} and
-\texttt{exactSize} retain that hypothesis explicitly.
+\texttt{exactSize} retain that hypothesis explicitly. Section 12
+discharges it.
 
 \newpage
 \heading{8 \quad A sparse sweep for one matching limit}
@@ -636,6 +639,262 @@ value is attained here by a clique on $2j+1$ labels or by all edges
 meeting $j$ labels. These comparisons test the matching profile alone.
 The counts do not measure time or establish uniform speed gains.
 
+\heading{11.1 \quad What can change without affecting the answer?}
+Section 8 finds a large graph with matching number at most $j$.
+A different question arises if the current graph $H$ is known.
+Which edges could we freely add or remove, in any combination,
+while preserving its matching number? Would the same changes
+preserve the entire local contribution in (1)?
+
+Two examples on four labels suggest why the questions differ.
+Let all pairs be permitted, none installed and $D=0$.
+For a single edge with $t=2$ and $s=1$, keeping that edge suffices
+to preserve the contribution $\{1\}$ under all five additions.
+Two disjoint edges can increase the matching number. For a three-edge
+star with $t=4$ and $s=3$, the contribution is $\{3\}$. Removing
+one edge loses a label. Adding an edge between leaves creates a
+matching of size two and adds count two. No change is free.
+Both graphs admit two free edges when only the matching number
+matters.
+
+The next four sections give the missing existence proof, derive
+the two widths, and compare them by finite enumeration.
+
+\newpage
+\heading{12 \quad Constructing the matching bound}
+An \emph{exposed} vertex is one missed by a particular matching.
+A vertex is \emph{exposable} if some maximum matching misses it.
+We prove the form of the classical Tutte--Berge formula [2] used
+in Section 4. For the general matching theory see also [6].
+
+\begin{thm}
+Every finite simple graph $H$ on $V$ admits a matching $T$, a
+separator $X$ and a partition $\mathcal P$ of $V\setminus X$
+respecting $H$, with
+\[
+             |T|=|X|+\sum_{A\in\mathcal P}\lfloor |A|/2\rfloor.
+\]
+Both sides equal $\nu(H)$.
+\end{thm}
+
+\textbf{Exchange.}
+Suppose a maximum matching $T$ misses distinct vertices $x,z$ and
+a maximum matching $N$ misses $y$. Some maximum matching misses
+$y$ and at least one of $x,z$, retaining $T\cap N$.
+
+Induct on $|T\setminus N|$. If $T$ misses $y$, take $T$. Otherwise
+let $cy\in T$. Some $cw\in N$ must cover $c$, since otherwise $N$
+could add $cy$. Swap $cw$ for $cy$ in $N$, obtaining $N'$ missing $w$.
+All common edges survive and $cy$ becomes common. If $w$ is covered
+by $T$, apply induction to $T,N'$ with $w$ in place of $y$. The
+result contains $cy$, misses $w$, and misses $x$ or $z$. Replace
+$cy$ by $cw$ to finish, since $w$ differs from $x,z$. If $T$ misses
+$w$, make this last replacement directly in $T$. At most one of
+$x,z$ becomes covered.
+
+\textbf{Proof of the theorem.}
+Induct on the number of vertices, starting with the empty graph.
+If $v$ is not exposable, deleting it reduces the maximum matching
+size by exactly one. Apply induction to $H-v$ and put $v$ into
+the separator. A maximum matching of $H$ gives equality.
+
+Otherwise fix $x$ and let $A$ contain $x$ and every other vertex
+that no maximum matching can miss together with $x$. No edge $yz$
+leaves $A$ from $y\in A$ to $z\notin A$. Indeed take a maximum
+matching missing $x,z$. If $x=y$ it can add $yz$. Otherwise
+exchange with a maximum matching missing $y$. Missing $x,y$ would
+contradict membership in $A$, and missing $y,z$ allows an extra edge.
+
+A maximum matching missing $x$ therefore pairs all of $A\setminus
+\{x\}$ internally. Make $A$ one block and apply induction outside
+$A$. The internal pairs and the outside matching attain the
+displayed bound. Section 4 proves the reverse inequality.
+\hfill$\square$
+
+The exchange, the separated class and the recursion are formalized
+in \texttt{GroupBergeExchange}, \texttt{GroupBergeClass} and
+\texttt{GroupBergeBarrier}. This provides the \texttt{Barriers}
+hypothesis in Sections 7.1 and 10 for all finite simple masks.
+\texttt{Berge.attained} gives equality. The results
+\texttt{exactProfile}, \texttt{exactWidth}, \texttt{exactSafe}
+and \texttt{exactExclusion} give the profile, the two-profile
+test, the exact-size criterion and the exclusion certificate
+without assuming the existence of a separator witness.
+
+\newpage
+\heading{13 \quad Free edges at fixed matching size}
+Fix $E\subseteq H\subseteq Z$. A graph interval around $H$ has
+endpoints
+\[
+    E\subseteq L\subseteq H\subseteq U\subseteq Z .
+\]
+Every edge of $U\setminus L$ can be switched independently. The
+interval contains $2^{|U|-|L|}$ graphs. Its width is $|U|-|L|$.
+For any inclusion-monotone quantity the value is constant throughout
+exactly when the endpoints agree. This applies to the matching
+number and to the set in (1), ordered by inclusion.
+
+Let $k=\nu(H)$ and let $\mu$ be the greatest $|T\cap E|$ among
+$k$-edge matchings $T$ in $H$. Write $\Gamma_k(H,Z)$ for the
+matching profile of Section 3 with $H$ itself now compulsory.
+
+\begin{thm}
+The greatest interval width preserving the matching number is
+\[
+          \boxed{\quad \Gamma_k(H,Z)-|E|-k+\mu .\quad}               \tag{4}
+\]
+One matching and one partition bound suffice to certify constancy
+on any such interval.
+\end{thm}
+
+\textbf{Proof.}
+Every eligible $L$ contains a $k$-edge matching $T$, so
+$|L|\ge |E\cup T|\ge |E|+k-\mu$. Equality holds by adjoining
+a matching attaining $\mu$ to $E$. Independently, any eligible
+$U$ has at most $\Gamma_k(H,Z)$ edges. An attaining extension
+exists since $H$ qualifies. It has matching number at least $k$
+because it contains $H$. Combine the two endpoints.
+
+For any constant interval take a maximum matching of $L$ and
+a partition bound of equal value for $U$ from Theorem 6. Each graph
+in the interval contains the matching and respects the same
+partition outside its separator. This proves constancy.
+\hfill$\square$
+
+\textbf{Overlap is constrained.}
+On a four-vertex path with the middle edge compulsory, the unique
+perfect matching consists of the two outer edges. Thus $\mu=0$
+although $\nu(E)=1$. With $p$ disjoint copies and $Z=H$ the
+difference $\nu(E)-\mu=p$ is unbounded. Every edge is fixed.
+
+\textbf{Weighted switches.}
+For nonnegative edge weights with additive set weight $w$, the
+largest $w(U\setminus L)$ equals
+\[
+ \max_{H\subseteq U\subseteq Z,\ \nu(U)\le k} w(U)
+     -w(E)-\min_{T\subseteq H,\ T\text{ a }k\text{-edge matching}} w(T\setminus E).
+\]
+The same proof applies. To evaluate the first term replace edge
+counts in the objective of Section 4 by weight sums. Saturation
+preserves or increases the weight. The charges are unchanged.
+
+\texttt{GroupBergeInterval} proves the common certificate criterion
+and (4). \texttt{GroupBergeWeighted} gives an attaining pair for
+nonnegative weights in a linearly ordered commutative additive group.
+The finite tests in Section 15 use three integer weight assignments
+per triple. The selected weighted optimum had fewer switches than
+the unweighted maximum in 473 of 12,492 tests. Equal weights
+may allow several optimizing intervals.
+
+\newpage
+\heading{14 \quad Free edges preserving every source count}
+Keep $t,D,s$ fixed. Write $C(H)$ for the contribution in (1).
+All trial graphs here are local. A joint installation must still
+have total size $s$.
+
+If $C(H)$ is empty, take $L=E$ and maximize $|U|$ by Theorem 2
+with $H$ compulsory and target $\varnothing$. Otherwise write
+$C(H)=[a,b]_{\mathbb Z}$, with
+\[
+     a=\max(\lceil B/2\rceil,B-\nu(H)),\qquad b=\min(s,|H|+D).
+\]
+If $b<s$, equality at both endpoints forces $L=H=U$ by cardinality.
+
+\begin{thm}
+Suppose $C(H)$ is nonempty and $b=s$. Put $r=B-a$ and write
+$x_+=\max(x,0)$. The greatest width preserving $C(H)$ is
+$u_*-\ell_*$, where
+\[
+\begin{split}
+ \ell_* &=\max\left\{s-D,\ \min_T
+    \bigl(|E\cup T|+(t-v(E\cup T))_+\bigr)\right\},\\
+ u_* &=\begin{cases}
+       |Z| & a=\lceil B/2\rceil,\\
+       \Gamma_r(H,Z)&a>\lceil B/2\rceil .
+       \end{cases}
+\end{split}
+\]
+The minimum is over $r$-edge matchings in $H$.
+\end{thm}
+
+\textbf{Proof.}
+The lower graph must contribute both endpoints. By (1) it
+needs at least $s-D$ edges, a matching $T$ of size $r$ and at least
+$t$ incident labels. A fixed $T$ already forces $E\cup T$.
+Let $d=(t-v(E\cup T))_+$.
+
+If $r=\nu(H)$, no edge of $H$ can join two labels missed by $T$.
+Every added edge thus covers at most one new label. Otherwise
+$r=\lfloor B/2\rfloor$, so $v(E\cup T)\ge 2r\ge t-1$ and $d\le1$.
+In both cases exactly $d$ additional edges suffice and are necessary
+to reach the label quota. While it is unmet, an edge to a new label
+exists since $v(H)\ge t$. Choose a minimizing $T$ and add any
+further edges of $H$ needed for $s-D$.
+
+The right endpoint is already capped at $s$. An extension can
+only add smaller counts. This is impossible if $a=\lceil B/2\rceil$.
+Otherwise it must keep $\nu(U)\le B-a=r$, giving the stated maximum.
+Both choices are independent and their contributions agree.
+\hfill$\square$
+
+To compute the minimum, enumerate supports of size $2r$ and find
+a perfect matching using the fewest optional edges on each feasible
+support. Pair the least label in all possible ways, reusing solutions
+on smaller subsets. The incident quota term depends only on the
+support. This takes $O^*(2^n)$ work for the lower endpoint.
+
+\texttt{GroupBergeCounts} proves constancy between equal endpoints
+and rigidity when $b<s$ and the contribution is nonempty. When
+$b=s$, \texttt{lowerCounts} and \texttt{upperCounts} characterize
+the admissible endpoint graphs. The minimization over matchings
+and the construction achieving $\ell_*$ are proved here on paper.
+
+\newpage
+\heading{15 \quad Testing the witnesses and both widths}
+For every labelled simple graph with zero to six vertices we compared
+three integers. The first was the largest number of disjoint edges
+by edge deletion. The second was the minimum charge over all separators
+using the components left after removal. The third came from deleting
+a vertex whenever its removal lowers the matching number, always
+taking the least such vertex. Once all vertices are exposable, each
+remaining component is a block by the argument of Theorem 6 applied
+inside that component.
+
+The three integers agreed on 33,868 graphs and the minimum scan
+examined 2,131,019 separators. Eighteen malformed or false proofs
+were rejected. In 31,010 graphs the deletion procedure used more
+separator vertices than necessary for the same optimal charge.
+The excess can reach $\lfloor n/2\rfloor$. For disjoint edges and
+at most one isolate, deleting one endpoint per edge has this excess
+over the empty separator. No separator of optimal charge can have
+more vertices than the matching number.
+
+For two through four labels we used every $E\subseteq H\subseteq Z$
+and all the parameters $2\le t\le n$, $0\le D\le2$ and
+$0\le s\le |Z|+D+1$. We checked (4) on all 4,164 triples.
+In 252 cases $\mu<\nu(E)$. Direct choices of hit pairs and singles
+gave the reference contribution sets. We tried every interval around
+$H$ and checked all switches of the selected optimum.
+\begin{center}
+\small
+\begin{tabular}{rrrrr}
+\toprule
+Labels & Queries & Narrower & Equal & Wider\\
+\midrule
+2 & 45 & 0 & 33 & 12\\
+3 & 2,016 & 630 & 951 & 435\\
+4 & 276,480 & 100,890 & 90,193 & 85,397\\
+\midrule
+All & 278,541 & 101,520 & 91,177 & 85,844\\
+\bottomrule
+\end{tabular}
+\end{center}
+The comparison is the width for source counts relative to the
+width for matching size. All optima agreed with enumeration over
+3,366,429 candidate intervals. All 1,572,092 switch checks passed.
+These counts include repeated graphs across queries.
+The full formula in Theorem 8 is a written result.
+
 \small
 \textbf{References}\par
 [1] M. G\"urcan. Adding pulse sites without moving the original layout.
@@ -649,6 +908,8 @@ Set partitioning via inclusion--exclusion.
 \textit{Discrete Math.} 309 (2009). DOI 10.1016/j.disc.2009.01.006.\par
 [5] R. Zenklusen. Matching interdiction.
 \textit{Discrete Appl. Math.} 158 (2010). DOI 10.1016/j.dam.2010.06.006.\par
+[6] D. B. West. A short proof of the Berge--Tutte Formula and the Gallai--Edmonds
+Structure Theorem. \textit{Eur. J. Comb.} 32 (2011), 674--676. DOI 10.1016/j.ejc.2011.01.009.\par
 \textbf{Research disclosure.}
 Melikhan G\"urcan developed a proprietary AI research architecture at
 Dizzy Audio Yaz\i l\i m A.\c S. OpenAI ChatGPT and Codex assisted with

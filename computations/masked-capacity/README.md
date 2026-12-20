@@ -79,3 +79,41 @@ print(graph, records == proof[1])                 # None True
 A JSON proof is `[lower, records]`. The lower witness is `null` for infeasibility or `[edge_mask, cut]`. A cut, when required, is `[separator_mask, block_masks]`, otherwise `null`. The blocks partition the labels outside the separator. Each upper record is `[remaining_mask, exact_charge, score]`. All masks except the edge mask use bit `i` for label `i`. A graph with zero edges has mask zero. Both stored tables include two complete proofs under `examples`.
 
 The short check covers 9,056 queries. The extended check covers all 402,392 queries of the earlier full enumeration, with 227,988 infeasible, 146,631 nonempty upper tables and 30,655 lower witnesses using partitions. Both runs compare 2,247 matching limits across 759 mask pairs and test 68 proof corruptions. Every one of the 212 unpruned sweeps with no installed edges reaches the predicted trial count. The larger complete-mask checks measure a single matching limit. For more than twelve labels they skip the dense producer and certificate reader. These are deterministic checks of synthetic inputs.
+
+## Edges that can vary independently
+
+Sections 12–15 ask how many edges can be switched independently around a current graph `H`. Fix the mandatory and permitted edges `E` and `Z`. An answer consists of lower and upper masks `L` and `U` with `E ⊆ L ⊆ H ⊆ U ⊆ Z`. The switches are the edges in `U` outside `L`. The matching number and the set of possible local counts give different answers.
+
+~~~sh
+python3 -IB intervals.py > intervals-repeat.json
+cmp intervals-repeat.json intervals.json
+python3 -IBO intervals.py > intervals-optimized.json
+cmp intervals-optimized.json intervals.json
+python3 -IB intervals.py --full > intervals-extended.json
+cmp intervals-extended.json intervals-full.json
+~~~
+
+For a three-edge star on four labels with all six pairs permitted, run the following in this directory.
+
+~~~python
+from stability import Stability, verify
+
+star = Stability(4, 0, 7, 63)
+lo, hi, proof = star.matching()
+print((hi ^ lo).bit_count(), verify(4, lo, hi, proof))  # 2 1
+print(star.counts(t=4, d=0, s=3))                     # (7, 7)
+lo, hi, proof, score = star.weighted((1, 2, 4, 8, 16, 32))
+print(score, verify(4, lo, hi, proof))                # 6 1
+~~~
+
+`stability.py` uses vertex subsets to obtain maximum matchings. `Graph(n, h).proof()` deletes a vertex when this reduces the matching size and uses connected components at the end. A shared proof is `[matching, separator, blocks]` with the same edge and label masks used above. The checker `verify` confirms disjoint matching edges in the lower graph, a partition bound on the upper graph and equality of the two values. This certifies constancy throughout the interval. Optimal width is checked separately.
+
+- `matching()` minimizes the number of optional matching edges at the lower endpoint. It calls the single-limit sweep with `H` compulsory to obtain the upper endpoint.
+- `weighted(weights)` accepts one nonnegative integer per label pair in lexicographic order, supplied as a tuple. It uses separate recurrences for the cheapest completion and the heaviest permitted extension. The last result is the total free weight.
+- `counts(t, d, s)` maximizes the number of switches preserving every contributed count for those local parameters. It uses the earlier profile routine for empty contributions. For a nonempty contribution that reaches `s` it scans matching supports, accounts for any incident-label deficit and fills to the size quota. A global installation still needs exactly `s` sites.
+
+The short test covers all 1,100 labelled graphs on zero through five labels. The full test extends this to 33,868 graphs through six labels. `intervals.py` computes matching size independently by edge deletion and tests every separator by merging the endpoints of the remaining edges. In the full test all three values agree. There are 31,010 cases in which the deletion procedure uses more separator vertices than the minimum needed among optimal partitions. Both runs reject 18 invalid proof checks.
+
+On two through four labels the full interval test enumerates all 4,164 triples of masks. It tries every interval around each graph and every `t` from two through `n`, `d` from zero through two, and `s` from zero through the allowed edge count plus `d + 1`. It obtains the reference sets by choosing paired sites and single hits directly. For each selected optimum it checks every intermediate graph as well. The 278,541 queries include 115,857 empty contributions, 73,374 nonempty ones ending before `s` and 89,310 reaching `s`. In the short test, four labels use only `E = 0`, `t = 3`, `d = 1` and `s = |H| + 1`.
+
+The weighted test uses ascending powers of two, the repeating sequence 0, 1, 2 and descending powers of two. These are three runs per triple, including coincident choices on two labels. The short four-label test uses the complete permitted mask for these runs. In 473 of 12,492 extended runs the selected optimum had fewer switches than the unweighted maximum. Ties can occur. This count concerns the returned optimum. It does not exclude a different optimizer with the same weight. The code is intended for small exact examples and uses exponential tables.

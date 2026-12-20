@@ -105,3 +105,11 @@ The previous audit description retained a stale total. The current total counts 
 [Masked capacity](preprints/masked-capacity/) adds proofs for partition tables, bounds for a sparse sweep and a checkable format for excluding a larger size. The formal matching argument is conditional on barrier existence. [Two changes of annotation time](computations/timing-blocks/double.md) reuse seven meetings with a separate calculation of the minima.
 
 [Joint support counts](preprints/joint-projections/) now include Lean evaluations for caps zero through two. The [reverse calculation](computations/joint-projections/reverse.py) previously handled small caps incorrectly when called directly. The cap-three and cap-nine command-line tables are unchanged. [Small cases](computations/joint-projections/small.py) check the correction.
+
+## 20 December 2026 · Stable edge choices and adaptive clock repair
+
+[Matching and local capacity](preprints/masked-capacity/) now includes an existence proof for the formerly assumed matching barrier in the finite simple graph model. We give the maximum weight of independently switchable edges preserving matching size, and a separate analysis for preserving every source count.
+
+[Joint support sets](preprints/joint-projections/) include formal counts of 36 persistent pairs and 40 total at cap three. The [clock paper](preprints/clock-repair/) adds a batch algorithm, a strictly decreasing rate and a geometric bound. It reports results on all 60 timing inputs, including losses on small cases.
+
+[Meeting contrasts](preprints/timing-blocks/) now distinguish the sign of a minimum from the signs of individual schedules. The earlier comparison of minima across models did not imply agreement of all schedules. Both quotas in ES2008a have witnesses of both signs. These checks reuse existing data.

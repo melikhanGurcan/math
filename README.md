@@ -7,6 +7,12 @@
 
 Melikhan Gürcan developed a **proprietary AI research architecture** at Dizzy Audio Yazılım A.Ş. to investigate mathematical questions arising from acoustic inverse problems. The system supported this work on sparse certificates in linear optimization. The formal proofs and exact calculations can be checked without access to it.
 
+**Can two layouts with the same matching size allow different numbers of sources?** Yes. In a star on four labels we can switch two edges independently while preserving the matching size. Under one hit requirement, switching even one edge changes the possible source counts. The paper now treats weighted switches and proves the matching certificate exists for all finite simple graphs in the model. [Read Sections 12–15](preprints/masked-capacity/) · [Check the matching proof](lean/IntervalCertificates/GroupBergeBarrier.lean) · [Inspect the two widths](computations/masked-capacity/intervals.py)
+
+**Which clock comparisons can be skipped?** A tight pair can account for a whole group of triple comparisons. At every later failure its replacement must have a strictly smaller rate. This leads to a different exact algorithm with the same certificate reader. In the paired tests it lost on all 12 four-row inputs and won on all 12 at each of 16, 32 and 64 rows. [Proof and timing table](preprints/clock-repair/) · [Rate theorem](lean/IntervalCertificates/ClockRepairSpeed.lean) · [Paired data](computations/clock-repair/compare.json)
+
+**Can a timing contrast reverse sign?** In seven meetings at two lag quotas, 12 of 14 contrasts stay positive across the allowed schedules with up to two timing changes. For both quotas in ES2008a we give explicit schedules with opposite signs. The series are dependent. [Read the analysis](preprints/timing-blocks/) · [Check the margin](lean/IntervalCertificates/PairedSign.lean) · [See the schedules](computations/timing-blocks/sign.md)
+
 **How much extra timing tolerance restores agreement?** Three windows can agree in pairs yet fail to share a common time. In the example below, expanding every radius by $1/8$ suffices. If only the middle window can grow it needs $1/4$. For any finite number of observations, at most three explain a positive minimum or rule out all finite expansions in this model. [Read the paper](preprints/clock-repair/) · [Check the exact radius](lean/IntervalCertificates/ClockRepairRadius.lean) · [Try the example](computations/clock-repair/)
 
 **How many forbidden counts determine a local capacity?** At most two, once the graph profiles have been computed. The same two tests decide every proposed size of one delay group. In a six-label example, changing the total number of sites from seven to ten lowers the capacity of that group from five to four. [Read the paper](preprints/masked-capacity/) · [Check the crossing argument](lean/IntervalCertificates/GroupCross.lean) · [Run the calculations](computations/masked-capacity/)
@@ -41,9 +47,9 @@ Melikhan Gürcan developed a **proprietary AI research architecture** at Dizzy A
 
 ## Reproduce the evidence
 
-The [claim index](CONTENTS.md) separates the scope of each result. For example, the [support count](preprints/joint-projections/) has a formal recurrence, including a four-pair correction. Two implementations agree on all 15,694 persistent pairs at cap nine. The cap-nine evaluation remains a computation. The [evaluations for caps zero through two](lean/IntervalCertificates/JointSmallLengths.lean) cover all positive lengths in Lean.
+The [claim index](CONTENTS.md) separates the scope of each result. For example, the [support count](preprints/joint-projections/) has a formal recurrence, including a four-pair correction. Two implementations agree on all 15,694 persistent pairs at cap nine. The cap-nine evaluation remains a computation. The [evaluations for caps zero through two](lean/IntervalCertificates/JointSmallLengths.lean) cover all positive lengths in Lean. At cap three the [exact count](lean/IntervalCertificates/JointNineExact.lean) is 36 persistent pairs and 40 pairs overall. [Inspect shortest witnesses](computations/joint-projections/nine.json).
 
-From the repository root use Python 3.11 or later. The 50 reference tables can be reproduced with the standard library. Repeating the optional signal extraction requires the original recordings and the dependencies listed with each study. For the formal proofs use the [pinned Lean environment](lean/).
+From the repository root use Python 3.11 or later. The 55 reference tables can be reproduced with the standard library. The [timing summary](computations/clock-repair/compare.py) uses archived measurements. A fresh timing run can give different durations. Repeating the optional signal extraction requires the original recordings and the dependencies listed with each study. For the formal proofs use the [pinned Lean environment](lean/).
 
 ~~~sh
 python3 -IB computations/verify.py
@@ -52,7 +58,7 @@ lake build
 lake env lean Audit.lean
 ~~~
 
-The audit reports the axioms of 1,474 selected declarations. It does not measure how much of each paper has been formalized. The [catalogue](CONTENTS.md) distinguishes machine-checked results, written proofs and finite computations.
+The audit reports the axioms of 1,607 selected declarations. It does not measure how much of each paper has been formalized. The [catalogue](CONTENTS.md) distinguishes machine-checked results, written proofs and finite computations.
 
 ## Acoustic inverse problems
 

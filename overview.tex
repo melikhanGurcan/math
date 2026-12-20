@@ -20,7 +20,7 @@
 \newcommand{\checkdir}[2]{\folder{computations/#1}{#2}}
 \newcommand{\sep}{\enspace{\color{ink}$\cdot$}\enspace}
 \newcommand{\topline}[1]{%
-  {\small\sffamily\color{ink}MATHEMATICS\hfill 20 DECEMBER 2026\qquad OVERVIEW\enspace #1 / 12\par}
+  {\small\sffamily\color{ink}MATHEMATICS\hfill 20 DECEMBER 2026\qquad OVERVIEW\enspace #1 / 13\par}
   \vspace{4pt}{\color{ink}\hrule}\vspace{8pt}}
 \newcommand{\family}[2]{\par\addvspace{12pt}%
   {\Large\bfseries\color{ink}{\color{link}\sffamily #1}\enspace #2\par}\nobreak}
@@ -649,6 +649,61 @@ formal evaluations. They do not require extrapolation from a sample
 of short chains.
 \resources{joint-projections}{\lean{JointSmall}{Finite calculation}\sep
 \lean{JointSmallLengths}{All lengths}\sep\checkdir{joint-projections}{Checks}}
+
+\footline{\file{CONTENTS.md}{Manuscripts and proofs}\sep
+\href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}\sep Melikhan G\"urcan}
+\newpage
+\topline{13}
+\family{13}{Which changes preserve an answer?}
+
+\paper{Two different meanings of a stable layout}
+Take a star with three edges on four labels. Any two edges meet.
+One edge already forces maximum matching size one. Keeping it and
+switching either of the other two independently preserves that size.
+Yet if we require four hits at three total sites with no missed paths,
+all three edges are needed to preserve the set of counts in the local
+model. All pairs are allowed and none is installed.
+\begin{center}
+\begin{tabular}{lc}
+\toprule
+Quantity held fixed & Most independent switches\\
+\midrule
+Maximum matching size & 2\\
+All locally possible source counts & 0\\
+\bottomrule
+\end{tabular}
+\end{center}
+For every finite simple graph in the model we now have a formal
+proof that a largest matching and a separating partition of the same
+value exist. The paper uses these witnesses to optimize the number or
+weight of switches. Part of the analysis for source counts remains a
+written proof.
+\resources{masked-capacity}{\lean{GroupBergeBarrier}{Existence}\sep
+\lean{GroupBergeWeighted}{Weights}\sep\checkdir{masked-capacity}{Tests}}
+
+\paper{When the earliest possible clock moves}
+After checking the pairs, take an active pair of slopes $s_p<s_q$.
+If the common time fails, settle all comparisons on its two outer
+sides at once. At each further failure the rate
+$(w_p+w_q)/(s_q-s_p)$ must be strictly smaller. The method
+may still take many steps. A constructed example with 66 rows needs
+64 such increases.
+\resources{clock-repair}{\lean{ClockRepairSpeed}{Strict decrease}\sep
+\lean{ClockRepairRun}{Resolution}\sep\checkdir{clock-repair}{Data}}
+
+\paper{One more marked row}
+At cap three, exactly 36 pairs of support count sets persist. Four
+others occur only at short lengths. For either initial condition,
+the separate counts at lengths 7, 8 and 9 are 34, 35 and 36.
+\resources{joint-projections}{\lean{JointNineExact}{Counts}\sep
+\lean{JointNineShort}{Lengths}\sep\checkdir{joint-projections}{Witnesses}}
+
+\paper{Does a timing contrast keep its sign?}
+With up to two changes in the lookup time, 12 of 14 paired series
+stay positive throughout the tested ranges. For the two series
+from meeting ES2008a, explicit schedules give both signs.
+\resources{timing-blocks}{\lean{PairedSign}{Margin}\sep
+\checkdir{timing-blocks}{Measurements}}
 
 \footline{\file{CONTENTS.md}{Manuscripts and proofs}\sep
 \href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}\sep Melikhan G\"urcan}

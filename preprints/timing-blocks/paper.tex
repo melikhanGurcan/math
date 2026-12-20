@@ -42,6 +42,7 @@ One of sixteen new meeting recordings was available on all required
 channels. Its sign survives every common offset up to half a second in
 either direction. A separate analysis of six earlier meetings finds an
 example with two disjoint ranges of offsets that erase the sign.
+With two changes we certify positivity in twelve of fourteen series.
 
 \heading{1\quad Scores and two kinds of error}
 
@@ -588,7 +589,7 @@ unrestricted minimum. Neither change applies at the indicated threshold.}
 For ten lags in IS1004a, $80$ ms gives exactly the constant minimum.
 The first strict decrease occurs for every budget immediately above
 $80$ ms. In the other thirteen series any positive budget lowers
-the minimum. No series changes sign. With eight lags in IS1005a,
+the minimum. All minima retain their signs. With eight lags in IS1005a,
 adjacent cells already attain the unrestricted minimum.
 
 \textbf{Checks.}
@@ -730,7 +731,7 @@ In IS1004a at ten lags, $80$ ms permits the two-change minimum
 $146/555$ at cuts $36,243$ and offsets $430,429.75,500$ ms
 for $M=60$. One change still gives $2713/10286$ until the budget
 exceeds $80$. This explains one fewer strict improvement at $80^+$.
-No tested setting reverses a series' sign.
+The one-change and two-change minima always agree in sign here.
 
 \textbf{Checks.}
 All means remained defined. The two scans retained 16,989,632
@@ -738,6 +739,166 @@ cut pairs across the two domains. A separate integer check used
 only unchanged-label runs to eliminate redundant cuts.
 \texttt{PairedDouble.lean} proves the thresholds and the share comparison.
 The search implementation and recorded series have separate tests.
+
+\newpage
+\heading{12\quad A sign certificate using two count ratios}
+
+The minimum can decrease while staying strictly positive. Can we
+establish its sign without computing it? Keep the two cuts of Section 10
+and allow no label exchanges. In any finite family of label assignments,
+write $n,m$ for the two counts and $v,w$ for their score sums. To certify a
+negative contrast one may negate the scores first.
+
+\begin{thm}
+Suppose every assignment satisfies $0<a\le n\le b$ and $0<c\le m\le d$.
+Fix any centre $h$. Define the two ratios and the linear form
+\[
+ L=a/d,\qquad U=b/c,\qquad
+ A_r=(v-hn)+r(hm-w).
+\]
+If $\delta$ is a positive lower bound for both $A_L$ and $A_U$ on the
+family, every assignment satisfies $\Delta\ge\delta/b$.
+\end{thm}
+\begin{proof}
+The actual ratio $n/m$ belongs to $[L,U]$. An affine function on
+this interval lies above the lesser endpoint value, even if $L=U$.
+At the actual ratio the two centre terms cancel, giving
+$A_{n/m}=n\Delta$. Divide by $n\le b$.
+\end{proof}
+
+The two inequalities exactly characterize a uniform bound when the
+ratio can vary independently in $[L,U]$. If the ratio is known to be
+constant, one can use that singleton and the positivity test is exact.
+Taking the four count extrema separately can widen the interval.
+
+\textbf{Strict improvement over separate tests.}
+If both $v-hn$ and $hm-w$ have positive minima, the two ratios
+always work. The converse fails even if we can choose a different
+separating centre. On $[0,1)$ and $\{1\}$ use rows
+$SSOOOS$ and $SXXOSX$, with scores $(-1,0,0,0,-1,-1)$,
+$B=1$ and $M=1$. All cell triples are possible.
+The minimum $O$ mean and maximum $S$ mean both equal $-1/2$,
+on different assignments. No single threshold separates them strictly.
+For $h=-1/2$ the count ranges are $[1,3]$ and $[1,4]$.
+The endpoint minima are $1/8$ and $1/2$, giving $\Delta\ge1/24$.
+Direct enumeration gives minimum $1/6$.
+
+\textbf{A failed test can be inconclusive.}
+Use rows $SSOS$ and $OSOO$ instead, with scores $(0,0,1,0)$.
+All assignments have $v=1,w=0$ and $1\le n,m\le3$.
+At the nominal midpoint $h=1/2$, the row $OSOO$ with $r=1/3$
+gives $A_r=-1/3$. Yet $h=0$ certifies the true minimum $1/3$.
+
+\textbf{Even optimizing the centre can fail.}
+Keep the same offset cells and budget. Begin both rows with four $O$
+scores of $+1$ and four $S$ scores of $-1$. Append six copies of
+$(+1,-1)$ labelled $SX$ in the first row and $XO$ in the second.
+Write $p,q$ for the additional $S,O$ counts. A pair contributes twice
+only at a switch from the first row to the second. At most one such
+switch occurs, so $p+q\le7$ and $pq\le12$. Hence
+\[
+ \Delta=\frac{2(16-pq)}{(4+p)(4+q)}\ge\frac17.
+\]
+Equality occurs by switching within the third pair. Yet $L=2/5$ and
+$U=5/2$. The first constant row gives $A_U=-1+21h$, while the
+second gives $A_L=-2(1+21h)/5$. No centre makes both positive.
+
+\newpage
+\heading{13\quad Computing the bound in eight linear scans}
+
+For each of $H$ ordered cells let $F_i(t)$ be one additive cost
+over the first $t$ of $N$ positions. Use the four costs $n,-n,m,-m$
+to bound both counts. Stop if either class could be empty.
+Choose $h$ equal to the midpoint of the two means at zero offset.
+Compute two separate minima for comparison, then the minima of $A_L$
+and $A_U$. All eight costs are sums of single-position contributions.
+
+\textbf{Enlargement for a limited budget.}
+Let $W_j$ be the cells admitting a jump of at most $B$ to some point
+of cell $j$. Allow both outer cells in $W_j$ independently. This
+retains every true schedule. It can admit two jumps that together
+exceed $B$, or require different middle offsets. A positive certificate
+survives the enlargement. Any proposed counterexample must pass the
+original budget. With $B=2000$ ms on $[-500,500]$ every triple fits.
+
+\begin{thm}
+Minimizing each cost on the enlarged family takes $O(NH)$ arithmetic
+operations for any $1\le M\le N$.
+\end{thm}
+\begin{proof}
+For each middle cell $j$ and last cut $M\le u\le N$, form
+\[
+ P_j(u)=\min_{\substack{0\le t\le u-M\\i\in W_j}}
+          (F_i(t)-F_j(t)),\qquad
+ S_j(u)=\min_{k\in W_j}(F_k(N)-F_k(u)).
+\]
+The required minimum is $\min_{j,u}(P_j(u)+F_j(u)+S_j(u))$.
+The two choices are independent once $j,u$ are fixed.
+As $u$ advances only $t=u-M$ is new. For this cut compute the
+minimum of $F_i(t)$ over each $W_j$ and update the stored prefix
+minimum. Compute the suffix minima in the same pass.
+
+Each $W_j$ is an index interval containing $j$. Its endpoints move
+only forward since both endpoints of the underlying cells do.
+Maintain increasing candidate values in a deque. Remove expired
+indices from the front and strictly higher values from the back
+before appending. A removed higher value expires no later than
+its replacement. Each index enters and leaves at most once per pass.
+Thus each step takes $O(H)$ operations including the sum updates.
+\end{proof}
+
+\textbf{Choosing the centre.}
+For scores in $[-1,1]$, the minima of $A_L$ and $A_U$ as functions
+of $h$ are continuous, respectively nonincreasing and nondecreasing,
+by the slopes $rm-n$. At $-1$ the first is at least the second,
+and at $1$ the order reverses. At any crossing their lesser value
+is globally maximal. We kept the specified midpoint in the data analysis.
+
+\newpage
+\heading{14\quad Uniform signs on the full offset interval}
+
+At zero offset all fourteen contrasts are positive. Allow any three
+offsets in $[-500,500]$ ms, two cuts, and at least one retained second
+between them. The two endpoints of the count ratio interval certify
+twelve uniform signs. These conclusions also hold for every smaller
+budget and larger feasible dwell time on the same domain.
+
+\begin{center}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Meeting & Ten lags & Eight lags & Retained seconds\\
+\midrule
+ES2011a & 0.1475 & 0.0575 & 1,109\\
+\midrule
+ES2006a & 0.0624 & 0.0198 & 1,280\\
+ES2008a & both signs & both signs & 1,039\\
+IS1004a & 0.0919 & 0.0588 & 792\\
+IS1005a & 0.1035 & 0.0318 & 1,020\\
+TS3007a & 0.0430 & 0.0419 & 1,605\\
+TS3008a & 0.0709 & 0.0310 & 1,348\\
+\bottomrule
+\end{tabular}
+\end{center}
+{\small Certified lower bounds $\delta/b$ rounded down to four decimals.
+The first row is the sole complete meeting from the additional sample.
+The remaining six were previously available.}
+
+\textbf{Why both signs?}
+For ES2008a, ten lags, zero offset gives $256/3835$.
+At cuts $330,863$ the offsets $(450,430,359.75)$ ms give
+$-169/2607$. With eight lags the nominal $2336/42185$ falls to
+$-1/165$ at cuts $365,644$ with $(-490.25,-450,-460.25)$ ms.
+Both schedules use less than $100$ ms of variation. The negative
+minima in Section 11 persist even with one change or no change.
+
+\textbf{Comparison.}
+Strict separation at the specified centre works on four series in
+the full family, eleven in the enlargement at $100$ ms, and five on the
+eleven-point grid at $2000$ ms. The two ratios resolve the same twelve
+positive series in all three settings. The other two have both signs
+in each setting. A backward search checked all 336 linear minima,
+including ties. \texttt{PairedSign.lean} covers the margin and the
+minimum recurrence. The data and code have separate checks.
 
 \small
 \textbf{Scope and sources.}

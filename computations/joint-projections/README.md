@@ -151,3 +151,32 @@ LEAN
 Both lists of totals give `[2, 7, 16]`. Each series lists the numbers of distinct pairs at lengths one through six. The sixth entry applies at every later length for these caps. At cap one the persistent masks are `[(0, 0), (2, 2), (6, 2), (14, 2)]`. In particular `(0, 0)` means two empty sets. The short pair in which both sets contain just zero has masks `(1, 1)`.
 
 The commands display the values. The kernel checks the set equalities and counts in [JointSmall](../../lean/IntervalCertificates/JointSmall.lean) and [JointSmallLengths](../../lean/IntervalCertificates/JointSmallLengths.lean). For any layer certified at the first stable length, `verified_tally` identifies the computed number with the cardinality of the catalogue. Theorems `all_lengths` and `fixed_length` relate membership to the original real-input predicate in both directions.
+
+## Shortest witnesses at cap three
+
+[Calculation](nine.py) · [Reference output](nine.json)
+
+~~~sh
+python3 -IB nine.py | diff -u nine.json -
+python3 -IBO nine.py | diff -u nine.json -
+~~~
+
+The mask pair `(P,Q)` records all counts and the counts of minimal supports. A set contains count `j` exactly when bit `j` is set. The cap restricts only the second mask, to `Q < 16`. Each length uses the complete nine-coordinate forward records from [growth.py](growth.py). The cap applies when reading a layer, before reporting the distinct keys, and never erases a prefix.
+
+| Length | Free keys | Absent keys | Free records | Absent records | Reverse absent records |
+| ---: | ---: | ---: | ---: | ---: | ---: |
+| 1 | 1 | 2 | 4 | 5 | 4 |
+| 2 | 4 | 5 | 13 | 19 | 19 |
+| 3 | 7 | 11 | 32 | 76 | 67 |
+| 4 | 14 | 16 | 90 | 231 | 223 |
+| 5 | 20 | 23 | 244 | 532 | 651 |
+| 6 | 24 | 29 | 608 | 1,112 | 1,645 |
+| 7 | 34 | 34 | 1,351 | 2,317 | 4,295 |
+| 8 | 35 | 35 | 2,846 | 4,829 | 10,399 |
+| 9 | 36 | 36 | 6,029 | 9,916 | 23,779 |
+
+Each complete record determines all continuations. Visiting prefixes in dictionary order and digits in increasing order therefore keeps the least word for each record, and visiting layers by length gives a shortest word for every key. The `witnesses` rows are `[P,Q,free,absent]`. The `transient` rows give `[P,Q,free]` for the four keys from lengths one and two. Keep leading zeros. The program materializes the visible supports of all 76 reported words and tests them for proper subsets using [check.py](check.py) for free starts and [reverse.py](reverse.py) for absent starts.
+
+Among the layers tested, the absent sets increase strictly. The free sets increase strictly from length three. Both starts give the same sets at seven, eight and nine. The only arrival at eight is `(510,14)` with word `31631631`. At nine it is `(1022,14)` with word `531631631`. These have all counts one through eight and one through nine respectively, with minimal counts one through three. The four transient keys are disjoint from the 36 persistent keys.
+
+A separate, untrimmed sweep from the right compares the exact absent-start key sets at all nine lengths. The reduced reverse calculation at cap three checks the final set again. The extension to later lengths uses the [stabilization proof](../../lean/IntervalCertificates/JointTriple.lean).
