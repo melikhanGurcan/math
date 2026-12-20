@@ -53,3 +53,9 @@ The [two-change calculation](double.md) uses three consecutive lookup offsets, a
 Two linear forms at the extremes of a count ratio interval certify a strictly positive contrast on twelve of the fourteen series under any two timing changes on the full offset interval. Both ES2008a series have schedules of either sign. The earlier sign comparison concerned the minima under one and two changes. Here we compare each schedule with the zero offset.
 
 [Plan](sign-plan.md) · [Method and reproduction](sign.md) · [Short table](sign.json) · [Full table](sign-full.json) · [Lean](../../lean/IntervalCertificates/PairedSign.lean) · [Independent check](sign-direct.py)
+
+## Exact minima from count ratios
+
+The [planned interval comparison](slice-plan.md) gives exact minima in ten of fourteen continuous cases and thirteen grid cases. A separate exploratory calculation splits at the ratio of a candidate's two class counts. It certifies every minimum under two changes on the full interval and the eleven-point grid. The search starts from zero offset. A stationary candidate alone can fail.
+
+[Method and reproduction](slice.md) · [Planned results](slice-full.json) · [Standalone search](slice-refine.py) · [Exact certificates](slice-refine.json) · [Independent check](slice-direct.py) · [Lean bounds](../../lean/IntervalCertificates/PairedSlice.lean) · [Lean optimality](../../lean/IntervalCertificates/PairedTilt.lean)

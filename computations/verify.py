@@ -59,6 +59,14 @@ TABLES = (
     ("clock-repair", "batches.py", "batches.json"),
     ("clock-repair", "compare.py", "compare.json"),
     ("timing-blocks", "sign.py", "sign.json"),
+    ("masked-capacity", "switches.py", "switches.json"),
+    ("masked-capacity", "ranges.py", "ranges.json"),
+    ("joint-projections", "twelve.py", "twelve.json"),
+    ("clock-repair", "centre_tests.py", "centres.json"),
+    ("clock-repair", "lp-summary.py", "lp-summary.json"),
+    ("clock-repair", "edge-summary.py", "edge-summary.json"),
+    ("timing-blocks", "slice.py", "slice.json"),
+    ("timing-blocks", "slice-refine.py", "slice-refine.json"),
     ("support-languages", "check.py", "expected.json"),
 )
 

@@ -42,7 +42,8 @@ One of sixteen new meeting recordings was available on all required
 channels. Its sign survives every common offset up to half a second in
 either direction. A separate analysis of six earlier meetings finds an
 example with two disjoint ranges of offsets that erase the sign.
-With two changes we certify positivity in twelve of fourteen series.
+With two changes, a split at the ratio of the two class counts
+certifies all fourteen minima on the full offset interval. Twelve are positive.
 
 \heading{1\quad Scores and two kinds of error}
 
@@ -899,6 +900,278 @@ positive series in all three settings. The other two have both signs
 in each setting. A backward search checked all 336 linear minima,
 including ties. \texttt{PairedSign.lean} covers the margin and the
 minimum recurrence. The data and code have separate checks.
+
+\newpage
+\heading{15\quad Separate centres and intervals of count ratios}
+
+Is there a way to recover a minimum from the linear scans in
+Section 13? First consider a finite family $\mathcal F$ of assignments
+with $n,m>0$. We know each assignment's contrast $\Delta=v/n-w/m$
+if we can afford to examine it. Our only optimization primitive will
+be minimizing a linear combination of $(n,m,v,w)$.
+
+Choose two centres $a,b$. At a ratio $r$ compute the minimum
+\[
+ C_r=v-an+r(bm-w),\qquad
+ H_{a,b}(r)=\min_{\mathcal F} C_r .
+\]
+The minimum ranges over the entire family even when $r$ equals
+the count ratio of just one assignment. The value at the actual
+ratio of an assignment satisfies
+\[
+ C_{n/m}=n\bigl(\Delta-(a-b)\bigr).
+\]
+
+\begin{thm}
+Let $K$ be a finite set of positive count pairs containing every
+attainable pair. Partition the ratio range for $K$ into intervals. At the
+endpoints compute $H_{a,b}$ for each of finitely many centre pairs.
+Write $J_{a,b}$ for the piecewise linear interpolant. Then
+\[
+ \min_{(n,m)\in K}\ \max_{(a,b)}
+   \left(a-b+\frac{J_{a,b}(n/m)}{n}\right)
+ \ \le\ \min_{\mathcal F}\Delta .
+\]
+Adding knots or centre pairs cannot decrease the left side.
+A singleton ratio uses its single computed value.
+\end{thm}
+\begin{proof}
+Each $C_r$ is affine in $r$. Both endpoint minima are lower bounds
+for the same assignment, so the chord bounds its cost throughout.
+The identity above gives the estimate at its count pair. All choices
+of centres give valid estimates, hence so does the maximum. Minimize
+over $K$. At any added knot the exact minimum dominates the old
+chord. Interpolating again preserves that inequality.
+\end{proof}
+
+We take $K$ to be all integer pairs within the measured ranges of
+$n,m,n+m$. This needs six linear minima. With $D$ centre pairs and
+$J$ equal intervals, a direct implementation takes
+$O((6+D(J+1))NH+D|K|)$ arithmetic operations for the two-change
+family of Section 13 at full budget. Within each interval a chord
+$c+dr$ contributes $c/n+d/m$ to the bound. The maximum in the
+theorem may choose different centres for different integer pairs.
+
+\newpage
+\heading{16\quad A sharp integer bound and a convexity obstruction}
+
+\textbf{Recovering the missing $1/7$.}
+In the last example of Section 12, $v=8-n$, $w=m-8$ and
+$n+m\le15$. With separate centres $a=-1,b=1$, every assignment
+has $C_r=8+8r$. A single interval gives the exact expression
+$-2+8/n+8/m$. The real relaxation includes $n=m=15/2$ with
+value $2/15$, strictly less than $1/7$.
+
+\begin{thm}
+For positive integers $n,m,k$ with $n+m\le2k+1$,
+\[
+ (2k+1)nm\le k(k+1)(n+m).
+\]
+Equality is attained at $(k,k+1)$.
+\end{thm}
+\begin{proof}
+By symmetry take $n\le k$. For fixed $n$, the quantity $nm/(n+m)$
+increases with $m$. At $m=2k+1-n$ the difference between the
+right and left sides is $(2k+1)(k-n)(k+1-n)\ge0$.
+\end{proof}
+
+With $k=7$ this gives $-2+8(15/56)=1/7$, attained by one switch.
+The improvement here comes from the count cap, integrality and separate
+centres. Further subdivision of the ratio interval is unnecessary.
+
+\textbf{Where finer intervals cannot help.}
+If a convex mixture of schedules has positive counts $(n,m)$ in
+$K$, each linear lower bound remains valid on its mixed statistics.
+Consequently the bound in Section 15 cannot exceed the contrast
+computed from the mixed statistics. This is a ratio of averaged
+quantities in each class, which can differ from averaging contrasts.
+
+For an example, take six scores $+1$, six $-1$ and two zeros.
+Allow just three constant rows, as at zero variation budget.
+\begin{center}
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+Row & $n$ & $m$ & $v$ & $w$ & $\Delta$\\
+\midrule
+\texttt{OOSSSSXXXXXXSS} & 2&6&2&4&$1/3$\\
+\texttt{XXXXXXOOOOSSOO} & 6&2&$-4$&$-2$&$1/3$\\
+\texttt{OOOOXXSSSSXXXX} & 4&4&4&$-4$&2\\
+\bottomrule
+\end{tabular}
+\end{center}
+The midpoint of the first two rows gives $(4,4,-1,1)$ and $-1/2$.
+Even the exact set of count pairs contains $(4,4)$ by the third row.
+No number of centres or ratio intervals in this method proves positivity.
+
+\textbf{A converse at one ratio.}
+Fix $r>0$ and a target $\tau$. Some centres $(\tau+z,z)$ give
+$H_{\tau+z,z}(r)\ge0$ exactly when every mixture of at most two
+schedules with mixed count ratio $r$ has contrast at least $\tau$.
+Indeed the inequalities are $G_i+z d_i\ge0$, with
+$G_i=v_i-\tau n_i-rw_i$ and $d_i=rm_i-n_i$.
+Averaging proves necessity. A failed zero-slope constraint already
+gives a violating schedule. Otherwise infeasibility of this finite
+family requires a lower bound on $z$ exceeding an upper bound.
+Mix those two rows to cancel their opposite slopes. The mixed
+$G$ is strictly negative at ratio $r$, as claimed.
+
+\newpage
+\heading{17\quad What the planned partitions recovered}
+
+We returned to the same seven meetings, each under two quotas.
+We fixed the comparisons locally before these calculations, with the
+earlier sign tests and grid minima already known. Each offset ranges
+over $[-500,500]$ ms or the separate eleven-point grid. Any triple
+fits the $2000$ ms budget. Both cuts are free, with at least one
+retained second between them and no label exchange.
+
+The first bound used the midpoint of Section 13 as both centres.
+We then included the two means at zero offset, the two means at the
+previous feasible example and $(-1,1)$. Each of the four choices
+used the same nine knots, retaining every eighth, fourth, second or
+first knot for the corresponding subdivision. We compared the bounds
+with the least contrast among the previous feasible witness and the
+assignments attaining the linear minima.
+
+\begin{center}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+ & \multicolumn{2}{c}{Continuous} & \multicolumn{2}{c}{Eleven points}\\
+\cmidrule(lr){2-3}\cmidrule(l){4-5}
+Centres and intervals & Improved & Exact & Improved & Exact\\
+\midrule
+Midpoint, one & --- & 0 & --- & 0\\
+Four pairs, one & 14 & 9 & 14 & 12\\
+Four pairs, two & 5 & 10 & 2 & 12\\
+Four pairs, four & 3 & 10 & 2 & 12\\
+Four pairs, eight & 2 & 10 & 1 & 13\\
+\bottomrule
+\end{tabular}
+\end{center}
+{\small Improved counts strict gains over the preceding row.
+Exact counts equality with a feasible contrast, out of fourteen
+dependent comparisons in each domain. The calculations used 19,040
+and 11,350 candidate count pairs, respectively.}
+
+\textbf{Remaining gaps.}
+The eight-interval calculation left four continuous cases open.
+The differences between feasible and certified values ranged from
+$1.73\times10^{-6}$ in ES2011a at ten lags to $1.63\times10^{-4}$
+in TS3008a at ten lags. The sole grid gap, in ES2008a at eight lags,
+was about $3.36\times10^{-5}$. A small gap alone cannot certify
+equality. This motivated a separate exploratory test.
+
+\textbf{A natural split.}
+Suppose a candidate has means $a,b$ and ratio $k$. With $r=k$ it
+has cost zero. Translating both centres by the same $s$ preserves
+the difference $a-b$ and adds $s(rm-n)$ to every cost. At $r=k$
+the candidate still costs zero. On either side we may choose the
+translation separately.
+
+\newpage
+\heading{18\quad An exact certificate at a candidate ratio}
+
+\begin{thm}
+Let $[L,U]$ contain every ratio. A feasible candidate with means
+$a,b$ and ratio $k$ is optimal if there exist shifts $s,t$ for which
+\[
+ H_{a+s,b+s}(L),\quad H_{a+s,b+s}(k),\quad
+ H_{a+t,b+t}(k),\quad H_{a+t,b+t}(U)
+ \quad\text{are all nonnegative.}
+\]
+\end{thm}
+\begin{proof}
+For every schedule the appropriate pair bounds its cost by zero
+from below throughout its interval. Evaluate at its own ratio.
+The resulting $\Delta\ge a-b$ is attained by the candidate.
+\end{proof}
+
+\textbf{Finding the least shifts.}
+Assume $L<k<U$. The candidate's own costs force $s\le0\le t$.
+At $k$ the untranslated minimum must then be nonnegative by
+affinity in the shift. This condition is necessary for this
+certificate. On the left write $s=-z$, on the right $t=z$, with
+$z\ge0$ chosen separately. Every outer endpoint inequality becomes
+\[
+ E_i+zD_i\ge0,\qquad
+ D_i=n_i-Lm_i\text{ on the left},\qquad
+ D_i=Um_i-n_i\text{ on the right}.
+\]
+Here $E_i$ is the untranslated cost there. In both cases $D_i\ge0$.
+Starting at zero, a violating minimizer with $D_i=0$ rules out
+that side. Otherwise set $z=-E_i/D_i$ and repeat. This strictly
+increases $z$ to a necessary lower bound. The same constraint cannot
+fail again, so finitely many schedules imply termination. At the least
+feasible outer shift check the inner endpoint $k$. If an inequality
+fails there it must have negative slope, since it held at zero.
+A larger shift cannot repair it.
+
+\textbf{Finding a candidate.}
+Starting from zero offset, minimize the untranslated cost at the
+current ratio. Use the resulting schedule only if its contrast
+strictly improves. At zero cost test the four minima. If a negative
+cost fails to improve the contrast, stop without a certificate.
+The number of updates need not be small, and the test can fail.
+
+For instance, with scores $(-1,-1,0,1)$ and rows $OOSS$ and $OOOS$,
+only the third label varies. At the first row $a=-1$, $b=1/2$
+and $k=1$. The two untranslated costs are $0$ and $1/2$.
+Yet the second row has $-5/3$, below the first row's $-3/2$.
+A stationary candidate alone does not certify optimality.
+
+\textbf{Cost of checking a supplied certificate.}
+Given the candidate, centres and shifts, four count extrema suffice
+to set $L$ and $U$. The four inequalities above then need at most four
+additional linear minima. This gives $O(NH)$ arithmetic operations
+in the full two-change family, independent of the time spent finding
+the candidate and shifts. It gives no bound of eight scans for the
+search itself.
+
+\newpage
+\heading{19\quad Exact minima on the continuous interval}
+
+The exploratory calculation started from the original alignment
+using the frozen scores and label changes alone. It found a candidate
+in one or two strict updates in each of the 28 settings. Every candidate
+passed Section 18. The table gives the full continuous results.
+\begin{center}
+\begin{tabular}{@{}lrrl@{}}
+\toprule
+Meeting & Ten lags & Eight lags & Nonzero shift\\
+\midrule
+ES2011a & $6629/37760$ & $8149/113386$ & ten, left\\
+\midrule
+ES2006a & $10445/126244$ & $3499/130264$ & eight, left\\
+ES2008a & $-2201/23010$ & $-383/16422$ & none\\
+IS1004a & $887/6660$ & $501/5540$ & none\\
+IS1005a & $103/728$ & $1283/25203$ & none\\
+TS3007a & $9251/161100$ & $917/16826$ & ten, right\\
+TS3008a & $101/1128$ & $1429/33072$ & both, left\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\textbf{A certificate to check.}
+In ES2011a at ten lags, choose offsets $(-500,210,-500)$ ms
+and cuts $562,729$. Then $(n,m,v,w)=(177,640,111,289)$.
+Count ranges $[158,193]$ and $[609,656]$ give
+\[
+ L=79/328,\qquad k=177/640,\qquad U=193/609.
+\]
+With $a=37/59$ and $b=289/640$, changing the last cut to 757
+gives statistics $(179,640,112,288)$ and cost $-259/19352$ at
+$L$. The slope $179-640L=1019/41$ forces $-s\ge259/480968$.
+Taking equality and $t=0$ gives four minima exactly zero.
+Other attaining cuts can give the same value.
+
+\textbf{Checks.}
+The eleven-point minima all agree with Section 11 at $M=1$.
+Two grid cases used nonzero shifts. Across both domains the search
+used 39 strict updates and 210 further linear scans including counts
+and stationarity. A reverse scan checked these and the 1,176 planned
+linear minima. The Lean files \texttt{PairedSlice} and
+\texttt{PairedTilt} cover the bounds and optimality criteria.
+The data, search code and numerical results have separate checks.
 
 \small
 \textbf{Scope and sources.}

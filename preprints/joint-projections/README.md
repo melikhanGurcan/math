@@ -82,6 +82,19 @@ LEAN
 
 The Boolean in `outputs` selects a one-letter or two-letter suffix. The table argument selects the starting mode. The executable examples display witnesses. Exhaustion and the connection to real inputs come from the proofs below.
 
+## Which persistent pairs fit at cap four?
+
+Theorems 7 and 8 give **105 persistent pairs and 109 pairs over all positive lengths**. For every length $m\ge10$, a persistent pair occurs exactly when $P\subseteq I_m$. This criterion holds for either start, including the empty pair. At ten it retains 103 pairs. At eleven it adds one pair, and at twelve it adds the last pair.
+
+| First length | All counts $P$ | Minimal counts $Q$ | Witness in either mode |
+|---:|---|---|---|
+| 11 | 1 through 11 | 1 through 4 | `31631631631` |
+| 12 | 1 through 12 | 1 through 4 | `531631631631` |
+
+The certificate in Appendix G works one layer at a time. For each filter, a forward check identifies a matching successor or a live coordinate that violates a necessary inequality. An incoming witness for each stored row proves reachability on the selected coordinates. At the last layer, 793 rows yield 105 distinct capped outputs. The proof checks both directions of the correspondence between the rows and the output list.
+
+The [separate calculation](../../computations/joint-projections/twelve.py) reports [shortest witnesses](../../computations/joint-projections/twelve.json). At nine it finds 96 pairs in each mode, while the width criterion alone retains 99. The three missing mask pairs are `(502,18)`, `(504,24)` and `(1018,26)`. For instance, the pair with $P=\{1,2,4,5,6,7,8\}$ and $Q=\{1,4\}$ first appears at ten with word `5316006631`. This test of the lower endpoint uses Python. The formal proof covers all lengths from ten onward.
+
 ## Does a second enumeration give the same count?
 
 Yes. The [right-to-left calculation](../../computations/joint-projections/reverse.py) starts at the last visible pair, reconstructs possible suffixes and trims cells that cannot contribute to a capped solution. The [full run](../../computations/joint-projections/reverse-full.json) at length 27 reduces 62,773 distinct final records to 15,694 persistent outputs. Including short exceptions gives 15,698 over all positive lengths. The sorted outputs have the same digest as the forward enumeration. Appendix D describes the different states and pruning rule.
@@ -117,10 +130,14 @@ The formal declarations below are in `IntervalCertificates.Pentagons.Projection.
 | Theorem 6, exact scan of both starts through seven and four short exceptions | [JointNineShort](../../lean/IntervalCertificates/JointNineShort.lean) |
 | Theorem 6, witnesses at eight and nine and their validity | [JointNine](../../lean/IntervalCertificates/JointNine.lean) and [JointNineSound](../../lean/IntervalCertificates/JointNineSound.lean) |
 | Theorem 6, filter coverage and final cardinalities | [JointNineCover](../../lean/IntervalCertificates/JointNineCover.lean) and [JointNineExact](../../lean/IntervalCertificates/JointNineExact.lean) |
+| Theorem 7, projected rows and terminal certification for general caps | [forward and reverse checks](../../lean/IntervalCertificates/JointLayers.lean) and [output_spec, keys_eq, count](../../lean/IntervalCertificates/JointLayersOutputs.lean) |
+| Theorem 7, packed data and all twelve layers | [tables](../../lean/IntervalCertificates/JointLayersData.lean), [prefix](../../lean/IntervalCertificates/JointLayersPrefix.lean), [middle](../../lean/IntervalCertificates/JointLayersMiddle.lean), [late](../../lean/IntervalCertificates/JointLayersLate.lean) and [terminal checks](../../lean/IntervalCertificates/JointLayersEnd.lean) |
+| Theorems 7 and 8, distinct representatives and the two final increments | [selectors](../../lean/IntervalCertificates/JointLayersIndex.lean) and [witnesses at ten and eleven](../../lean/IntervalCertificates/JointLayersTen.lean) |
+| Theorems 7 and 8, fixed lengths, real membership and cardinalities at cap four | [width_filter](../../lean/IntervalCertificates/JointLayersLength.lean) and [totals, real_targets, sizes, last_iff](../../lean/IntervalCertificates/JointLayersExact.lean) |
 
 In the nested namespace `Growth`, `cannotStartEarlier` gives the lower bound. `stableVerified` applies `stableAtTriple` after proving the correspondence with the original trajectories and all four finite comparisons. The proof checks the coverage of each layer and every witness in Lean. It uses full natural-number updates when a payment could move a count outside the stored byte.
 
-The Lean theorems prove the filtered forward recurrence and the identity between its output keys and the attainable pairs. Lean also evaluates the small cases in Theorems 5 and 6 and justifies the abstract pruning rule for backward counting. The [separate calculation](../../computations/joint-projections/small.py) compares the two directions and checks witnesses. The backward graph instantiation, Python execution and numerical totals above cap three remain computational checks. The cost of the decision procedure remains open.
+The Lean theorems prove the filtered forward recurrence and the identity between its output keys and the attainable pairs. Lean also evaluates the cases in Theorems 5 through 8 and justifies the abstract pruning rule for backward counting. The [separate calculation](../../computations/joint-projections/small.py) compares the two directions and checks witnesses. The backward graph instantiation, Python execution and numerical totals above cap four remain computational checks. The cost of the decision procedure remains open.
 
 ## Citation
 

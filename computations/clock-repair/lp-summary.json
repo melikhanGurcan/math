@@ -1,0 +1,257 @@
+{
+  "cases": 120,
+  "radii": {
+    "positive": 72,
+    "zero": 24,
+    "permanent": 24
+  },
+  "lp_status_including_warmup": {
+    "optimal": 576,
+    "permanent": 144
+  },
+  "cells": [
+    {
+      "family": "distinct",
+      "n": 8,
+      "complete": 6,
+      "pivot_ns": 817957.0,
+      "lp_ns": 4721806.5,
+      "lp_wins": 1,
+      "ties": 0,
+      "pivot_wins": 5
+    },
+    {
+      "family": "distinct",
+      "n": 32,
+      "complete": 6,
+      "pivot_ns": 14906890.0,
+      "lp_ns": 5757176.0,
+      "lp_wins": 6,
+      "ties": 0,
+      "pivot_wins": 0
+    },
+    {
+      "family": "distinct",
+      "n": 128,
+      "complete": 6,
+      "pivot_ns": 151202511.0,
+      "lp_ns": 12374628.0,
+      "lp_wins": 6,
+      "ties": 0,
+      "pivot_wins": 0
+    },
+    {
+      "family": "distinct",
+      "n": 256,
+      "complete": 6,
+      "pivot_ns": 579578854.5,
+      "lp_ns": 17110745.5,
+      "lp_wins": 6,
+      "ties": 0,
+      "pivot_wins": 0
+    },
+    {
+      "family": "mixed",
+      "n": 8,
+      "complete": 6,
+      "pivot_ns": 660578.5,
+      "lp_ns": 6458065.5,
+      "lp_wins": 0,
+      "ties": 0,
+      "pivot_wins": 6
+    },
+    {
+      "family": "mixed",
+      "n": 32,
+      "complete": 6,
+      "pivot_ns": 11397997.0,
+      "lp_ns": 7256068.5,
+      "lp_wins": 6,
+      "ties": 0,
+      "pivot_wins": 0
+    },
+    {
+      "family": "mixed",
+      "n": 128,
+      "complete": 6,
+      "pivot_ns": 44609419.0,
+      "lp_ns": 4208883.0,
+      "lp_wins": 6,
+      "ties": 0,
+      "pivot_wins": 0
+    },
+    {
+      "family": "mixed",
+      "n": 256,
+      "complete": 6,
+      "pivot_ns": 180755258.5,
+      "lp_ns": 6116797.5,
+      "lp_wins": 6,
+      "ties": 0,
+      "pivot_wins": 0
+    },
+    {
+      "family": "aligned",
+      "n": 8,
+      "complete": 6,
+      "pivot_ns": 365758.0,
+      "lp_ns": 2138274.0,
+      "lp_wins": 0,
+      "ties": 0,
+      "pivot_wins": 6
+    },
+    {
+      "family": "aligned",
+      "n": 32,
+      "complete": 6,
+      "pivot_ns": 1410587.0,
+      "lp_ns": 2175405.5,
+      "lp_wins": 0,
+      "ties": 0,
+      "pivot_wins": 6
+    },
+    {
+      "family": "aligned",
+      "n": 128,
+      "complete": 6,
+      "pivot_ns": 4760803.0,
+      "lp_ns": 3761025.0,
+      "lp_wins": 5,
+      "ties": 0,
+      "pivot_wins": 1
+    },
+    {
+      "family": "aligned",
+      "n": 256,
+      "complete": 6,
+      "pivot_ns": 9886818.5,
+      "lp_ns": 5575035.0,
+      "lp_wins": 6,
+      "ties": 0,
+      "pivot_wins": 0
+    },
+    {
+      "family": "boundary",
+      "n": 8,
+      "complete": 6,
+      "pivot_ns": 535190.5,
+      "lp_ns": 1912038.0,
+      "lp_wins": 0,
+      "ties": 0,
+      "pivot_wins": 6
+    },
+    {
+      "family": "boundary",
+      "n": 32,
+      "complete": 6,
+      "pivot_ns": 4003961.0,
+      "lp_ns": 2485440.0,
+      "lp_wins": 6,
+      "ties": 0,
+      "pivot_wins": 0
+    },
+    {
+      "family": "boundary",
+      "n": 128,
+      "complete": 6,
+      "pivot_ns": 45595341.0,
+      "lp_ns": 3527216.0,
+      "lp_wins": 6,
+      "ties": 0,
+      "pivot_wins": 0
+    },
+    {
+      "family": "boundary",
+      "n": 256,
+      "complete": 6,
+      "pivot_ns": 580451997.0,
+      "lp_ns": 20485458.0,
+      "lp_wins": 6,
+      "ties": 0,
+      "pivot_wins": 0
+    },
+    {
+      "family": "fixed",
+      "n": 8,
+      "complete": 6,
+      "pivot_ns": 429973.0,
+      "lp_ns": 2967469.5,
+      "lp_wins": 0,
+      "ties": 0,
+      "pivot_wins": 6
+    },
+    {
+      "family": "fixed",
+      "n": 32,
+      "complete": 6,
+      "pivot_ns": 3321520.5,
+      "lp_ns": 2555947.0,
+      "lp_wins": 6,
+      "ties": 0,
+      "pivot_wins": 0
+    },
+    {
+      "family": "fixed",
+      "n": 128,
+      "complete": 6,
+      "pivot_ns": 41926411.0,
+      "lp_ns": 3057408.0,
+      "lp_wins": 6,
+      "ties": 0,
+      "pivot_wins": 0
+    },
+    {
+      "family": "fixed",
+      "n": 256,
+      "complete": 6,
+      "pivot_ns": 155748733.0,
+      "lp_ns": 4179056.5,
+      "lp_wins": 6,
+      "ties": 0,
+      "pivot_wins": 0
+    }
+  ],
+  "incomplete": [],
+  "stress": [
+    [
+      2,
+      "optimal"
+    ],
+    [
+      4,
+      "optimal"
+    ],
+    [
+      8,
+      "optimal"
+    ],
+    [
+      12,
+      "optimal"
+    ],
+    [
+      16,
+      "optimal"
+    ],
+    [
+      20,
+      "optimal"
+    ],
+    [
+      24,
+      "optimal"
+    ],
+    [
+      32,
+      "optimal"
+    ],
+    [
+      48,
+      "no-proposal-2"
+    ],
+    [
+      64,
+      "no-proposal-2"
+    ]
+  ]
+}

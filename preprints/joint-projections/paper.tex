@@ -38,9 +38,10 @@ when only inclusion-minimal supports are retained? In a chain of blocks,
 if every minimal support uses at most $k$ extra rows, every support uses
 at most $3k$. The factor is sharp for every positive $k$. We give a finite
 decision procedure for prescribing both sets of counts on the same real
-input, with no specified chain length. For $k=3$ there are exactly forty
-possible pairs over all positive lengths. The attainable pairs stabilize at exactly $3k$ for every
-positive $k$. Lean verifies the prefix argument and the counts through cap three.
+input, with no specified chain length. Over all positive lengths there are
+$40$ possible pairs for $k=3$ and $109$ for $k=4$. The attainable
+pairs stabilize at exactly $3k$ for every positive $k$. Lean verifies
+the prefix argument and the counts through cap four.
 
 \heading{1 \quad Two projections of the same family}
 A chain of length $m\ge1$ has real slopes $t_0,\dots,t_{m-1}$. Its
@@ -406,7 +407,7 @@ gives 15,694 persistent pairs for $k=9$, and 15,698 in total.
 \textbf{Verification scope.}
 Appendix~C gives the link between the prefix computation and the
 real chain. Lean checks persistence and Theorem~3 including the finite
-comparisons. Appendices E and F verify counts through $k=3$ in Lean. Larger
+comparisons. Appendices E--G verify counts through $k=4$ in Lean. Larger
 counts come from separate calculations. The proof requires neither
 these counts nor minimality of the quotient sizes.
 
@@ -682,5 +683,127 @@ to $36$, giving $40$.\hfill$\square$
 Lean checks both lists of witnesses and the coverage test.
 The last row of the table counts suffix comparisons after filtering.
 It excludes the work of checking the index sets.
+
+\newpage
+\heading{Appendix G \quad Checking projected tables at cap four}
+
+\begin{thm}
+At cap four there are exactly $105$ persistent pairs and $109$ pairs
+over all positive lengths.
+\end{thm}
+
+\textbf{Proof.}
+We first give a certificate rule at any positive cap $k$. Start in
+the absent mode and work towards length $3k$. Index a table by depth
+$r$ and a set $S$ from Appendix B. A row specifies count sets on $S$.
+The other coordinates are immaterial. Require two properties.
+\begin{enumerate}
+\item Every prefix that satisfies $3c\le r+a_i$ for all counts $c$
+in the live classes $i\in S\cap\{4,\ldots,8\}$ agrees with some row on $S$.
+\item Every row agrees on $S$ with some actual prefix of length $r$.
+\end{enumerate}
+
+A row of empty count sets on each filter works at depth zero.
+To check a target table at depth $r>0$, consider a digit $d$ and the
+predecessor filter $S'$ of $S$ under $d$. Advance every source row
+at $(r-1,S')$ by $d$. Compare only on $S$. The check must give a
+matching target index or a live minimal class with $3c>r+a_i$ for
+some count $c$. A prefix satisfying the inequalities at $(r,S)$
+also satisfied them at $(r-1,S')$. Indeed every live minimal predecessor
+has an edge to a live minimal class, and $1+a_j\le a_i+3b$ on that edge.
+The first property now follows by induction. For the second, give each
+target row a digit and a source index whose update agrees on $S$.
+An actual prefix for the source followed by this digit suffices.
+
+\textbf{Terminal test.}
+Use the filter omitting just class $5$ at depth $3k$. Every capped
+output is accounted for by the first property. Conversely, the second
+property realizes every listed output that passes the cap. A list of
+distinct capped outputs is exact if each entry names a row producing it
+and every capped row maps back to a matching entry. Duplicated intermediate
+rows cannot change this conclusion.
+
+\begin{center}
+\begin{tabular}{lrrr}
+\toprule
+Depth & Forward checks & Violations & Rows with witnesses\\
+\midrule
+$1$--$9$ & 5,919 & 1,798 & 1,630\\
+$10$ & 4,329 & 2,345 & 711\\
+$11$ & 2,608 & 929 & 648\\
+$12$ & 2,190 & 79 & 793\\
+\midrule
+Total & 15,046 & 5,151 & 3,782\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+At $k=4$ use all five filters through depth ten, then only the two
+predecessors needed for the terminal test. The table counts checks
+across the retained filters. The terminal list has $105$ distinct entries.
+Theorems~3 and~5 give $|R_4|=105$ and $|U_4|=105+4$.\hfill$\square$
+
+\newpage
+\heading{Appendix G continued \quad The final two arrivals}
+
+\begin{thm}
+For every $m\ge10$, the unrestricted and absent-start outputs at cap
+four are both exactly
+\[
+ S_4(m)=\{(P,Q)\in R_4:P\subseteq I_m\}.
+\]
+Their common cardinality is $103$ at ten, $104$ at eleven and $105$
+thereafter. The last pair first occurs at twelve in both modes.
+\end{thm}
+
+\textbf{Proof.}
+For the upper inclusion, each unrestricted output at these lengths
+persists by Appendix A. In the absent mode one may prefix zeros until
+the length is at least twelve and apply Theorem~3. Every trajectory
+pays at most once per position, so $P\subseteq I_m$.
+
+For the converse, write the terminal list in increasing lexicographic
+order of its masks $(p,q)$. The test $P\subseteq I_m$ becomes
+$p<2^{m+1}$, also valid when $P$ is empty. The first $103$ pairs have
+$p<2^{11}$. The last two are
+\[
+\begin{array}{ccl}
+\toprule
+(p,q)&(P,Q)&\text{Witness word}\\
+\midrule
+(4094,30)&(\{1,\ldots,11\},\{1,2,3,4\})&31631631631\\
+(8190,30)&(\{1,\ldots,12\},\{1,2,3,4\})&531631631631\\
+\bottomrule
+\end{array}
+\]
+
+For each start choose $103$ indices from the certified length-seven
+table, allowing repetition. Append three digits to the row at each
+index. Reading off the outputs in order gives precisely the first
+$103$ pairs. The witness code is $7^3 i+7^2d+7e+f$ for index $i$ and
+digits $d,e,f$. A further witness in each mode with four appended
+digits produces $(4094,30)$ at eleven. At twelve the terminal test
+and Theorem~3 realize the last pair in both modes. Extension to any
+later length follows by persistence or by prefixing zeros. The count
+$12$ in the last pair excludes every earlier length.\hfill$\square$
+
+\textbf{Testing the lower endpoint.}
+A separate computation using full records finds $96$ pairs in each
+mode at nine, with equal sets. The width test would give $99$. Exactly
+three persistent pairs pass that test but fail to occur at nine, with masks
+\[
+ (502,18),\qquad (504,24),\qquad (1018,26).
+\]
+For example, the first pair has $P=\{1,2,4,5,6,7,8\}$ and $Q=\{1,4\}$.
+Its largest count is eight, yet the first witness found in either mode
+is the ten-digit word $5316006631$. The proof for $m\ge10$ does not
+use the computation at nine.
+
+\textbf{Checks.}
+The Lean proofs in \texttt{JointLayersExact} cover both theorems, including
+membership for real inputs. Separately, \texttt{twelve.py} reconstructs
+the tables, compares untrimmed forward calculations with a reverse count
+at twelve, and checks shortest words by enumerating visible supports.
+The printed witness words come from this last calculation.
 
 \end{document}

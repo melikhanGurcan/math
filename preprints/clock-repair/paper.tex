@@ -44,7 +44,9 @@ ratios. Each ratio uses at most three observations. A positive numerator
 with zero denominator certifies permanent incompatibility. A single
 attaining comparison identifies at most three choices to explore when
 discarding observations to improve a positive optimum. The result
-includes ties, one-point clock ranges and empty families. We also give an adaptive algorithm, prove strict descent of its pivot rates and bound the number of failed batches geometrically.
+includes ties, one-point clock ranges and empty families. We also prove strict descent of pivot rates. Grouping triples by their
+middle slope gives a sharp bound of $\max(0,g-2)$ failed groups for
+$g$ distinct slopes.
 
 \heading{1 \quad A discrepancy invisible in every pair}
 Let $-1\le c\le 1$. Three predictions of the same time are
@@ -473,11 +475,181 @@ Rows & List tests & Batch tests & List (ms) & Batch (ms) & Batch wins\\
 \end{center}
 
 At 64 rows the ratio of medians was $14.44$. At four rows the scan
-overhead outweighed the saved comparisons on every input. No other
-LP code was timed. The archived readings permit recomputation of the
+overhead outweighed the saved comparisons on every input. This panel used only the two stated methods. The archived readings permit recomputation of the
 summaries. A fresh timing run need not reproduce these durations.
 
-\textbf{References}\par
+\textbf{A separate comparison with linear programming.}\par
+The companion note \texttt{computations/clock-repair/lp-study.md}
+reports two further panels. On the first, the pivot solver was faster
+in 36 of 120 cases. The LP route won the other 84, including every
+256-row case. For two additional staircases, $m=48,64$, the numerical
+route supplied no accepted proposal. This is a statement about the
+tested implementation. It does not establish infeasibility.
+
+A second exploratory panel considered a faster endpoint stage. Among
+108 cases the modified pivot code won 95 comparisons with its original
+version and 69 with the LP route. Combining that endpoint stage with
+the method in Section 10 won 60 comparisons with the LP route.
+Both panels used synthetic inputs on a shared host. These counts
+cannot establish general speed dominance.
+
+\newpage
+\heading{10 \quad Resolve all triples with the same middle slope}
+
+A pivot at a failed radius need not support the global envelopes
+of all lower and upper lines. For example, at the first staircase
+pivot the lower endpoint of the final fixed row is strictly above
+the crossing time. We obtain a linear bound by changing which
+comparisons are resolved together.
+
+\begin{thm}\label{thm:groups}
+Suppose $g$ distinct slopes occur. After the endpoint stage,
+group (3) and (4) by the value of $s_j$. Choose any group containing
+a violated comparison. If its comparisons admit a finite radius,
+jump to the least such nonnegative radius. Otherwise return a
+permanent obstruction. There are at most
+\[
+             \boxed{\max(0,g-2)}
+\]
+failed group tests, counting a final obstruction. The resulting
+radius, when finite, is optimal. For every $g\ge 2$ the bound
+is attained, including by runs that use the pivot scan to choose
+each group.
+\end{thm}
+
+\textbf{Proof.}
+Use the endpoint tests (2) and the scan at the current radius as
+before. A failure after (2) supplies a violated triple. For pivot
+$p,q$, its middle slope is $s_p$ for a violation to the left, or
+$s_q$ for one to the right. Include all rows at the selected middle
+slope in the group. For each such row include every strict left and
+right neighbour combination in both orientations.
+
+Only slopes strictly between the two extreme slopes can occur.
+A successful jump strictly increases the radius. The whole group
+then passes forever since the rates are nonnegative. A permanent
+failure also consumes one of the remaining groups. No complete
+enumeration is needed to find the next failing group. A finite jump
+has an attaining comparison. Together with the first feasible placement
+this proves optimality, including the zero case by the floor test.
+
+For sharpness take Section 8 with $m=g-2$. At $r=j-1$ the pivot
+consists of row zero and row $j$. The last fixed row forces
+$r\ge j$. At $r=j$ the upper intercept of row $j$ is zero and
+all lower intercepts are nonpositive. Its lower intercept is at
+most $-(m+1)U$ and all upper intercepts are at least $-U$.
+Thus both orientations with middle row $j$ pass. This gives
+$m$ consecutive unit jumps. With $m=0$ the two point rows agree
+at the origin.\hfill$\square$
+
+\textbf{Why include equal slopes?}
+Use $[-4,4]$ and rows $(a,b,s,w)$ given by
+\[
+ (0,0,0,0),\quad (2,4,1,4),\quad (1,3,1,1),\quad (0,0,2,0).
+\]
+At zero the second row determines the first clock. Resolving its
+pivot alone gives $r=1/2$, when the third row still fails.
+Resolving both rows of slope one gives $r=1$ immediately.
+The common time and the clock can then both be zero.
+
+\newpage
+\heading{11 \quad Evaluating a middle row in linear arithmetic work}
+
+Fix one middle row $j$ and one orientation. Split the other rows by
+strictly smaller and strictly larger slopes, omitting ties. If either
+side is empty there is no test. For a row $e$ on either side put
+$\delta_e=|s_e-s_j|$ and
+\[
+  v_e=\frac{w_e+w_j}{\delta_e},\qquad
+  h_e=\begin{cases}
+       (a_j-b_e)/\delta_e &\text{for (3)},\\
+       (a_e-b_j)/\delta_e &\text{for (4)}.
+       \end{cases}
+\]
+Divide each comparison by $(s_j-s_i)(s_k-s_j)>0$. All comparisons
+of the given orientation hold exactly when
+\[
+ F(r)=\max_{s_i<s_j}(h_i-v_i r)
+      +\max_{s_k>s_j}(h_k-v_k r)\le 0.                          \tag{6}
+\]
+Both maxima are nonincreasing. If $F(0)\le0$ return zero. Otherwise
+use the following application of classical median selection and
+prune-and-search [5,6].
+
+\textbf{One pass.}
+Pair lines arbitrarily within each side, leaving at most one
+unpaired on each. For a parallel pair keep the larger intercept,
+breaking ties arbitrarily. If nonparallel pairs remain, let $u$ be
+a median of their crossing radii on the real line, pooling both sides.
+Evaluate (6) before deleting lines.
+\begin{itemize}
+\setlength\itemsep{2pt}
+\item[$\bullet$] If $F(u)>0$, for each paired crossing at or below $u$ retain
+only the line with smaller $v$. It dominates throughout $[u,\infty)$.
+\item[$\bullet$] If $F(u)\le0$, for each paired crossing at or above $u$ retain
+only the line with larger $v$. It dominates throughout $(-\infty,u]$.
+\end{itemize}
+Keep all other lines. Both envelopes survive on the indicated ray.
+In the first case even the reduced sum is positive at $u$, hence
+positive everywhere to its left. In the second case the original and
+reduced sums are nonpositive to the right. Thus the strict failure
+set on the whole real line is unchanged. This also handles flat
+zero intervals and coincident crossings.
+
+\textbf{Cost and certificate.}
+With $N>2$ remaining lines at least $(N-2)/4$ are removed.
+Linear selection by groups of five [5] and a linear scan per pass
+give linear total work. With one line per side the numerator
+$h_i+h_k$ is positive since zero still fails. A zero sum of rates
+certifies permanent failure. Otherwise the exact threshold is
+$(h_i+h_k)/(v_i+v_k)$, attained by the original triple $i,j,k$.
+
+\newpage
+\heading{12 \quad Cost, verification and limits}
+
+\textbf{Total work.}
+Process the two orientations of each row in a selected middle
+group, keeping the largest required threshold, or stop on a permanent
+obstruction. No row serves as a middle row in two batches. Hence at
+most $2n$ orientation evaluations are needed. Each costs $O(n)$.
+The scans, initial sort and endpoint stage fit within $O(n^2)$
+arithmetic operations for $n\ge1$, with $O(n)$ working storage.
+This count excludes bit costs. It concerns this particular certificate
+algorithm. Linear programming in fixed dimension remains a stronger
+general time bound [4].
+
+\textbf{Checks against the full list.}
+The last three columns compare batch counts on the same inputs,
+excluding the endpoint stage. They do not compare running times.
+
+\begin{center}
+\begin{tabular}{lrrrrr}
+\toprule
+Cases & Groups & Pivots & Fewer & Same & More\\
+\midrule
+9,946 reused & 901 & 915 & 37 & 9,885 & 24\\
+600 additional & 934 & 1,090 & 157 & 427 & 16\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The additional inputs use rational windows and repeated slopes.
+All results agreed with the scalar list and all minima with direct
+elimination. The checks covered 6,261 pruning passes and rejected
+six corrupted traces. Twelve staircases attained the bound, up to
+64 failures on 66 rows.
+
+\textbf{Proof scope.}
+\texttt{ClockCentre} and \texttt{ClockCentreRun} prove group selection,
+progress, the bound and resolution. \texttt{ClockCentreStair} and
+\texttt{ClockCentreSharp} prove pivot eligibility, exact jumps and
+sharpness for every staircase size. \texttt{ClockCentreEnvelope} and
+\texttt{ClockCentrePrune} cover (6), line dominance, preservation of
+the decision on both rays and the deletion estimate. Selection,
+the full program and its operation count are separate from the Lean
+proofs. The LP note documents the endpoint extension and \texttt{ClockEdgePrefix}.
+
+\small\textbf{References}\par
 {\small
 [1] S. Boyd and L. Vandenberghe. \emph{Convex Optimization}.
 Cambridge University Press, 2004. Chapter 6.\par
@@ -486,7 +658,12 @@ Cambridge University Press, 2004. Chapter 6.\par
 [3] T. M. Chan. Low-dimensional linear programming with violations.
 \emph{SIAM J. Comput.} 34 (2005). DOI 10.1137/S0097539703439404.\par
 [4] N. Megiddo. Linear programming in linear time when the dimension is fixed.
-\emph{Journal of the ACM} 31 (1984), 114--127.\par}
+\emph{Journal of the ACM} 31 (1984), 114--127.\par
+[5] M. Blum, R. W. Floyd, V. Pratt, R. L. Rivest and R. E. Tarjan.
+Time bounds for selection. \emph{J. Comput. System Sci.} 7 (1973), 448--461.\par
+[6] N. Megiddo. Linear-time algorithms for linear programming in
+$\R^3$ and related problems. \emph{SIAM J. Comput.} 12 (1983).
+DOI 10.1137/0212052.\par}
 \smallskip
 {\small
 \textbf{Research disclosure.}

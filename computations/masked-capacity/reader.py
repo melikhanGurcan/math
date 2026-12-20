@@ -99,6 +99,16 @@ class Reader:
             require(not records, 'unused matching table')
             return capacity
 
+        self.exclude(j, m, records)
+        return capacity
+
+    def exclude(self, j, m, records):
+        """Rule out m or more edges with matching size at most j."""
+        n, a, z = self.mask
+        integer(m, z.bit_count())
+        integer(j, n//2)
+        require(type(records) is list, 'records')
+        M = z.bit_count()
         # Each table value is an upper bound on the clipped score of prefixes.
         require(j < n//2, 'impossible matching demand')
         table = {}
@@ -132,4 +142,3 @@ class Reader:
                     if a & self.inside(r) & ~in_block & ~self.inside(rest):
                         continue
                     require_state(rest, h-(count+1)//2, p+in_block.bit_count())
-        return capacity

@@ -7,9 +7,15 @@
 
 Melikhan Gürcan developed a **proprietary AI research architecture** at Dizzy Audio Yazılım A.Ş. to investigate mathematical questions arising from acoustic inverse problems. The system supported this work on sparse certificates in linear optimization. The formal proofs and exact calculations can be checked without access to it.
 
+**Can every local source count survive a change of layout?** Consider three labels and a reference layout with one edge, with all pairs allowed and no edge compulsory. With a site cap of two and three required hits, allowing zero or one missed path separately gives one or two independent switches, respectively. Requiring the same switches to preserve the counts in both cases gives zero. The [interval result](preprints/masked-capacity/) gives the exact maximum even across a range of budgets and site totals. [Check the example](computations/masked-capacity/ranges-full.json).
+
+**How many times can a clock repair fail?** One method clears all comparisons with the same middle slope. With $g$ distinct slopes it needs at most $\max(g-2,0)$ failing middle-slope batches. Some examples need that many. [Proof and construction](preprints/clock-repair/) · [Comparison with linear programming](computations/clock-repair/lp-study.md). The stronger count bound does not guarantee a faster program.
+
 **Can two layouts with the same matching size allow different numbers of sources?** Yes. In a star on four labels we can switch two edges independently while preserving the matching size. Under one hit requirement, switching even one edge changes the possible source counts. The paper now treats weighted switches and proves the matching certificate exists for all finite simple graphs in the model. [Read Sections 12–15](preprints/masked-capacity/) · [Check the matching proof](lean/IntervalCertificates/GroupBergeBarrier.lean) · [Inspect the two widths](computations/masked-capacity/intervals.py)
 
 **Which clock comparisons can be skipped?** A tight pair can account for a whole group of triple comparisons. At every later failure its replacement must have a strictly smaller rate. This leads to a different exact algorithm with the same certificate reader. In the paired tests it lost on all 12 four-row inputs and won on all 12 at each of 16, 32 and 64 rows. [Proof and timing table](preprints/clock-repair/) · [Rate theorem](lean/IntervalCertificates/ClockRepairSpeed.lean) · [Paired data](computations/clock-repair/compare.json)
+
+**Can we certify the smallest contrast?** In a separate follow-up we obtained matching lower and upper bounds in the [two-change timing study](computations/timing-blocks/slice.md) for fourteen related series on each of two domains. A lower bound alone would leave open whether a permissible schedule attains it.
 
 **Can a timing contrast reverse sign?** In seven meetings at two lag quotas, 12 of 14 contrasts stay positive across the allowed schedules with up to two timing changes. For both quotas in ES2008a we give explicit schedules with opposite signs. The series are dependent. [Read the analysis](preprints/timing-blocks/) · [Check the margin](lean/IntervalCertificates/PairedSign.lean) · [See the schedules](computations/timing-blocks/sign.md)
 
@@ -47,9 +53,9 @@ Melikhan Gürcan developed a **proprietary AI research architecture** at Dizzy A
 
 ## Reproduce the evidence
 
-The [claim index](CONTENTS.md) separates the scope of each result. For example, the [support count](preprints/joint-projections/) has a formal recurrence, including a four-pair correction. Two implementations agree on all 15,694 persistent pairs at cap nine. The cap-nine evaluation remains a computation. The [evaluations for caps zero through two](lean/IntervalCertificates/JointSmallLengths.lean) cover all positive lengths in Lean. At cap three the [exact count](lean/IntervalCertificates/JointNineExact.lean) is 36 persistent pairs and 40 pairs overall. [Inspect shortest witnesses](computations/joint-projections/nine.json).
+The [claim index](CONTENTS.md) separates the scope of each result. For example, the [support count](preprints/joint-projections/) has a formal recurrence, including a four-pair correction. Two implementations agree on all 15,694 persistent pairs at cap nine. The cap-nine evaluation remains a computation. The [evaluations for caps zero through two](lean/IntervalCertificates/JointSmallLengths.lean) cover all positive lengths in Lean. At cap four there are [105 persistent pairs and 109 overall](lean/IntervalCertificates/JointLayersExact.lean). The last new pair first occurs at length twelve. [Check the finite evidence](computations/joint-projections/twelve.py). At cap three the [exact count](lean/IntervalCertificates/JointNineExact.lean) is 36 persistent pairs and 40 pairs overall. [Inspect shortest witnesses](computations/joint-projections/nine.json).
 
-From the repository root use Python 3.11 or later. The 55 reference tables can be reproduced with the standard library. The [timing summary](computations/clock-repair/compare.py) uses archived measurements. A fresh timing run can give different durations. Repeating the optional signal extraction requires the original recordings and the dependencies listed with each study. For the formal proofs use the [pinned Lean environment](lean/).
+From the repository root use Python 3.11 or later. The 63 reference tables can be reproduced with the standard library. The [enumeration comparison](computations/clock-repair/compare.py) and the [LP study](computations/clock-repair/lp-study.md) use archived timings. Each timed answer in the LP panels can be checked exactly without SciPy. Fresh LP runs require SciPy. A fresh timing run can give different durations. Repeating the optional signal extraction requires the original recordings and the dependencies listed with each study. For the formal proofs use the [pinned Lean environment](lean/).
 
 ~~~sh
 python3 -IB computations/verify.py
@@ -58,7 +64,7 @@ lake build
 lake env lean Audit.lean
 ~~~
 
-The audit reports the axioms of 1,607 selected declarations. It does not measure how much of each paper has been formalized. The [catalogue](CONTENTS.md) distinguishes machine-checked results, written proofs and finite computations.
+The audit reports the axioms of 1,906 selected declarations. It does not measure how much of each paper has been formalized. The [catalogue](CONTENTS.md) distinguishes machine-checked results, written proofs and finite computations.
 
 ## Acoustic inverse problems
 

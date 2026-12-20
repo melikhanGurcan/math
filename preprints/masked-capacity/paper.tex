@@ -44,7 +44,8 @@ subsets. For a fixed matching limit $j$, a sweep over skipped
 labels gives an exact worst-case trial count and a certificate
 with minimum support in a specified proof format. We also determine
 how many edges can vary independently while preserving every source
-count in the group.
+count, and reduce simultaneous preservation over a range of
+parameters to one query.
 
 \heading{1 \quad Why capacity depends on sites elsewhere}
 Consider six ordinary labels and seven observation windows at each
@@ -846,8 +847,8 @@ support. This takes $O^*(2^n)$ work for the lower endpoint.
 \texttt{GroupBergeCounts} proves constancy between equal endpoints
 and rigidity when $b<s$ and the contribution is nonempty. When
 $b=s$, \texttt{lowerCounts} and \texttt{upperCounts} characterize
-the admissible endpoint graphs. The minimization over matchings
-and the construction achieving $\ell_*$ are proved here on paper.
+the admissible endpoint graphs. The additional formal results for the minimum and its attainment
+are listed in Section 15.1.
 
 \newpage
 \heading{15 \quad Testing the witnesses and both widths}
@@ -893,7 +894,349 @@ The comparison is the width for source counts relative to the
 width for matching size. All optima agreed with enumeration over
 3,366,429 candidate intervals. All 1,572,092 switch checks passed.
 These counts include repeated graphs across queries.
-The full formula in Theorem 8 is a written result.
+
+
+\heading{15.1 \quad All attainable widths}
+Let $\ell$ and $u$ be the least lower size and greatest upper size
+for the same contribution as $H$. Every pair of sizes
+\[
+        \ell\le l\le |H|\le m\le u
+\]
+is attained. Start with extremal endpoints and move each towards $H$
+one edge at a time. Monotonicity preserves equality. In particular,
+every width from zero to $u-\ell$ is possible. At width $d$ there
+are exactly $2^d$ graphs between the two selected endpoints.
+
+\textbf{Formal scope.}
+In Lean, \texttt{GroupCountQuota} and \texttt{GroupCountLower}
+prove the deficit calculation and attainment in Theorem 8.
+\texttt{GroupCountUpper} handles the opposite endpoint.
+\texttt{GroupCountWindow} combines the sizes across all three cases.
+\texttt{GroupCountWidth} gives the width interval, attaining graphs
+and the number of switch configurations.
+
+The following sections replace the exponential search for the lower
+size by a matching problem. They also treat nonnegative edge weights
+and simultaneous changes in the parameters.
+
+\newpage
+\heading{16 \quad The lower size by one perfect matching}
+Write $g=\lceil B/2\rceil$, $S(G)$ for the incident labels of $G$
+and $v(G)=|S(G)|$. Two simplifications apply to Section 14.
+
+\textbf{Empty contributions.}
+A maximum matching of $G$ covers $2\nu(G)$ labels. Every remaining
+edge meets the matching and adds at most one label. Hence
+$v(G)\le |G|+\nu(G)$. Consequently
+\[
+ C(G)\ne\varnothing\quad\Longleftrightarrow\quad
+       s\ge g,\qquad v(G)\ge t,\qquad \nu(G)+s\ge B.                 \tag{5}
+\]
+Indeed the last two inequalities, with the first, make the lower
+endpoint $\max(g,B-\nu(G))$ at most $s$. It is also at most
+$|G|+D$ since $|G|+\nu(G)\ge t$ and $\nu(G)\le |G|$.
+
+For $C(H)=\varnothing$ the least lower graph is $E$. The greatest
+upper size is $|Z|$ if $s<g$. Otherwise it is
+\[
+       \max\{\Lambda(H,Z),\Gamma_{B-s-1}(H,Z)\}.
+\]
+Here $H$ is compulsory in both profiles. \texttt{GroupCountEmpty}
+proves (5) and these cases using the shifted profile convention.
+
+\begin{thm}
+In the nonempty case with $b=s$, let $r=B-a$ as in Theorem 8.
+Adjoin $n-2r$ auxiliary vertices to $H$. Join each to every original
+vertex and add no edges between auxiliary vertices. Designate
+$\min(n-t,n-2r)$ auxiliaries as free. Assign prices as follows.
+\begin{itemize}
+\item[$\bullet$] Original edges cost zero in $E$ and one otherwise.
+\item[$\bullet$] An auxiliary edge costs zero if its auxiliary is free or its
+original endpoint belongs to $S(E)$. All other edges cost one.
+\end{itemize}
+If $P$ is the minimum price of a perfect matching, then
+$\ell_*=\max(s-D,|E|+P)$.
+\end{thm}
+
+\textbf{Proof.}
+Exactly $r$ original edges form a matching $T$. Conversely, every
+such $T$ can be completed by a bijection from the auxiliary vertices
+to the $n-2r$ unmatched labels. Of those labels, precisely
+$n-v(E\cup T)$ are outside $S(E)$. Assign free auxiliaries to as
+many of these as possible. The minimum auxiliary price is therefore
+$(t-v(E\cup T))_+$. Adding the price $|T\setminus E|$ and using
+Theorem 8 proves the equality. \hfill$\square$
+
+\texttt{GroupCountAssign} and \texttt{GroupCountDummy} prove the
+minimum assignment price. The modules \texttt{GroupCountLift} and
+\texttt{GroupCountProject} relate assignments to perfect matchings
+through \texttt{Berge.perfectIff}. Weighted perfect matching [7,8]
+gives polynomial work for this endpoint. Computing the upper
+profile can still require exponential work with the methods here.
+
+\newpage
+\heading{17 \quad One matching for many quotas}
+For fixed $B,E,H$, the required matching size
+$r=\min(\lfloor B/2\rfloor,\nu(H))$ is independent of $D,s$.
+Even the choice of a matching minimizing the completion size can
+be shared.
+
+\begin{thm}
+Among $r$-edge matchings $T$ of $H$, maximize $|T\cap E|$ and,
+subject to that, maximize $v(E\cup T)$. Every such choice attains
+the minimum in Theorem 8 for all applicable quotas with the same $B$.
+\end{thm}
+
+\textbf{Proof.}
+Write $\phi(T)=|E\cup T|+(t-v(E\cup T))_+$.
+If $r<\nu(H)$ then $2r\ge t-1$. Increasing overlap saves at
+least one edge while the deficit can grow by at most one.
+Now let $r=\nu(H)$. Compare $T$ with a matching of greater overlap.
+In their symmetric difference, alternating paths and cycles have
+equal numbers of edges from both matchings on each component.
+An imbalance would augment one of them. Some component gains
+overlap. Swap on this component alone. Its cycle changes no matched
+labels, or its path exchanges one matched endpoint for another.
+Thus incidence can fall by at most one and $\phi$ cannot increase.
+
+Repeat until overlap is greatest. Among ties, larger incidence
+never increases $\phi$. Applying this argument to an initial minimizer
+proves the claim. \hfill$\square$
+
+The preference can also be implemented with a single additive price.
+On the augmented graph of Section 16 use free auxiliary edges
+and assign each original edge $f$ the price
+\[
+       (n+1)\,\mathbf 1_{f\notin E}+|f\cap S(E)|.
+\]
+The second terms sum to at most $n$ and count exactly the matched
+labels already incident with $E$. Minimizing them maximizes
+$v(E\cup T)$. Put $\alpha=|E\cup T|$ and $u=v(E\cup T)$ for a
+preferred matching. The resulting lower size, whenever $b=s$, is
+\[
+       \ell_*=\max\{\alpha,\ \max(s,\alpha+B-u)-D\}.                \tag{6}
+\]
+
+\textbf{Why break ties?}
+Take $E=\{12,13\}$, $H=Z=E\cup\{02,04\}$ on labels zero through
+four, writing $ij$ for an edge. Let $t=5,D=0,s=3$. The two matchings
+$\{13,02\}$ and $\{13,04\}$ each attain overlap one. The first leaves
+label four uncovered even after adding $E$. It needs four edges in
+total. The second needs only three.
+
+\texttt{GroupCountPiece}, \texttt{GroupCountSwap} and
+\texttt{GroupCountLex} formalize improvement and simultaneous
+optimality. \texttt{GroupCountPrice} gives the scalar price.
+
+\newpage
+\heading{18 \quad An independent price check}
+A perfect matching proves an upper bound on the minimum price.
+To certify the reverse bound, use the odd-set inequalities from
+matching theory [7,8]. For prices $c_{ij}$ the reader checks integer
+potentials $y_i$ and positive integers $z_A$ on a list of odd vertex
+sets $A$. All missing prices $z_A$ are zero. For every edge require
+\[
+    y_i+y_j + \sum_{A:\,|\{i,j\}\cap A|=1} z_A \ \le\ 2c_{ij}.
+\]
+A perfect matching crosses the boundary of every odd set at least
+once. Summing yields the lower bound
+\[
+              2P\ \ge\ \sum_i y_i+\sum_A z_A .
+\]
+Equality for the submitted matching certifies optimality. This
+argument uses no information about how the matching was found.
+
+\textbf{Why odd sets matter.}
+Take two disjoint triangles of price zero with one joining edge of
+price one. All perfect matchings need that edge. Vertex potentials
+alone sum to at most zero by summing the triangle inequalities.
+Set both triangle prices to one and all potentials to zero to
+certify $P=1$.
+
+For failure, list a separator $X$ and more than $|X|$ disjoint
+odd sets outside it. Require that no edge leaves such a set except
+towards $X$. A perfect matching would need distinct separator
+vertices for all of them. More generally a matching must miss at
+least the excess number of vertices. A matching attaining this
+bound certifies the exact matching number.
+
+\textbf{How the checks fit together.}
+The producer in \texttt{blossom.py} uses a primal--dual search with
+odd cycle contraction. It grows a forest on tight edges and changes
+the doubled prices until another edge becomes tight or an inner
+cycle can expand. The separate \texttt{dual.py} checks the supplied
+bounds. The reference tests use small subset recurrences.
+
+For a graph interval, \texttt{switchproof.py} checks the ranks of
+$H$ and $U$ and their contribution sets. In the capped nonempty
+case it checks the binary price proof, inclusion of its original
+matching in $L$, the quota and the exact lower size. If a larger
+upper graph must be excluded, it tests the applicable incident
+sets and the prefix inequalities of Section 10 with $H$ compulsory.
+The other cases use rigidity or the empty contribution rule.
+This verifies maximum width for unit switch weights.
+
+\texttt{GroupCountDual} proves the price bound and optimality at
+equality. \texttt{GroupCountDeficit} allows unused labels outside
+the listed odd sets. For binary prices, \texttt{GroupCountDirect}
+proves that a tight certificate gives the lower optimum before
+applying the size floor. \texttt{GroupCountCertificate} relates
+the prices of Section 17 to attainment for every applicable budget. The Python search, data encodings and the
+complete interval reader are tested separately.
+
+\newpage
+\heading{19 \quad Maximizing the weight of free edges}
+Keep the entire contribution and give each edge a nonnegative
+weight. The objective is $w(U)-w(L)$. It separates as before.
+For the upper graph use the same cases, maximizing weight instead
+of size. Both the permitted edges inside a chosen label set and
+the edges of a chosen partition can be saturated. For the lower
+graph only the nonempty case $b=s$ needs further work.
+
+Order $H\setminus E$ by nondecreasing weight, resolving ties in a
+fixed way. For a support $R$ of an $r$-edge matching, begin with
+$R\cup S(E)$ marked. Scan the order, retaining an edge whenever
+it reaches a new label, marking its endpoints and stopping as soon
+as $t$ labels are marked. Call the retained set $J_R$.
+For $P_i$ the first $i$ edges of the order, put $F_i=E\cup P_i$.
+
+\begin{thm}
+For nonempty $C(H)$ with $b=s$, some minimum-weight lower graph is
+\[
+       F_i\cup J_R\cup T
+\]
+for a prefix, possibly empty, and an $r$-edge matching $T$ on $R$.
+It can be found in $O^*(2^n)$ work for integer weights of polynomial
+bit length.
+\end{thm}
+
+\textbf{Proof.}
+Fix $T$ and its support. The additional label demand is
+$d=(t-|R\cup S(E)|)_+$. If $d=1$ the cheapest edge reaching
+any new label suffices. If $d>1$, Theorem 8 implies $r=\nu(H)$,
+so each edge reaches at most one new label. Group such edges by
+that label. The scan takes the cheapest representatives of the
+$d$ cheapest groups.
+
+An optimum containing $E\cup T$ may include all these representatives.
+If a chosen group is represented by another edge, replace that edge
+by the cheapest one. If a chosen group is absent, at least $d$
+other groups are represented, including a group outside the chosen
+list. Replace an edge of the latter. Neither size nor feasibility
+is lost, and cost cannot rise. For $d=1$ exchange any edge meeting
+the demand. Remaining size requirements can now be met by filling
+in sorted order. This gives the prefix form.
+
+For each $i$ compute on vertex subsets a cheapest perfect matching
+for each exact number of its edges outside $F_i$. Pair the least
+label in every possible way and charge only edges outside $F_i$.
+Since $J_R\cap T=\varnothing$ for every such matching, an entry with count
+$k$ gives size $|F_i\cup J_R|+k$ and adds just its recorded price
+to $w(F_i\cup J_R)$. Keep sizes at least $s-D$ and minimize.
+Only polynomially many prefixes, counts and choices occur per
+subset. \hfill$\square$
+
+\textbf{Different objectives.}
+Take $H=Z=\{02,03,12,13\}$, $E=\{13\}$, $t=D=s=2$.
+Retaining count two requires a perfect matching. Edge $02$ weighs
+ten, the other edges one each. Keeping $02,13$ frees two edges of
+total weight two. Keeping $03,12,13$ frees only $02$, of weight ten.
+The weighted count algorithm and its analysis are written results.
+
+\newpage
+\heading{20 \quad One interval for an entire range of settings}
+Fix $B$, so that $t=B-D$. Consider all integer budgets
+$p\le D\le q$ and totals $s_0\le s\le w$, with $2\le B-D\le n$.
+We seek one interval around $H$ preserving its contribution at
+\emph{each} setting. The contribution may vary across settings.
+
+\begin{thm}
+One ordinary query suffices to describe exactly the feasible intervals.
+\begin{enumerate}
+\item If $H$ contributes nothing at $(q,w)$, use $(q,w)$ with the
+original mask $Z$.
+\item Otherwise put $d_*=\max(p,B-v(H))$. Use $(d_*,w)$. If
+$d_*>p$, first replace $Z$ by $Z[S(H)]$.
+\end{enumerate}
+This reduction preserves both the maximum width and the largest
+weight of free edges.
+\end{thm}
+
+\textbf{Proof.}
+At fixed budget, decreasing the total intersects every contribution
+with the same initial segment. It suffices to test total $w$.
+At this total the sets increase by inclusion with $D$. Thus if
+$H$ stays empty, preserving emptiness at $q$ suffices.
+
+In the other case (5) gives $d_*$ as the first nonempty budget.
+If $d_*>p$, the preceding budget requires $v(H)+1$ incident labels.
+The extension $U$ already meets the matching threshold since
+$H$ does. Thus no new label can be used in $U$, exactly the stated
+restriction. It preserves emptiness at every earlier budget.
+
+If the first nonempty contribution ends before $w$, rigidity forces
+$L=H=U$. Otherwise the lower endpoint tests in Theorem 8 only
+relax as $D$ increases, while the upper matching test stays fixed.
+This proves sufficiency. Necessity follows from the first active
+budget and, when present, its predecessor. \hfill$\square$
+
+\textbf{Taking the smaller width can fail.}
+On three labels take $E=\varnothing$, $H=\{01\}$, all edges
+allowed, $B=3$, $s=2$ and $D=0,1$. At zero the contribution is
+empty and the edge may be deleted, giving width one. At one it
+is $\{2\}$ and both other edges may be added, giving width two.
+Together the two conditions force $L=H=U$, giving width zero.
+
+\textbf{Best individual setting.}
+At fixed $w$, the separate widths decrease weakly during emptiness,
+vanish in the rigid region, then increase weakly by (6) in the capped
+region. If the middle region is absent, a jump between the two
+monotone pieces is possible. In all cases a largest individual width
+occurs at $p$ or $q$.
+
+\texttt{GroupCountRange} proves the endpoint equivalence.
+\texttt{GroupCountUniform} proves the mask reduction and the
+criterion for each attainable width.
+
+\newpage
+\heading{21 \quad Further finite comparisons}
+We tested the matching code on one price assignment for each of
+the 32,768 simple graphs on six vertices and on 1,024 seeded cases
+with up to 16 vertices. A subset recurrence agreed on 25,219 finite
+prices and 8,573 failures. There were 5,783 finite certificates using
+positive odd-set prices.
+
+\begin{center}
+\small
+\begin{tabular}{lrrrr}
+\toprule
+Family & Queries & Empty & Rigid$^*$ & Capped\\
+\midrule
+Section 15 & 278,541 & 115,857 & 73,374 & 89,310\\
+Five labels & 12,288 & 3,726 & 0 & 8,562\\
+Seeded, five to ten labels & 2,048 & 1,175 & 513 & 360\\
+\midrule
+Total & 292,877 & 120,758 & 73,887 & 98,232\\
+\bottomrule
+\end{tabular}
+\end{center}
+$^*$Here rigid denotes nonempty with $b<s$. Capped cases can also
+have zero width. The five-label sweep takes all 1,024 choices of
+$H$, with no installed edges, all pairs allowed and $s=g$.
+For every capped case, the two prices in Sections 16 and 17
+gave the same required size. All width checks and 281,613 weighted
+checks agreed with direct choices of paired and single hits.
+
+On 96 labels with $D=0$ and $t=96$, an even cycle at $s=48$ and
+complete $Z$ leaves 4,512 switches. A star at $s=95$ with $Z=H$
+leaves none. Both use $E=\varnothing$. These structured checks
+exercise different masks.
+
+Over 36,253 parameter rectangles, direct tests of 707,454 settings
+agreed with Theorem 12 for both objectives. The restricted mask
+removed edges in 6,367 rectangles. In 414, the joint width was
+strictly below every individual width. The single-setting checks rejected 24 damaged inputs or proofs.
+The range checks rejected six more.
 
 \small
 \textbf{References}\par
@@ -910,6 +1253,10 @@ Set partitioning via inclusion--exclusion.
 \textit{Discrete Appl. Math.} 158 (2010). DOI 10.1016/j.dam.2010.06.006.\par
 [6] D. B. West. A short proof of the Berge--Tutte Formula and the Gallai--Edmonds
 Structure Theorem. \textit{Eur. J. Comb.} 32 (2011), 674--676. DOI 10.1016/j.ejc.2011.01.009.\par
+[7] J. Edmonds. Maximum matching and a polyhedron with 0,1-vertices.
+\textit{J. Res. Natl. Bur. Stand. B} 69B (1965), 125--130. DOI 10.6028/jres.069B.013.\par
+[8] C. Chekuri. Min cost perfect matching. CS 598CSC, University of Illinois,
+Lecture 11, 23 February 2010. Notes by R. Samdani.\par
 \textbf{Research disclosure.}
 Melikhan G\"urcan developed a proprietary AI research architecture at
 Dizzy Audio Yaz\i l\i m A.\c S. OpenAI ChatGPT and Codex assisted with

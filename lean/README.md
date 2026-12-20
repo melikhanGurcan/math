@@ -16,7 +16,7 @@ The same build includes the [level set](IntervalCertificates/Closed.lean), [endp
 
 For the one-centre family start with [AxisDiagram](IntervalCertificates/AxisDiagram.lean), [GlobalMinima](IntervalCertificates/GlobalMinima.lean), [Multiplicity](IntervalCertificates/Multiplicity.lean) and [Exceptional](IntervalCertificates/Exceptional.lean). For connected chains see [Pentagons](IntervalCertificates/Pentagons.lean), [Counting](IntervalCertificates/Counting.lean) and [Enumeration](IntervalCertificates/Enumeration.lean). The [proof map](../CONTENTS.md) links the main statements to the modules supplying each reduction.
 
-The audit covers 1,607 selected declarations, including the 27 region statements. The [linear-system theorem](IntervalCertificates/LinearSystem.lean) is the recommended entry point for the chain. The [distribution theorem](IntervalCertificates/Distribution.lean) handles all inclusion-minimal supports. This is a count of selected declarations. It does not measure the fraction of the manuscripts verified.
+The audit covers 1,906 selected declarations, including the 27 region statements. The [linear-system theorem](IntervalCertificates/LinearSystem.lean) is the recommended entry point for the chain. The [distribution theorem](IntervalCertificates/Distribution.lean) handles all inclusion-minimal supports. This is a count of selected declarations. It does not measure the fraction of the manuscripts verified.
 
 For variable slopes start with [AllSupports](IntervalCertificates/AllSupports.lean). The definition of a certificate uses equality of the total mass to one. A support is a set of row labels with strictly positive entries. The comparison is with the same labelled matrix at constant slope two.
 
@@ -84,8 +84,17 @@ For separately rounded timestamps, [PhaseExtremum](IntervalCertificates/PhaseExt
 
 ## Matching witnesses, rates and cap three
 
-The [claim map](../CONTENTS.md) links the underlying modules. In the matching argument start at [attained](IntervalCertificates/GroupBergeBarrier.lean), then compare [weightedOptimal](IntervalCertificates/GroupBergeWeighted.lean) with [the source-count conditions](IntervalCertificates/GroupBergeCounts.lean). Preserving every local source count is a separate problem. The optimization of the lower endpoint for that problem is a written proof.
+The [claim map](../CONTENTS.md) links the underlying modules. In the matching argument start at [attained](IntervalCertificates/GroupBergeBarrier.lean), then compare [weightedOptimal](IntervalCertificates/GroupBergeWeighted.lean) with [the source-count conditions](IntervalCertificates/GroupBergeCounts.lean). Preserving every local source count is a separate problem. The [endpoint characterization](IntervalCertificates/GroupCountWindow.lean) now supplies both optimizations for the unweighted local problem.
 
 For clock repair see [speedSecant](IntervalCertificates/ClockRepairSpeed.lean) and [runComplete](IntervalCertificates/ClockRepairRun.lean). These include zero expansion rates and one-point clock intervals. The geometric bound in Section 7 and the timing comparisons have separate arguments. [PairedSign](IntervalCertificates/PairedSign.lean) gives the two-ratio bound and recurrences for a contrast in meeting data. The recordings are outside the formal model.
 
-For [counts at cap three](IntervalCertificates/JointNineExact.lean), the numeral in the module name refers to length nine. The formal evaluations now extend to cap three. The [separate cap-nine table](../computations/joint-projections/stability.json) has computational checks.
+For [counts at cap three](IntervalCertificates/JointNineExact.lean), the numeral in the module name refers to length nine. The formal evaluations now extend to cap four. The [separate cap-nine table](../computations/joint-projections/stability.json) has computational checks.
+
+## Local changes, cap four and clock steps
+
+- [GroupCountWidth](IntervalCertificates/GroupCountWidth.lean) provides the complete interval of switch counts. [GroupCountUniform](IntervalCertificates/GroupCountUniform.lean) reduces two integer ranges to an ordinary window with a possibly smaller allowed mask. [GroupCountDual](IntervalCertificates/GroupCountDual.lean) checks the mathematics of a matching bound.
+- [JointLayersExact](IntervalCertificates/JointLayersExact.lean) assembles coverage and attainability. [JointLayersData](IntervalCertificates/JointLayersData.lean) supplies packed integers as definitions. The layer modules check them in the kernel. No numerical table is assumed as an axiom.
+- [ClockCentreRun](IntervalCertificates/ClockCentreRun.lean) bounds the failed batches of the middle-slope method. [ClockCentreSharp](IntervalCertificates/ClockCentreSharp.lean) gives a family attaining the bound. [ClockEdgePrefix](IntervalCertificates/ClockEdgePrefix.lean) proves the prefix test given the running extrema, the strict drop in violating rates and composition after a shift.
+- [PairedSlice](IntervalCertificates/PairedSlice.lean) and [PairedTilt](IntervalCertificates/PairedTilt.lean) concern algebraic bounds. The [schedule calculations](../computations/timing-blocks/slice.md) use derived observations. Executable code, data and measurements are outside the scope of the Lean theorems.
+
+Allow additional time for the finite computations in the cap-four proof. The full build, axiom report and numerical reproduction are distinct checks.

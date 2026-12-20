@@ -1,0 +1,338 @@
+{
+  "examples": [
+    {
+      "inputs": [
+        4,
+        0,
+        7,
+        63,
+        4,
+        0,
+        3
+      ],
+      "proof": [
+        7,
+        7,
+        [
+          [
+            [
+              0,
+              1
+            ]
+          ],
+          1,
+          [
+            2,
+            4,
+            8
+          ]
+        ],
+        [
+          [
+            [
+              0,
+              3
+            ],
+            [
+              1,
+              5
+            ],
+            [
+              2,
+              4
+            ]
+          ],
+          [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          []
+        ],
+        null,
+        [
+          [
+            7,
+            0,
+            3
+          ],
+          [
+            11,
+            0,
+            3
+          ],
+          [
+            12,
+            0,
+            3
+          ],
+          [
+            13,
+            0,
+            3
+          ],
+          [
+            14,
+            0,
+            3
+          ],
+          [
+            15,
+            0,
+            0
+          ],
+          [
+            15,
+            1,
+            0
+          ]
+        ]
+      ],
+      "width": 0
+    },
+    {
+      "inputs": [
+        5,
+        48,
+        58,
+        58,
+        5,
+        0,
+        3
+      ],
+      "proof": [
+        56,
+        58,
+        [
+          [
+            [
+              0,
+              4
+            ],
+            [
+              1,
+              2
+            ]
+          ],
+          3,
+          [
+            4,
+            8,
+            16
+          ]
+        ],
+        [
+          [
+            [
+              0,
+              4
+            ],
+            [
+              1,
+              3
+            ],
+            [
+              2,
+              5
+            ]
+          ],
+          [
+            1,
+            0,
+            0,
+            0,
+            1,
+            0
+          ],
+          []
+        ],
+        null,
+        []
+      ],
+      "width": 1
+    },
+    {
+      "inputs": [
+        4,
+        16,
+        30,
+        30,
+        2,
+        2,
+        2
+      ],
+      "proof": [
+        18,
+        30,
+        [
+          [
+            [
+              0,
+              3
+            ],
+            [
+              1,
+              2
+            ]
+          ],
+          0,
+          []
+        ],
+        [
+          [
+            [
+              0,
+              2
+            ],
+            [
+              1,
+              3
+            ]
+          ],
+          [
+            1,
+            0,
+            1,
+            0
+          ],
+          []
+        ],
+        null,
+        []
+      ],
+      "weighted": [
+        28,
+        30,
+        10
+      ],
+      "width": 2
+    }
+  ],
+  "matchings": {
+    "augment": 358,
+    "expand": 2,
+    "failure": 99,
+    "graphs": 192,
+    "nested": 41,
+    "perfect": 93,
+    "positive_odd_dual": 9,
+    "shrink": 96,
+    "steps": 277
+  },
+  "negatives": {
+    "bridge": [
+      [
+        [
+          0,
+          1
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          4,
+          5
+        ]
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        [
+          7,
+          1
+        ],
+        [
+          56,
+          1
+        ]
+      ]
+    ],
+    "disconnected": [
+      0,
+      [
+        7,
+        56
+      ]
+    ],
+    "rejected": 24
+  },
+  "structured": [
+    {
+      "complete": true,
+      "dummy": 4,
+      "graph": "star",
+      "n": 6,
+      "records": 11,
+      "width": 0
+    },
+    {
+      "complete": true,
+      "dummy": 0,
+      "graph": "cycle",
+      "n": 6,
+      "records": 0,
+      "width": 12
+    },
+    {
+      "complete": true,
+      "dummy": 10,
+      "graph": "star",
+      "n": 12,
+      "records": 23,
+      "width": 0
+    },
+    {
+      "complete": true,
+      "dummy": 0,
+      "graph": "cycle",
+      "n": 12,
+      "records": 0,
+      "width": 60
+    }
+  ],
+  "tests": {
+    "five": {
+      "cardinality_choice_loses_weight": 5,
+      "centers": 11,
+      "empty": 55,
+      "free_edges": 1044,
+      "hits_cap": 77,
+      "nonempty_prefix": 21,
+      "queries": 132,
+      "weighted": 11
+    },
+    "small": {
+      "cardinality_choice_loses_weight": 45,
+      "centers": 68,
+      "empty": 1233,
+      "free_edges": 1869,
+      "hits_cap": 414,
+      "nonempty_prefix": 36,
+      "queries": 2061,
+      "rigid": 414,
+      "weighted": 2061
+    },
+    "sparse": {
+      "cardinality_choice_loses_weight": 3,
+      "centers": 16,
+      "empty": 43,
+      "free_edges": 226,
+      "hits_cap": 10,
+      "nonempty_prefix": 2,
+      "queries": 64,
+      "rigid": 11,
+      "weighted": 64,
+      "weighted_choice_frees_fewer": 3
+    }
+  }
+}

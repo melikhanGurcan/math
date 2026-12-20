@@ -24,6 +24,23 @@ Sections 6–9 give an alternative to listing all triples. At a failed test, res
 
 The geometric bound on the number of failures, the operation count and a family requiring linearly many jumps have written proofs. In the [paired comparison](../../computations/clock-repair/plan.md), the batch code lost on all 12 four-row cases and won on all 12 cases at each of 16, 32 and 64 rows. These comparisons concern two Python programs on synthetic examples. [Reproduction](../../computations/clock-repair/) · [Summary](../../computations/clock-repair/compare.json) · [Trace checks](../../computations/clock-repair/batches-full.json).
 
+## A sharp bound from the middle slope
+
+Suppose there are $g$ distinct slopes. Sections 10–12 use a different choice of batch. A violated triple has a middle row. Resolve both orientations for **every row with that middle slope**, taking all strict left and right neighbours. Each jump permanently clears one interior slope. The number of failed groups, including a final permanent obstruction, is at most $\max(0,g-2)$. A family with two fixed point rows and $m$ moving rows reaches this bound for every $m\ge 1$.
+
+For one orientation of one middle row, the decision reduces to the sign of a sum of two maxima of affine functions. A median crossing test discards lines while preserving the decision for every radius. This gives linear work per orientation and quadratic arithmetic work overall. The count concerns the grouped algorithm. The earlier pivot algorithm keeps its own bound.
+
+| Result | Lean evidence |
+|---|---|
+| Selecting a group from a failed pivot, counting interior slopes | [ClockCentre](../../lean/IntervalCertificates/ClockCentre.lean) |
+| Progress, sharp upper bound and certified resolution | [ClockCentreRun](../../lean/IntervalCertificates/ClockCentreRun.lean) |
+| Separating the two sides and preserving strict failure under pruning | [ClockCentreEnvelope](../../lean/IntervalCertificates/ClockCentreEnvelope.lean) and [ClockCentrePrune](../../lean/IntervalCertificates/ClockCentrePrune.lean) |
+| Active pivots, attaining jumps and exact optimum for every staircase size | [ClockCentreStair](../../lean/IntervalCertificates/ClockCentreStair.lean) and [ClockCentreSharp](../../lean/IntervalCertificates/ClockCentreSharp.lean) |
+
+[Grouped solver](../../computations/clock-repair/centres.py) · [Exact checks](../../computations/clock-repair/centre_tests.py) · [Full results](../../computations/clock-repair/centres-full.json)
+
+The [LP comparison and endpoint study](../../computations/clock-repair/lp-study.md) describes the separate numerical experiments and [endpoint lemmas](../../lean/IntervalCertificates/ClockEdgePrefix.lean). The LP route won all 30 comparisons on the first 256-row panel. The second panel used different inputs and an additional endpoint step. The timings do not give a universal ranking.
+
 ## Citation
 
 Gürcan, Melikhan (2026). *How much extra timing tolerance restores agreement?* Research draft, Dizzy Audio Yazılım A.Ş., 20 December 2026. Include the revision identifier used.

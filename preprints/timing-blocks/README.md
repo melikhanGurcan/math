@@ -44,3 +44,11 @@ At 80 ms total variation, a second change lowered the minimum in all fourteen me
 At zero offset all fourteen comparisons are positive. With up to two changes anywhere on the continuous offset interval, twelve remain positive for every schedule. ES2008a has both signs at both lag quotas, even at 100 ms total variation. The certificate uses eight linear scans. It succeeds on a synthetic case where no common threshold strictly separates the means, and fails on another even when its centre is optimized.
 
 [Sections 12–14](paper.pdf) · [Plan](../../computations/timing-blocks/sign-plan.md) · [Bounds, examples and independent checks](../../computations/timing-blocks/sign.md) · [Lean](../../lean/IntervalCertificates/PairedSign.lean)
+
+## Exact values for two changes
+
+At ten lags the smallest contrast for ES2011a is 6629/37760 over all triples of offsets in the closed interval from −500 to 500 ms. Offsets −500, 210 and −500 ms at cuts 562 and 729 attain it. Four linear inequalities at three count ratios prove that no schedule does better.
+
+The planned partitions certified ten of fourteen continuous minima. In an exploratory follow-up, splitting at a candidate's ratio and translating the centres separately on either side certified all fourteen. A four-position example shows why stationarity is insufficient. The data come from the same seven meetings and two lag quotas.
+
+[Sections 15–19](paper.pdf) · [Plan](../../computations/timing-blocks/slice-plan.md) · [Reproduction and example certificate](../../computations/timing-blocks/slice.md) · [Count bounds](../../lean/IntervalCertificates/PairedSlice.lean) · [Optimality](../../lean/IntervalCertificates/PairedTilt.lean)

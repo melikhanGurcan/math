@@ -117,3 +117,76 @@ The short test covers all 1,100 labelled graphs on zero through five labels. The
 On two through four labels the full interval test enumerates all 4,164 triples of masks. It tries every interval around each graph and every `t` from two through `n`, `d` from zero through two, and `s` from zero through the allowed edge count plus `d + 1`. It obtains the reference sets by choosing paired sites and single hits directly. For each selected optimum it checks every intermediate graph as well. The 278,541 queries include 115,857 empty contributions, 73,374 nonempty ones ending before `s` and 89,310 reaching `s`. In the short test, four labels use only `E = 0`, `t = 3`, `d = 1` and `s = |H| + 1`.
 
 The weighted test uses ascending powers of two, the repeating sequence 0, 1, 2 and descending powers of two. These are three runs per triple, including coincident choices on two labels. The short four-label test uses the complete permitted mask for these runs. In 473 of 12,492 extended runs the selected optimum had fewer switches than the unweighted maximum. Ties can occur. This count concerns the returned optimum. It does not exclude a different optimizer with the same weight. The code is intended for small exact examples and uses exponential tables.
+
+## Certificates for preserving all counts
+
+The following commands run the checks for Sections 16–21. The short runs form part of the collection checks. The extended runs include all masks on four labels and further cases through ten labels, with a separate structured exercise through 96 labels.
+
+~~~sh
+python3 -IB switches.py > switches-repeat.json
+cmp switches-repeat.json switches.json
+python3 -IBO switches.py > switches-optimized.json
+cmp switches-optimized.json switches.json
+python3 -IB switches.py --full > switches-extended.json
+cmp switches-extended.json switches-full.json
+python3 -IB ranges.py > ranges-repeat.json
+cmp ranges-repeat.json ranges.json
+python3 -IBO ranges.py > ranges-optimized.json
+cmp ranges-optimized.json ranges.json
+python3 -IB ranges.py --full > ranges-extended.json
+cmp ranges-extended.json ranges-full.json
+~~~
+
+### Single settings
+
+In this four-label example the mandatory edge is (1,3). The current and permitted graph is a four-cycle. Keeping every source count allows two independent switches. Maximizing the total switch weight permits a different choice.
+
+~~~python
+from windows import Window
+from switchproof import check
+
+window = Window(4, 16, 30, 30)
+proof = window.issue(t=2, d=2, s=2)
+print(proof[:2], check(4, 16, 30, 30, 2, 2, 2, proof))  # [18, 30] 2
+print(window.weighted(2, 2, 2, (10, 10, 1, 1, 1, 10)))  # (28, 30, 10)
+~~~
+
+- `windows.py` produces the two endpoints and a width certificate. For the nonempty contribution reaching the cap it prices perfect matchings of an augmented graph. Its alternative `overlap` routine first maximizes installed overlap and then the number of incident labels. Those two priorities are encoded in one integer cost. Only the first price assignment is needed in the certificate.
+- `blossom.py` implements a primal–dual matching search with nested odd cycles. Its edges are triples `(i, j, cost)` for `0 <= i < j < n` and nonnegative integer costs. `dual.py` checks a perfect matching against doubled integer prices, or checks disjoint odd sets separated from the rest. Neither file needs a matching package.
+- `switchproof.py` checks a proposed interval. It imports only the two proof readers and standard library modules. It recomputes the incidence, price and size tests and any necessary exclusion of larger graphs. For the latter it reuses `Reader.exclude`, the local threshold check in `reader.py`.
+- `Window.weighted` uses nonnegative integer weights on all unordered label pairs. It returns a lower graph, upper graph and total free weight. Its prefix and subset calculations have separate enumeration checks. The width certificate covers the unit-weight objective only.
+
+A certificate is the JSON list `[L, U, original, payment, upper, records]`. The edge masks are followed by a matching-size witness for `H`, a perfect-matching price certificate when needed, a matching-size witness for `U` when different from `H`, and a threshold table when required. An unused witness is `null` and an unused table is `[]`. A matching-size witness consists of disjoint vertex pairs, a separator mask and a list of disjoint odd vertex masks. A perfect-matching price certificate consists of vertex pairs, signed vertex potentials and entries `[odd_mask, positive_price]`. Original vertices precede auxiliary ones. All vertex labels start at zero. Use the supplied instance when checking a proof.
+
+The short run checks 2,257 contributions, 2,136 weighted instances and 192 separate matching graphs. The extended run checks the following families.
+
+| Family | Contributions | Weighted | Construction |
+|---|---:|---:|---|
+| Two through four labels | 278,541 | 278,541 | All the earlier `intervals.py` queries, including a comparison with the support recurrence |
+| Five labels | 12,288 | 1,024 | Every current graph with no installed edges, all pairs permitted, every quorum, drop budgets zero through two and cap at the minimum possible count. Weighted tests use quorum five and drop budget zero |
+| Five through ten labels | 2,048 | 2,048 | Four settings for each of 512 seeded masks with five through nine permitted edges |
+
+Direct checks choose paired sites and single hits and compare all lower and upper candidates to the current count set. For each of the 98,232 cases reaching the cap the two matching prices gave the same required size before adding any final sites. The selected width optimum had lower weight than the best weighted choice in 13,629 queries. The selected weight optimum freed fewer edges than the largest width in 3,839. These counts describe the returned choices, including ties.
+
+Separately, the matching test compares with a vertex subset recurrence on all 32,768 graphs on six labels with one deterministic price pattern per graph and 1,024 seeded cases of size zero through sixteen. The extended run includes 8,573 certified failures. It exercised 3,508 contractions containing earlier cycles and 548 expansions. The two-triangle example has a positive odd-set price. Removing its only joining edge makes a perfect matching impossible. The 24 negative tests include damaged proofs and invalid inputs.
+
+The larger stars and cycles use no installed edges and a quorum equal to the label count. Cycles use the complete permitted mask. Stars do so through 24 labels. The stars on 48 and 96 labels allow exactly their existing edges. These checks do not run the exponential weighted recurrence. The new price reduction concerns only the lower endpoint. General upper-endpoint search, certificate size and checking can still be exponential.
+
+### One interval over several settings
+
+Keep the required hits `B` fixed. For each integer drop budget `D` in `[p, q]` the quorum is `B-D`. The same switch choices must preserve the original count set at every total in `[low, high]`. The original count sets may differ between settings.
+
+~~~python
+from box import issue
+from switchproof import check_range
+
+query = (3, 0, 1, 7, 3, 0, 1, 0, 2)  # n, E, H, Z, B, p, q, low, high
+proof = issue(*query)
+print(proof[:2], check_range(*query, proof))  # [1, 1] 0
+~~~
+
+`box.py` chooses a permitted mask and one drop budget at the largest total. A range proof stores these two integers followed by the ordinary interval proof. In the example the separate budgets allow widths one and two. A common interval permits zero free edges. For a weighted calculation use `reduce_query` and call `weighted` on its returned window with quorum `B-D`, its returned budget `D` and the largest total.
+
+`ranges.py` checks both objectives directly at every setting. The short run covers 885 rectangles. The extended run takes all triples on two through four labels and the five-label family above. For each it sets `B` to `n` and `n+1`, budgets from `B-n` through `B-2` and totals from zero up to each distinct choice among `floor(B/2)`, `ceil(B/2)`, `B` and `|Z|+B-1`. The 36,253 rectangles contain 707,454 settings, including repeated settings across ranges. The reduction removed permitted edges in 6,367 cases. In 414 cases every separate budget gave a strictly larger width than the common width. Six malformed or incompatible proofs and inputs were rejected.
+
+All checks here concern finite synthetic local models. A graph satisfying the local rule can still be inadmissible under a joint installation constraint.

@@ -55,3 +55,40 @@ for pair, count, old, new, key in trace:
 The four jumps reach 1, 2, 3 and 4. The last radius works at clock zero and time zero. Each trace entry identifies its pivot (empty for an endpoint batch), comparisons examined, old and new radii and the supporting comparison.
 
 [The timing plan](plan.md) describes the 60 inputs and order of measurement. [compare.py](compare.py) reproduces the summary from [archived readings](readings.jsonl), regenerates the cases and checks certificates, radii and work counts. Times are process CPU nanoseconds. Counted tests are scalar pair and triple comparisons outside the fixed-radius scans. A fresh invocation of [measure.py](measure.py) repeats both timed algorithms with certificate checks and will have different times. The recorded execution used Python on Linux. The deterministic summary does not rerun the timer. Do not replace the original readings with a new run when verifying the published table.
+
+## Group all triples with one middle slope
+
+[centres.py](centres.py) implements Sections 10–12 of the [article](../../preprints/clock-repair/). Its reader is still `verify` in [check.py](check.py). To check the exact computations, run
+
+~~~sh
+python3 -IB centre_tests.py | diff -u centres.json -
+python3 -IB centre_tests.py --full | diff -u centres-full.json -
+~~~
+
+For a short trace with a repeated slope, run the following code from this directory.
+
+~~~python
+from centres import solve, base
+
+rows = [(0, 0, 0, 0), (2, 4, 1, 4), (1, 3, 1, 1), (0, 0, 2, 0)]
+trace = []
+answer = solve(rows, -4, 4, trace)
+base["verify"](rows, -4, 4, answer)
+print(answer)
+print(trace)
+~~~
+
+Both middle rows have slope one. The earlier pivot rule raises the radius to 1/2 and then to 1. Grouping the middle rows reaches 1 in one jump. The earliest clock and common time are both zero. Each trace record gives the middle slope, old and new radii, and attaining comparison. A missing slope denotes the initial endpoint batch. A missing new radius certifies permanent incompatibility.
+
+For one orientation each side supplies lines of the form $h-vr$. The solver pairs lines within each side, selects a median of the crossings and prunes dominated lines. The [checker](centre_tests.py) verifies the complete strict failure set before and after each pass in its audit sample by considering every left–right pair. It separately checks median selection with repetitions and ties up to 513 inputs. In the full run, 6,261 passes removed 9,882 lines. The solver needs no audit hook for normal use.
+
+The extended check reuses the 9,946 cases from the full scalar comparison, with 600 further rational examples involving repeated slopes. Each trace is checked by enumerating the original scalar comparison groups. The minimum is compared with direct elimination. The returned clock and common time are also compared with the scalar and pivot solvers. The two runs overlap. Do not sum their counts.
+
+| Cases | Fewer failed groups than failed pivots | Same number | More failed groups |
+|---|---:|---:|---:|
+| 9,946 reused | 37 | 9,885 | 24 |
+| 600 additional | 157 | 427 | 16 |
+
+Twelve staircase tests use one to 64 moving rows. Each ends at the predicted radius, with as many failed groups as moving rows. The 64-step case is an example of the general tight bound in [ClockCentreSharp](../../lean/IntervalCertificates/ClockCentreSharp.lean). Six deliberately corrupted traces must be rejected. The checker enumerates many comparisons that the grouped solver avoids. Its run time does not measure the speed of the solver.
+
+For the separate numerical comparison and a faster endpoint implementation see [LP study](lp-study.md).

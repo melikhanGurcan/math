@@ -180,3 +180,53 @@ Each complete record determines all continuations. Visiting prefixes in dictiona
 Among the layers tested, the absent sets increase strictly. The free sets increase strictly from length three. Both starts give the same sets at seven, eight and nine. The only arrival at eight is `(510,14)` with word `31631631`. At nine it is `(1022,14)` with word `531631631`. These have all counts one through eight and one through nine respectively, with minimal counts one through three. The four transient keys are disjoint from the 36 persistent keys.
 
 A separate, untrimmed sweep from the right compares the exact absent-start key sets at all nine lengths. The reduced reverse calculation at cap three checks the final set again. The extension to later lengths uses the [stabilization proof](../../lean/IntervalCertificates/JointTriple.lean).
+
+## Projected tables and the final arrivals at cap four
+
+[Appendix G](../../preprints/joint-projections/paper.pdf) · [Calculation](twelve.py) · [Witnesses](twelve.json)
+
+~~~sh
+python3 -IB twelve.py | diff -u twelve.json -
+python3 -IBO twelve.py | diff -u twelve.json -
+~~~
+
+Run inside this directory with the [Lean sources](../../lean/IntervalCertificates/) in their repository location. The program reads the data declarations as text and works without a Lean installation. The pair of masks $(p,q)$ passes the cap when $q<32$. The all-support counts fit a length $m$ when $p<2^{m+1}$.
+
+| Start | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12 |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| Unrestricted | 1 | 4 | 7 | 16 | 26 | 39 | 60 | 84 | 96 | 103 | 104 | 105 |
+| Absent | 2 | 5 | 11 | 21 | 34 | 55 | 73 | 86 | 96 | 103 | 104 | 105 |
+
+### Reading the certificate
+
+Each row of `projected` gives the numbers of outgoing checks, rejected transitions and stored destination rows at one depth. The totals in `checks` are 15,046, 5,151 and 3,782. They count work on the selected filters only. The forward calculation uses all five filters through ten, filters 1 and 3 at eleven, then filter 2 at twelve. Their numbering follows Appendix B, starting at zero.
+
+1. Decode the [tables](../../lean/IntervalCertificates/JointLayersData.lean) with 13 bits per entry, least significant first. For a destination filter and digit, every source row names a destination index or identifies a violating live coordinate by its residue modulo nine. For the opposite check each stored row gives a code $7i+d$ for its source index and digit.
+2. Decode the [output selectors](../../lean/IntervalCertificates/JointLayersIndex.lean) with ten bits per entry. One selector chooses 105 representatives. The other assigns each of the 793 terminal rows to an output. Check distinctness, inclusion in the cap and the inverse assignment. Four in-memory alterations test rejection of an invalid violation claim, a missing source and two out-of-range selector indices.
+3. Regenerate the packed fields from scratch using the recurrence in [growth.py](growth.py). Decode the [witnesses at ten and eleven](../../lean/IntervalCertificates/JointLayersTen.lean) as length-seven row indices followed by three or four base-seven digits. Check the corresponding outputs in each mode.
+4. Compute every untrimmed forward record through twelve. The last layers have 50,084 unrestricted and 76,885 absent-start records. Their sets of capped outputs agree with the certificate and the [reverse calculation](reverse.py). The sets for both starts also agree at nine, ten and eleven.
+
+### Witnesses and limits
+
+The `witnesses` rows have the format `[p,q,unrestricted,absent]` with shortest words in each mode. The four `short` rows contain only the unrestricted word. Keep leading zeros. The program enumerates the visible supports of all 214 words, ordering supports by cardinality so that each strict subset precedes its supersets. The fields `visible` and `absent_visible` sum all and minimal support counts across the respective words.
+
+Among the 105 persistent keys, restricting the first mask by length gives the exact sets at ten, eleven and twelve. At nine it allows three extra keys, recorded in `early_exceptions`. This failure at nine is computational. The [formal proof](../../lean/IntervalCertificates/JointLayersExact.lean) establishes the criterion for every length from ten onwards, the exact counts and the first occurrence of the final pair. The 109 unrestricted keys over all lengths include the four short exceptions.
+
+After building the [Lean project](../../lean/), run the following from that directory.
+
+~~~sh
+lake env lean --stdin <<'LEAN'
+import IntervalCertificates.JointLayersExact
+open IntervalCertificates.Pentagons.Projection.Joint.Growth.Counting
+open Layers.Four
+#eval (keep 10).length
+#eval (keep 11).length
+#eval persistent.length
+#eval persistent.length + Small.extras 4
+#eval persistent.drop 103
+#print axioms Layers.Four.totals
+#print axioms Layers.Four.sizes
+LEAN
+~~~
+
+The numerical outputs are `103`, `104`, `105`, `109` and `[(4094, 30), (8190, 30)]`. The last two commands show the dependencies of the proofs.

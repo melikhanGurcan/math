@@ -1,0 +1,84 @@
+{
+  "example": {
+    "certificate": [
+      1,
+      1,
+      [
+        1,
+        1,
+        [
+          [
+            [
+              0,
+              1
+            ]
+          ],
+          0,
+          [
+            4
+          ]
+        ],
+        [
+          [
+            [
+              0,
+              1
+            ],
+            [
+              2,
+              3
+            ]
+          ],
+          [
+            1,
+            1,
+            1,
+            -1
+          ],
+          []
+        ],
+        null,
+        []
+      ]
+    ],
+    "inputs": [
+      3,
+      0,
+      1,
+      7,
+      3,
+      0,
+      1,
+      0,
+      2
+    ],
+    "rejected": 6,
+    "widths": [
+      1,
+      2
+    ]
+  },
+  "tests": {
+    "2": {
+      "centers": 4,
+      "mask_restricted": 0,
+      "ranges": 20,
+      "settings": 56,
+      "strict_loss": 0
+    },
+    "3": {
+      "centers": 64,
+      "mask_restricted": 90,
+      "ranges": 429,
+      "settings": 3480,
+      "strict_loss": 9
+    },
+    "4": {
+      "centers": 64,
+      "mask_restricted": 0,
+      "ranges": 436,
+      "settings": 6714,
+      "strict_loss": 0
+    }
+  }
+}

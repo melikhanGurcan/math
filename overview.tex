@@ -20,7 +20,7 @@
 \newcommand{\checkdir}[2]{\folder{computations/#1}{#2}}
 \newcommand{\sep}{\enspace{\color{ink}$\cdot$}\enspace}
 \newcommand{\topline}[1]{%
-  {\small\sffamily\color{ink}MATHEMATICS\hfill 20 DECEMBER 2026\qquad OVERVIEW\enspace #1 / 13\par}
+  {\small\sffamily\color{ink}MATHEMATICS\hfill 20 DECEMBER 2026\qquad OVERVIEW\enspace #1 / 14\par}
   \vspace{4pt}{\color{ink}\hrule}\vspace{8pt}}
 \newcommand{\family}[2]{\par\addvspace{12pt}%
   {\Large\bfseries\color{ink}{\color{link}\sffamily #1}\enspace #2\par}\nobreak}
@@ -704,6 +704,60 @@ stay positive throughout the tested ranges. For the two series
 from meeting ES2008a, explicit schedules give both signs.
 \resources{timing-blocks}{\lean{PairedSign}{Margin}\sep
 \checkdir{timing-blocks}{Measurements}}
+
+\footline{\file{CONTENTS.md}{Manuscripts and proofs}\sep
+\href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}\sep Melikhan G\"urcan}
+\newpage
+\topline{14}
+\family{14}{When separate guarantees do not combine}
+
+\paper{One layout, two allowances}
+Allow all pairs of three labels and start with the edge $01$. No edge
+is compulsory. Require three hits and cap the total at two sites.
+With no missed paths, edge $01$ can be removed while preserving the
+empty contribution. With one missed path, keep $01$ and either of
+the other two edges can be switched. No edge can be switched under
+both requirements.
+\begin{center}
+\begin{tabular}{lc}
+\toprule
+Allowances to preserve & Independent edge switches\\
+\midrule
+No missed path & 1\\
+At most one missed path & 2\\
+Both sets of counts & 0\\
+\bottomrule
+\end{tabular}
+\end{center}
+Two ranges of parameters reduce to one ordinary count problem,
+sometimes with a smaller set of allowed edges.
+\resources{masked-capacity}{\lean{GroupCountWidth}{Widths}\sep
+\lean{GroupCountUniform}{Ranges}\sep\checkdir{masked-capacity}{Witnesses}}
+
+\paper{The last pair at cap four}
+There are 103 possible pairs of support count sets at length ten,
+104 at eleven and 105 at twelve and every longer length. Four more
+pairs occur only at shorter lengths. The finite checks connect to
+real inputs. These counts describe supports in a chain.
+\resources{joint-projections}{\lean{JointLayersExact}{All lengths}\sep
+\checkdir{joint-projections}{Finite checks}}
+
+\paper{Clearing one slope at a time}
+After the endpoints pass, clear both orientations of every triple
+with the same middle slope as a failed test. With $g$ distinct
+slopes there are at most $\max(g-2,0)$ such failures. Some examples
+need them all. In separate timing studies a general linear program
+won many of the larger cases.
+\resources{clock-repair}{\lean{ClockCentreSharp}{Sharpness}\sep
+\lean{ClockEdgePrefix}{Endpoints}\sep\checkdir{clock-repair}{Comparisons}}
+
+\paper{Proving a minimum from two sides}
+A timing schedule gives an upper bound for the smallest possible
+contrast. In an exploratory check on seven meetings, lower bounds
+from the two sides of a count ratio reached the same value in all
+28 settings. The settings reuse the same underlying observations.
+\resources{timing-blocks}{\lean{PairedTilt}{Bounds}\sep
+\checkdir{timing-blocks}{Calculations}}
 
 \footline{\file{CONTENTS.md}{Manuscripts and proofs}\sep
 \href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}\sep Melikhan G\"urcan}

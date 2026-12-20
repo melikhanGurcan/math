@@ -113,3 +113,13 @@ The previous audit description retained a stale total. The current total counts 
 [Joint support sets](preprints/joint-projections/) include formal counts of 36 persistent pairs and 40 total at cap three. The [clock paper](preprints/clock-repair/) adds a batch algorithm, a strictly decreasing rate and a geometric bound. It reports results on all 60 timing inputs, including losses on small cases.
 
 [Meeting contrasts](preprints/timing-blocks/) now distinguish the sign of a minimum from the signs of individual schedules. The earlier comparison of minima across models did not imply agreement of all schedules. Both quotas in ES2008a have witnesses of both signs. These checks reuse existing data.
+
+## 20 December 2026 · Preserving every count across a range
+
+The [local capacity paper](preprints/masked-capacity/) now gives all feasible widths for switching edges while preserving each possible source count. The simultaneous requirement can be stricter than the most restrictive individual query.
+
+At cap four the [support counts](preprints/joint-projections/) are 103 and 104 at lengths ten and eleven, then 105. Four other pairs occur at shorter lengths.
+
+For [clock repair](preprints/clock-repair/) a new method removes a whole middle slope at each failure. We give the sharp count and a faster endpoint test. [Two separate comparisons](computations/clock-repair/lp-study.md) include losses against the LP interface and two missing numerical proposals on ill-scaled stress cases.
+
+For [timing shifts](preprints/timing-blocks/) we give sharper bounds and a separate exploratory calculation of the minima on the existing meeting series. No new recording was added.

@@ -1,0 +1,91 @@
+{
+  "grid": 5850,
+  "seeded": 4096,
+  "common": {
+    "cases": 9946,
+    "permanent": 2964,
+    "positive": 4814,
+    "zero": 2168,
+    "edge": 7644,
+    "middle": 901,
+    "pivot": 915,
+    "max_middle": 2,
+    "fewer": 37,
+    "same": 9885,
+    "more": 24,
+    "duplicate_slope": 188
+  },
+  "additional": {
+    "cases": 600,
+    "permanent": 249,
+    "positive": 351,
+    "zero": 0,
+    "edge": 440,
+    "middle": 934,
+    "pivot": 1090,
+    "max_middle": 4,
+    "fewer": 157,
+    "same": 427,
+    "more": 16,
+    "duplicate_slope": 343
+  },
+  "staircase": [
+    [
+      1,
+      1
+    ],
+    [
+      2,
+      2
+    ],
+    [
+      3,
+      3
+    ],
+    [
+      4,
+      4
+    ],
+    [
+      5,
+      5
+    ],
+    [
+      6,
+      6
+    ],
+    [
+      7,
+      7
+    ],
+    [
+      8,
+      8
+    ],
+    [
+      12,
+      12
+    ],
+    [
+      16,
+      16
+    ],
+    [
+      32,
+      32
+    ],
+    [
+      64,
+      64
+    ]
+  ],
+  "pruning": {
+    "rounds": 6261,
+    "discarded": 9882,
+    "parallel_only": 138,
+    "left": 2048,
+    "right": 4075
+  },
+  "selection": 90,
+  "rejected": 6
+}
