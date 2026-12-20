@@ -1582,15 +1582,235 @@ quadratic test and affine completeness. In Section 23 the exact piece
 counts, including attainment, are formalized by \texttt{exactSizes}.
 The hull edge count and rationality arguments are given in the paper. The implementations and
 reported results have separate computational checks.
+
+\textbf{A change that preserves the row contrast.}
+In Section 23, the first row has equal means zero. Give the two
+classes the same mean $c$ instead. The contrast of this row stays
+zero. Its interaction with the other rows changes. At first contact
+$t_1=4/3$ the exact affine minimum changes at $c=3/4$, while the
+fractional minimum stays fixed up to $c=1$. For $c>1$ even a pair
+of rows violates the target. The next two sections establish the full
+transition, including the equality cases.
+
+\begin{center}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+Anchor mean & Minimum affine & Minimum fractional & Section 22 sweep\\
+\midrule
+$0.749999$ &2&2&3\\
+$0.750000$ &2&2&3\\
+$0.750001$ &3&2&3\\
+$1$        &3&2&3\\
+\bottomrule
+\end{tabular}
+\end{center}
+{\small One contact at $4/3$. The last column gives constructed counts
+from the rational calculation in \texttt{anchor.py}.}
+
+\newpage
+\heading{27\quad When an endpoint costs one extra piece}
+
+Keep target zero. Take $c\in\R$ and $1<t_1<\cdots<t_k<2$, with $k\ge1$.
+Write $b_i=(2-t_i)^{-2}$ and $e_i=(t_i-1)^2b_i$. Take the $M=k+2$ rows
+\[
+  (1,1,c,c),\qquad (2,1,1,0),\qquad (1,1,e_i+b_i,b_i)
+   \quad (1\le i\le k).
+\]
+The first row, called the anchor, costs $(r-1)(z-c)$. The upper bound
+$U$ and the contact rows from Section 23 are unchanged. The only
+count ratios are one and two. We permit distinct centres at a cut
+and allow singleton pieces.
+
+\begin{thm}
+Set $\theta=(3-2t_1)/(2-t_1)^2=1-e_1$. On $[1,2]$ the minimum
+numbers of Bernstein pieces in the two classes are
+\[
+\begin{array}{c|cc}
+  &\text{Affine}&\text{Fractional}\\ \hline
+ c\le\theta &2k&k+1\\
+ \theta<c\le1 &2k+1&k+1\\
+ c>1 &\text{infeasible}&\text{infeasible}.
+\end{array}
+\]
+Without interior contacts ($k=0$) both minima are one for $c\le1$,
+and both classes are infeasible above one.
+\end{thm}
+
+\textbf{Necessity.}
+For $c>1$, mix the upper row with weight $\lambda$ and the anchor
+with weight $1-\lambda$. The resulting contrast is
+$\lambda(1-c(1-\lambda))/(1+\lambda)<0$ for $0<\lambda<1-1/c$.
+Each interior contact still forces a cut, and an affine piece cannot
+span two successive contacts, by the square identity and strict
+convexity argument of Section 23. This gives $k+1$ fractional and
+$2k$ affine pieces as lower bounds.
+
+Consider the first interval of positive length, ignoring any preceding
+singletons. If it reaches $t=t_1$, it ends there. For an affine
+centre the anchor's middle Bernstein coefficient equals
+$(t-1)(z(1)-c)/2$, so $z(1)\ge c$. At the contact $z(t)=1/(2-t)$.
+The middle coefficient of the upper cost gives
+\[
+   0\le 2+(t-2)z(1)-z(t)
+   \quad\Longrightarrow\quad z(1)\le\frac{3-2t}{(2-t)^2}.
+\]
+Hence $c>\theta$ requires an additional cut strictly before $t_1$.
+No continuity between different pieces was used. In particular,
+the obstruction survives even when the anchor has slack just to the
+right of one for the choice $z=U$.
+
+\begin{center}
+\begin{tikzpicture}[x=13.8cm,y=3.15cm,font=\small]
+\draw[->] (0,.65) -- (.42,.65) node[right] {$r$};
+\draw[->] (0,.65) -- (0,1.82) node[above] {$z$};
+\draw[black!30] (.2,.65) -- (.2,1.2) (.33333,.65) -- (.33333,1.5);
+\foreach \x/\lab in {0/1,.2/{6/5},.33333/{4/3}}
+  \node[below] at (\x,.65) {$\lab$};
+\node[left] at (0,.75) {$3/4$};
+\node[left] at (0,1) {$1$};
+\draw[black!75,thick,domain=0:.396,samples=90]
+  plot (\x,{1/(1-\x)});
+\draw[dashed] (0,.75) -- (.2,1.2);
+\draw[very thick,black!48] (0,1) -- (.2,1.2) -- (.396,1.641);
+\fill (0,.75) circle (1.6pt);
+\fill (.2,1.2) circle (1.6pt);
+\fill (.33333,1.5) circle (1.6pt);
+\draw[thick] (.495,1.50)--(.539,1.50);
+\node[right] at (.54,1.50) {Upper curve $1/(2-r)$};
+\draw[very thick,black!48] (.495,1.20)--(.539,1.20);
+\node[right] at (.54,1.20) {Active tangents for $c=1$};
+\draw[dashed] (.495,.90)--(.539,.90);
+\node[right] at (.54,.90) {Extension allowed at $c=3/4$};
+\end{tikzpicture}
+\end{center}
+{\small At $c=3/4$ use the dashed extension and continue along the
+same tangent to $4/3$. The cut at $6/5$ is then unnecessary.}
+
+\newpage
+\heading{28\quad Attaining both minima}
+
+\textbf{Affine pieces.}
+Use $p_i(r)=b_i(r+2-2t_i)$ and add the tangent $p_0(r)=r$ at
+$t_0=1$. Between successive contacts $t_i,t_{i+1}$ the two
+corresponding tangents exchange order once. The larger one dominates
+all the others, since the slopes increase and each line is highest at
+its own contact. Split there and use the larger tangent on each
+side. After the last contact use its tangent through ratio two.
+
+Each active tangent $p$ satisfies $p(r)\ge r\ge1\ge c$ on its piece.
+Hence $(r-1)(p-c)$ passes all checks. The square and
+product identities of Section 23 verify the upper and contact costs
+on these pieces. Thus $2k+1$ pieces suffice, including when $k=0$.
+For $c\le\theta$ and $k>0$, replace the first two pieces by $p_1$
+on $[1,t_1]$. It dominates the other interior tangents there and
+increases from $p_1(1)=\theta\ge c$. This saves one piece.
+No positivity of $p_i$ away from its chosen interval is required.
+
+\textbf{Fractional pieces.}
+Use $U$ up to the last contact, splitting only at the contacts.
+The cleared anchor cost is $(r-1)(1-c(2-r))$, a product of affine
+functions nonnegative there. The upper cost vanishes and each
+contact cost clears to $b_i(r-t_i)^2$. Finish with the last tangent.
+For $k=0$ use $p_0$ throughout. This completes the proof.
+\hfill$\square$
+
+\textbf{Consequences.}
+At $t_1=4/3$ the lines $p_0,p_1$ meet at $6/5$. For a single
+contact and $c=3/4$, the first piece can reach $4/3$. Increasing
+$c$ by $10^{-6}$ forces a third affine piece, while two fractional
+pieces still suffice. In general $c=1$ gives a lower bound
+$2M-3$ on the worst affine minimum in Section 20. The general upper
+bound remains $6M-12$ for $M\ge3$.
+
+\textbf{Rational data.}
+Rational contacts and anchor give rational certificates, since
+successive tangents meet at rational ratios. For $c=1$, multiply all
+score sums by a common positive rational small enough to put each
+class mean in $[0,1]$. Multiplying all centres by the same factor
+scales the cleared costs, and the inverse scaling recovers the
+original certificates. Clear each row's denominators and use the
+binary block construction of Section 23. This preserves both minima
+for the restricted family. The examples have repeated count ratios
+and give no such conclusion for arbitrary recorded data.
+
+\textbf{Verification.}
+The \texttt{PairedEndpoint} modules prove the counts over the reals
+in \texttt{exactCounts}, \texttt{emptyCounts} and \texttt{endpointCounts}.
+See \texttt{computations/timing-blocks/anchor.md} for separate
+checks and the distinction between the minimum and the output
+of a particular construction.
+
+For example, write $t=t_1$ and $x=r-1$. The anchor and first
+contact row have equal cost at $x=A=e_1/(b_1-c)$.
+For $c\le1$ one has $0<A<t-1$ and
+$A\le(t-1)/2$ precisely when $c\le\theta$.
+In that regime the cost of equalizing the anchor and upper row,
+$(1-c)x+cx^2$, has nonnegative derivative on $[0,A]$.
+The lemma \texttt{switchFacts} proves these algebraic facts.
+
+\newpage
+\heading{29\quad Distinct ratios give the same lower bound}
+
+\begin{thm}
+In Theorem 13, independently choose $1\le s_i<t_i$ and replace contact
+row $i$ by
+\[
+ (s_i,1,a_i+s_i B_i,B_i),\qquad
+ B_i=\frac{2-s_i}{(2-t_i)^2},\quad a_i=\frac{(t_i-s_i)^2}{(2-t_i)^2}.
+\]
+Keep the anchor and upper rows. All the stated minima still hold.
+In particular $s_i=(1+t_i)/2$ makes all $M$ count ratios distinct,
+and $c=1$ then requires exactly $2M-3$ affine pieces and $M-1$
+fractional pieces.
+\end{thm}
+\begin{proof}
+The new row is $2-s_i$ times the old contact row plus $s_i-1$
+times the upper row. Thus every previous construction still passes.
+Indeed the same nonnegative combination takes the old cleared costs
+to the new cleared cost and preserves all three Bernstein inequalities.
+
+Write $H$ for the cleared upper cost, $L_i$ for the new cleared
+contact cost and $D$ for the positive affine denominator. Expanding gives
+\[
+ (2-r)L_i(r)+(r-s_i)H(r)
+    =(2-s_i)D(r)\frac{(r-t_i)^2}{(2-t_i)^2}.
+\]
+Both coefficients on the left are positive at $t_i$. Hence both
+costs vanish there. An interior contact would force both to vanish
+identically, contradicting the identity elsewhere in the same piece.
+The upper cost still forces $z(t_i)=U(t_i)$. The strict chord argument
+and the first interval test of Section 27 apply unchanged. For $c>1$
+the violating pair is unchanged.
+\end{proof}
+
+\textbf{The general routine can lose two pieces.}
+With $t_1=4/3$, $s_1=7/6$ and $c=0$, the new row is
+$(7/6,1,9/4,15/8)$. The optimum is two, with the line $(9r-6)/4$
+on both sides of $4/3$. The Section 22 sweep instead returns four
+pieces ending at $10/9,7/6,4/3,2$. Its first two lines are $1$ and
+$(54-45r)/4$. The last two use the optimal line.
+Thus the one-piece excess bound for the unmodified family in
+\texttt{anchor.md} does not extend to this setting.
+
+\textbf{Checks.}
+The Lean theorems \texttt{shiftCounts} and \texttt{distinctCounts}
+establish the minima. The separate \texttt{distinct.py} calculation
+checks 256 rational instances and 64 violating mixtures. On 64
+instances at $c=1$ the binary rescaling also makes $n_i+m_i$ identical
+across rows. The blocks are represented by counts alone and may be
+very long. The set of allowed label rows stays restricted.
+
 \small
 \textbf{Scope and sources.}
 Repeated seconds are dependent. These stresses do not estimate error
 probabilities, source counts or rescue performance.
-[1] M.~G\"urcan, \emph{Paired lag tests across three meeting rooms} (2026).
-[2] AMI Consortium, \emph{AMI Meeting Corpus}, CC BY 4.0.
-See \texttt{computations/timing-blocks} for source links and exact results.
-[3] M.~de Berg, O.~Cheong, M.~van Kreveld and M.~Overmars,
+
+[1] M.~G\"urcan, \emph{Paired lag tests across three meeting rooms} (2026).\\
+{}[2] AMI Consortium, \emph{AMI Meeting Corpus}, CC BY 4.0.
+See \texttt{computations/timing-blocks} for source links and exact results.\\
+{}[3] M.~de Berg, O.~Cheong, M.~van Kreveld and M.~Overmars,
 \emph{Computational Geometry}, 3rd ed., Theorem 11.1 (2008).
+
 \textbf{Research disclosure.}
 Melikhan G\"urcan developed a proprietary AI research architecture at
 Dizzy Audio Yaz\i l\i m A.\c S. OpenAI ChatGPT and Codex assisted with

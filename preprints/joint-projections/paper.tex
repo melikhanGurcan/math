@@ -42,7 +42,9 @@ input, with no specified chain length. Over all positive lengths there are
 $40$ possible pairs for $k=3$ and $109$ for $k=4$. The attainable
 pairs stabilize at exactly $3k$ for every positive $k$. For $k\ge2$, if
 $P$ reaches $3k-1$ or higher, both sets are positive integer intervals
-with just two possible endpoint pairs. Lean checks this for every $k\ge2$.
+with just two possible endpoint pairs. For $k\ge2$ a width test
+selects all attainable pairs from the stable set from length $3k-2$ on.
+This threshold is sharp for unrestricted inputs.
 
 \heading{1 \quad Two projections of the same family}
 A chain of length $m\ge1$ has real slopes $t_0,\dots,t_{m-1}$. Its
@@ -929,7 +931,228 @@ The count itself forbids an earlier occurrence.\hfill$\square$
 The Lean theorem \texttt{real\_widths} in \texttt{JointTerminalExact}
 applies to real slopes at any length. Separately, \texttt{terminal.py}
 reconstructs the projected updates from the 35 states and compares
-the listed tables. The theorem leaves open whether a pair of smaller
-maximum can first appear at either of these two lengths for a larger cap.
+the listed tables. Appendix I
+now addresses smaller maxima at these lengths.
+
+\newpage
+\heading{Appendix I \quad When does width suffice?}
+
+At length $3k$ the set of pairs has stabilized. There is a different
+question at shorter lengths. If a persistent pair passes the elementary
+test that no count exceeds the length, can that length realize it?
+Write $S_k^z(m)$ for the outputs at length $m$ with $Q\subseteq I_k$,
+where $z$ denotes the unrestricted or absent start. As in Appendix E,
+$R_k$ is the stable set. It is the output of the absent-start test at
+length $3k$.
+
+\begin{thm}
+For $k\ge2$ and $m\ge3k-2$, in either mode,
+\[
+ S_k^z(m)=\{(P,Q)\in R_k:P\subseteq I_m\}.
+\]
+At $m=3k-2$ every pair on the right has a single word realizing it
+in both modes. The least positive length from which the equality
+always holds is $3k-2$ for the unrestricted start. For the absent
+start it is $3k-2$ for $k\ge3$ and one for $k=2$.
+\end{thm}
+
+\textbf{Consequence.}
+Write $N=|R_k|$. The last three sizes are $N-2,N-1,N$.
+Indeed, Theorem~9 identifies exactly the two persistent pairs removed
+by the width condition at $3k-2$, and exactly one is still excluded
+at $3k-1$. Thus the last two increases for cap four in Appendix G
+extend to every cap at least two.
+
+\textbf{Reduction.}
+At each length considered, an output belongs to $R_k$ by persistence
+in the unrestricted mode, and by prefixing zeros or taking the final
+$3k$ digits in the absent mode. Each count is at most the length.
+For the reverse inclusion, Theorem~9 treats the two largest widths.
+For all smaller widths it suffices to shorten the absent word at
+length $3k$ by two digits, producing a word that works for both
+starts. Lengthening in each mode separately then suffices.
+
+\textbf{A two-position shortening argument.}
+Read a prefix of length $r$ of the absent word. Keep its nine count
+sets on the filter of the actual suffix, erasing unread coordinates.
+We represent every such row by at least one of two alternatives.
+\begin{enumerate}
+\item A word of length $r-2$ agrees with the row on the filter
+from both starts.
+\item The row belongs to a finite list for that filter and depth,
+extended periodically as described below.
+\end{enumerate}
+A match of the first kind survives appending the same next digit.
+This is exactly the predecessor-filter property in Appendix B.
+The constant absence contribution is identical. We need only extend
+rows of the second kind.
+
+\newpage
+\heading{Appendix I continued \quad Finite comparisons}
+
+Start with one blank row per filter. Advance from the predecessor
+filter over each digit, erase unread classes and reject a row if a
+live $Q$ class violates $3c\le r+a_i$ at the new depth $r$. Merge
+equal rows within a filter. Remove a row when a supplied shorter word
+matches its live coordinates in both modes. Call these removals exits
+and denote the remaining lists by $D_r$. Exits need not exhaust all
+possible shorter words. The following counts are for the explicit
+lists in the accompanying \texttt{JointShortLevel} files.
+
+\begin{center}
+\small
+\begin{tabular}{r|rrr|rrrrr}
+\toprule
+$r$ & Transitions & Excess & Exits & 0 & 1 & 2 & 3 & 4\\
+\midrule
+1&35&10&0&1&2&2&2&2\\
+2&57&14&0&1&7&7&7&2\\
+3&147&52&0&1&13&19&7&2\\
+4&255&134&0&1&14&23&8&5\\
+5&297&80&12&0&23&23&31&4\\
+6&462&60&37&0&56&56&20&0\\
+7&864&511&48&0&44&47&12&2\\
+8&684&334&45&0&33&27&36&1\\
+9&586&74&77&0&33&33&12&0\\
+10&510&426&19&0&2&3&0&2\\
+11&40&22&1&0&0&0&12&1\\
+12&52&4&16&0&8&8&2&0\\
+13,16,19&120&104&5&0&2&2&0&2\\
+14,17&36&20&1&0&0&0&10&1\\
+15,18&44&4&10&0&8&8&2&0\\
+\bottomrule
+\end{tabular}
+\end{center}
+Each grouped line gives the numbers at each indicated depth.
+Excess counts rejected transitions before merging. Exits count
+distinct rows after merging. The last five columns count the
+remaining rows.
+
+\textbf{Final read.}
+At $r=6,9,12,15,18$ read the two output unions in filter 2.
+For every remaining row where $P$ contains neither $r-1$ nor $r$,
+a further word of length $r-2$ reproduces both unions from both starts.
+Here equality of the unions suffices. The numbers of distinct output
+pairs handled in this way are respectively $8,7,3,3,3$.
+For example, at $r=18$ the three words are
+\[
+ 5316316316316630,\quad 5316316316316306,\quad 5316316316316316.
+\]
+Each uses the same first eleven digits. The first word will also
+witness sharpness.
+
+\newpage
+\heading{Appendix I continued \quad Passing through the loop}
+
+Use the operation in Appendix H with bit 4 in place of bit 3.
+Explicitly, the new sequence at index $c$ reads the original at
+$c$ if $c<4$ and at $\max(4,c-a)$ otherwise, with $a=3e$ on $P$
+and $a=e$ on $Q$. Denote this operation by $V_e$. A row is now
+flat when bits 3 and 4 agree in every class. The same unit-shift
+calculation proves commutation on flat sources, and
+$V_e V_1=V_{e+1}$.
+
+The lists for depths 16, 17 and 18 consist of flat sources. For a
+transition to depth $r$ in $\{17,18,19\}$, a count violating the
+credit test has $c\ge 6$. Its expanded value $c+e$ violates the
+same test at depth $r+3e$. Thus the rejected transitions remain
+excluded. The finite tables also give $D_{19}\subseteq V_1D_{16}$
+in each filter.
+
+\textbf{Repeated exits.}
+For each of the sixteen exits at depths 17 through 19 and the three
+extra terminal matches at 18, the certificate gives strings $A,B,C$
+with $|A|+|C|=r-2$ and $|B|=3$. Check these conditions on the
+\emph{unfiltered} rows.
+\begin{enumerate}
+\item Reading $A$ in both modes produces the same row $x$.
+\item Reading $B$ from $x$ produces $V_1x$. All sources along $B$
+are flat. All sources along $C$ starting from $x$ are also flat.
+\item Reading $AC$ gives the required match on the indicated
+filter, or just on the two unions for a terminal match.
+\end{enumerate}
+For example, the first word on the previous page uses
+$A=53163163163$, $B=163$, $C=16630$.
+Commutation now gives $V_ex$ after $AB^e$. Appending $C$
+preserves the required expanded match, since both restriction
+and taking unions within one projection commute with $V_e$.
+
+Consequently $V_eD_{16}$ suffices at $16+3e$ for every $e\ge0$.
+Indeed, advance three times, using the preceding exit argument and
+the inclusion at 19 to restart. At $18+3e$ a terminal count of
+17 or 18 expands to $17+3e$ or $18+3e$. The width hypothesis rules
+both out, so the terminal matches settle every remaining row. This
+proves shortening for all caps and completes the upper bound.
+
+\textbf{A separate finite check.}
+At lengths 3 through 6, every unrestricted output also comes from a
+word giving identical final rows in both modes. At seven, all 1,351
+unrestricted rows have this property by the paired scan in
+\texttt{shortening.py}. Replacing just the first seven digits therefore
+gives common words at every later length. This additional calculation
+is independent of the shortening proof.
+
+\newpage
+\heading{Appendix I continued \quad A family one position too short}
+
+For $k\ge3$ put $J_n=\{1,\ldots,n\}$. Consider
+\[
+     P=J_{3k-3}\setminus\{2\},\qquad Q=J_k\setminus\{2\}.
+\]
+The word $531(631)^{k-3}6630$ realizes this pair in both modes at
+length $3k-2$. Check $k=3,4,5$ directly. At $k=6$ the example
+on the preceding page gives masks $(65530,122)$.
+Repeating the block $163$ extends both intervals without filling
+the missing count. Hence the pair is persistent.
+
+\textbf{An obstruction at full width.}
+At length $3k-3$ we claim that $3k-3\in P$ forces $2\in P$
+whenever $Q\subseteq I_k$. A path attaining the length pays at every
+step. At depth $r\ge1$ keep only rows with some live $P$ class
+carrying $r$. In those classes keep bits $0,1,2$ and bit $r$.
+The low bits are exact because counts never decrease. The full bit
+is exact because one step gains at most one.
+
+Use the relaxed credit $3c\le r+3+a_i$ for $Q$, obtained by using
+suffix length $3k-3-r$ in Appendix B. Before trimming, discard rows
+violating this test. In each $Q$ class keep only its largest count,
+and only if at least $\lfloor r/3\rfloor$. Each count retained this
+way belongs to the original class. Forgetting others may leave
+extra rows, which is safe for proving the obstruction.
+
+Start from the two initial rows in each filter. After advancing,
+restricting, testing and trimming, the numbers of rows are
+\[
+\begin{array}{r|rrrrr@{\qquad}r|rrrrr}
+\toprule
+ r&0&1&2&3&4&r&0&1&2&3&4\\
+\midrule
+ 1&0&8&8&6&1&6&0&12&12&5&1\\
+ 2&0&11&11&13&2&7&0&7&7&4&3\\
+ 3&0&34&34&12&2&8&0&4&4&12&2\\
+ 4&0&27&30&10&3&9&0&12&12&5&1\\
+ 5&0&5&5&22&2&&&&&&\\
+\bottomrule
+\end{array}
+\]
+The rows at nine are exactly those at six with the low $P$ bits
+fixed, the full bit raised by three and each retained $Q$ bit raised
+by one. This shift commutes with the next three steps. The cutoff
+for $Q$ increases by one, and both sides of its credit inequality
+increase by three. A new count 1 from absence is below the cutoff
+and cannot violate credit. All twelve rows in filter 2 at depth six
+have 2 in the first union. The cycle proves the claim.
+
+At cap two $P=Q=\{2\}$ occurs on $0016$ in both modes. No unrestricted
+word of length three fits, by checking all $7^3$ words, whereas $016$
+fits from absence. Comparing absent-start outputs at lengths one to
+six with the twelve stable pairs gives respectively $2,5,8,10,11,12$
+pairs, exactly the sets obtained by restricting width.\hfill$\square$
+
+\textbf{Scope.}
+Lean proves the width test, the common word at the threshold and
+sharpness for unrestricted starts and for absent starts with $k\ge3$.
+The paired scan and the early absent-start counts at cap two use
+\texttt{shortening.py}.
 
 \end{document}

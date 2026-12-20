@@ -7,6 +7,14 @@
 
 Melikhan Gürcan developed a **proprietary AI research architecture** at Dizzy Audio Yazılım A.Ş. to investigate mathematical questions arising from acoustic inverse problems. The system supported this work on sparse certificates in linear optimization. The formal proofs and exact calculations can be checked without access to it.
 
+**Can two shortcuts cancel each other?** Two rules each repair the same clock in three updates. Taking the larger correction at each step needs 62 updates on the same 71 rows. In a whole family with $m+7$ rows it takes $m-2$ for every integer $m \ge 6$. The counts use a specified pivot order. [See the three routes](preprints/clock-repair/) · [Check the theorem](lean/IntervalCertificates/ClockRouteCounts.lean) · [Reproduce the counts](computations/clock-repair/routes.py).
+
+**Can a change of one millionth force an extra piece?** With a single contact at $4/3$, increasing both anchor means from 0.750000 to 0.750001 forces a third affine piece. Two fractional pieces still work. [Explore the threshold](computations/timing-blocks/anchor.md) · [Distinct count ratios](lean/IntervalCertificates/PairedEndpointShiftExact.lean).
+
+**How early can we read off a catalogue?** With minimal support counts capped at $k \ge 2$, a width test on the stable list gives the exact pairs from length $3k-2$ onward. At that length each qualifying pair has a common witness for both starts. [Read Theorem 10](preprints/joint-projections/) · [Check the proof](lean/IntervalCertificates/JointShortExact.lean).
+
+**How far can a single price fall short?** In the [layout model of Sections 27–31](preprints/masked-capacity/), the gap divided by core size times the optional price cap has supremum $\varphi^{-5}$, about 0.09017. The denominator is independent of the optimum cost. A cycle approaches the bound. [Scalar inequality](lean/IntervalCertificates/GroupGapHeight.lean) · [Exact examples](computations/masked-capacity/runs.py).
+
 **Can a larger correction take more steps?** Yes. In a family of [clock repair problems](preprints/clock-repair/), a rule that clears two batches at once needs $m-1$ updates. Clearing just the selected middle slope needs two. For $m=64$ the counts are 63 and 2. [Lean proof](lean/IntervalCertificates/ClockSplitSkipCounts.lean) · [Five-row example and timing data](computations/clock-repair/long-study.md).
 
 **When can two schedules decide a question about all mixtures?** For a difference of two class means with positive counts, a proposed lower bound holds over the convex hull exactly when it holds on every segment between two schedules. A discrete family can meet the bound even if a mixture fails it. [Read the three-position example](computations/timing-blocks/ratio.md) · [Finite certificates](lean/IntervalCertificates/PairedRatioComplete.lean).
@@ -61,7 +69,7 @@ Melikhan Gürcan developed a **proprietary AI research architecture** at Dizzy A
 
 The [claim index](CONTENTS.md) separates the scope of each result. For example, the [support count](preprints/joint-projections/) has a formal recurrence, including a four-pair correction. Two implementations agree on all 15,694 persistent pairs at cap nine. The cap-nine evaluation remains a computation. The [evaluations for caps zero through two](lean/IntervalCertificates/JointSmallLengths.lean) cover all positive lengths in Lean. For every cap $k\ge2$, [two terminal pairs](lean/IntervalCertificates/JointTerminalExact.lean) account for all cases in which some support reaches $3k-1$ or more. At cap four there are [105 persistent pairs and 109 overall](lean/IntervalCertificates/JointLayersExact.lean). The last new pair first occurs at length twelve. [Check the finite evidence](computations/joint-projections/twelve.py). At cap three the [exact count](lean/IntervalCertificates/JointNineExact.lean) is 36 persistent pairs and 40 pairs overall. [Inspect shortest witnesses](computations/joint-projections/nine.json).
 
-From the repository root use Python 3.11 or later. The 69 reference tables can be reproduced with the standard library. The [enumeration comparison](computations/clock-repair/compare.py) and the [LP study](computations/clock-repair/lp-study.md) use archived timings. Each timed answer in the LP panels can be checked exactly without SciPy. Fresh LP runs require SciPy. A fresh timing run can give different durations. Repeating the optional signal extraction requires the original recordings and the dependencies listed with each study. For the formal proofs use the [pinned Lean environment](lean/).
+From the repository root use Python 3.11 or later. The 74 reference tables can be reproduced with the standard library. The [enumeration comparison](computations/clock-repair/compare.py) and the [LP study](computations/clock-repair/lp-study.md) use archived timings. Each timed answer in the LP panels can be checked exactly without SciPy. Fresh LP runs require SciPy. A fresh timing run can give different durations. Repeating the optional signal extraction requires the original recordings and the dependencies listed with each study. For the formal proofs use the [pinned Lean environment](lean/).
 
 ~~~sh
 python3 -IB computations/verify.py
@@ -70,7 +78,7 @@ lake build
 lake env lean Audit.lean
 ~~~
 
-The audit reports the axioms of 2,199 selected declarations. It does not measure how much of each paper has been formalized. The [catalogue](CONTENTS.md) distinguishes machine-checked results, written proofs and finite computations.
+The audit reports the axioms of 2,481 selected declarations. It does not measure how much of each paper has been formalized. The [catalogue](CONTENTS.md) distinguishes machine-checked results, written proofs and finite computations.
 
 ## Acoustic inverse problems
 

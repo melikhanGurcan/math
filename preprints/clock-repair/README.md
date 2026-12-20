@@ -64,6 +64,12 @@ In the third family, the group rule visits radius 1. At that radius a second row
 
 The formal routes specify the mathematical choice rule. The [exact trace checks](../../computations/clock-repair/separation.py) cover implementations and the separate five-row example on finite inputs. The [longer timing study](../../computations/clock-repair/long-study.md) compares implementation costs.
 
+## Can both separate rules finish much earlier?
+
+Yes. In Sections 17–19 both separate rules need exactly three updates while their union takes $m-2$ for every integer $m\ge6$. At $m=64$ this gives 3, 3 and 62 updates. The pivot rule visits radius one and the group rule visits radius three. The larger-jump rule skips both shortcuts. The [exact count theorem](../../lean/IntervalCertificates/ClockRouteCounts.lean) uses explicit integer rows, unique pivots and the stated left-first priority.
+
+The [capped race](../../lean/IntervalCertificates/ClockRouteBudget.lean) retains both paths. Give each lane $B$ work slots and a separate cap of $D$ updates. By turn $2B$ at least one path has finished exactly when at least one qualifies at both limits. Section 20 distinguishes this abstract guarantee from the [list charges](../../computations/clock-repair/routes.py). Section 21 gives a written arithmetic separation for the specified fresh-scan implementation on sorted rows. The work estimates and ten-row instance have no Lean implementation claim.
+
 ## Citation
 
 Gürcan, Melikhan (2026). *How much extra timing tolerance restores agreement?* Research draft, Dizzy Audio Yazılım A.Ş., 21 December 2026. Include the revision identifier used.

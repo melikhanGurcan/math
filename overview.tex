@@ -20,7 +20,7 @@
 \newcommand{\checkdir}[2]{\folder{computations/#1}{#2}}
 \newcommand{\sep}{\enspace{\color{ink}$\cdot$}\enspace}
 \newcommand{\topline}[1]{%
-  {\small\sffamily\color{ink}MATHEMATICS\hfill 21 DECEMBER 2026\qquad OVERVIEW\enspace #1 / 15\par}
+  {\small\sffamily\color{ink}MATHEMATICS\hfill 21 DECEMBER 2026\qquad OVERVIEW\enspace #1 / 16\par}
   \vspace{4pt}{\color{ink}\hrule}\vspace{8pt}}
 \newcommand{\family}[2]{\par\addvspace{12pt}%
   {\Large\bfseries\color{ink}{\color{link}\sffamily #1}\enspace #2\par}\nobreak}
@@ -810,6 +810,60 @@ edge counts are $3,4,5$. At four edges a single multiplier certifies
 at most $8$. A finite family of matching problems recovers the exact cost.
 \resources{masked-capacity}{\lean{GroupWeightGap}{Gap}\sep
 \lean{GroupWeightBranch}{Branches}\sep\checkdir{masked-capacity}{Prices}}
+
+\footline{\file{CONTENTS.md}{Manuscripts and proofs}\sep
+\href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}\sep Melikhan G\"urcan}
+\newpage
+\topline{16}
+\family{16}{When two shortcuts cancel each other}
+
+\paper{Three routes to the same repair}
+One rule repairs a selected pair of clock rows. A second rule
+repairs a whole group with the same middle slope. Taking the
+larger correction skips the next useful test on both routes.
+For one family with $m+7$ rows, all three rules reach radius
+$m$ under the specified pivot order.
+\begin{center}
+\begin{tabular}{lrrr}
+\toprule
+Updates & Pair & Group & Both\\
+\midrule
+$m=6$ & 3 & 3 & 4\\
+$m=64$ & 3 & 3 & 62\\
+Any integer $m\ge 6$ & 3 & 3 & $m-2$\\
+\bottomrule
+\end{tabular}
+\end{center}
+\resources{clock-repair}{\lean{ClockRouteCounts}{Exact counts}\sep
+\checkdir{clock-repair}{Work and budgets}}
+
+\paper{One extra piece for a change of one millionth}
+Take a single contact at ratio $4/3$. Raise both means of the
+anchor row from $0.750000$ to $0.750001$. The minimum number of
+affine Bernstein pieces rises from two to three. Two fractional
+pieces still suffice. More generally, $M$ rows with distinct
+count ratios can require $2M-3$ affine pieces.
+\resources{timing-blocks}{\lean{PairedEndpointExact}{Threshold}\sep
+\lean{PairedEndpointShiftExact}{Distinct ratios}}
+
+\paper{How early can we use a stable catalogue?}
+Cap minimal counts at $k\ge 2$. From length $3k-2$ onward,
+take the stable catalogue at $3k$ and discard every pair whose
+largest support count exceeds the available length. This gives
+the exact list in either starting mode. At $3k-2$ each retained
+pair even has one word that works in both modes.
+\resources{joint-projections}{\lean{JointShortExact}{Length test}\sep
+\checkdir{joint-projections}{Words}}
+
+\paper{How far can a single price fall short?}
+Under the assumptions of Section 27, missing the optimum on $m$
+consecutive edge floors requires at least $2m+3$ labels and
+$2m+4$ edges. Both bounds are sharp. For core size $p$ and
+optional costs bounded above by $C>0$, the gap is at most
+$\varphi^{-5}pC$, where $\varphi$ is the golden ratio. This
+normalization uses $pC$ regardless of the optimum cost.
+\resources{masked-capacity}{\lean{GroupGapSharp}{Smallest examples}\sep
+\lean{GroupGapHeight}{Scalar bound}}
 
 \footline{\file{CONTENTS.md}{Manuscripts and proofs}\sep
 \href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}\sep Melikhan G\"urcan}

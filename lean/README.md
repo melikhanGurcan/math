@@ -16,7 +16,7 @@ The same build includes the [level set](IntervalCertificates/Closed.lean), [endp
 
 For the one-centre family start with [AxisDiagram](IntervalCertificates/AxisDiagram.lean), [GlobalMinima](IntervalCertificates/GlobalMinima.lean), [Multiplicity](IntervalCertificates/Multiplicity.lean) and [Exceptional](IntervalCertificates/Exceptional.lean). For connected chains see [Pentagons](IntervalCertificates/Pentagons.lean), [Counting](IntervalCertificates/Counting.lean) and [Enumeration](IntervalCertificates/Enumeration.lean). The [proof map](../CONTENTS.md) links the main statements to the modules supplying each reduction.
 
-The audit covers 2,199 selected declarations, including the 27 region statements. The [linear-system theorem](IntervalCertificates/LinearSystem.lean) is the recommended entry point for the chain. The [distribution theorem](IntervalCertificates/Distribution.lean) handles all inclusion-minimal supports. This is a count of selected declarations. It does not measure the fraction of the manuscripts verified.
+The audit covers 2,481 selected declarations, including the 27 region statements. The [linear-system theorem](IntervalCertificates/LinearSystem.lean) is the recommended entry point for the chain. The [distribution theorem](IntervalCertificates/Distribution.lean) handles all inclusion-minimal supports. This is a count of selected declarations. It does not measure the fraction of the manuscripts verified.
 
 For variable slopes start with [AllSupports](IntervalCertificates/AllSupports.lean). The definition of a certificate uses equality of the total mass to one. A support is a set of row labels with strictly positive entries. The comparison is with the same labelled matrix at constant slope two.
 
@@ -105,3 +105,10 @@ Allow additional time for the finite computations in the cap-four proof. The ful
 * [ClockCombined](IntervalCertificates/ClockCombined.lean) proves the normalized maximization and decreasing ranks for a middle-slope test. [ClockSplitCounts](IntervalCertificates/ClockSplitCounts.lean) and [ClockSplitSkipCounts](IntervalCertificates/ClockSplitSkipCounts.lean) concern specific selection rules. The timings are separate observations.
 * [JointTerminalExact](IntervalCertificates/JointTerminalExact.lean) treats real slopes and finite words. The hypotheses cap the minimal counts at $k\ge2$ and require an all-support count at least $3k-1$.
 * [GroupWeightCertificate](IntervalCertificates/GroupWeightCertificate.lean) addresses the cost of a lower endpoint. [GroupWeightGap](IntervalCertificates/GroupWeightGap.lean) shows a gap for one multiplier. These results do not verify the Python solver.
+
+## Four further results
+
+* [ClockRouteCounts](IntervalCertificates/ClockRouteCounts.lean) counts updates under a prescribed pivot order. [ClockRouteBudget](IntervalCertificates/ClockRouteBudget.lean) compares budgets. The work counters in Python measure a separate quantity.
+* [PairedEndpointExact](IntervalCertificates/PairedEndpointExact.lean) and [PairedEndpointShiftExact](IntervalCertificates/PairedEndpointShiftExact.lean) treat contact families with a variable anchor. The lower bound for distinct count ratios is attained within the constructed family.
+* [JointShortExact](IntervalCertificates/JointShortExact.lean) gives a width criterion on the stable list for both starts and a common word at the threshold. The special absent-start check for cap two at shorter lengths is computational.
+* [GroupGapRun](IntervalCertificates/GroupGapRun.lean) and [GroupGapSharp](IntervalCertificates/GroupGapSharp.lean) give necessary sizes and simultaneous equality for a run of gaps. [GroupGapHeight](IntervalCertificates/GroupGapHeight.lean) proves the numerical inequalities for the height. The cycle construction and limiting argument are in the paper.

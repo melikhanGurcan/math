@@ -249,3 +249,30 @@ Each row of `attempts_low_excess_kept_sizes` gives the transition count, the rej
 The reconstruction tests 722 edges through depth twelve. The last three layers account for 124 of them. For these edges the source has equal bits 2 and 3 on every coordinate, which allows one to repeat bit 3 while commuting with the updates. The insertion has three times as many positions in the first projection. The [formal induction](../../lean/IntervalCertificates/JointTerminalLoop.lean) checks that the twelfth layer can restart from the ninth. It proves coverage for arbitrary caps. The program separately checks the cycle through cap 64.
 
 The [witness proof](../../lean/IntervalCertificates/JointTerminalWitness.lean) treats both shortest word families for all $k\ge2$. The program checks 252 word and start combinations at caps 2 through 64 using the unmerged states. For caps 2 through 4 it also enumerates visible supports directly. Five controls test the consequences of charging the first digit, reading a rejected coordinate, using a nonflat source, deleting a required row and inserting the wrong number of bits.
+
+## Shortening a word by two positions
+
+[Theorem 10, Appendix I](../../preprints/joint-projections/paper.pdf) · [Reconstruction](shortening.py) · [Checks](shortening.json) · [Formal statement](../../lean/IntervalCertificates/JointShortExact.lean)
+
+Given a cap $k\ge2$, take the stable pairs at length $3k$. At any length $m\ge3k-2$ keep exactly the pairs with every count in $P$ at most $m$. At $m=3k-2$ a single word for each retained pair works with both initial conventions.
+
+~~~sh
+python3 -IB shortening.py | diff -u shortening.json -
+python3 -IBO shortening.py | diff -u shortening.json -
+~~~
+
+Run in this directory with the Lean sources present. The standard library suffices. The checks use the 35-state construction via [terminal.py](terminal.py). They parse the supplied tables of residual rows and words from the Lean files, reconstruct both sets of transitions and replay each word. The transition calculations and the Lean verification share the certificate data.
+
+| Field in the results | How to read one row |
+|---|---|
+| `shortening_attempts_excess_exits_sizes` | Transitions, excess minimal count, distinct rows matched by shorter words, residual sizes for the five filters |
+| `final_exit_and_high_counts` | Remaining output pairs handled by a terminal match, pairs exceeding the target width |
+| `lower_attempts_not_full_excess_sizes` | Transitions, missing full count, excess minimal count, residual sizes |
+| `joint_free_equal_freeOutputs_equalOutputs` | Paired rows, unrestricted rows, identical rows for both starts, unrestricted output pairs, output pairs from identical rows |
+| `cap_two_free_absent` | Counts in the unrestricted and absent modes under cap two, starting at length one |
+
+**Upper bound.** In 4,509 transitions through depth 19 the program checks 292 shorter prefixes and 24 additional terminal matches. The residuals at 19 fit inside the expanded lists from 16. Each repeatable word has a three-digit block that repeats bit 4 once in the minimal projection and three times in the other. [Lean](../../lean/IntervalCertificates/JointShortWords.lean) proves why the block can be iterated arbitrarily often.
+
+**Sharpness.** A second scan uses 1,981 transitions through depth nine. It tracks low counts and the full count in the first projection, together with a subset of the high minimal counts. Depth nine reproduces the rows at six after shifting the full and minimal counts. The [obstruction](../../lean/IntervalCertificates/JointShortExclusion.lean) rules out a missing count two at full width $3k-3$ for every $k\ge3$. The program replays the [word family](../../lean/IntervalCertificates/JointShortGap.lean) in the unmerged states at caps 3 through 64 for both starts, and enumerates visible supports directly at caps 3 and 4. Five altered inputs test rejection of a wrong length, a short block, an incorrect block action, inconsistent starts and an out-of-range digit.
+
+**Additional finite comparisons.** A paired scan keeps both start rows for every digit string, merging only identical pairs of rows. From lengths three through seven every unrestricted output has a representative with identical rows. At length seven all 1,351 unrestricted rows have one. Replacing just the first seven digits therefore gives a common word for each unrestricted output at every longer length. At cap two the scan compares actual sets against the width restriction through length six, including the exceptional absent start. These two extra calculations are separate from the general Lean proof.

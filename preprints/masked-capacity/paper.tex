@@ -46,7 +46,7 @@ with minimum support in a specified proof format. We also determine
 how many edges can vary independently while preserving every source
 count, and reduce simultaneous preservation over a range of
 parameters to one query. For signed values, we bound the number of
-priced matchings needed for the lower endpoint.
+priced matchings needed for the lower endpoint. We give sharp bounds on the number of consecutive floors missed by a scalar price and on the size of its additive gap.
 
 \heading{1 \quad Why capacity depends on sites elsewhere}
 Consider six ordinary labels and seven observation windows at each
@@ -1520,6 +1520,260 @@ The mask reduction changes 7,586 rectangles. The reader rejects
 matching checks on 2,048 graphs include 546 negative optima.
 These finite tests use synthetic examples. The Python matching
 algorithm and proof reader have no claim of formal verification.
+
+\newpage
+\heading{27 \quad How many consecutive floors can one price miss?}
+For $\mathcal A$ and $D_j$ of Section 24, fix $E,H,r,t$ and all
+edge costs while varying the integer floor $j$. Write
+\[
+ P_j=\min_{L\in\mathcal A,\, |L|\ge j} c(L),\qquad
+ G_j=P_j-\max_{\lambda\ge0}D_j(\lambda).
+\]
+Only feasible floors count. Call a floor strict if $G_j>0$,
+before rounding. We allow real additive costs and assume
+$k=(t-2r)_+\le1$ or $\nu(H)\le r$, as in Section 22.
+Set $p=r+k$. Mandatory costs add a constant to both optima.
+
+\begin{thm}
+A run of $m\ge1$ consecutive strict floors requires
+\[
+ p\ge m+2,\qquad r\ge m+1,\qquad
+ |V|\ge 2m+3,\qquad |H|\ge p+m+2\ge2m+4.
+\]
+For each $m$ there is one instance attaining every bound.
+\end{thm}
+
+\textbf{Finding the endpoints.}
+At a price $\lambda$ minimize $c(L)-\lambda|L|$.
+Every minimizing size $x$ is an exact floor since its minimizer
+meets the floor and attains $D_x(\lambda)$.
+At a strict floor $j$, every cheapest graph at zero price has
+size less than $j$. For each $Y\in\mathcal A$ of size at least
+$j$, form
+\[
+ \lambda_Y=\max_{X\in\mathcal A,\,|X|<j}
+       \frac{c(Y)-c(X)}{|Y|-|X|},\qquad
+ \lambda=\min_{Y\in\mathcal A,\,|Y|\ge j}\lambda_Y>0 .
+\]
+At $\lambda$, a minimizing $Y$ beats or ties every smaller-side
+graph, tying at least one. Every other larger-side graph is
+matched or beaten by some smaller-side graph, by its own ratio
+test. Thus both sides have minimizers. This finite construction
+also gives attainment if one starts by assuming no exact price.
+
+Take adjacent minimizing sizes $x<j<y$ with graphs $X,Y$.
+For $x\le h\le y$, this same price maximizes $D_h$. Increasing
+it cannot improve the bound from $Y$ and decreasing it cannot
+improve the one from $X$. Exactness at an interior floor would
+require a minimizer of precisely that size, since $\lambda>0$.
+Thus $x+1,\ldots,y-1$ is the entire maximal run containing $j$.
+
+\textbf{Indispensable edges.}
+No edge in $Y\setminus X$ can be removed from $Y$ while preserving
+admissibility. Otherwise add it to $X$ and delete it from $Y$.
+The sum of reduced costs is unchanged. Both graphs would still
+minimize, introducing a size strictly between $x$ and $y$.
+Consequently every admissible subgraph of $Y$ contains
+$Y\setminus X$. In particular $X\not\subseteq Y$.
+
+\newpage
+\heading{28 \quad Core size and matching rank give different bounds}
+Put
+\[
+ d=y-x,\qquad a=|X\setminus Y|\ge1,\qquad
+ b=|Y\setminus X|=a+d .
+\]
+Adjoin $E$ to a core of $Y$ as in Section 22. Since $E\subseteq X$,
+all $b$ indispensable edges must lie in the core. Hence $b\le p$
+and $d\le p-1$. Also $x\ge p$ by core extraction in $X$.
+At least one edge of $H$ is outside $Y$, so $|H|\ge p+d+1$.
+
+\textbf{The rank bound.}
+If $k\le1$ we already have $d\le r$. Otherwise take an
+$r$-matching $T$ of $Y$. It has maximum size in $H$. Put
+$U=(X\cap Y)\cup T$.
+Every edge in $X\setminus Y$ has at most one endpoint outside
+the labels covered by $T$. A disjoint edge would increase the
+matching. Thus
+\[
+    t\le v(X)\le v(U)+a.
+\]
+Since $v(Y)\ge t$, choose $(t-v(U))_+$ additional incident labels
+of $Y$ and one edge at each. Augment $U$ by these edges. The
+result is admissible and uses at most $r+a$ edges outside $X$.
+Indispensability gives $b\le r+a$, hence $d\le r$.
+
+Now $d\ge m+1$. A core covers at least $2r+k=r+p$ labels, so
+$|V|\ge r+p\ge2m+3$. This proves all necessary bounds. In
+particular $p=0,1,2$ or $r\le1$ rules out a strict floor.
+The claim bounds each run separately. Distinct runs need not
+share a price.
+
+\textbf{Why the rank condition matters.}
+A high incidence quota can make $p$ much larger than $r$. In a
+star covering all $n$ labels, $p=n-1$ while $r=1$. The rank
+bound rules out even a single strict floor. For signed switch
+values, apply the mask changes of Section 22 before interpreting
+a lower cost as a switch penalty. The exchange argument itself
+does not require nonnegative costs.
+
+\textbf{Formal scope.}
+\texttt{GroupGapEnvelope} constructs the positive crossing price
+and adjacent minimizing sizes for finite families.
+\texttt{GroupGapTransfer} proves indispensability and the core
+bound. \texttt{GroupGapRank} proves the label loss and supplementation
+bounds. The theorem \texttt{limits} in \texttt{GroupGapRun}
+applies to any positive length of strict floors, using the
+pointwise failure of a supporting price. The description of the
+whole maximal run follows from the two supporting lines above.
+
+\newpage
+\heading{29 \quad A smallest graph for each run length}
+For $m\ge1$, start with a path on $0,\ldots,2m-1$ and a centre
+$u=2m$ joined to both ends. Add two labels $v,w$ and the triangle
+$uv,uw,vw$. Use $H=Z$ equal to this graph and
+$N=B=t=2m+3$, $D=F=0$, so the required matching size is $r=m+1$.
+Set $s=j$ at each tested floor. The local convention of Section 2
+allows $|H|>s$.
+
+The compulsory edges are $0u$ and $(2i+1)(2i+2)$ for
+$0\le i<m$, including the edge from the last path vertex to $u$.
+Charge zero on these $m+1$ edges, $m+3$ on $vw$ and two on each
+remaining edge. Set
+\[
+ X=E\cup\{vw\},\qquad Y=H\setminus\{vw\}.
+\]
+Both cover every label and have matching size $m+1$. In $X$ use
+the $m$ odd-starting edges and $vw$. In $Y$ use the $m$
+even-starting path edges and $uv$.
+
+\textbf{Why only two choices matter.}
+Any admissible graph using $vw$ contains $X$. Without $vw$ both
+spokes $uv,uw$ are compulsory for incidence. Every even-starting
+path edge $2i(2i+1)$ is needed as well. If it is missing, take
+the $i$ odd labels $1,3,\ldots,2i-1$ together with the $m-i$
+even labels $2i+2,2i+4,\ldots,2m$. They meet every remaining
+edge, so no matching has more than $m$ edges.
+The only admissible graph omitting $vw$ is therefore $Y$.
+
+For $m+2\le j\le 2m+3$ the exact values are
+\[
+ \begin{split}
+ P_j&=\min\{2j-m-1,2m+4\},\\
+ \max_{\lambda\ge0}D_j(\lambda)&=j+1,\\
+ G_j&=\min\{j-m-2,2m+3-j\}.
+ \end{split}
+\]
+Indeed each extra edge above $X$ costs two. At price one both
+$X$ and $Y$ minimize. Their sizes bracket the entire range.
+Thus $m+3,\ldots,2m+2$ are consecutive strict floors.
+Here $p=m+2$, $|V|=2m+3$ and $|H|=2m+4$. \hfill$\square$
+
+\textbf{Formal scope.}
+\texttt{GroupGapOdd} and \texttt{GroupGapLayout} construct the
+labelled graphs and their matchings. \texttt{GroupGapCover}
+proves the forced path and the two alternatives. The exact
+minimum, price bound, attaining line, entire strict run and
+simultaneous construction are in \texttt{GroupGapCost} and
+\texttt{GroupGapSharp}.
+
+\newpage
+\heading{30 \quad The sharp height of a strict gap}
+Return to the adjacent minimizing sizes $x,y$ from Section 27
+and let $i=j-x$. Suppose every optional edge costs at most $C>0$.
+Costs of compulsory edges are immaterial. The following is an
+additive bound on the gap of this one scalar relaxation.
+
+\begin{thm}
+For $d=y-x$, $2\le d<p$ and $1\le i<d$,
+\[
+ \boxed{\displaystyle
+ \frac{G_j}{C}\le\frac{(p-d)i(d-i)}{d(p-i)}.}
+\]
+Equality is possible for every integer triple $p,d,i$ in this range.
+Across all such inputs the supremum of $G_j/(pC)$ is
+$\varphi^{-5}$, where $\varphi=(1+\sqrt5)/2$.
+\end{thm}
+
+\textbf{Proof.}
+Using $Y$ at floor $j$ gives $G_j\le(d-i)\lambda$.
+Alternatively, insert the cheapest $i$ edges of $Y\setminus X$
+into $X$. Their mean reduced edge cost is at most the mean over
+all $b$ new edges. Since $X,Y$ tie at $\lambda$,
+\[
+ bG_j\le i\!\sum_{e\in Y\setminus X}(c_e-\lambda)
+       = i\!\sum_{e\in X\setminus Y}(c_e-\lambda)
+       \le i(b-d)(C-\lambda).
+\]
+Multiply the first bound by $i(b-d)$ and the displayed bound by
+$d-i$. Addition eliminates $\lambda$ and gives
+$d(b-i)G_j\le i(b-d)(d-i)C$. The ratio
+$(b-d)/(b-i)$ increases with $b$, so $b\le p$ proves the bound.
+
+\textbf{Attainment at a prescribed position.}
+Take the even cycle on $2p$ labels with alternating perfect
+matchings $A,B'$. Use $N=B=t=2p$, $D=F=0$, $H=Z$ the entire
+cycle and $s=j=p+i$. Require any $d$ edges of $A$ at zero cost.
+Set the remaining $A$ prices to $C=p-i$ and all $B'$ prices
+to $p-d$. A perfect matching must alternate around the cycle,
+so every admissible graph contains $X=A$ or $Y=E\cup B'$.
+
+At $\lambda=(p-d)i/d$ these two graphs tie. Both optional prices
+exceed $\lambda$, so no larger extension minimizes. The cheapest
+extension of $A$ to the floor costs $(p-d)(p-i)+i(p-d)=p(p-d)$,
+which also equals the cost of $Y$. Hence
+$G_{p+i}=(p-d)i(d-i)/d$. The charges depend on the prescribed
+position. The equality construction targets a single floor at a time.
+
+\newpage
+\heading{31 \quad A dimensionless ceiling and finite checks}
+Set $\rho=\varphi^{-1}$, $u=\sqrt{i/p}$ and $z=d/p$.
+Here $0<u<1$ and $u^2<z<1$. The height bound becomes
+\[
+ \frac{G_j}{pC}
+ \le \frac{(1-z)u^2(z-u^2)}{z(1-u^2)}
+ \le \frac{u^2(1-u)}{1+u}
+ \le \rho^5 \simeq 0.09016994 .
+\]
+For the middle inequality subtract $(1-z)(z-u^2)$ from
+$z(1-u)^2$ to obtain $(z-u)^2$. For the last inequality use
+$\rho^2+\rho=1$ to factor
+\[
+ \rho^5(1+u)-u^2(1-u)=(u-\rho)^2(u+2\rho-1).
+\]
+Equality in both would require $z=u=\rho$, impossible for the
+rational $z$. But $d=\lfloor\rho p\rfloor$ and
+$i=\lfloor\rho^2p\rfloor$ are admissible for all sufficiently
+large $p$. The cycles of Section 30 with these choices approach
+the stated supremum. \hfill$\square$
+
+\textbf{Numerical example.}
+Take $p=8,d=5,i=3$. The charges are five and three. At floor
+eleven the minimum is 24, the best price is $9/5$, and the gap
+is $18/5$. Thus $G_j/(pC)=0.09$. The denominator is the optional price cap times the core size.
+
+\textbf{Formal scope.}
+\texttt{GroupGapPrice} proves the bound from graph adjacency, a
+cost cap and a lower bound on the floor costs relative to the
+smaller optimizer. \texttt{GroupGapHeight} proves the scalar
+elimination and normalized inequality given the scale variables
+and the equation for $\rho$. The even-cycle construction, the
+strictness at finite size and the limiting argument are written
+proofs.
+
+\textbf{Exact checks.}
+The program \texttt{runs.py} enumerates admissible subgraphs
+and tests nonnegative intersection prices. A second step checks
+each lower value, a supporting tie and a primal minimum without
+searching the candidate prices again. It rejects nine damaged
+records. The 7,572 small queries through four labels and 448
+seeded larger queries show no strict floor. The structured tests
+give 110 strict floors in 21 odd and even instances. A separate
+two-component graph has strict runs at $8$ and $11,12$.
+All 35 triples with $3\le p\le7$ achieve their prescribed height,
+with 18,768 subgraphs tested across these trials. The larger
+Fibonacci ratios in the table use only the formula.
+\newpage
 
 \small
 \textbf{References}\par

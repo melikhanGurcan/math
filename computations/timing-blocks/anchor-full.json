@@ -1,0 +1,57 @@
+{
+  "counts": {
+    "at_threshold": 270,
+    "extra_piece": 560,
+    "feasible": 1333,
+    "generic_longer": 770,
+    "pair_failure": 270,
+    "rescaled": 123,
+    "sets": 270,
+    "tests": 1603
+  },
+  "example": [
+    [
+      "749999/1000000",
+      [
+        2,
+        2,
+        3
+      ]
+    ],
+    [
+      "3/4",
+      [
+        2,
+        2,
+        3
+      ]
+    ],
+    [
+      "750001/1000000",
+      [
+        3,
+        2,
+        3
+      ]
+    ],
+    [
+      "1",
+      [
+        3,
+        2,
+        3
+      ]
+    ],
+    [
+      "1000001/1000000",
+      null
+    ]
+  ],
+  "extra_scan": {
+    "2 to 3": 84,
+    "3 to 3": 22,
+    "3 to 4": 11
+  },
+  "negative": 7,
+  "reviewed_stream": "27258b436ed65b413e707842d06c3bccb2495cff7723229709fcb5e92b6ff02b"
+}

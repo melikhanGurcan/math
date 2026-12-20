@@ -242,3 +242,25 @@ The [extended table](weighted-full.json) covers all nested masks on two through 
 For every query `Direct` from `switches.py` tries all sets of paired hits and all possible numbers of single hits. All lower and upper candidates are compared with the desired count sets. The extended run checks 335,291 single settings and 41,047 rectangles containing 601,280 settings. There are 232,242 single-query branch records. Of these 62,084 fail the incident-label test, 4,202 have no perfect matching and 165,956 have finite prices. Among finite branches 29,303 use positive odd-cut prices.
 
 The larger stars and complete graphs use a single branch at each of 12, 24, 48 and 96 labels in the extended test. The separate signed matching panel compares with an independent subset recurrence on 2,048 graphs of order zero through fourteen, including prices of magnitude up to 2^70. The `middle` rows are triples of permitted disjoint edges, optimum width and minimal excess count for the sharp Section 25 family. Twelve disjoint edges require 924 records in this format. None of these counts measures physical performance.
+
+## How long and how high can strict cost gaps be?
+
+[Sections 27–31](../../preprints/masked-capacity/paper.pdf) · [Program](runs.py) · [Complete table](runs.json) · [Run limits](../../lean/IntervalCertificates/GroupGapRun.lean) · [Height bound](../../lean/IntervalCertificates/GroupGapPrice.lean)
+
+Run `python3 -IB runs.py` from this directory and compare standard output with `runs.json`. The program uses the Python standard library. All dual prices and comparisons are exact. No optimization package is needed.
+
+For a fixed graph, the program tries every subset of optional edges alongside the mandatory edges. It computes the maximum matching size by conditioning on whether a particular vertex is omitted or used with one of its available neighbours. It retains minimum costs at each admissible size. At each floor it tests price zero and all nonnegative intersections of distinct size lines. A record is `[primal minimum, price numerator, denominator, scaled dual]`. Divide the last entry by the denominator to obtain the dual value.
+
+The second step checks all size inequalities and requires minimizing sizes covering the floor from both sides. At price zero a single minimizing size meeting the floor suffices. These witnesses prove the dual maximum even for a reader which omits the intersection search. The checks share the enumerated minimum-cost table. Nine corrupted records are rejected. Any positive difference between primal and dual counts as strict before rounding.
+
+| Key | Construction and scope |
+|---|---|
+| `small` | All assignments of absent, fixed and optional edges through four labels. One deterministic signed price pattern per mask, with every feasible rank and incidence threshold satisfying the condition of Section 27. Includes zero thresholds for the abstract theorem. 7,572 queries, 38,560 floors. |
+| `larger` | 448 seeded queries on five to eleven labels, at most twelve edges, with integer charges between −4 and 11. Neither this panel nor the small panel contains a strict floor. |
+| `odd` | Sharp runs of lengths one to ten. For length `m`, there are `2m+3` labels and `2m+4` edges. The script also tests the two alternatives for each subset. |
+| `even` | Cycles on `2p` labels for `p = 2,…,12`. Fix all but one edge of the first perfect matching. Its remaining charge is `p+1` and the other matching costs two per edge. In both families the arrays start at floor `p`. The gap arrays end at `2p−1`, the full records at `2p`. |
+| `combined` | Two disjoint odd examples of lengths one and two, with the second component's prices multiplied by eight. The strict floors are 8, 11 and 12. Records start at zero. |
+| `height` | Every triple `1 ≤ i < d < p ≤ 7`. Each row lists `p, d, i, subgraphs, primal, price numerator, denominator, gap`. The cycle is repriced for each chosen position. The bound is tested across its entire run. |
+| `ratios` | Entries `p, d, i, gap/(pC)` use Fibonacci parameters and the proved cycle formula. These larger entries are arithmetic evaluations only. |
+
+The small and larger checks allow signed lower costs directly to test the exchange theorem. For an original signed *switch* reward, first reduce the masks as in Section 22. The gap height compares the integer minimum with a real-valued one-price bound. A fractional dual value may still certify the integer minimum after rounding.

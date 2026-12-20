@@ -60,3 +60,17 @@ For a finite family with positive counts, a target holds on all convex mixtures 
 A separate search discovers minima from labels and scores. Of 27 previously unresolved synthetic cases, 25 have a global certificate and two require a split. A direct enumeration checks all 27 and all 724 defined profiles in an additional panel. There are no new recordings in this calculation.
 
 [Sections 20–26](paper.pdf) · [Examples and reproduction](../../computations/timing-blocks/ratio.md) · [Pair criterion](../../lean/IntervalCertificates/PairedRatio.lean) · [Affine completeness](../../lean/IntervalCertificates/PairedRatioComplete.lean) · [Lower bounds](../../lean/IntervalCertificates/PairedRatioSize.lean) · [Attainment and exact counts](../../lean/IntervalCertificates/PairedRatioExact.lean)
+
+## An endpoint changes the minimum
+
+In the contact family, give both classes of the zero-contrast row the same mean $c$. For $k\ge1$ contacts strictly between one and two, let $t$ be the first contact and $\theta=1-((t-1)/(2-t))^2$. The minimum number of affine Bernstein pieces is $2k$ for $c\le\theta$ and $2k+1$ for $\theta<c\le1$. Fractional centres need $k+1$ throughout this range. Above one no certificate exists. The anchor and upper row already produce a mixture with negative contrast.
+
+For example, at $t=4/3$ an increase from $0.750000$ to $0.750001$ forces an extra affine cut. For $M=k+2$ rows this family raises the worst-case lower bound to $2M-3$. The general upper bound remains $6M-12$ for $M\ge3$. The new examples are finite families with repeated count ratios.
+
+[Sections 27–28](paper.pdf) · [Threshold checks](../../computations/timing-blocks/anchor.md) · [First positive piece](../../lean/IntervalCertificates/PairedEndpointLower.lean) · [Exact counts](../../lean/IntervalCertificates/PairedEndpointExact.lean) · [Switch identity](../../lean/IntervalCertificates/PairedEndpointSwitch.lean)
+
+## Distinct count ratios
+
+The same $2M-3$ lower bound holds with all $M$ ratios distinct. Replace each contact row by a suitable convex combination with the upper row. This preserves the exact affine and fractional minima. The supporting-pair routine can now return four pieces on a three-row instance whose optimum is two.
+
+[Section 29](paper.pdf) · [Moved rows](../../lean/IntervalCertificates/PairedEndpointShift.lean) · [Distinct ratios](../../lean/IntervalCertificates/PairedEndpointShiftExact.lean) · [Rational checks](../../computations/timing-blocks/distinct.py) · [Example and counts](../../computations/timing-blocks/distinct.json)

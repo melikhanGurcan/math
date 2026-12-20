@@ -46,7 +46,7 @@ attaining comparison identifies at most three choices to explore when
 discarding observations to improve a positive optimum. The result
 includes ties, one-point clock ranges and empty families. We also prove strict descent of pivot rates. Grouping triples by their
 middle slope gives a sharp bound of $\max(0,g-2)$ failed groups for
-$g$ distinct slopes. The two failure counts can differ by unbounded factors in either direction. Resolving both batches can also be arbitrarily costly relative to the better count.
+$g$ distinct slopes. The two failure counts can differ by unbounded factors in either direction. Resolving both batches can take arbitrarily many updates even when each separate rule needs just three.
 
 \heading{1 \quad A discrepancy invisible in every pair}
 Let $-1\le c\le 1$. Three predictions of the same time are
@@ -858,8 +858,8 @@ The \texttt{ClockSplit} modules formalize the scan priority, the
 combined bound and the three exact counts. Their route statements
 characterize every possible length to the optimum for the specified
 rules. Other priorities can choose a different middle slope.
-The Python implementations, the five-row example, alternating
-paths and the work estimates are outside this formalization.
+The five-row example, Python implementations and operation counts
+are outside those proofs. Section 20 studies capped alternation.
 
 The full \texttt{separation.py} check enumerates scalar comparisons
 and reconstructs all three routes on 41 instances, including sizes
@@ -868,6 +868,242 @@ on 23 small inputs. The separate
 \pdfstartlink attr{/Border [0 0 0]} user{/Subtype /Link /A << /S /URI /URI (https://github.com/melikhanGurcan/math/blob/main/computations/clock-repair/long-study.md) >>}%
 \textcolor{teal!75!black}{longer timing study}\pdfendlink{}
 reports implementation costs. Failure counts alone cannot rank those costs.
+
+\newpage
+\heading{17 \quad Two short routes, one long route}
+
+Can the combined count exceed \emph{both} individual counts?
+Section 15 only separates it from the smaller one. We now arrange
+two distinct shortcuts. Each separate rule takes one. Taking the larger
+jump at every visit misses both.
+
+\begin{thm}\label{thm:fork}
+For each integer $m\ge6$ there are $m+7$ integer rows for which the
+successive positive radii, including the optimum, are
+\[
+\begin{array}{cll}
+\toprule
+ \text{Rule} & \text{Radii} & \text{Updates}\\ \midrule
+ P & 1,\ m-1,\ m &3\\
+ G & 2,\ 3,\ m &3\\
+ C & 2,\ 4,\ 5,\ldots,m &m-2\\
+\bottomrule
+\end{array}
+\]
+The endpoint stage passes at zero. The maximizing pair at each
+failure is unique. The scan assigns priority to the left exterior.
+\end{thm}
+
+\textbf{Construction.}
+Use $U=m^2 3^m$, $L=-U$, $B_j=3^{m-j}$ and $V=(m-3)B_2$.
+Three rigid rows have $a=b=w=0$ with slopes
+$-U-2$, $0$ and $11$, respectively $W,O,E$.
+Every other row has $b=U$, $a=w\,d$ in the table below.
+The parameter $d$ is the first radius at which the row admits
+$c=z=0$. The last column gives the next rigid row in slope order.
+\begin{center}
+\begin{tabular}{lrrrr}
+\toprule
+Row & Slope & $w$ & $d$ & Next\\ \midrule
+$J_1$ & $10$ & $B_1$ & 1 & $E$\\
+$J_2$ & $-U-3$ & $B_2$ & 2 & $W$\\
+$J_j$, $3\le j\le m$ & $-j$ & $jB_j$ & $j$ & $O$\\
+$H$ & $10$ & 1 & 2 & $E$\\
+$K$ & $-U-1$ & $V$ & $m$ & $O$\\
+$S$ & $1$ & $B_3$ & 5 & $E$\\
+$T$ & $-4$ & 1 & $m$ & $O$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+All lower intercepts are at most $U$, so comparisons to upper
+intercepts $U$ pass at zero clock. Against a rigid row the slope
+gap of an adjustable row is at least one in absolute value. One
+of $\pm U$ thus suffices. This proves (2) at zero. The rigid rows
+force $c=z=0$ in any fit. The largest $d$ is $m$.
+
+\newpage
+\heading{18 \quad Identifying each pivot and its jumps}
+
+\textbf{Unique maximum.}
+At $r=j-1$, $1\le j\le m$, the unique pivot is $J_j$ against
+its next rigid row. To see this, a positive candidate in (5)
+needs a rigid second row and a positive first intercept. The
+nearest greater rigid slope gives the largest such candidate
+for each first row. For $J_i$ this candidate is $(i-r)B_i$.
+The unique maximum among indexed rows is $B_j$, as in Section 14.
+
+The additional rows give the candidates
+\[
+  2-r,\qquad V(m-r)/(U+1),\qquad B_3(5-r)/10,\qquad (m-r)/4.
+\]
+Each is strictly smaller than $B_j$. Indeed $m-r\le B_j$,
+$Vm\le U$ and $B_j\ge1$. For the third candidate use
+$B_3\le B_j$ if $j\le3$. For $j=4,5$ the fractions of $B_j$
+are $6/10$ and $9/10$. Later the candidate is nonpositive.
+
+\textbf{Slope groups.}
+At the first pivot $O$ fails on the left. At every indexed pivot
+with $j\ge3$, $W$ fails on the left. The chosen middle slope in
+each case is the slope of $J_j$. Its group threshold is the largest
+$d$ there. The two rigid rows bracketing that slope force the lower
+intercept down to zero by (3). Conversely, when all those lower
+intercepts are nonpositive, every upper comparison passes because the
+outer upper intercepts are nonnegative. Every lower comparison passes
+as well, since each middle upper intercept is at least $U$. The
+thresholds are therefore 2 at $J_1$, $m$ at $J_4$ and $j$ at the
+other visited groups. This accounts for the whole path of $G$.
+
+\textbf{Two pivot shortcuts.}
+At $J_1,E$ no row lies on the right. At radius 1 both pivot
+intercepts vanish and all left upper comparisons pass. The left
+failure with $O$ attains 1. This sends $P$ to $J_2,W$. No row
+lies farther left. Row $K$ on the right requires
+\[
+ B_2(2-r)+V(m-r)\le0,
+\]
+so $r\ge m-1$. At $m-1$ the pivot clock is $-V$. Any row
+to the right of $W$ has slope gap at least one and lower intercept
+at most $V$. Indeed $d\le m$ and every weight is at most $V$,
+using $iB_i\le 2(i-1)B_i\le 2B_2$ for $i\ge3$ and $B_1=3B_2$.
+Thus $P$ jumps to $m-1$, and $J_m,O$ forces $m$.
+
+\newpage
+\heading{19 \quad Taking the larger jump twice}
+
+The first combined step reaches 2. At $J_3,O$ the left tests
+require 3, but $S$ on the right requires
+\[
+ B_3(3-r)+B_3(5-r)\le0 .
+\]
+At radius 4 the pivot clock is $-B_3$ and the other three rows
+on the right all have nonpositive lower intercepts. This gives the
+second combined step. Starting at 4 the scan never visits $J_4$.
+For each $j\ge5$ the pivot $J_j,O$ requires at least $j$ by $W$.
+At $j$ the pivot clock is zero and the lower intercepts of all
+rows on the right have become nonpositive. The group threshold
+is also $j$. This proves Theorem~\ref{thm:fork}. \hfill$\square$
+
+\begin{center}
+\begin{tikzpicture}[x=.73cm,y=.63cm,font=\small]
+\foreach \h/\name in {2/P,1/G,0/C}{
+ \node[left] at (-.3,\h) {$\name$};
+ \draw[black!30] (0,\h)--(11,\h);
+}
+\foreach \x in {0,1,10,11}{\fill[teal!75!black] (\x,2) circle (2.7pt);}
+\foreach \x in {0,2,3,11}{\fill[teal!75!black] (\x,1) circle (2.7pt);}
+\foreach \x in {0,2,4,5,6,7,8,9,10,11}{\fill (\x,0) circle (2.7pt);}
+\foreach \x in {0,...,11}{\node[below] at (\x,-.16) {$\x$};}
+\end{tikzpicture}\\
+\small At $m=11$ the combined route skips radii 1 and 3.
+Both separate routes need only three updates.
+\end{center}
+
+\textbf{A smaller check.}
+For a ten-row example take $[-30,30]$ with the three rigid slopes
+$-91,0,43$. The other seven rows have $b=30$ and triples
+$(a,s,w)$
+\[
+ (4,39,4),\ (2,39,1),\ (2,-94,1),\ (5,7,1),\
+ (6,-90,1),\ (3,-7,1),\ (24,-90,6).
+\]
+The routes are $1,5,6$ for $P$, $2,3,6$ for $G$ and
+$2,4,5,6$ for $C$. Deleting any one row removes the strict loss
+in the recorded implementation. This is a finite check, with no
+claim of minimal row count.
+
+\textbf{Four failures are necessary.}
+Assume common deterministic choices, a finite optimum and a common
+start after the endpoint stage. If $C$ loses strictly to both with
+at most three failures, both separate rules finish within two.
+The first combined jump follows one of them. If its next jump is
+needed, that jump already reaches the optimum. The combined rule
+takes at least as large a jump and cannot overshoot any feasible
+radius. This contradicts strict loss. The example attains four.
+
+\newpage
+\heading{20 \quad Separate paths at a common price}
+
+Give each path an update limit $D$ and $B$ unit work slots. Assign
+odd slots to $P$ and even slots to $G$. Keep their states separate.
+A path that needs update $D+1$ stops before making it, and its slots
+can idle. The first certificate ends the race. Each path has a
+positive work requirement $w$ including a final check, and a
+nondecreasing count of completed updates, constant after $w$.
+
+By turn $t$ the race has succeeded exactly if
+\[
+  (2w_P\le t+1\ \text{and}\ N_P\le D)
+  \quad\text{or}\quad
+  (2w_G\le t\ \text{and}\ N_G\le D).
+\]
+Here $N$ is the full update count. Indeed the paths have
+$\lfloor(t+1)/2\rfloor$ and $\lfloor t/2\rfloor$ opportunities.
+A path passes every prefix cap precisely when its final count
+fits, provided it has enough slots to finish. At $2B$ turns
+this tests whether at least one path meets both limits.
+Combined spending is at most $2B$ work and $2D$ updates.
+The deadline is attained if only $G$ qualifies and $w_G=B$.
+
+\textbf{An explicit charge model.}
+For $n$ rows let $F$ count strictly increasing slope pairs.
+Charge $F+2n$ for a scan including the final fit scan, reserving
+one slot per pair and two exterior checks per row. Charge one
+slot per scalar comparison in an explicitly enumerated batch.
+Charge both lists to $C$, even at overlap. Omit the common
+endpoint stage. These are reproducible list lengths, independent
+of the measured implementation times in Section 16.
+
+\begin{center}
+\begin{tabular}{rrrrrr}
+\toprule
+$m$ & $P$ & $G$ & $C$ & Whole batches & Unit slots\\ \midrule
+6 & 436 & 638 & 774 & 852 & 871\\
+16 & 1,236 & 1,798 & 7,364 & 2,377 & 2,471\\
+32 & 3,348 & 4,486 & 42,660 & 6,273 & 6,695\\
+64 & 10,644 & 12,934 & 278,884 & 19,441 & 21,287\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The last column uses $D=3$ and $B=\min(w_P,w_G)$. Whole batches
+alternate as in Section 15. Both paths pay their first scan.
+Here $F=\binom n2-2$ and any middle slope has at most two rows.
+Thus either separate list calculation costs $O(n^2)$, whereas
+$C$ pays for $m-1$ scans, giving $\Theta(n^3)$ work in this model.
+The \texttt{ClockRoute} proofs cover Theorem~\ref{thm:fork} and the
+abstract slot bounds. The concrete charges and ten-row case are
+checked in \texttt{routes.py}. Neither is a bit-complexity estimate.
+
+\newpage
+\heading{21 \quad What changes with linear scans?}
+
+There is also an arithmetic separation without charging for
+enumerating pairs. Take the rows of Theorem~\ref{thm:fork}
+in slope order. Use a fresh linear scan as in Section 8,
+the complete pivot list of Section 6 and linear selection for a
+fixed middle row as in Section 11. For (2), at each row $j$ maintain the prefix maximum of
+$a_i+s_i U$ and minimum of $b_i+s_i L$, including $j$.
+Compare the maximum to $b_j+s_j U$ and the minimum to $a_j+s_j L$.
+This checks both orders of every pair, including ties, in linear
+work at zero. The family passes this single endpoint test.
+
+Each middle slope has at most two rows. Thus every update, under
+any of the three rules, takes $O(n)$ arithmetic operations. The
+separate rules take three updates each, so each uses $O(n)$
+work on the ordered input. The combined rule uses $O(n^2)$ work.
+It actually requires $\Omega(n^2)$ for this implementation.
+At $J_j,O$ for $5\le j\le m$ the pivot list alone contains all
+comparisons to $J_i$ for $i>j$ on the left. The total number
+of these entries is
+\[
+ \sum_{j=5}^{m}(m-j)=\frac{(m-5)(m-4)}{2}.
+\]
+This lower bound concerns evaluating the complete lists afresh.
+A different implementation might infer that many entries can be
+skipped. An initial sort adds $O(n\log n)$ on unordered inputs.
+The coefficients grow exponentially in $m$, and these arithmetic
+counts do not determine the cost of exact integer operations.
 
 \small\textbf{References}\par
 {\small

@@ -65,3 +65,7 @@ The [planned interval comparison](slice-plan.md) gives exact minima in ten of fo
 A three-position profile has discrete minimum 3/2 and a mixture at 4/3. Fixing one label recovers the minimum. On the 27 previously unresolved synthetic profiles, a search using only labels and scores certified 25 minima globally and two by splitting. A further 724 defined profiles were also solved. These are synthetic checks.
 
 [Criterion and reproduction](ratio.md) · [Plan](ratio-plan.md) · [Certificates](ratio.json) · [Additional profiles](ratio-full.json) · [Affine construction](ratio-affine.json) · [Direct checks](ratio-direct.py) · [Formal equivalence](../../lean/IntervalCertificates/PairedRatioComplete.lean)
+
+## A movable endpoint
+
+The [anchor calculation](anchor.md) derives the exact length returned by the supporting-pair routine on the contact family. A single prefix merge suffices to recover the optimal count. Reproduce the [short table](anchor.json) with `python3 -IB anchor.py` or the [extended table](anchor-full.json) with `python3 -IB anchor.py --full`. The additional negative-anchor scan was chosen after examining the first grid.

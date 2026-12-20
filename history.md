@@ -131,3 +131,9 @@ The [timing paper](preprints/timing-blocks/) gives a pair-segment criterion for 
 The [clock paper](preprints/clock-repair/) separates active pairs, middle slopes and their union. Simultaneous clearing can miss a shortcut by an unbounded factor in update count. The [long panel](computations/clock-repair/long-study.md) compares step counts and process times with exact output checks.
 
 The [joint projections paper](preprints/joint-projections/) classifies the final two possible widths for every cap at least two and gives their first lengths. The [local capacity paper](preprints/masked-capacity/) treats signed prices and shows why a single multiplier can underestimate the cost. The accompanying manuscripts remain research drafts.
+
+## 21 December 2026 · Two shortcuts and three sharp thresholds
+
+The [clock study](preprints/clock-repair/) now exhibits a single family where both individual rules take three updates while their union takes arbitrarily many. The [timing study](preprints/timing-blocks/) locates the transition in minimum affine piece count and gives examples requiring $2M-3$ pieces even with distinct ratios.
+
+For minimal counts capped at $k \ge 2$, the [joint catalogue](preprints/joint-projections/) can be filtered by width from length $3k-2$. The [capacity paper](preprints/masked-capacity/) gives sharp size requirements for consecutive strict gaps and a sharp supremum for the gap normalized by the core size times the price cap. These four revisions add five reproducible reference tables. The papers remain research drafts.

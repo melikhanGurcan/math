@@ -15,6 +15,24 @@ If every member of $Q$ is at most $k$, all active extra rows lie within the fina
 
 The [table](../../computations/joint-projections/) gives all forty possible pairs for $Q$ contained in the range 0 through 3. Thirty-six of them occur at each length from nine onwards. The remaining four contain zero and occur only on short chains.
 
+## Can a pair first appear later than its largest count?
+
+Yes. At cap three the word **5316630** gives $P=\{1,3,4,5,6\}$ and $Q=\{1,3\}$ in both starting modes. Six steps would suffice to pay six times. Yet paying six times in six steps under this cap forces the missing count **two** into $P$. Seven is the shortest possible length.
+
+[Theorem 10](paper.pdf) gives the exact point from which the largest count suffices. Let $k\ge2$ and let $R_k$ be the stable set of pairs under the cap $Q\subseteq\{0,\ldots,k\}$. Compute it at length $3k$ with the initial pair absent. For either starting mode and every $m\ge3k-2$,
+
+$$
+(P,Q)\text{ occurs at length }m
+\quad\Longleftrightarrow\quad
+(P,Q)\in R_k \ \text{ and }\ P\subseteq\{0,\ldots,m\}.
+$$
+
+At the threshold one word works in both modes for each qualifying pair. If $N=|R_k|$, the sizes at $3k-2,3k-1,3k$ are $N-2,N-1,N$. In particular only the two interval pairs below can first appear in the last two steps.
+
+The threshold is sharp for unrestricted inputs at every $k\ge2$ and for the absent start at every $k\ge3$. For $k\ge3$ take $P=\{1,\ldots,3k-3\}\setminus\{2\}$ and $Q=\{1,\ldots,k\}\setminus\{2\}$. A shortest word is 531 followed by $k-3$ copies of 631 and then 6630. At cap two the unrestricted example is $P=Q=\{2\}$ with word 0016. The absent start admits 016 and in fact passes the width test at every positive length.
+
+Appendix I gives the proof. It replaces prefixes by shorter words that agree on the coordinates read by the remaining digits. A finite set of residual rows repeats after three steps once the count sets have been expanded. A second calculation keeps the full count and the three lowest counts to show why a gap at two costs an extra step.
+
 ## What does one large count force?
 
 **A count one below the largest possible already forces both sets to be intervals.** [Theorem 9](paper.pdf) covers every integer $k\ge2$ and every length $m$ under $Q\subseteq\{0,\ldots,k\}$. If some member of $P$ is at least $3k-1$, there are exactly two possibilities across lengths. Each row gives all permitted lengths in either start mode.
@@ -24,7 +42,7 @@ The [table](../../computations/joint-projections/) gives all forty possible pair
 | $\{1,\ldots,3k-1\}$ | $\{1,\ldots,k\}$ | $m\ge3k-1$ | 31 followed by $k-1$ copies of 631 |
 | $\{1,\ldots,3k\}$ | $\{1,\ldots,k\}$ | $m\ge3k$ | 531 followed by $k-1$ copies of 631 |
 
-At $k=4$, a single count of eleven forces every minimal count from one to four and every all-support count from one to eleven. Only twelve remains optional. At $k=1$ a two-step unrestricted input can also include zero. For arbitrary larger caps it remains open here whether a pair whose largest count is smaller can first appear at one of these two lengths.
+At $k=4$, a single count of eleven forces every minimal count from one to four and every all-support count from one to eleven. Only twelve remains optional. At $k=1$ a two-step unrestricted input can also include zero.
 
 Appendix H proves the restriction by [inserting repeated bits](../../lean/IntervalCertificates/JointTerminal.lean) in the count masks. A finite check covers one three-step cycle. Closure for unbounded lengths uses commutation with each update on the relevant rows. The [separate program](../../computations/joint-projections/terminal.py) rebuilds the rows and tests both word families.
 
@@ -151,6 +169,12 @@ The formal declarations below are in `IntervalCertificates.Pentagons.Projection.
 | Theorem 9, candidate tables and transition checks | [steps 1–3](../../lean/IntervalCertificates/JointTerminalStart.lean), [4–6](../../lean/IntervalCertificates/JointTerminalMiddle.lean), [7–9](../../lean/IntervalCertificates/JointTerminalLate.lean), [10–12](../../lean/IntervalCertificates/JointTerminalCycle.lean) |
 | Theorem 9, extension to all caps | [restart, triples](../../lean/IntervalCertificates/JointTerminalLoop.lean) and [classify](../../lean/IntervalCertificates/JointTerminalRead.lean) |
 | Theorem 9, both shortest words, all lengths and real slopes | [words, attain](../../lean/IntervalCertificates/JointTerminalWitness.lean) and [both_starts, real_widths, word_widths](../../lean/IntervalCertificates/JointTerminalExact.lean) |
+| Theorem 10, repeating bits and shortening prefixes | [JointShort](../../lean/IntervalCertificates/JointShort.lean), [JointShortWords](../../lean/IntervalCertificates/JointShortWords.lean) and [advance_rows, end_rule](../../lean/IntervalCertificates/JointShortTransfer.lean) |
+| Theorem 10, obstruction at full width | [compare_ok](../../lean/IntervalCertificates/JointShortShadow.lean), [progress, reenter](../../lean/IntervalCertificates/JointShortBound.lean) and [forced](../../lean/IntervalCertificates/JointShortExclusion.lean) |
+| Theorem 10, shortest gap family | [family](../../lean/IntervalCertificates/JointShortGap.lean), [gap_exact, gap_real](../../lean/IntervalCertificates/JointShortExclusion.lean) and [cap two](../../lean/IntervalCertificates/JointShortTwo.lean) |
+| Theorem 10, arbitrary caps, both modes, real slopes, common word and sharpness | [shorten, word_width, real_width, shared, sharp, sharp_real_start](../../lean/IntervalCertificates/JointShortExact.lean) |
+
+The [additional checks](../../computations/joint-projections/shortening.py) establish the early absent-start counts at cap two and test simultaneous witnesses for unrestricted outputs through length seven. The general width theorem and its sharpness claims above have Lean proofs apart from the early absent-start enumeration at cap two.
 
 In the nested namespace `Growth`, `cannotStartEarlier` gives the lower bound. `stableVerified` applies `stableAtTriple` after proving the correspondence with the original trajectories and all four finite comparisons. The proof checks the coverage of each layer and every witness in Lean. It uses full natural-number updates when a payment could move a count outside the stored byte.
 

@@ -113,3 +113,20 @@ The [short](separation.json) and [full](separation-full.json) runs overlap. The 
 In the last family a group jump to radius one reveals a repeated slope that forces the optimum. Jumping instead to $7/3$ bypasses that opportunity. The [formal count theorem](../../lean/IntervalCertificates/ClockSplitSkipCounts.lean) applies for every integer parameter at least three. The five-row example gives counts 3, 2 and 3 even with distinct slopes. These comparisons count failed batches only.
 
 [Combined steps and the longer panel](long-study.md) compares measured costs on a separate set of inputs.
+
+## Two shortcuts and a capped race
+
+[Sections 17–21](../../preprints/clock-repair/paper.pdf) give a family where each separate path needs only three updates, while the larger-jump rule needs $m-2$. [ClockRouteCounts](../../lean/IntervalCertificates/ClockRouteCounts.lean) proves these exact counts for every $m\ge6$. The pair pivots in the trace are unique.
+
+~~~sh
+python3 -IB routes.py > trial.json
+cmp trial.json routes.json
+python3 -IB routes.py --full > trial-full.json
+cmp trial-full.json routes-full.json
+~~~
+
+The [short check](routes.json) covers five family parameters and the ten-row example. The [extended check](routes-full.json) covers 16 parameters from 6 through 64 and the same ten-row example. The sets overlap. For every route the program compares the solver trace with a direct search through increasing pairs and the two scalar comparison lists. It verifies the final certificate, and for parameters up through 12 also compares the radius with a separate elimination. It recomputes all ten one-row deletions in original row order. None retains the strict loss. This is a local deletion check. Eight deliberately modified traces or certificates must be rejected.
+
+Each fixed-radius scan, including the final successful one, is charged one slot per strictly increasing pair and two slots per input row. The subsequent pivot batch pays once per exterior comparison. The slope batch pays once per ordered triple and orientation at that middle slope. The union pays both lists in full. The common endpoint stage lies outside this charge model. The program replays the recorded lists without making future jumps available to either lane. Charges have no timing units.
+
+Whole-batch alternation starts with a scan on each path and checks the next scan immediately after each jump. Unit-slot alternation reserves odd turns for the pivot path and even turns for the group path. A lane at its update limit can still finish via its current scan. If that scan fails, the remaining slots for that lane idle. A successful scan or the global deadline ends the replay. The program checks 16 cap and deadline combinations per input against the [abstract arrival criterion](../../lean/IntervalCertificates/ClockRouteBudget.lean), including zero budget and one unit below the faster separate cost. The displayed unit-slot run uses a cap of three updates per path and the smaller separate bill as its work allowance per path. At $m=64$ it uses 21,287 slots and six updates in total. At $m=6$ its 871 slots exceed the combined rule's 774. These counts depend on the charge model. Section 21 studies a different implementation using linear scans.
