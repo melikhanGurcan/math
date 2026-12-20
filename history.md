@@ -97,3 +97,11 @@ The previous audit description retained a stale total. The current total counts 
 [Local capacity](preprints/masked-capacity/) asks how many pairs a delay group can contain while keeping all its source counts in a prescribed set. Two forbidden counts suffice after preprocessing. A second approach produces a graph and an upper-bound certificate.
 
 [Joint support counts](preprints/joint-projections/) now include a proof of the four-pair correction and a reverse calculation of the cap-nine table. [Shared windows](preprints/shared-centers/) classify mixed radii for one centre and describe when pairwise tests for a shared clock suffice. [Bounded timing changes](preprints/timing-blocks/) study the seven existing recordings. A further acquisition attempt yielded no additional complete meeting.
+
+## 20 December 2026 · A least expansion for common timing
+
+[Clock repair](preprints/clock-repair/) gives a verifiable optimum or a permanent obstruction when each radius has its own expansion rate. Removing a whole observation removes both of its constraints. The [fixed-tolerance study](preprints/shared-centers/) reduces triple checks to a selected pair and observations with exterior slopes.
+
+[Masked capacity](preprints/masked-capacity/) adds proofs for partition tables, bounds for a sparse sweep and a checkable format for excluding a larger size. The formal matching argument is conditional on barrier existence. [Two changes of annotation time](computations/timing-blocks/double.md) reuse seven meetings with a separate calculation of the minima.
+
+[Joint support counts](preprints/joint-projections/) now include Lean evaluations for caps zero through two. The [reverse calculation](computations/joint-projections/reverse.py) previously handled small caps incorrectly when called directly. The cap-three and cap-nine command-line tables are unchanged. [Small cases](computations/joint-projections/small.py) check the correction.

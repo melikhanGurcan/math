@@ -36,7 +36,9 @@ We determine the loss in coverage when receivers share hidden windows.
 For freely chosen arrival times we classify all losses, including gaps
 at zero radius. For one centre and a common clock shift we prove when
 pairwise tests suffice. We give a sweep for two clock coefficients
-and obstructions for any three distinct coefficients.
+and obstructions for any three distinct coefficients. With arbitrary
+slopes one tight pair suffices for all remaining triple tests. We give
+a scan with a sharp bound on the number of clock increases.
 
 \heading{1 \quad When do the individual optima agree?}
 Fix all predicted times and remove arrivals explained by visible peaks.
@@ -470,9 +472,190 @@ proofs. The Python implementation agrees with direct integer shift
 enumeration on 42,336 small configurations. With integer endpoints
 the reduction yields integer witnesses. No operational timing is claimed.
 
-\par\textbf{Reference}\par
-[1] M. G\"urcan. Source counts with hidden acoustic peaks. Research draft,
-20 December 2026. Companion paper in this collection.\par
+\newpage
+\normalsize
+\heading{8 \quad A single pair common to the triple tests}
+
+Fix a finite list of rows. Row $i$ requires
+\[
+    \ell_i(c)=a_i+s_ic\ \le z\le\ b_i+s_ic=u_i(c),\qquad L\le c\le U .
+\]
+Widths may differ or vanish. All clocks and times are real. Reject
+$L>U$ even for an empty list, and reject a reversed row $a_i>b_i$.
+Otherwise the empty list is feasible. Here we ask to hit every given row.
+
+Each row, including its clock bound, defines a convex region in the
+$(c,z)$ plane. The classical Helly theorem [2] already gives an
+infeasible subfamily of at most three rows whenever the list fails.
+We specify which two rows can be held fixed in the triple tests.
+
+Assume each pair has a common placement somewhere in the clock box.
+In an ordered pair $s_i<s_j$, the constraint $\ell_i(c)\le u_j(c)$
+requires $c\ge(a_i-b_j)/(s_j-s_i)$. Set
+\[
+    x=\max\left(\{L\}\cup
+       \left\{\frac{a_i-b_j}{s_j-s_i}\ :\ s_i<s_j\right\}\right).       \tag{4}
+\]
+Thus $x\le U$. Every solution has $c\ge x$.
+
+\begin{thm}
+If $x=L$, a placement exists there. Otherwise choose \emph{any} pair
+$p,q$ attaining (4), with $s_p<s_q$. Put $z_*=\ell_p(x)=u_q(x)$.
+All rows with $s_p\le s_i\le s_q$ hold at $(x,z_*)$. For every exterior
+slope, the triple $p,q,i$ is feasible somewhere in the clock box if and
+only if row $i$ holds at $(x,z_*)$. Thus a single failed test supplies a
+three-row obstruction. If all pass, $x$ is the earliest feasible clock.
+\end{thm}
+
+\textit{Proof.}
+At $x$, all inequalities $\ell_i\le u_j$ with $s_i<s_j$ hold by
+construction. For $s_i\ge s_j$ the difference $\ell_i-u_j$ is
+nondecreasing. It is nonpositive at some allowed clock by the pair
+hypothesis, hence at $L$. If $x=L$, take the largest lower endpoint.
+
+Now $x>L$. Inside the slope range, $\ell_i(x)\le u_q(x)$ and
+$\ell_p(x)\le u_i(x)$ follow from (4) or from a constant difference
+when slopes coincide. In particular both pivot rows hold at the proposed
+point. For any triple containing them, every witness has clock $c\ge x$.
+For the two inequalities just displayed, each either follows from (4)
+or has nondecreasing difference and holds at $c$, hence at $x$. This proves
+necessity. The proposed placement proves sufficiency. Pair feasibility
+makes every resulting conflict minimal.\hfill$\square$
+
+\textbf{Example.}
+Take predictions $0,c+3,2c$ with radius one on $[-1,1]$.
+Pairs $(1,2),(1,3),(2,3)$ can meet at clocks $-1,0,1$, respectively. Rows two and three force $x=1$ and
+$z_*=3$. Row one ends at time one. All three cannot be served.
+
+\newpage
+\heading{9 \quad A scan in order of increasing slope}
+
+There is no need to form a quadratic table for (4). Combine rows of
+the same slope using their largest $a$ and smallest $b$. Keep an original
+index for each extremum. Reject a reversed intersection with its two
+indices. Write $g$ for the number of distinct slopes and $n$ for the
+number of original rows.
+
+\textbf{Pair check.}
+For each group $j$ after the first, require
+\[
+     \max_{i<j}\ell_i(U)\le u_j(U),\qquad
+     \ell_j(L)\le\min_{i<j}u_i(L).
+\]
+The two extrema update in constant time. For a pair of different slopes
+the two cross inequalities specify a lower and an upper bound on $c$.
+These bounds are ordered because each interval has nonnegative width.
+The displayed tests are precisely what remains to intersect the clock
+box. A failure also violates one cross inequality between two original
+rows throughout that box.
+
+\textbf{Updating the clock.}
+Start at $x=L$. Keep a deque of lower lines in increasing slope order.
+They form the upper envelope of the processed lower lines on $[x,\infty)$.
+The first line wins at $x$ and the successive switching clocks strictly
+increase. Resolve a tie at the front in favour of the steeper line.
+
+\begin{enumerate}
+\setlength\itemsep{2pt}
+\item Before inserting group $j$, while the front line $p$ exceeds $u_j$
+at $x$, raise $x$ to $(a_p-b_j)/(s_j-s_p)$ and record $(p,j)$.
+Remove the front while the next line reaches or exceeds it at $x$.
+\item Next insert the lower line. For consecutive lines $i,k$ put
+$t_{ik}=(a_i-a_k)/(s_k-s_i)$. While the last two old lines $i,k$
+satisfy $t_{ik}\ge t_{kj}$, remove $k$ and repeat. Append $j$ and
+apply the same front removal rule as in step 1.
+\end{enumerate}
+
+\textbf{Justification.}
+A front removal is permanent since the steeper line stays above.
+A back removal preserves the envelope because the middle line can
+beat both neighbours only between its two switches. Once the switches
+increase, the last surviving old line wins just before the new switch,
+and the inserted line wins thereafter. Trimming then restricts the
+envelope to the current domain. These are monotone hull operations [3].
+
+Every strict raise enforces a necessary lower bound from a processed
+pair. Upon leaving the loop, the entire previous envelope is at most
+$u_j(x)$. Earlier lower bounds persist since $x$ only increases.
+Thus the final clock equals (4), and if $x>L$ the last recorded pair
+attains it. Section 8 recovers the witness or a conflict using original
+indices.
+
+Each line enters once and leaves at most once. Between successive raises
+for the same group the front must change. The scan therefore takes
+$O(n)$ arithmetic operations after sorting, or $O(n\log(n+1))$ including
+sorting. It uses $O(g)$ working storage on sorted input. The supplied program also
+materializes the sorted list in $O(n)$ space. These counts
+exclude bit costs. Linear-time planar linear programming is classical
+[4]. Our aim is a short checkable explanation for this data model.
+
+\newpage
+\heading{10 \quad A sharp bound for the number of clock increases}
+
+\begin{thm}
+For $g\ge2$, the scan in Section 9 makes at most $2g-3$ strict clock
+increases. Equality is possible for every such $g$, with intervals of
+one common positive width. With fewer than two groups no raise occurs.
+\end{thm}
+
+\textit{Proof.}
+There are at most $g-1$ last raises, one for each group after the first.
+Every other raise loses its front line before the next raise for that
+same group. This deleted line cannot be one of the last two input
+lines. There must already be a later line on the deque and a further
+line currently being processed. Each deleted line is charged at most
+once. This gives at most $g-2$ additional raises.
+
+Index the groups by $j=0,\ldots,g-1$. Use $[0,2g]$ and
+\[
+    \ell_j(c)=-j^2+jc,\qquad u_j(c)=\ell_j(c)+1/2 .
+\]
+Every pair $i<j$ meets at $i+j$. Group one raises the clock to $1/2$.
+For $j\ge2$, the clock before processing $j$ is $2j-7/2$. The front
+is $j-2$ followed by $j-1$. Their switch is $2j-3$. The first raise
+to $2j-9/4$ passes this switch. The new front $j-1$ requires a further
+raise to $2j-3/2$. Inserting $j$ leaves $j-1,j$ with switch $2j-1$,
+as required by induction. These are all the raises.\hfill$\square$
+
+\begin{center}
+\begin{tikzpicture}[x=2.25cm,y=.66cm]
+\draw[->] (0,-1.4)--(0,2.4) node[left] {$z$};
+\draw[->] (0,0)--(3.35,0) node[right] {$c$};
+\draw[blue!65!black,line width=1pt] (0,0)--(1,0)--(3.1,2.1);
+\draw[gray,dashed] (1,0)--(2.8,0);
+\draw[red!65!black,line width=.9pt] (1.1,-1.3)--(2.85,2.2);
+\draw[gray,dashed] (2.5,1.5)--(2.5,0);
+\foreach \x/\y/\t in {.5/0/{1/2},1/0/{1},1.75/0/{7/4},2.5/1.5/{5/2}}{
+ \fill (\x,\y) circle (1.5pt);
+ \node[below,fill=white,inner sep=1.2pt] at (\x,-.17) {$\t$};}
+\node[blue!65!black,above] at (.51,.1) {$\ell_0$};
+\node[blue!65!black,above] at (1.78,1) {$\ell_1$};
+\node[red!65!black,right] at (2.91,1.55) {$u_2$};
+\end{tikzpicture}
+
+{\small Group two raises the clock twice. The first intersection misses the active line.}
+\end{center}
+
+\small
+\textbf{Checks.}
+\texttt{SharedTriple}, \texttt{SharedTriplePivot} and
+\texttt{SharedTripleScan} formalize the decision, pivot, earliest-clock
+and line deletion results and the two-raise arithmetic. The full deque
+invariant, complexity and sharp count have written proofs. On 14,535
+small queries and 246 additional cases, exact event enumeration agreed
+with the scan. The small set gave 939 minimal triples. The count bound
+was attained in 32 tests up to $g=1,024$. These are synthetic checks.
+
+\par\textbf{References}\par
+[1] M. G\"urcan. Source counts with hidden acoustic peaks. Companion
+research draft, 20 December 2026.\par
+[2] L. Danzer, B. Gr\"unbaum and V. Klee. Helly's theorem and its
+relatives. \emph{Convexity}, AMS, 1963.\par
+[3] A. M. Andrew. Another efficient algorithm for convex hulls in two
+dimensions. \emph{Inform. Process. Lett.} 9 (1979), 216--219.\par
+[4] N. Megiddo. Linear-time algorithms for linear programming in
+$\R^3$ and related problems. \emph{SIAM J. Comput.} 12 (1983).
+DOI 10.1137/0212052.\par
 \textbf{Research disclosure.}
 Melikhan G\"urcan developed a proprietary AI research architecture at
 Dizzy Audio Yaz\i l\i m A.\c S. OpenAI ChatGPT and Codex assisted with

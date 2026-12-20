@@ -11,7 +11,7 @@ For each fixed input, write $P$ for the set of counts on all supports and $Q$ fo
 
 ## Results
 
-If every member of $Q$ is at most $k$, all active extra rows lie within the final $3k$ positions. The bound is sharp for every positive $k$. To decide joint realizability over every positive length, test ordinary inputs of lengths 1 through $3k+2$ and inputs of length $3k$ whose initial pair is absent. Each digit takes one of seven possible values. The original decision theorem uses the second test alone from length $3k+3$. Appendix B sharpens this threshold to $3k$ for positive $k$. Appendix C includes the case $k=0$.
+If every member of $Q$ is at most $k$, all active extra rows lie within the final $3k$ positions. The bound is sharp for every positive $k$. For such $k$, to decide joint realizability over every positive length, test ordinary inputs of lengths 1 through $3k+2$ and inputs of length $3k$ whose initial pair is absent. Each digit takes one of seven possible values. The original decision theorem uses the second test alone from length $3k+3$. Appendix B sharpens this threshold to $3k$ for positive $k$. Appendix C includes the case $k=0$.
 
 The [table](../../computations/joint-projections/) gives all forty possible pairs for $Q$ contained in the range 0 through 3. Thirty-six of them occur at each length from nine onwards. The remaining four contain zero and occur only on short chains.
 
@@ -32,6 +32,18 @@ Let $I_j=\{0,\ldots,j\}$ and suppose $Q\subseteq I_k$. Each attainable pair has 
 | $0\notin P$ | Every length from a unique first length $a$, with $3\le a\le 3\max(1,k)$ |
 
 The least common threshold is $3\max(1,k)$. In particular it is three when $k=0$. The pair $(I_0,I_0)$ is present at length two and gone at length three.
+
+## How many distinct pairs occur at each length?
+
+Theorem 5 gives the following exact counts. The last column counts distinct pairs in the union over all positive lengths.
+
+| Cap on $Q$ | Length 1 | 2 | 3 | 4 | 5 | Every length from 6 | Short exceptions | All lengths |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| 0 | 0 | 1 | 1 | 1 | 1 | 1 | 1 | 2 |
+| 1 | 1 | 3 | 4 | 4 | 4 | 4 | 3 | 7 |
+| 2 | 1 | 4 | 6 | 10 | 11 | 12 | 4 | 16 |
+
+At cap zero, the unique pair changes from $(\{0\},\{0\})$ at length two to $(\varnothing,\varnothing)$ at length three. Looking only at the number of pairs would miss the change. At any cap, the number of short exceptions is the number of entries of the list $0,1,1,2$ at most $k$, counting both occurrences of one. The [witness table](../../computations/joint-projections/small.json) gives explicit words for every persistent pair in the three rows.
 
 ## Does a second enumeration give the same count?
 
@@ -63,10 +75,12 @@ The formal declarations below are in `IntervalCertificates.Pentagons.Projection.
 | Persistence, Theorems 3 and 4 | [persistenceVerified, stableVerified, singleVerified, tailVerified, onsetIff](../../lean/IntervalCertificates/JointTriple.lean) |
 | Filtered forward enumeration, deduplication and the four-pair difference | [JointCount](../../lean/IntervalCertificates/JointCount.lean) |
 | Backward pruning under context coverage and entry cost conditions | [JointCountReverse](../../lean/IntervalCertificates/JointCountReverse.lean) |
+| Theorem 5, executable scan, exact correction at every cap and totals at caps zero through two | [scan_spec, all_lengths, exact_total, verified_tally, counts](../../lean/IntervalCertificates/JointSmall.lean) |
+| Theorem 5, fixed-length spectra and sizes at every positive length for these three caps | [fixed_length, size_eq, beyond, fixed_counts](../../lean/IntervalCertificates/JointSmallLengths.lean) |
 
 In the nested namespace `Growth`, `cannotStartEarlier` gives the lower bound. `stableVerified` applies `stableAtTriple` after proving the correspondence with the original trajectories and all four finite comparisons. The proof checks the coverage of each layer and every witness in Lean. It uses full natural-number updates when a payment could move a count outside the stored byte.
 
-The Lean theorems prove the filtered forward recurrence and the identity between its output keys and the attainable pairs. They also justify the abstract pruning rule used for backward counting. The graph instantiation, program execution and large numerical totals remain computational checks. The cost of the decision procedure remains open.
+The Lean theorems prove the filtered forward recurrence and the identity between its output keys and the attainable pairs. Lean also evaluates the small cases in Theorem 5 and justifies the abstract pruning rule for backward counting. The [separate calculation](../../computations/joint-projections/small.py) compares the two directions and checks witnesses. The backward graph instantiation, Python execution and numerical totals for larger caps remain computational checks. The cost of the decision procedure remains open.
 
 ## Citation
 

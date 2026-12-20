@@ -7,6 +7,8 @@
 
 Melikhan Gürcan developed a **proprietary AI research architecture** at Dizzy Audio Yazılım A.Ş. to investigate mathematical questions arising from acoustic inverse problems. The system supported this work on sparse certificates in linear optimization. The formal proofs and exact calculations can be checked without access to it.
 
+**How much extra timing tolerance restores agreement?** Three windows can agree in pairs yet fail to share a common time. In the example below, expanding every radius by $1/8$ suffices. If only the middle window can grow it needs $1/4$. For any finite number of observations, at most three explain a positive minimum or rule out all finite expansions in this model. [Read the paper](preprints/clock-repair/) · [Check the exact radius](lean/IntervalCertificates/ClockRepairRadius.lean) · [Try the example](computations/clock-repair/)
+
 **How many forbidden counts determine a local capacity?** At most two, once the graph profiles have been computed. The same two tests decide every proposed size of one delay group. In a six-label example, changing the total number of sites from seven to ten lowers the capacity of that group from five to four. [Read the paper](preprints/masked-capacity/) · [Check the crossing argument](lean/IntervalCertificates/GroupCross.lean) · [Run the calculations](computations/masked-capacity/)
 
 **Can a fixed layout accept another site?** Two sites can already prevent adding a third, however many empty groups remain. Planning for a known increase in advance costs at most one group beyond redesign. In a different model allowing new edges in occupied groups, one choice stops after three additions while another allows ten. [Read the paper](preprints/anchored-sites/) · [Inspect the installation test](lean/IntervalCertificates/GroupAnchoredSchedule.lean) · [Check the unbounded gap](lean/IntervalCertificates/GroupGreedy.lean)
@@ -39,9 +41,9 @@ Melikhan Gürcan developed a **proprietary AI research architecture** at Dizzy A
 
 ## Reproduce the evidence
 
-The [claim index](CONTENTS.md) separates the scope of each result. For example, the [support count](preprints/joint-projections/) has a formal recurrence, including a four-pair correction. Two implementations agree on all 15,694 persistent pairs at cap nine. The numerical evaluation remains a computation.
+The [claim index](CONTENTS.md) separates the scope of each result. For example, the [support count](preprints/joint-projections/) has a formal recurrence, including a four-pair correction. Two implementations agree on all 15,694 persistent pairs at cap nine. The cap-nine evaluation remains a computation. The [evaluations for caps zero through two](lean/IntervalCertificates/JointSmallLengths.lean) cover all positive lengths in Lean.
 
-From the repository root use Python 3.11 or later. The 45 reference tables can be reproduced with the standard library. Repeating the optional signal extraction requires the original recordings and the dependencies listed with each study. For the formal proofs use the [pinned Lean environment](lean/).
+From the repository root use Python 3.11 or later. The 50 reference tables can be reproduced with the standard library. Repeating the optional signal extraction requires the original recordings and the dependencies listed with each study. For the formal proofs use the [pinned Lean environment](lean/).
 
 ~~~sh
 python3 -IB computations/verify.py
@@ -50,9 +52,15 @@ lake build
 lake env lean Audit.lean
 ~~~
 
-The audit reports the axioms of 1,351 selected declarations. It does not measure how much of each paper has been formalized. The [catalogue](CONTENTS.md) distinguishes machine-checked results, written proofs and finite computations.
+The audit reports the axioms of 1,474 selected declarations. It does not measure how much of each paper has been formalized. The [catalogue](CONTENTS.md) distinguishes machine-checked results, written proofs and finite computations.
 
 ## Acoustic inverse problems
+
+[**How much extra timing tolerance restores agreement?**](preprints/clock-repair/paper.pdf)
+
+Consider the predictions $0$, $c+3/4$ and $2c$ for a clock variable between $-1$ and $1$. The middle prediction stays $3/4$ from the average of the others. With equal initial radii $1/4$, any common time at an extra radius $r$ requires $2(1/4+r)\ge 3/4$. At $r=1/8$, clock zero and time $3/8$ work. The paper treats unequal expansion rates, including zero, and asks which measurements can be removed to improve a fit.
+
+[Article and citation](preprints/clock-repair/) · [Clock recovery](lean/IntervalCertificates/ClockRepair.lean) · [Observation removal](lean/IntervalCertificates/ClockRepairDelete.lean) · [Calculation](computations/clock-repair/)
 
 [**Two forbidden counts determine local acoustic capacity**](preprints/masked-capacity/paper.pdf)
 

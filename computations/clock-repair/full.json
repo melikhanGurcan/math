@@ -1,0 +1,107 @@
+{
+  "grid": 5850,
+  "seeded": 4096,
+  "cases": {
+    "zero": 2168,
+    "edge": 4012,
+    "triple": 802,
+    "fixed": 2964
+  },
+  "rejected": 8,
+  "deletion": {
+    "queries": 512,
+    "infeasible_to_feasible": 14,
+    "strictly_smaller": 114
+  },
+  "examples": [
+    [
+      "empty",
+      "0",
+      "-1",
+      "0",
+      [
+        "zero"
+      ]
+    ],
+    [
+      "equal slopes",
+      "3/2",
+      "-1",
+      "1/2",
+      [
+        "edge",
+        1,
+        0
+      ]
+    ],
+    [
+      "endpoint",
+      "1",
+      "-1",
+      "0",
+      [
+        "edge",
+        1,
+        0
+      ]
+    ],
+    [
+      "uniform",
+      "1/2",
+      "0",
+      "3/2",
+      [
+        "upper",
+        0,
+        1,
+        2
+      ]
+    ],
+    [
+      "middle moves",
+      "1",
+      "0",
+      "1",
+      [
+        "upper",
+        0,
+        1,
+        2
+      ]
+    ],
+    [
+      "fixed triple",
+      null,
+      null,
+      null,
+      [
+        "upper",
+        0,
+        1,
+        2
+      ]
+    ],
+    [
+      "inverted",
+      "1",
+      "0",
+      "1",
+      [
+        "edge",
+        0,
+        0
+      ]
+    ],
+    [
+      "fractions",
+      "10/3",
+      "-1",
+      "7/3",
+      [
+        "edge",
+        1,
+        0
+      ]
+    ]
+  ]
+}

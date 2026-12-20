@@ -184,6 +184,7 @@ def direct(word):
 
 
 def run(k):
+    check(type(k) is int and k >= 0, "nonnegative integer cap")
     sizes, graphs = zip(machine(False), machine(True))
     cases = contexts(graphs)
     hide = normalizers(cases, k)
@@ -199,7 +200,7 @@ def run(k):
     cap = marker << 1
     layers = []
     states = {START}
-    for _ in range(3*k):
+    for _ in range(3*max(1,k)):
         nxt = set()
         for x in states:
             for y in steps(x):
@@ -219,9 +220,11 @@ def run(k):
         layers.append([len(states), len(freq)])
     pairs = sorted(freq)
     check(all(q <= p and not (p & 1) and (q | p) == p for p, q in pairs), 'containment')
+    # Among the four interval pairs at length two keep Q maxima at most k.
+    extra = sum(t <= k for t in (0, 1, 1, 2))
     summary = dict(cap=k, raw_states=sizes, live_states=list(map(len, graphs)),
                    contexts=len(cases), direct_checks=checked, layers=layers,
-                   persistent=len(pairs), total=len(pairs)+4,
+                   persistent=len(pairs), total=len(pairs)+extra,
                    pairs_digest=hashlib.sha256(json.dumps(
                        pairs, separators=(',', ':')).encode()).hexdigest())
     return summary, pairs

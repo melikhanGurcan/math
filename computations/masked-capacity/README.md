@@ -41,3 +41,41 @@ Both runs cover every quorum from two to the label count and all drop budgets fr
 The small certificate checks cover the entire two- and three-label sets. For four labels they use the short run's cap and target with drop budget two. The checker rejects 15 deliberate mutations, including missing branches, reused optional edges and failed lower witnesses. The larger examples use complete and irregular masks. A recorded edge candidate count is the number of subsets a full enumeration would visit. A block split is a trial first block before compulsory-edge pruning. The operations have different costs.
 
 These checks use synthetic local inputs. Some have no physical joint realization. The stored proof trees are mathematical examples. Use trusted data and suitable resource limits, since the integer tables and recursive search can be large.
+
+## Partition witnesses and a separate reader
+
+The checks for Sections 8–11 of the paper use the same small queries. Run them here.
+
+~~~sh
+python3 -IB certificates.py > repeated.json
+cmp repeated.json certificates.json
+python3 -IBO certificates.py > optimized.json
+cmp optimized.json certificates.json
+python3 -IB certificates.py --full > repeated-full.json
+cmp repeated-full.json certificates-full.json
+~~~
+
+Try this in a Python session in this directory. The six-label instance now has seven sites in total.
+
+~~~python
+from solver import Instance
+from potential import Partitions
+from frontier import advance
+from reader import Reader
+
+x = Instance(6, 4, 3, 7, frozenset({6, 7}), 0, 32767)
+proof = Partitions(x).issue(x)
+print(Reader(x).verify(x, proof), len(proof[1]))  # 5 28
+graph, records, stats = advance(x, 1)
+print(graph.bit_count(), stats["trials"])         # 5 71
+graph, records, stats = advance(x, 1, 6)
+print(graph, records == proof[1])                 # None True
+~~~
+
+- `potential.py` keeps the best internal edge count and a first block for each attainable exact charge. It scans every relevant forbidden count and reconstructs a graph and any required partition. This producer uses an exponential subset table.
+- `frontier.py` sweeps a single matching limit `j` using just the states it visits. Without a threshold, `advance` returns a maximizing graph and the full prefix scores. With threshold `m`, it drops prefixes that cannot reach `m` even with all remaining permitted edges, and clips scores at `m`. In this mode a returned graph need only meet the threshold. In either mode `None` means no qualifying graph. The statistics give the actual number of first-block trials, the exact worst case before threshold pruning (`maximum`, Theorem 4), and an upper bound (`bound`) obtained by counting marked subsets separately for each charge and each number of skipped and chosen labels.
+- `reader.py` checks a certificate against the supplied validated instance. It has no solver imports. It scans sets of `t-1` labels for the incident-label test unless the complete graph on those labels already has too few edges. It then checks local score inequalities for one matching limit when required. It uses no matching algorithm. The label scan may itself be exponential. The reader returns the capacity or `None` for certified infeasibility. Invalid proofs raise `ValueError`.
+
+A JSON proof is `[lower, records]`. The lower witness is `null` for infeasibility or `[edge_mask, cut]`. A cut, when required, is `[separator_mask, block_masks]`, otherwise `null`. The blocks partition the labels outside the separator. Each upper record is `[remaining_mask, exact_charge, score]`. All masks except the edge mask use bit `i` for label `i`. A graph with zero edges has mask zero. Both stored tables include two complete proofs under `examples`.
+
+The short check covers 9,056 queries. The extended check covers all 402,392 queries of the earlier full enumeration, with 227,988 infeasible, 146,631 nonempty upper tables and 30,655 lower witnesses using partitions. Both runs compare 2,247 matching limits across 759 mask pairs and test 68 proof corruptions. Every one of the 212 unpruned sweeps with no installed edges reaches the predicted trial count. The larger complete-mask checks measure a single matching limit. For more than twelve labels they skip the dense producer and certificate reader. These are deterministic checks of synthetic inputs.

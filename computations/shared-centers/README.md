@@ -55,3 +55,33 @@ python3 -IBO mixed.py
 **Shared shift.** Use the six nonempty closed intervals with integer endpoints in $[0,2]$, including singleton intervals. Each family is a multiset of zero through three intervals. Use all ordered pairs of families and the six shift intervals with integer endpoints in $[-1,1]$. Check the returned centre and shift directly. Compare the sweep with enumeration of each integer shift, recomputing the peak over all lower endpoints. Integer inputs admit integer witnesses by the endpoint reduction in Section 7. The reference tests membership directly without using the sweep or its depth routine. The pair tests independently check joint coverage. All 42,336 cases agree. In 11,940 cases every index can be covered. In 4,332 cases the shift interval includes zero and permitting a shift improves on the nominal score.
 
 All counts describe deterministic checks over related synthetic cases. The tests use exact integers, and do not measure running time on physical recordings.
+
+## Affine clocks and a tight pair
+
+[Scan and checker](triples.py) · [Reference output](triples.json) · [Triple theorem](../../lean/IntervalCertificates/SharedTriplePivot.lean) · [Scan lemmas](../../lean/IntervalCertificates/SharedTripleScan.lean)
+
+~~~sh
+python3 -IB triples.py > reproduced.json
+cmp reproduced.json triples.json
+python3 -IBO triples.py > reproduced.json
+cmp reproduced.json triples.json
+~~~
+
+Pass a list of triples `(slope, lower intercept, upper intercept)` to `scan(rows, left, right)`. Use integers or standard Python fractions. Each row requires $a_i+s_i c\le z\le b_i+s_i c$ with one common clock $c$ and centre $z$. Both clock endpoints are included.
+
+The first two return values are an earliest witness and an empty conflict, or `None` and up to three original zero-based indices. A reversed clock box fails even for an empty list. A reversed row needs one index. The remaining return values record the last pair that raised the clock, if any, and the number of raises. The scan groups equal slopes and keeps the original indices of both extrema. It computes the maximum of the left endpoint and all $(a_i-b_j)/(s_j-s_i)$ with $s_i<s_j$ after checking all pairs through prefix extrema. This takes $O(n)$ arithmetic operations after sorting $n$ rows. The supplied implementation stores the sorted list, using $O(n)$ space.
+
+The reference enumerates the left endpoint and every crossing of a lower and an upper line with different slopes inside the box. At each event it tests the largest lower endpoint against all upper endpoints. Each negative answer is checked again on the reported rows and on each one-row deletion, always retaining the clock box. For a positive answer the checker verifies every row. The reference comparison also checks that the clock is earliest.
+
+Take every multiset of zero to four rows from the product of the slopes $-1,0,1,2$ and the intervals $[-1,-1],[-1,1],[0,0],[1,1]$. Use three clock boxes $[-1,1],[0,0],[-1,0]$.
+
+| Outcome | Queries |
+|---|---:|
+| Joint witness | 5,091 |
+| Minimal pair conflict | 8,505 |
+| Minimal triple conflict | 939 |
+| Total | 14,535 |
+
+For every final clock above the left endpoint, the program checks every pair attaining the maximum, including ties in 2,118 queries. It tests 3,734 exterior rows against the corresponding triple decisions. The 246 additional cases include rational data, unordered slopes, duplicates and reversed intervals. Six deliberately corrupted answers are rejected.
+
+The sharp family in Section 10 attains $2g-3$ raises for all 32 tested sizes $g=2,\ldots,30,64,257,1024$. The largest case takes 2,045 raises. These tests check the count and the witness or conflict, without enumerating all events. The general count and its sharpness have written proofs. All data here are synthetic.

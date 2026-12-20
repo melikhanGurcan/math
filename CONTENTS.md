@@ -2,6 +2,15 @@
 
 ## Acoustic inverse problems
 
+[How much extra timing tolerance restores agreement?](preprints/clock-repair/paper.pdf) · [LaTeX](preprints/clock-repair/paper.tex) · [Article map](preprints/clock-repair/)
+
+| Claim | Evidence |
+|---|---|
+| Feasibility from comparisons on at most three observations | [eliminate](lean/IntervalCertificates/ClockRepair.lean) |
+| Exact least expansion or permanent obstruction | [weighted and radius](lean/IntervalCertificates/ClockRepairRadius.lean) |
+| Deletion decision at a proposed tolerance | [smallLine and branch](lean/IntervalCertificates/ClockRepairDelete.lean) |
+| Optimization by deletion and cost bounds | Section 4 written argument and [exact small comparisons](computations/clock-repair/) |
+
 [Two forbidden counts determine local acoustic capacity](preprints/masked-capacity/paper.pdf) · [LaTeX](preprints/masked-capacity/paper.tex) · [Article map](preprints/masked-capacity/)
 
 | Claim | Evidence |
@@ -10,6 +19,8 @@
 | Two tests suffice simultaneously for every trial size of a slot | [sizeIff, crossing and two](lean/IntervalCertificates/GroupCross.lean) |
 | Small conflicts, disjoint deletions and exact search | [compact and packing](lean/IntervalCertificates/GroupMask.lean), [solveExact and enclose](lean/IntervalCertificates/GroupMaskSearch.lean), [exactCertificate](lean/IntervalCertificates/GroupMaskBound.lean) |
 | Two profile algorithms and complexity bounds | Written proofs in Sections 4 and 5. [Calculation and certificate checker](computations/masked-capacity/) and [extended comparison](computations/masked-capacity/full.json) |
+| Partition tables and the matching condition | [Decomposition](lean/IntervalCertificates/GroupCut.lean), [entries](lean/IntervalCertificates/GroupCutTable.lean), [profiles](lean/IntervalCertificates/GroupCutProfile.lean) and [matching](lean/IntervalCertificates/GroupCutMatching.lean). Completeness uses existence of Tutte–Berge barriers as a hypothesis. |
+| Trial count and certificates | [Bound](lean/IntervalCertificates/GroupCutSparse.lean), [reachability](lean/IntervalCertificates/GroupCutReach.lean), [least prefix table](lean/IntervalCertificates/GroupCutFrontier.lean) and [reader](computations/masked-capacity/reader.py). Exact worst-case sum and asymptotics are written proofs. |
 
 [Adding pulse sites without moving the original layout](preprints/anchored-sites/paper.pdf) · [LaTeX](preprints/anchored-sites/paper.tex) · [Article map](preprints/anchored-sites/)
 
@@ -21,6 +32,10 @@
 | Section 6, unbounded gap for maximal choices | [minimumCover and unbounded](lean/IntervalCertificates/GroupGreedy.lean) · [Independent small graphs](computations/anchored-sites/) |
 
 **Extensions to related studies**
+
+* [All positive lengths](preprints/joint-projections/) at caps 0, 1 and 2. [Calculation](lean/IntervalCertificates/JointSmall.lean) and [totals](lean/IntervalCertificates/JointSmallLengths.lean).
+* [Shared clock tests](preprints/shared-centers/). [Triples](lean/IntervalCertificates/SharedTriple.lean), [one tight pair](lean/IntervalCertificates/SharedTriplePivot.lean) and [scan](lean/IntervalCertificates/SharedTripleScan.lean).
+* [Two timing changes](preprints/timing-blocks/). [Thresholds and attainment](lean/IntervalCertificates/PairedDouble.lean) and [numerical study](computations/timing-blocks/double.md).
 
 * [Shared centres, Section 5](preprints/shared-centers/). [All scores](lean/IntervalCertificates/SharedCenterSharp.lean) holds for at least two centres and arbitrary nonnegative radii. [Point histograms](lean/IntervalCertificates/SharedCenterPoint.lean) give the two-receiver classification at one centre. The [mixed one-centre theorem](lean/IntervalCertificates/SharedMixSpectrum.lean) treats arbitrary nonnegative radii. For a shared shift see the [two-coefficient test](lean/IntervalCertificates/SharedMixClock.lean) and [three-coefficient obstruction](lean/IntervalCertificates/SharedMixBoundary.lean). [Enumeration](computations/shared-centers/point.py).
 * [Timing changes, Sections 5–7](preprints/timing-blocks/). [Budget threshold](lean/IntervalCertificates/PairedBudget.lean), [tradeoff](lean/IntervalCertificates/PairedTradeoff.lean), [single change](lean/IntervalCertificates/PairedJump.lean). The [measurements](computations/timing-blocks/robustness.md) use previously available recordings. Sections 8–9 add [bounded changes](computations/timing-blocks/bounded.md) and [proofs about thresholds and selecting cuts](lean/IntervalCertificates/PairedLimit.lean).

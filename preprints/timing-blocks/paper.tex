@@ -608,6 +608,137 @@ One of 45 channels was retrieved, yielding no additional complete
 meeting. We kept the earlier panels separate. Sections 8 and 9 explore
 sensitivity on previously known data.
 
+\newpage
+\heading{10\quad A shared middle offset for two changes}
+
+Let the lookup offsets on three consecutive pieces be $x,y,z$.
+Choose cuts $0\le t\le u\le N$ with $u-t\ge M$ in retained seconds.
+Either end piece may be empty and offsets may repeat. Any single
+change can be represented when $2M\le N$, by extending the middle
+piece to the longer side. We now bound the \emph{total} change
+$|x-y|+|y-z|$ by $B$. Bounding each jump separately would allow
+twice the budget.
+
+For three nonempty bounded intervals $A,C,E$ define $d(I,J)$ to be
+the distance between their closures. For endpoints $a,b$ and $c,d$,
+this is $\max(0,a-d,c-b)$. Put
+\[
+ T=\max\{d(A,E),\ d(A,C)+d(C,E)\}.
+\]
+The first term matters. For three successive touching cells of width
+ten, the two consecutive gaps are both zero but the outer gap is ten.
+One middle offset must serve both changes.
+\begin{center}
+\begin{tikzpicture}[x=0.345cm,y=0.58cm]
+\foreach \x/\y/\z/\name in {0/10/2/A,10/20/1/C,20/30/0/E}{
+  \draw[line width=1.3pt] (\x,\z) -- (\y,\z);
+  \fill (\x,\z) circle (2.1pt);
+  \draw[fill=white] (\y,\z) circle (2.1pt);
+  \node[above,font=\small] at ({(\x+\y)/2},\z) {$\name$};
+}
+\draw[densely dotted] (10,2) -- (10,-0.85);
+\draw[densely dotted] (20,1) -- (20,-0.85);
+\draw[<->] (10,-0.7) -- (20,-0.7) node[midway,below,font=\small] {$T=10$};
+\foreach \x in {0,10,20,30} \node[below,font=\footnotesize] at (\x,-0.85) {$\x$};
+\end{tikzpicture}
+\end{center}
+
+
+\begin{thm}
+For closed intervals the minimum total change is $T$. Suppose instead
+that the intervals contain their left endpoints and omit their right
+endpoints unless these equal a common upper limit $R$. In this case
+a feasible triple exists exactly when $T<B$ or when $B\ge0$ and
+$A\cap C\cap E$ is nonempty.
+\end{thm}
+\begin{proof}
+Both terms are lower bounds by the triangle inequality and the two
+individual distances. Write the closed intervals as $[a,b],[c,d],[e,f]$.
+For any $B\ge T$, take
+\[
+ y=\max\{c,a-B,e-B,(a+e-B)/2\}.
+\]
+The inequalities defining $T$ give
+$y\le\min\{d,b+B,f+B,(B+b+f)/2\}$.
+Project $y$ onto the two outer intervals. Expanding the sum
+$\max(0,a-y,y-b)+\max(0,e-y,y-f)$ gives nine affine expressions,
+each at most $B$ by these bounds and $d(A,E)\le B$.
+
+In the second convention, two unequal points have distance strictly
+larger than the corresponding closed gap. Indeed the smaller point
+is below its right endpoint. If any consecutive choice differs,
+the sum of gaps is strictly below the cost. The outer gap is also
+strictly below it, even for equal outer choices. A common point
+costs zero. Finally, when $B>T$, move each closed minimizer inward
+by at most $(B-T)/4$. The middle displacement counts twice, so
+the budget still holds.
+\end{proof}
+
+\textbf{Five positions suffice for a reversal.}
+Use scores $(-1,-1,-1,0,0)$ and rows $OSSOS$ and $SOSOO$ on
+$[0,1)$ and $\{1\}$ respectively. The least contrast with one change
+is $1/6$. Taking the first row, the second, then the first at cuts
+$1,4$ gives $OOSOS$ and $-1/6$. Choosing both outer offsets
+sufficiently close to one admits this reversal for every $B>0$
+and $1\le M\le3$.
+
+\newpage
+\heading{11\quad Pruning cuts and measuring the second change}
+
+\textbf{A reusable comparison.}
+For a piece with counts $n,m$ and sums $v,w$ in $O,S$, encode
+$(v,v-n,-w,m-w)$. Lower is better in each coordinate if both final
+means lie strictly between zero and one. Indeed each mean has form
+$a/(a+b)$ with $a,b>0$, increasing in $a$ and decreasing in $b$.
+The sign of the second mean is reversed in the contrast.
+
+Start with the middle row everywhere. For a prefix use its vector
+minus that of the replaced piece. Discard it if an earlier prefix
+has all four differences no larger. Both prefixes can use the same
+suffix, and the earlier one leaves at least as much time between cuts.
+The comparison survives addition of the same remaining vector.
+Apply the reverse scan to suffixes, preferring the later cut. These
+orders preserve the tie rule of earliest $t$, latest $u$, then smallest
+ordered cell indices. We apply the comparison only after the tests in
+Section 8. The worst case may still require all pairs of cuts.
+
+\begin{center}
+\small
+\begin{tabular}{@{}lr rrr r@{}}
+\toprule
+Offset domain & Budget & $M=1$ & $M=60$ & $M=300$ & Dwell effect\\
+\midrule
+Continuous & $0$       & 0 & 0 & 0 & 0\\
+           & $0^+$     & 5 & 5 & 4 & 3\\
+           & $80$      & 14 & 14 & 12 & 8\\
+           & $80^+$    & 13 & 13 & 12 & 7\\
+           & $100$     & 14 & 14 & 13 & 7\\
+\midrule
+Eleven points & $1000$ & 14 & 14 & 8 & 12\\
+              & $2000$ & 14 & 14 & 14 & 8\\
+\bottomrule
+\end{tabular}
+\end{center}
+{\small Counts among fourteen dependent meeting--quota series where
+two changes yield a strictly smaller minimum than one at the same
+budget in milliseconds. Dwell effect counts strict increases from
+$M=1$ to $300$. Superscript $+$ denotes a right limit. The separate
+eleven-point grid uses $100$ ms spacing on $[-500,500]$.}
+
+\textbf{An open threshold can move.}
+In IS1004a at ten lags, $80$ ms permits the two-change minimum
+$146/555$ at cuts $36,243$ and offsets $430,429.75,500$ ms
+for $M=60$. One change still gives $2713/10286$ until the budget
+exceeds $80$. This explains one fewer strict improvement at $80^+$.
+No tested setting reverses a series' sign.
+
+\textbf{Checks.}
+All means remained defined. The two scans retained 16,989,632
+cut pairs across the two domains. A separate integer check used
+only unchanged-label runs to eliminate redundant cuts.
+\texttt{PairedDouble.lean} proves the thresholds and the share comparison.
+The search implementation and recorded series have separate tests.
+
 \small
 \textbf{Scope and sources.}
 Repeated seconds are dependent. These stresses do not estimate error

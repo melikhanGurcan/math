@@ -1,0 +1,294 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=1in,headheight=15pt,headsep=18pt,footskip=30pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage{tikz}
+\pdfinfoomitdate=1
+\pdftrailerid{}
+\pdfsuppressptexinfo=15
+\pdfinfo{
+ /Title (How much extra timing tolerance restores agreement?)
+ /Author <feff004d0065006c0069006b00680061006e0020004700fc007200630061006e>
+ /Creator () /Producer ()
+}
+\pagestyle{myheadings}
+\markright{\small\textsf{ACOUSTIC INVERSE PROBLEMS}\hfill\textsf{RESEARCH DRAFT}\qquad}
+\renewcommand{\baselinestretch}{1.08}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\setlength{\emergencystretch}{1em}
+\newcommand{\R}{\mathbb R}
+\newcommand{\ce}[1]{\left\lceil #1\right\rceil}
+\newcommand{\heading}[1]{\par\addvspace{9pt}{\large\bfseries #1\par}\nobreak}
+\newcommand{\A}{\mathsf A}
+\newcommand{\B}{\mathsf B}
+\newcommand{\C}{\mathsf C}
+\newtheorem{thm}{Theorem}
+\newcommand{\testset}{\mathcal T}
+\newcommand{\lp}[1]{a_{#1}+s_{#1}c}
+\newcommand{\up}[1]{b_{#1}+s_{#1}c}
+\begin{document}
+\thispagestyle{plain}
+{\small\textsf{ACOUSTIC INVERSE PROBLEMS}\hfill\textsf{20 DECEMBER 2026 \quad / \quad RESEARCH DRAFT}}\par
+\vspace{4pt}\hrule\vspace{13pt}
+{\LARGE\bfseries How much extra timing tolerance\\[2pt]restores agreement?\par}
+\vspace{5pt}
+{\large Melikhan G\"urcan}\hfill Dizzy Audio Yaz\i l\i m A.\c S. \enspace$\cdot$\enspace Istanbul, T\"urkiye\par
+\vspace{-3pt}
+{\small\textit{Correspondence}\enspace\texttt{team@dizzyaudio.com}\hfill\textit{Author}\enspace\texttt{melikhangurcan@hotmail.com}\par}
+\vspace{6pt}
+\textbf{Abstract.}
+A family of closed observation windows shares a clock parameter and one
+unknown time. Each window can widen at its own rate, which may be zero.
+We give the least common expansion parameter as a maximum of explicit
+ratios. Each ratio uses at most three observations. A positive numerator
+with zero denominator certifies permanent incompatibility. A single
+attaining comparison identifies at most three choices to explore when
+discarding observations to improve a positive optimum. The result
+includes ties, one-point clock ranges and empty families.
+
+\heading{1 \quad A discrepancy invisible in every pair}
+Let $-1\le c\le 1$. Three predictions of the same time are
+\[
+  y_1(c)=0,\qquad y_2(c)=c+3/4,\qquad y_3(c)=2c.
+\]
+Each prediction allows error $1/4$. Each pair can even be made equal,
+using $c=-3/4,\ 3/4,\ 0$ for pairs $12,23,13$, respectively.
+But a common time within $1/4$ of the first and last predictions lies
+within $1/4$ of their average $c$. The middle prediction is $3/4$ away
+from that average. Even the combined allowance of $1/2$ falls short.
+
+\begin{center}
+\begin{tikzpicture}[x=6.8cm,y=.63cm,font=\small]
+\foreach \y/\a/\b in {3/-.25/.25,2/.5/1,1/-.25/.25}{
+  \draw[line width=1.5pt,teal!75!black] (\a,\y)--(\b,\y);
+  \draw[teal!75!black] (\a,\y-.15)--(\a,\y+.15) (\b,\y-.15)--(\b,\y+.15);
+}
+\foreach \y/\a/\b in {3/-.375/.375,2/.375/1.125,1/-.375/.375}{
+  \draw[black,densely dashed] (\a,\y+.21)--(\b,\y+.21);
+}
+\draw[gray] (.375,.56)--(.375,3.57);
+\foreach \y/\i in {3/1,2/2,1/3} {
+  \node[left] at (-.43,\y) {Row \i};
+  \fill (.375,\y+.21) circle (1.6pt);
+}
+\foreach \x/\v in {-.25/{-1/4},0/{0},.375/{3/8},.75/{3/4},1/{1}}{
+  \node[below] at (\x,.6) {$\v$};
+}
+\end{tikzpicture}\\[-1pt]
+\small At $c=0$, the original windows (solid) first meet at $z=3/8$ after
+\\each radius grows by $1/8$ (dashed).
+\end{center}
+
+If only row 2 can widen, it must grow by $1/4$. If all three windows
+are fixed, no enlargement of any other row can help. We now derive a
+test that distinguishes these outcomes from the input data alone.
+
+\newpage
+\heading{2 \quad A finite list of scalar tests}
+
+Let $A$ be a finite set. The clock $c$ ranges over $[L,U]$ with $L\le U$.
+Choose real $a_i,b_i,s_i$ and rates $w_i\ge0$. At expansion $r\ge0$, seek
+\begin{equation}
+ a_i+s_i c-w_i r\ \le z\le\ b_i+s_i c+w_i r \qquad(i\in A).
+ \tag{1}
+\end{equation}
+Even a row with $a_i>b_i$ is allowed. Its two inequalities may become
+consistent after expansion. A rate of zero fixes both offsets.
+
+Build a list $\testset$ of pairs $(d,t)$ interpreted as $d\le tr$.
+Start with $(0,1)$. For each ordered pair $i,j$, including $i=j$, add
+\begin{equation}
+ d=a_i-b_j+(s_i-s_j)e_{ij},\quad t=w_i+w_j,\qquad
+ e_{ij}=\begin{cases}U&s_i<s_j,\\L&s_i\ge s_j.\end{cases} \tag{2}
+\end{equation}
+For each triple ordered by $s_i<s_j<s_k$, let $u=s_j-s_i$, $v=s_k-s_j$
+and $D=u+v$. Add both numerators
+\begin{align}
+ d^+ &= D a_j-v b_i-u b_k,\tag{3}\\
+ d^- &= v a_i+u a_k-D b_j,\tag{4}
+\end{align}
+each with denominator $t=v w_i+D w_j+u w_k$.
+No comparison requires dividing by a difference between equal slopes.
+
+\begin{thm}
+The clock and time in (1) exist at radius $r\ge0$ exactly when all
+comparisons in $\testset$ hold. If any comparison has $t=0<d$, no finite
+radius works. Otherwise the feasible radii form $[r_*,\infty)$, where
+\[
+  \boxed{\displaystyle r_* = \max_{(d,t)\in\testset,\ t>0} d/t.}
+\]
+A strictly positive optimum has a lower-bound certificate on at most
+three rows. An upper-bound certificate additionally gives $c,z$ satisfying
+every row at the proposed radius.
+\end{thm}
+
+\textbf{Necessity.}
+Subtract the upper bound of row $j$ from the lower bound of row $i$
+and minimize that difference over the allowed clock range. This gives
+(2). For (3), combine the upper bounds on $i,k$ with weights $v,u$ and
+compare to $D$ times the lower bound on $j$. The clock terms cancel
+because $v s_i+u s_k=D s_j$. Interchanging upper and lower gives (4).
+
+\newpage
+\heading{3 \quad Recovering the clock and certifying optimality}
+
+\textbf{Sufficiency.}
+Fix a radius that passes every comparison. Write $A_i=a_i-w_i r$ and
+$B_i=b_i+w_i r$. Use the first possible clock allowed by the increasing
+upper-minus-lower differences,
+\begin{equation}
+ x=\max\left(\{L\}\cup
+ \left\{\frac{A_i-B_j}{s_j-s_i}:s_i<s_j\right\}\right).\tag{5}
+\end{equation}
+By (2), $x\le U$. Write $l_i=A_i+s_i x$ and $h_i=B_i+s_i x$.
+Equation (5) gives $l_i\le h_j$ whenever $s_i<s_j$. Equal slopes use
+(2) directly. If $x=L$, the remaining pairs also pass by (2), so for a
+nonempty family take $z=\max_i l_i$. For an empty family use $z=0$.
+
+Suppose instead $x>L$. A maximizing pair $p,q$ in (5) has
+$s_p<s_q$ and $l_p=h_q$. Put $z=l_p$. Every $k$ with $s_k\le s_q$
+satisfies $l_k\le z$ and every $k$ with $s_k\ge s_p$ satisfies $z\le h_k$.
+Only two exterior cases remain.
+
+\begin{itemize}
+\item[$\bullet$] If $s_k<s_p$, (3) on $k,p,q$ gives
+$(s_q-s_k)l_p\le(s_q-s_p)h_k+(s_p-s_k)h_q$.
+Substitute $l_p=h_q=z$ to obtain $z\le h_k$.
+\item[$\bullet$] If $s_q<s_k$, (4) on $p,q,k$ gives
+$(s_k-s_q)l_p+(s_q-s_p)l_k\le(s_k-s_p)h_q$.
+Substitution yields $l_k\le z$.
+\end{itemize}
+Thus (1) holds. All rates in the scalar list are nonnegative. A zero
+rate either imposes no restriction or gives the stated obstruction.
+Every positive rate contributes a lower bound on $r$. The floor $(0,1)$
+guarantees a nonempty maximum, which is attained. This proves Theorem 1.
+\hfill$\square$
+
+\textbf{Interpreting a certificate.}
+The example on page 1 gives $d^+=1/2$ and $t=w_1+2w_2+w_3$.
+With three unit rates, (3) requires $r\ge1/8$. At $c=0,z=3/8$
+this bound is attained. With only the middle rate equal to one,
+$r=1/4$ is attained at $c=0,z=1/4$. If all three rates vanish,
+the same numerator certifies infeasibility at every radius.
+
+\textbf{Work per fit.}
+There are at most $1+n^2+2\binom n3$ entries for $n$ rows. They may
+be streamed, retaining a largest ratio and its indices. Formula (5)
+takes quadratic work. Given an attaining comparison and the two primal
+coordinates, a reader can certify the optimum with a single pass through
+the rows. These are arithmetic-operation bounds. Rational bit costs are
+separate.
+
+\newpage
+\heading{4 \quad Which rows could improve the fit?}
+
+The scalar comparisons also support a bounded deletion problem.
+A deletion removes a whole measurement, including both inequalities in
+(1). Clock limits and all retained coefficients stay fixed.
+
+\begin{thm}
+Suppose a comparison on row set $C$ has $d>0$. At every radius with
+$tr<d$, every feasible subfamily omits at least one member of $C$.
+In particular, if a finite optimum is positive, one attaining comparison
+gives such a set for every strictly smaller radius. A permanent
+obstruction gives such a set for every finite radius.
+\end{thm}
+
+\textbf{Proof.}
+A family retaining $C$ retains that same comparison. Its necessity
+contradicts $tr<d$. The floor comparison has $d=0$, so $C$ is nonempty
+and contains at most three indices. \hfill$\square$
+
+Let $R(A,m)$ denote the smallest expansion after dropping at most $m$
+rows, using $+\infty$ for an impossible fit. Write $v=R(A,0)$. Stop
+if $m=0$ or $v=0$. Otherwise choose the support $C$ of any positive
+attaining comparison or permanent obstruction, as appropriate. Then
+\[
+ R(A,m)=\min\left(\{v\}\cup
+   \{R(A\setminus\{i\},m-1):i\in C\}\right).
+\]
+Every child is feasible as a deletion choice. Conversely, any strict
+improvement must remove one of these rows, so it occurs in some child.
+This proves the recurrence even with ties. It visits at most
+$1+3+\cdots+3^m$ nodes before merging repeated subproblems.
+
+\textbf{The choice within a certificate matters.}
+Fix the clock at zero. Take three point observations $0,4,4$ with
+unit rates. The initial optimum is $2$ and a tight pair uses the first
+and second observations. Deleting the second leaves $0,4$ and gives
+no improvement. Deleting the first gives zero. A certificate restricts
+which branches to explore without endorsing one as an outlier.
+
+\textbf{Relation to earlier work.}
+Problem (1) is a three-variable linear program. With point observations
+and unit rates it is bounded-slope uniform linear approximation [1].
+Small supports and efficient optimization have classical precedents in
+fixed-dimensional linear programming [2]. Deletion is related to linear
+programming with violations [3], with a grouped cost here for removing
+both sides of one window. The contribution studied here is the explicit
+list for these data, its boundary cases and the checkable reduction.
+We make no general speed or priority claim.
+
+\newpage
+\heading{5 \quad Evidence and reproducibility}
+
+The accompanying code uses exact integers and rational numbers. Its
+second implementation eliminates the centre and then the clock. It
+combines every lower clock bound with every upper clock bound, which can
+involve four distinct indices. It does not construct the ordered triples
+in (3)--(4). For a returned optimum the reader recomputes the indicated
+lower bound, checks equality and evaluates every original inequality.
+A permanent obstruction is checked without a primal point.
+
+\begin{center}
+\begin{tabular}{lrr}
+\toprule
+Type of returned certificate & Short run & Extended run\\
+\midrule
+Zero expansion & 1,743 & 2,168\\
+Positive, one or two rows & 2,584 & 4,012\\
+Positive, three rows & 184 & 802\\
+Permanent obstruction & 1,467 & 2,964\\
+\midrule
+All comparisons & 5,978 & 9,946\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The two runs share 5,850 grid cases and the shorter random prefix.
+No disagreements occurred. Eight deliberately false certificates were
+rejected. The extended deletion check compared 512 queries with direct
+enumeration. In 14 queries the optimum became finite and in 114 a
+finite optimum decreased. All inputs are synthetic. The counts describe
+related test cases, not independent field observations.
+
+\textbf{Formal scope.}
+\texttt{ClockRepair} proves the test and reconstruction.
+\texttt{ClockRepairRadius} proves the weighted equivalence and the
+alternative between a permanent obstruction and an attaining ratio.
+\texttt{ClockRepairDelete} proves support inheritance, the common obstruction
+and branching at a specified radius. The optimization recurrence and
+operation counts above are written arguments. The numerical experiments
+and Python implementation have separate checks. For the decision-only
+scan see the companion manuscript \emph{The cost of sharing hidden time
+windows}.
+
+\textbf{References}\par
+{\small
+[1] S. Boyd and L. Vandenberghe. \emph{Convex Optimization}.
+Cambridge University Press, 2004. Chapter 6.\par
+[2] R. Seidel. Small-dimensional linear programming and convex hulls made easy.
+\emph{Discrete Comput. Geom.} 6 (1991). DOI 10.1007/BF02574699.\par
+[3] T. M. Chan. Low-dimensional linear programming with violations.
+\emph{SIAM J. Comput.} 34 (2005). DOI 10.1137/S0097539703439404.\par}
+\smallskip
+{\small
+\textbf{Research disclosure.}
+Melikhan G\"urcan developed a proprietary AI research architecture at
+Dizzy Audio Yaz\i l\i m A.\c S. OpenAI ChatGPT and Codex assisted with
+mathematics, proofs, software, tests and writing. The accompanying checks
+run independently of the private system. This draft awaits peer review.
+
+\smallskip
+\textsf{CC BY 4.0 \quad / \quad Melikhan G\"urcan \quad / \quad creativecommons.org/licenses/by/4.0/}
+}\end{document}

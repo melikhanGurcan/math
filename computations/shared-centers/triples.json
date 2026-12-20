@@ -1,0 +1,45 @@
+{
+  "additional": {
+    "common": 106,
+    "exterior_tests": 397,
+    "failed_0": 3,
+    "failed_1": 1,
+    "failed_2": 133,
+    "failed_3": 3,
+    "queries": 246,
+    "raises": 347,
+    "tied_pivots": 17
+  },
+  "corruptions_rejected": 6,
+  "enumeration": {
+    "common": 5091,
+    "exterior_tests": 3734,
+    "failed_2": 8505,
+    "failed_3": 939,
+    "queries": 14535,
+    "raises": 3898,
+    "tied_pivots": 2118
+  },
+  "example": {
+    "conflict": [
+      0,
+      1,
+      2
+    ],
+    "pivot": [
+      1,
+      2
+    ],
+    "raises": 1
+  },
+  "sharp": {
+    "2": 1,
+    "3": 3,
+    "4": 5,
+    "30": 57,
+    "64": 125,
+    "257": 511,
+    "1024": 2045
+  },
+  "sharp_tests": 32
+}

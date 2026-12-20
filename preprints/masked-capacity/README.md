@@ -15,11 +15,17 @@ For example, take six ordinary labels, seven required hits, three permitted sing
 |---|---|
 | Which missing count prevents growth? | Section 2 and [GroupMaskSingle](../../lean/IntervalCertificates/GroupMaskSingle.lean) give a common forbidden count for all larger permitted graphs. |
 | How do two tests work for all sizes? | Section 3 and [GroupCross](../../lean/IntervalCertificates/GroupCross.lean) use the last forbidden count on the decreasing side of a crossing and the first on the increasing side. |
-| Can the input tables avoid a search over all permitted edge subsets? | Sections 4 and 5 apply the Tutte–Berge formula, subset recurrence and set partitioning by inclusion and exclusion. These are written arguments with [separate computational tests](../../computations/masked-capacity/). |
+| Can the input tables avoid a search over all permitted edge subsets? | Sections 4 and 5 apply the Tutte–Berge formula, subset recurrence and set partitioning by inclusion and exclusion. Section 7.1 relates the partition rule to [decomposition](../../lean/IntervalCertificates/GroupCut.lean), [table entries](../../lean/IntervalCertificates/GroupCutTable.lean), [matching bounds](../../lean/IntervalCertificates/GroupCutMatching.lean) and [the profiles](../../lean/IntervalCertificates/GroupCutProfile.lean). |
 | How can one check a capacity certificate? | Section 6 uses [small conflicts](../../lean/IntervalCertificates/GroupMask.lean), [the first omitted edge](../../lean/IntervalCertificates/GroupMaskSearch.lean) and [upper bounds](../../lean/IntervalCertificates/GroupMaskBound.lean). |
+| How many first blocks can a sweep try? | Sections 8 and 9 give a [bound for distinct trials](../../lean/IntervalCertificates/GroupCutSparse.lean) and an exact worst-case count using [reachability](../../lean/IntervalCertificates/GroupCutReach.lean). |
+| Which scores are necessary to exclude the next size? | Section 10 and [the prefix inequalities](../../lean/IntervalCertificates/GroupCutFrontier.lean) give the least table in a specified proof format. Section 11 uses [an independent reader](../../computations/masked-capacity/reader.py) and [reproducible checks](../../computations/masked-capacity/). |
 | What about multiple delay groups? | The [installed layout test](../anchored-sites/) combines the local capacities and checks the original mandatory graphs at the proposed total. |
 
-The formal proofs concern the mathematical predicates. The implementation, dynamic programming cost estimates and numerical comparisons have separate checks. The two-count result concerns a single slot and fixed target. It does not assert that two counts describe every candidate graph or that finding the profiles is easy. The model uses separated synthetic schedules.
+At a fixed matching limit `j`, the sweep visits at most polynomially many states in the label count. For `j = 1` on the six-label example it tries 71 first blocks. To rule out six edges, the threshold test reduces this to 59 trials and 28 recorded scores. The least-table claim concerns only this certificate format.
+
+The Lean proofs keep the existence of Tutte–Berge barriers as an explicit hypothesis for matching completeness. They include the general trial bound and a reachability criterion. The exact sum, its asymptotic evaluation and the inclusion–exclusion algorithm are written arguments. The Python programs and enumerations have separate checks.
+
+The two-count result concerns a single slot and fixed target. It does not assert that two counts describe every candidate graph or that finding the profiles is easy. The model uses separated synthetic schedules.
 
 ## Citation
 

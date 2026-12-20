@@ -109,10 +109,45 @@ The two full calculations share the six-cell geometric model, the stabilization 
 2. Fix a visible sequence from the right. A state records the cells from which an exactly matching suffix can start, and for the minimal test also the cells from which a strictly contained suffix can start. When a payment and a pair label are prepended, the second set accepts either a strict loss now or a previous strict loss with contained new observations. At the end the absent initial cell must be in the first set and, under the minimal test, outside the second. The graphs have 7 and 20 states before trimming. Each has 7 states with a path to acceptance.
 3. The two machines carry 14 masks in total. In each component bit $a$ records that some path paid $a$ times. A distinct even bit identifies each incoming component during a test of all seven union-and-shift formulas. Every edge then deposits a distinct bit for its source and payment. A second check enumerates visible supports directly on 2,801 absent-start words of lengths zero through four and tests strict containment.
 4. Pull both final states back through any remaining digit sequence to identify its input coordinates. Closure under all digits gives 19 contexts. The accepting minimal state has a free loop for every digit. Once it contains a count greater than the cap no completion can succeed. Any other minimal state entering it must eventually pay. A count at least the cap in such a state therefore blocks every context reading it. Keep coordinates read by some unblocked context. At the others clear ordinary masks and set minimal masks to the singleton containing the cap. Every formerly blocked context still reads at least one of its original flags. Every unblocked context reads only unmodified coordinates.
-5. Each row of `layers` lists the number of distinct records after pruning and the number of distinct output pairs. At the target length $3k$ the latter counts persistent pairs by Theorem 3. Add four for the short exceptions in Appendix C at the two tested caps.
+5. Each row of `layers` lists the number of distinct records after pruning and the number of distinct output pairs. At the target length $3\max(1,k)$ the latter counts persistent pairs by Theorems 3 and 4. Both command-line runs add four short exceptions. The general correction appears below.
 
 ### Formal scope
 
 [JointCount](../../lean/IntervalCertificates/JointCount.lean) proves soundness and completeness of the forward recurrence with live-coordinate projection and the credit filter. Taking two finite images first identifies identical records, then identical outputs. The map from paired masks to paired count sets is injective. For every cap of at least two, the spectrum over all positive lengths has four more elements than the filtered output set at the first stable length.
 
 [JointCountReverse](../../lean/IntervalCertificates/JointCountReverse.lean) proves that the flag replacement rule preserves capped answers for any completion covered by the contexts, assuming positive entry costs from the flagged coordinates. The graph construction checks these conditions computationally. The Lean results do not formally evaluate either Python program or certify the numerical table above.
+
+## Exact counts at caps zero, one and two
+
+[Appendix E](../../preprints/joint-projections/paper.pdf) · [Cross-check](small.py) · [Witness table](small.json)
+
+~~~sh
+python3 -IB small.py | diff -u small.json -
+python3 -IBO small.py | diff -u small.json -
+~~~
+
+The untrimmed forward calculation enumerates unrestricted and absent-start records up to length six. At the first stable length for each cap, the two output sets must agree with the reverse enumeration, pair by pair. The extra pairs at lengths one and two have maxima $0,1,1,2$ in their minimal counts. Thus `run(k)` in [reverse.py](reverse.py) adds one at cap zero, three at cap one and four from cap two onwards. This corrects the previous use of four for every cap when calling the function directly. The command-line cases at three and nine are unchanged.
+
+In each `witnesses` row the first two integers are masks for $P,Q$, with bit $i$ marking membership of $i$. Then come a shortest unrestricted word and an absent-start word at the first stable length. Direct enumeration of visible supports checks each witness, each short exception and both starting conditions for all 399 words of lengths one through three. The test rejects negative, Boolean and fractional caps.
+
+### Running the Lean scan
+
+After building the Lean project, run this from [its directory](../../lean/).
+
+~~~sh
+lake env lean --stdin <<'LEAN'
+import IntervalCertificates.JointSmallLengths
+open IntervalCertificates.Pentagons.Projection.Joint.Growth
+open FiniteMasks Counting.Small
+#eval [tally a3 0, tally a3 1, tally a6 2]
+#eval [tally b3 0, tally b3 1, tally b6 2]
+#eval [Lengths.series 0, Lengths.series 1, Lengths.series 2]
+#eval scan a3 1
+#print axioms Counting.Small.counts
+#print axioms Counting.Small.Lengths.fixed_counts
+LEAN
+~~~
+
+Both lists of totals give `[2, 7, 16]`. Each series lists the numbers of distinct pairs at lengths one through six. The sixth entry applies at every later length for these caps. At cap one the persistent masks are `[(0, 0), (2, 2), (6, 2), (14, 2)]`. In particular `(0, 0)` means two empty sets. The short pair in which both sets contain just zero has masks `(1, 1)`.
+
+The commands display the values. The kernel checks the set equalities and counts in [JointSmall](../../lean/IntervalCertificates/JointSmall.lean) and [JointSmallLengths](../../lean/IntervalCertificates/JointSmallLengths.lean). For any layer certified at the first stable length, `verified_tally` identifies the computed number with the cardinality of the catalogue. Theorems `all_lengths` and `fixed_length` relate membership to the original real-input predicate in both directions.

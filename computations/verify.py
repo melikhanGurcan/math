@@ -49,6 +49,11 @@ TABLES = (
     ("joint-projections", "reverse.py", "reverse.json"),
     ("shared-centers", "mixed.py", "mixed.json"),
     ("timing-blocks", "bounded.py", "bounded.json"),
+    ("masked-capacity", "certificates.py", "certificates.json"),
+    ("joint-projections", "small.py", "small.json"),
+    ("shared-centers", "triples.py", "triples.json"),
+    ("clock-repair", "check.py", "expected.json"),
+    ("timing-blocks", "double.py", "double.json"),
     ("support-languages", "check.py", "expected.json"),
 )
 

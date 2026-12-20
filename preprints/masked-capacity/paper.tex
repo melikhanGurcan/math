@@ -40,7 +40,9 @@ an unwanted source count. The target may have arbitrarily many gaps.
 Two graph profiles reduce every size test to the same two forbidden
 counts, or fewer. A single forbidden count certifies any strict
 capacity loss. We give two ways to compute the profiles from label
-subsets and an alternative search that produces finite certificates.
+subsets. For a fixed matching limit $j$, a sweep over skipped
+labels gives an exact worst-case trial count and a certificate
+with minimum support in a specified proof format.
 
 \heading{1 \quad Why capacity depends on sites elsewhere}
 Consider six ordinary labels and seven observation windows at each
@@ -396,12 +398,243 @@ has capacity nine for $t=6$, $D=3$, $s=18$ and
 $K=\{5,8,9,10,14\}$. The search used 52 nodes, with 25 blocked
 leaves. The calculation files specify the mask and returned graph.
 
-The Lean development covers the graph criteria, the crossing
-argument and abstract search certificates. The partition algorithms
-are justified above. Their Python implementations and enumeration
-totals have separate computational tests. Our matching subproblem
-is related to edge blockers [4] and matching interdiction [5].
-Here installed edges are protected. We make no priority claim.
+The matching subproblem is related to edge blockers [4] and matching
+interdiction [5]. Here installed edges are protected. We make no
+priority claim. All programs and enumeration totals are checked
+separately from the Lean statements.
+
+\heading{7.1 \quad From a partition to an actual graph}
+\texttt{GroupCut} and \texttt{GroupCutTable} formalize the first-block
+rule in Section 4. \texttt{Cut.tableIff} uses a shifted score.
+Zero means no respecting partition. A positive score equals the
+greatest number of internal edges plus one. At recursion depth at
+least $|R|$, a score greater than $u\ge0$ is equivalent to the
+existence of a respecting partition of exact charge $h$ with at least
+$u$ internal edges. \texttt{Cut.optimum} supplies a maximizing partition
+for each positive entry.
+
+\texttt{GroupCutMatching} proves that saturating the separator and
+blocks respects the masks and bounds every matching.
+\texttt{GroupCutProfile} treats both profiles. The label calculation
+and soundness of a separator witness do not require an existence
+hypothesis. For the converse, \texttt{Cut.Barriers} asks that each
+$E\subseteq H\subseteq Z$ admit a separator and partition respecting
+$H$ with charge at most $\nu(H)$. This follows on paper from [2].
+The Lean theorems \texttt{matchingIff}, \texttt{widthEq} and
+\texttt{exactSize} retain that hypothesis explicitly.
+
+\newpage
+\heading{8 \quad A sparse sweep for one matching limit}
+Computing the entire profile may be unnecessary when verifying
+a proposed capacity. Suppose we only need $\Gamma_j$ for a given
+$0\le j\le\lfloor n/2\rfloor$. Which entries in the partition
+recurrence can possibly affect this one result?
+
+Order the labels as $0,\ldots,n-1$. Write $z(R)=|Z[R]|$.
+A state $(R,h)$ has remaining labels $R$ and exact remaining
+charge $h$. Admit only $0\le 2h\le |R|$. A prefix score counts
+edges already secured. Use the following initial states and transitions.
+\begin{enumerate}
+\item For each $X\subseteq V$ with $|X|\le j$, take $R=V\setminus X$.
+Seed each admissible $h\le j-|X|$ with score $M-z(R)$.
+\item At a nonempty state let $i=\min R$. Try each $A\subseteq R$
+containing $i$ with $c=\lfloor |A|/2\rfloor\le h$. Discard the
+trial if $2(h-c)>|R\setminus A|$ or a mandatory edge crosses
+between $A$ and $R\setminus A$. Otherwise send the score plus $z(A)$
+to $(R\setminus A,h-c)$.
+\item Keep the maximum score and one attaining predecessor per state.
+Process states in increasing order of $i$, with $(\varnothing,0)$ last.
+\end{enumerate}
+Every transition increases the pivot or reaches the empty set.
+Choices remaining at a state depend only on $R,h$. Every complete path
+therefore describes a retained partition from Theorem 3.
+Conversely, take any such partition of total charge at most $j$
+and initialize $h$ to its exact internal charge. Peeling blocks by
+least label gives a path, since no residual partition can use more
+than half its labels in charge. Thus the terminal maximum is $\Gamma_j$.
+An absent terminal means $\Gamma_j=-1$. Following predecessors back to
+a seed recovers the blocks and the separator of an attaining graph.
+
+\textbf{The skipped labels.}
+At a reached state, for any $x\in R$ define
+$Y_x=\{y\in V\setminus R:y>x\}$. We have
+\[
+                |Y_x|+2h\le 2j.                                      \tag{2}
+\]
+At a seed, $|Y_x|\le |X|\le j-h$. For any surviving $x$, the block
+being removed contains a pivot smaller than $x$, so at most
+$|A|-1\le 2c$ new labels can enter $Y_x$. This proves (2) by induction.
+
+A trial is determined by $h$, the set $U=Y_i\cup A$, and the
+marked subset $Y_i$ of $U\setminus\{\min U\}$. In fact $i=\min U$,
+$R=\{i,\ldots,n-1\}\setminus Y_i$ and $A=U\setminus Y_i$.
+As $|U|\le 2j+1$, the number of distinct trials is at most
+\[
+              (j+1)\sum_{k=0}^{2j}2^k\binom{n}{k+1}.                 \tag{3}
+\]
+\texttt{Cut.invariant}, \texttt{support} and \texttt{trialBound}
+give this bound in Lean. To count even the trials rejected by a
+mandatory edge, use the empty installed mask in the bound.
+
+\newpage
+\heading{9 \quad The exact worst-case trial count}
+A trial means one choice of a state and a first block in Section 8,
+before rejecting a mandatory crossing or excessive residual charge.
+Each reached state is expanded once. Here we count the sweep before
+any pruning by a target edge count.
+
+\begin{thm}
+For $0\le j\le\lfloor n/2\rfloor$, the maximum number of trials
+over all masks on $n$ labels is
+\[
+\boxed{\displaystyle
+ S(n,j)=\sum_{h=0}^{j}\sum_{a=0}^{2(j-h)}\sum_{b=0}^{2h}
+ \sum_{r=\max(2h,b+1)}^{n-a-\mathbf 1_{a>j-h}}
+ \binom{r+a-1}{a}\binom{r-1}{b}.}
+\]
+An empty inner range contributes zero. Every instance with
+$E=\varnothing$ attains the maximum, regardless of $Z$.
+For fixed $j\ge 1$,
+\[
+      S(n,j)=2^{2j-1}\binom{n}{2j+1}+O_j(n^{2j}).
+\]
+For $j=0$, $S(n,0)=n$.
+\end{thm}
+
+\textbf{Proof.}
+Write $r=|R|$, $i=\min R$, $a=|Y_i|$ and $b=|A|-1$.
+Equation (2) gives $a\le 2(j-h)$ and the charge test gives
+$b\le 2h$. A trial requires $r\ge\max(2h,b+1)$. We have
+$i=n-r-a$. If $i=0$, the state can only be a seed, so $a\le j-h$.
+Thus $a>j-h$ requires $i\ge 1$, giving the upper limit on $r$.
+
+Suppose $E=\varnothing$. For any state passing these restrictions
+with $i=0$, take $X=Y_i$ and start there. For $i>0$, seed all labels
+at charge $h+\lceil a/2\rceil\le j$. First remove $\{0\}\cup Y_i$,
+of charge $\lceil a/2\rceil$. Then remove the singletons
+$1,\ldots,i-1$ in order. At least $r\ge2h$ labels remain throughout
+these removals, so they reach precisely $(R,h)$. No installed mask
+can add trials. In \texttt{GroupCutReach}, \texttt{Cut.emptyReach}
+proves the reachability criterion before the check $2h\le r$.
+The construction here shows that this check preserves the path
+whenever its final state passes it.
+
+There are $r+a-1$ labels above $i$ from which to choose the $a$
+skipped labels. The remaining $r-1$ give the $b$ companions of $i$.
+This proves the sum. For fixed $a,b,h$ the summand equals
+$\binom{a+b}{b}\binom{r+a-1}{a+b}$. Summing in $r$ gives a leading
+term $\binom{a+b}{b}\binom{n}{a+b+1}$ with error $O_j(n^{a+b})$.
+Only $a=2(j-h)$ and $b=2h$ have $a+b=2j$. For $j\ge1$ their
+coefficients sum to $\sum_{h=0}^j\binom{2j}{2h}=2^{2j-1}$. \hfill$\square$
+
+This is a sharp count for this particular traversal. A trial can
+include set operations and edge tests. With explicit masks each
+trial takes polynomial work. At fixed $j$ the sweep needs only
+polynomially many states. Other algorithms may use fewer trials.
+
+\newpage
+\heading{10 \quad A certificate at the first impossible size}
+For a claimed optimum $c$, check an attaining graph and put $m=c+1$.
+If $c=M$, there is no upper test. To certify infeasibility, omit the
+attaining graph and put $m=e$. By Theorem 1, the upper test must find
+a forbidden $q_m$ and show
+\[
+             \Lambda<m,\qquad \Gamma_j<m,\qquad j=B-q_m-1.
+\]
+For $\Lambda$ scan the label sets of size $t-1$ containing both ends of
+every installed edge. Any smaller set extends to this size. Skip this
+scan if $\binom{t-1}{2}<m$. The matching test is automatic for $j<0$,
+and cannot pass for $j\ge\lfloor n/2\rfloor$.
+
+\textbf{A local proof format.}
+For the remaining $j$, provide at most one score $p\in[0,m]_{\mathbb Z}$
+per state of Section 8. To \emph{offer} an integer $u$ at $(R,h)$,
+do nothing when $u+z(R)<m$. Otherwise require a recorded score
+$p\ge\min(m,u)$. Check the following rules.
+\begin{enumerate}
+\item Offer every seed score. At every recorded state offer
+$p+z(A)$ to the successor for every legal block $A$.
+\item All recorded states satisfy the state bounds and (2).
+Each has $p+z(R)\ge m$. No terminal record is allowed.
+\end{enumerate}
+
+\begin{thm}
+The rules admit a certificate exactly when $\Gamma_j<m$.
+If one exists, the clipped maximum sweep with the offer test
+produces the least such table, under pointwise order with an absent
+entry below zero. Every certificate in this format contains its support.
+\end{thm}
+
+\textbf{Proof.}
+A path of final weight at least $m$ cannot be discarded. The total
+weight of future blocks is at most $z(R)$. Along such a path the
+rules force each recorded score to be at least the true prefix
+clipped at $m$, forcing a forbidden terminal record.
+
+Conversely, perform the sweep of Section 8, dropping offers below
+the test and maximizing the clipped values. Each retained value is
+realized by a path after clipping, by induction on the pivot.
+Thus no terminal survives if $\Gamma_j<m$. The resulting table satisfies
+the rules. Any other accepted table contains all retained seeds with
+at least their scores. Each active offer is monotone in its incoming
+score. Induction forces every entry of the sweep in the other table
+at the same or a larger value. \hfill$\square$
+
+\textbf{Checking the lower graph.}
+Verify the mask and size. If $q_c$ is absent or fewer than $t$
+labels occur, the graph is safe. Otherwise supply a separator and
+partition of charge strictly below $B-q_c$ covering the graph as in
+Theorem 3. This proves safety without computing a maximum matching.
+The least-table result concerns only the stated upper proof format.
+
+In \texttt{GroupCutFrontier}, \texttt{Cut.peakClosed} and
+\texttt{Cut.leastScore} express closure and minimality.
+\texttt{Cut.certificateIff} treats the separator optimum.
+\texttt{Cut.exclusionIff} relates this to matching under the
+\texttt{Barriers} hypothesis of Section 7.1.
+
+\newpage
+\heading{11 \quad Checking the sweep and its certificates}
+We revisited the same 402,392 small queries from Section 7.
+The new producer scans all gaps and reconstructs a lower witness
+from a maximizing transition at each partition state. A separate
+reader checks the witness and prefix inequalities. It imports
+neither optimizer and uses no matching routine. Its answers agree
+with direct enumeration and the two-count algorithm on every
+query. The upper table was nonempty in 146,631 cases. A partition
+witness was used for the lower graph in 30,655 cases.
+
+Across all 759 mask pairs, the 2,247 sweeps at individual matching
+limits agreed with direct enumeration. All 212 sweeps with no
+mandatory edges attained the predicted trial count. In the
+six-label example of Section 1 the proof at $s=7$ has 28 records.
+Removing each record separately, decreasing each of its 24 positive
+scores separately and testing 16 other corruptions gave 68 rejections.
+At $s=10$, the upper count is eight and no matching table is needed.
+
+\begin{center}
+\small
+\begin{tabular}{rrrrrr}
+\toprule
+$n$ & $j$ & $\Gamma_j$ & Trials & Pruned trials & Proof records\\
+\midrule
+6 & 1 & 5 & 71 & 59 & 28\\
+8 & 2 & 13 & 1,064 & 679 & 134\\
+12 & 2 & 21 & 8,881 & 7,881 & 1,098\\
+14 & 3 & 36 & 177,675 & 159,625 & 7,196\\
+24 & 1 & 23 & 4,394 & 4,274 & 2,030\\
+48 & 1 & 47 & 35,862 & 35,521 & 17,262\\
+\bottomrule
+\end{tabular}
+\end{center}
+The table uses complete masks with $E=\varnothing$ and threshold
+$m=\Gamma_j+1$. For a separator of size $u\le j$, the internal blocks
+retain at most $(j-u)(2(j-u)+1)$ edges by summing the bounds
+$c(2c+1)$ for their charges $c$. Adding the number of edges touching
+the separator gives a convex quadratic in $u$. The larger endpoint
+value is attained here by a clique on $2j+1$ labels or by all edges
+meeting $j$ labels. These comparisons test the matching profile alone.
+The counts do not measure time or establish uniform speed gains.
 
 \small
 \textbf{References}\par

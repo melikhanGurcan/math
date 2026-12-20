@@ -41,3 +41,9 @@ cmp cells.json rebuilt.json
 ~~~
 
 The AMI Consortium distributes the [AMI Meeting Corpus](https://groups.inf.ed.ac.uk/ami/corpus/) and annotations under [CC BY 4.0](https://groups.inf.ed.ac.uk/ami/corpus/license.shtml). See [identifiers](https://groups.inf.ed.ac.uk/ami/corpus/meetingids.shtml), [alignment](https://groups.inf.ed.ac.uk/ami/corpus/transcription.shtml), [recording caveats](https://groups.inf.ed.ac.uk/ami/corpus/dataproblems.shtml) and J. Carletta (2006), *Announcing the AMI Meeting Corpus*, The ELRA Newsletter 11(1), 3–5. Melikhan Gürcan derived the time-ordered categorical scores, grouped labels and changes in this directory. No audio, transcript text or individual track identifiers are distributed. The underlying material remains credited to its contributors.
+
+## Two changes with one variation budget
+
+The [two-change calculation](double.md) uses three consecutive lookup offsets, a minimum middle duration and a bound on the sum of both jump sizes. It reuses the existing scores and labels. The full calculation covers the seven meetings, both lag quotas, three dwell bounds and seven budget settings, including a separate eleven-point grid. The short run checks zero budget and its right limit on the continuous interval.
+
+[Plan](double-plan.md) · [Short table](double.json) · [Full table](double-full.json) · [Lean](../../lean/IntervalCertificates/PairedDouble.lean) · [Optional independent check](double-direct.py)

@@ -25,6 +25,14 @@ For one centre $z$, take two families of closed intervals. An index in the first
 
 The same pair test applies to any two coefficients of a bounded affine time parameter after subtracting a common shift. For **any three distinct coefficients**, any nontrivial closed bounded parameter range and any common nonnegative radius, some triple passes every pair test while admitting no joint hit. For instance, take the times $0,x,2-x$ for $0\le x\le2$ at radius $1/4$.
 
+## Which triples must be checked?
+
+Allow any number of slopes. Row $i$ requires $a_i+s_i c \le z \le b_i+s_i c$ on the same clock interval. Widths may differ or vanish. Assume every pair fits somewhere. For $s_p<s_q$ the lower endpoint of row $p$ and the upper endpoint of row $q$ impose the lower bound $(a_p-b_q)/(s_q-s_p)$ on $c$. Let $x$ be the largest of these bounds and $L$.
+
+If $x=L$, the rows fit there. Otherwise take **any one pair** attaining $x$. Its crossing fixes the centre at that clock. All rows with slopes between the two slopes fit automatically. Each remaining row either fits there or gives a minimal three-row conflict with the chosen pair. If all pass, $x$ is the earliest feasible clock. The classical planar Helly theorem gives the size bound. Section 8 specifies which pair can be reused.
+
+Sections 9 and 10 compute $x$ by scanning the rows in slope order. After sorting, the scan uses a linear number of arithmetic operations. With $g\ge2$ distinct slopes it raises the clock at most $2g-3$ times. A family of positive equal-width intervals attains this count for every such $g$. The count concerns this particular scan.
+
 ## Evidence
 
 | Result | Verification |
@@ -34,9 +42,11 @@ The same pair test applies to any two coefficients of a bounded affine time para
 | Any finite number of receivers | [SharedCenterRows](../../lean/IntervalCertificates/SharedCenterRows.lean) proves the combinatorial selection and balanced upper estimates. [SharedCenterSharp](../../lean/IntervalCertificates/SharedCenterSharp.lean) realizes all intermediate scores for at least two centres. [SharedCenterPooling](../../lean/IntervalCertificates/SharedCenterPooling.lean) gives a general lower guarantee. [SharedCenterPoint](../../lean/IntervalCertificates/SharedCenterPoint.lean) handles two zero radii and one centre in a histogram model. |
 | Mixed radii, one centre | [SharedMixProfile](../../lean/IntervalCertificates/SharedMixProfile.lean), [SharedMixRow](../../lean/IntervalCertificates/SharedMixRow.lean) and [SharedMixSpectrum](../../lean/IntervalCertificates/SharedMixSpectrum.lean) prove the exact equivalence for freely chosen indexed real times. At most one positive-width row needs to split its main arrivals across the two negative locations. |
 | Common shift | [SharedMixClock](../../lean/IntervalCertificates/SharedMixClock.lean) proves the two-family test and endpoint reduction. [SharedMixBoundary](../../lean/IntervalCertificates/SharedMixBoundary.lean) proves the obstruction on a centred parameter interval. The change of variables, sweep and comparison count have written proofs. [Finite checks](../../computations/shared-centers/mixed.py) test the separate implementation. |
+| Arbitrary slopes | [SharedTriple](../../lean/IntervalCertificates/SharedTriple.lean), [SharedTriplePivot](../../lean/IntervalCertificates/SharedTriplePivot.lean) and [SharedTripleScan](../../lean/IntervalCertificates/SharedTripleScan.lean) prove the clock bound, triple test, fixed pair rule, earliest witness, line deletion rules and the two increases in the example family. |
+| Scan | The full deque invariant, operation count and sharp bound have written proofs. The [exact scan](../../computations/shared-centers/triples.py) is checked against independent event enumeration on finite cases. |
 | Separate drop quotas | [SharedCenterQuota](../../lean/IntervalCertificates/SharedCenterQuota.lean) proves the recurrence for two arbitrary families of closed intervals. |
 | A common wall | [SharedCenterWall](../../lean/IntervalCertificates/SharedCenterWall.lean) checks the one-site obstruction and the successful individual placements. |
-| Calculations | [Reproducible examples and enumeration](../../computations/shared-centers/) use integer arithmetic. The implementation is separate from the Lean proofs. |
+| Calculations | [Reproducible examples and enumeration](../../computations/shared-centers/) use exact integer and rational arithmetic. The implementation is separate from the Lean proofs. |
 
 The common coordinate and shared placement are modelling assumptions. Physical constraints may rule out the extremal constructions. The paper uses synthetic data.
 

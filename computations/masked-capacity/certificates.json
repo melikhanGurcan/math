@@ -1,0 +1,298 @@
+{
+  "decreased": 24,
+  "deleted": 28,
+  "examples": [
+    {
+      "capacity": 5,
+      "proof": [
+        [
+          26896,
+          [
+            32,
+            [
+              1,
+              2,
+              4,
+              8,
+              16
+            ]
+          ]
+        ],
+        [
+          [
+            14,
+            0,
+            3
+          ],
+          [
+            22,
+            0,
+            3
+          ],
+          [
+            24,
+            0,
+            5
+          ],
+          [
+            26,
+            0,
+            3
+          ],
+          [
+            28,
+            0,
+            5
+          ],
+          [
+            30,
+            0,
+            5
+          ],
+          [
+            31,
+            0,
+            5
+          ],
+          [
+            38,
+            0,
+            3
+          ],
+          [
+            40,
+            0,
+            5
+          ],
+          [
+            42,
+            0,
+            3
+          ],
+          [
+            44,
+            0,
+            5
+          ],
+          [
+            46,
+            0,
+            5
+          ],
+          [
+            47,
+            0,
+            5
+          ],
+          [
+            48,
+            0,
+            5
+          ],
+          [
+            50,
+            0,
+            3
+          ],
+          [
+            52,
+            0,
+            5
+          ],
+          [
+            54,
+            0,
+            5
+          ],
+          [
+            55,
+            0,
+            5
+          ],
+          [
+            56,
+            0,
+            5
+          ],
+          [
+            58,
+            0,
+            5
+          ],
+          [
+            59,
+            0,
+            5
+          ],
+          [
+            60,
+            0,
+            5
+          ],
+          [
+            60,
+            1,
+            0
+          ],
+          [
+            61,
+            0,
+            5
+          ],
+          [
+            62,
+            0,
+            5
+          ],
+          [
+            62,
+            1,
+            0
+          ],
+          [
+            63,
+            0,
+            0
+          ],
+          [
+            63,
+            1,
+            0
+          ]
+        ]
+      ],
+      "records": 28,
+      "s": 7
+    },
+    {
+      "capacity": 4,
+      "proof": [
+        [
+          26880,
+          [
+            32,
+            [
+              1,
+              2,
+              4,
+              8,
+              16
+            ]
+          ]
+        ],
+        []
+      ],
+      "records": 0,
+      "s": 10
+    }
+  ],
+  "other_mutations": 16,
+  "small": [
+    {
+      "attained": 5,
+      "infeasible": 8,
+      "masks": 3,
+      "n": 2,
+      "nonempty": 16,
+      "partition_witnesses": 6,
+      "proof_rows": 16,
+      "queries": 57,
+      "sharp": 4,
+      "sweeps": 6
+    },
+    {
+      "attained": 35,
+      "infeasible": 764,
+      "masks": 27,
+      "n": 3,
+      "nonempty": 838,
+      "partition_witnesses": 322,
+      "proof_rows": 1022,
+      "queries": 2438,
+      "sharp": 16,
+      "sweeps": 54
+    },
+    {
+      "attained": 1305,
+      "infeasible": 0,
+      "masks": 729,
+      "n": 4,
+      "nonempty": 1605,
+      "partition_witnesses": 1273,
+      "proof_rows": 2343,
+      "queries": 6561,
+      "sharp": 192,
+      "sweeps": 2187
+    }
+  ],
+  "stress": [
+    {
+      "j": 1,
+      "matching_max": 5,
+      "n": 6,
+      "unpruned": {
+        "bound": 82,
+        "maximum": 71,
+        "states": 37,
+        "trials": 71
+      },
+      "upper": {
+        "bound": 82,
+        "maximum": 71,
+        "states": 28,
+        "trials": 59
+      }
+    },
+    {
+      "j": 2,
+      "matching_max": 13,
+      "n": 8,
+      "unpruned": {
+        "bound": 1480,
+        "maximum": 1064,
+        "states": 222,
+        "trials": 1064
+      },
+      "upper": {
+        "bound": 1480,
+        "maximum": 1064,
+        "states": 134,
+        "trials": 679
+      }
+    },
+    {
+      "j": 1,
+      "matching_max": 11,
+      "n": 12,
+      "unpruned": {
+        "bound": 596,
+        "maximum": 540,
+        "states": 255,
+        "trials": 540
+      },
+      "upper": {
+        "bound": 596,
+        "maximum": 540,
+        "states": 228,
+        "trials": 494
+      }
+    },
+    {
+      "j": 2,
+      "matching_max": 21,
+      "n": 12,
+      "unpruned": {
+        "bound": 11916,
+        "maximum": 8881,
+        "states": 1340,
+        "trials": 8881
+      },
+      "upper": {
+        "bound": 11916,
+        "maximum": 8881,
+        "states": 1098,
+        "trials": 7881
+      }
+    }
+  ]
+}

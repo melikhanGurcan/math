@@ -30,3 +30,11 @@ With one change allowed between two offsets, thirteen of fourteen earlier meetin
 Gürcan, Melikhan (2026). *Timing shifts and the shortest interval that can erase a contrast*. Research draft, Dizzy Audio Yazılım A.Ş. Include the revision identifier. The underlying AMI Consortium data and annotations are CC BY 4.0.
 
 Use two passes of pdfLaTeX with AMS packages, geometry, TikZ and booktabs.
+
+## A second change with a shared budget
+
+If three consecutive offset cells touch in pairs, both individual jumps can have infimum zero. The same middle offset must serve them both. Theorem 5 gives the exact total variation threshold as the larger of the outer gap and the sum of consecutive gaps. Equality is possible only for a common point under the stated endpoint convention.
+
+At 80 ms total variation, a second change lowered the minimum in all fourteen meeting and quota series with at least 60 retained seconds between cuts. In IS1004a with ten lags, a single change still gave 2713/10286 at the boundary. Offsets 430, 429.75 and 500 ms at cuts 36 and 243 attained 146/555. No tested setting changed a recorded sign. A five-position synthetic example changes from a positive minimum to a negative one.
+
+[Sections 10–11](paper.pdf) · [Real threshold and share comparisons](../../lean/IntervalCertificates/PairedDouble.lean) · [Plan](../../computations/timing-blocks/double-plan.md) · [Calculations, units and checks](../../computations/timing-blocks/double.md)
