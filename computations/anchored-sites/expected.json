@@ -1,0 +1,43 @@
+{
+  "cases": [
+    {
+      "final_totals": 96,
+      "global_plans": 64,
+      "old_blocked": 9,
+      "order": 2,
+      "original_masks": 36,
+      "raw_profiles": 20,
+      "reserve_plans": 4,
+      "reserve_totals": 3
+    },
+    {
+      "final_totals": 23328,
+      "global_plans": 32768,
+      "old_blocked": 5408,
+      "order": 3,
+      "original_masks": 5832,
+      "raw_profiles": 352,
+      "reserve_plans": 704,
+      "reserve_totals": 77
+    },
+    {
+      "final_totals": 635136,
+      "global_plans": 6928416,
+      "old_blocked": 113482,
+      "order": 4,
+      "original_masks": 97536,
+      "raw_profiles": 7680,
+      "reserve_plans": 946176,
+      "reserve_totals": 3003
+    }
+  ],
+  "totals": {
+    "final_totals": 658560,
+    "global_plans": 6961248,
+    "old_blocked": 118899,
+    "original_masks": 103404,
+    "raw_profiles": 8052,
+    "reserve_plans": 946884,
+    "reserve_totals": 3083
+  }
+}

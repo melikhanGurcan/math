@@ -2,6 +2,20 @@
 
 ## Acoustic inverse problems
 
+[Adding pulse sites without moving the original layout](preprints/anchored-sites/paper.pdf) · [LaTeX](preprints/anchored-sites/paper.tex) · [Article map](preprints/anchored-sites/)
+
+| Claim | Evidence |
+|---|---|
+| Sections 1–3, extensions preserving sites and timing | [exact](lean/IntervalCertificates/GroupAnchoredSchedule.lean), [installed](lean/IntervalCertificates/GroupAnchoredLayout.lean), [leastObstruction and delayed](lean/IntervalCertificates/GroupAnchoredExamples.lean) |
+| Section 4, price of planning ahead | [stages](lean/IntervalCertificates/GroupAnchoredStages.lean) and [costIdentity](lean/IntervalCertificates/GroupAnchoredCost.lean) |
+| Section 5, arbitrary allowed pairs and prefix closure | [criterion and between](lean/IntervalCertificates/GroupFill.lean) at the graph level |
+| Section 6, unbounded gap for maximal choices | [minimumCover and unbounded](lean/IntervalCertificates/GroupGreedy.lean) · [Independent small graphs](computations/anchored-sites/) |
+
+**Extensions to related studies**
+
+* [Shared centres, Section 5](preprints/shared-centers/). [All scores](lean/IntervalCertificates/SharedCenterSharp.lean) holds for at least two centres and arbitrary nonnegative radii. [Point histograms](lean/IntervalCertificates/SharedCenterPoint.lean) give the two-receiver classification at one centre. The mixed one-centre argument is written. [Enumeration](computations/shared-centers/point.py).
+* [Timing changes, Sections 5–7](preprints/timing-blocks/). [Budget threshold](lean/IntervalCertificates/PairedBudget.lean), [tradeoff](lean/IntervalCertificates/PairedTradeoff.lean), [single change](lean/IntervalCertificates/PairedJump.lean). The [measurements](computations/timing-blocks/robustness.md) use previously available recordings.
+
 [Gaps in source counts from direct and reflected arrivals](preprints/acoustic-catalogues/paper.pdf) · [LaTeX](preprints/acoustic-catalogues/paper.tex) · [Article map](preprints/acoustic-catalogues/)
 
 | Claim | Evidence |
@@ -65,7 +79,7 @@ The [real perturbation theorem](lean/IntervalCertificates/PeakCounts.lean) class
 | Claim | Evidence |
 |---|---|
 | Simultaneous optimality and two-receiver cost | [criterion](lean/IntervalCertificates/SharedCenter.lean) and [gapBound](lean/IntervalCertificates/SharedCenterBound.lean) |
-| Several receivers | [balancedUpper](lean/IntervalCertificates/SharedCenterRows.lean) and [quota calculation](lean/IntervalCertificates/SharedCenterQuota.lean) with written geometric arguments and [tests](computations/shared-centers/) |
+| Several receivers | [balancedUpper](lean/IntervalCertificates/SharedCenterRows.lean) and [quota calculation](lean/IntervalCertificates/SharedCenterQuota.lean) with [geometric interpolation for two or more centres](lean/IntervalCertificates/SharedCenterSharp.lean) and [tests](computations/shared-centers/) |
 | One source with a shared wall | [separateWall and wall](lean/IntervalCertificates/SharedCenterWall.lean) |
 
 [Timing shifts and the shortest interval that can erase a contrast](preprints/timing-blocks/paper.pdf) · [LaTeX](preprints/timing-blocks/paper.tex) · [Article map](preprints/timing-blocks/)
@@ -317,7 +331,7 @@ The uniform theorem quantifies over the other slopes. Different product cells ne
 | Finite search across all positive lengths and stability for lengths at least $3k+3$ when minimal counts are at most $k$ | [jointIff, stableTest](lean/IntervalCertificates/JointBound.lean), [testIff](lean/IntervalCertificates/JointDecision.lean) |
 | Full intervals attained together and 40 possible pairs when minimal counts are at most three | Written construction and [finite classification](computations/joint-projections/) |
 | Counts through a minimal-support limit of eight and persistence | [State computation](computations/joint-projections/growth.py) with [witness checks](computations/joint-projections/growth.json) |
-| Exact stabilization at $3k$ | [Unconditional lower bound and conditional upper bound](lean/IntervalCertificates/JointGrowth.lean), [written proof](preprints/joint-projections/) and [finite checks](computations/joint-projections/stability.py) |
+| Exact onset at $3\max(1,k)$ | [Proof for all positive lengths](lean/IntervalCertificates/JointTriple.lean), [trajectory correspondence](lean/IntervalCertificates/JointBridge.lean), [short layers](lean/IntervalCertificates/JointFiniteShort.lean), [replacement](lean/IntervalCertificates/JointFiniteReplace.lean), [computational counts](computations/joint-projections/stability.py) |
 | Counts through nine and check on the original 35 states | [Count table](computations/joint-projections/stability.json), [prefix check](computations/joint-projections/raw.py) |
 
 ### [Gaps in seven-block certificate supports](preprints/seven-block-gaps/paper.pdf)

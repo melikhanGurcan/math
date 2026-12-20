@@ -20,7 +20,7 @@
 \newcommand{\checkdir}[2]{\folder{computations/#1}{#2}}
 \newcommand{\sep}{\enspace{\color{ink}$\cdot$}\enspace}
 \newcommand{\topline}[1]{%
-  {\small\sffamily\color{ink}MATHEMATICS\hfill 20 DECEMBER 2026\qquad OVERVIEW\enspace #1 / 9\par}
+  {\small\sffamily\color{ink}MATHEMATICS\hfill 20 DECEMBER 2026\qquad OVERVIEW\enspace #1 / 10\par}
   \vspace{4pt}{\color{ink}\hrule}\vspace{8pt}}
 \newcommand{\family}[2]{\par\addvspace{12pt}%
   {\Large\bfseries\color{ink}{\color{link}\sffamily #1}\enspace #2\par}\nobreak}
@@ -468,9 +468,9 @@ increment guaranteed to fit the group budget.
 \paper{The cost of sharing hidden time windows}
 Each of two receivers can cover five arrivals with two time
 windows. Requiring common centres can leave four of the ten
-arrivals uncovered. Under the stated free placement and positive
-radius assumptions, every extra loss from zero to four occurs.
-\resources{shared-centers}{\lean{SharedCenterBound}{Bound}\sep
+arrivals uncovered. With free placement, all losses from zero to four occur,
+even with both radii zero. One window can leave gaps.
+\resources{shared-centers}{\lean{SharedCenterSharp}{All scores}\sep
 \lean{SharedCenterWall}{Wall example}\sep\checkdir{shared-centers}{Checks}}
 
 \paper{Timing shifts and the shortest interval that can erase a contrast}
@@ -483,11 +483,61 @@ open. Six earlier recordings provide a separate sensitivity analysis.
 
 \paper{Exactly when the count sets stabilize}
 For the pentagon chain with minimal counts at most $k\ge1$, the
-attainable pairs stabilize at length $3k$. The proof uses finite
-checks. Lean proves sharpness and a conditional upper bound. At
+attainable pairs stabilize at length $3k$. Lean proves sharpness and the
+upper bound, including the finite checks. At cap zero the threshold is three. At
 $k=9$, 15,694 pairs persist from length 27.
-\resources{joint-projections}{\lean{JointGrowth}{Hypotheses}\sep
+\resources{joint-projections}{\lean{JointTriple}{Theorem}\sep
 \checkdir{joint-projections}{Finite tests}}
+
+\footline{\lean{JointBridge}{Correspondence}\sep\lean{JointFiniteReplace}{Finite checks}\sep\lean{JointTriple}{Exact onset}}
+\newpage
+\topline{10}
+\family{10}{What if the sites cannot move?}
+
+\paper{Adding pulse sites without moving the original layout}
+Consider three observation windows and one permissible missed
+arrival at each receiver. Two sites supply pairs $01$ and $02$ in
+the same group. The only feasible source count is two. A third
+site in any new group can supply a single hit. Three sources are
+now feasible, so the old count set cannot be preserved. Even an
+unlimited supply of empty groups cannot prevent the change.
+
+\begin{center}
+\begin{tabular}{lccc}
+\toprule
+Layout with three sites & Groups used & Largest group & Possible counts\\
+\midrule
+Keep the old pair of edges & 2 & 2 & $\{2,3\}$\\
+Redesign with one edge per group & 3 & 1 & $\{2\}$\\
+\bottomrule
+\end{tabular}
+\end{center}
+When the increase is known before installation, reserving room for it
+costs at most one group beyond the freely redesigned final optimum.
+Both the test for a given schedule and the two-stage planning result
+are formalized.
+\resources{anchored-sites}{\lean{GroupAnchoredSchedule}{Fixed layout}\sep
+\lean{GroupAnchoredStages}{Planning}\sep\lean{GroupAnchoredCost}{Cost}}
+
+\paper{Three additions or ten?}
+With six labels and no missing paths, start with three disjoint pairs.
+In an empty second group, another three disjoint pairs preserve the
+sole count $3$, but no fourth pair can be added there. Instead, use
+all ten pairs on just five of the six labels. This second group misses
+the sixth label and contributes no count. The ratio of the two
+capacities grows without bound as the number of labels increases.
+\resources{anchored-sites}{\lean{GroupFill}{Allowed pairs}\sep
+\lean{GroupGreedy}{Maximal choices}\sep\checkdir{anchored-sites}{Checks}}
+
+\paper{Holding the timing rule fixed}
+For meeting ES2011a, a 139-second interval suffices to erase the
+contrast with 38 label exchanges at nominal alignment. With 37
+exchanges the shortest such interval grows to 141 seconds. A separate
+synthetic example shows that a single timing change can reverse a
+sign on four positions. The seven previously available meetings
+showed no such change in the sign of the minimum.
+\resources{timing-blocks}{\lean{PairedBudget}{Exchange budget}\sep
+\lean{PairedJump}{Four positions}\sep\checkdir{timing-blocks}{Study}}
 
 The \file{CONTENTS.md}{catalogue} maps each claim to its evidence.
 The acoustic studies do not establish human detection in the field.

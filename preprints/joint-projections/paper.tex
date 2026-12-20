@@ -40,7 +40,7 @@ at most $3k$. The factor is sharp for every positive $k$. We give a finite
 decision procedure for prescribing both sets of counts on the same real
 input, with no specified chain length. For $k=3$ there are exactly forty
 possible pairs over all positive lengths. The attainable pairs stabilize at exactly $3k$ for every
-positive $k$. We prove this by a finite prefix calculation.
+positive $k$. A Lean proof checks the finite prefix argument.
 
 \heading{1 \quad Two projections of the same family}
 A chain of length $m\ge1$ has real slopes $t_0,\dots,t_{m-1}$. Its
@@ -246,8 +246,8 @@ The length-nine absent-start test has 18,363. Direct enumeration of
 visible supports agrees on all 2,800 words of lengths one to four.
 
 \textbf{Scope.}
-Lean verifies the bound, attainment of both maxima and the finite
-decision procedure. The interval witnesses on page 2 use the additional
+Lean verifies the bound, attainment of both maxima, the decision
+procedure and stabilization. The interval witnesses on page 2 use the additional
 written argument. The table is a separate exact Python computation.
 The rows counted here carry no interpretation as physical sources.
 
@@ -404,10 +404,68 @@ empty-suffix filter at $r=3k$ and enforce the actual cap. This
 gives 15,694 persistent pairs for $k=9$, and 15,698 in total.
 
 \textbf{Verification scope.}
-The Lean file \texttt{JointGrowth} checks the local transitions,
-inductive deductions and lower bound. The upper bound assumes the
-quotient correspondence of Appendix~A and four finite comparisons.
-For $k\ge3$ only the extension and replacement comparisons are
-needed for stabilization. The programs \texttt{growth.py} and
-\texttt{stability.py} check the finite data separately.
+Appendix~C gives the link between the prefix computation and the
+real chain. Lean checks persistence and Theorem~3 including the finite
+comparisons. The numerical counts in the tables and at $k=9$ come
+from separate Python calculations. The proof does not require those
+counts or the minimality of the quotient sizes.
+
+\newpage
+\heading{Appendix C \quad Which lengths realize a given pair?}
+
+Let $I_j=\{0,\ldots,j\}$ and write $L(P,Q)$ for the set of positive
+lengths at which the same real slope input realizes both projections.
+Here the input may change with length. Let $k\ge0$ bound $Q$.
+
+\begin{thm}
+Every nonempty $L(P,Q)$ has exactly one of the following forms.
+\[
+\begin{array}{ll}
+\toprule
+(P,Q)& L(P,Q)\\
+\midrule
+(I_1,I_1) & \{1,2\}\\
+(I_0,I_0),\ (I_2,I_1),\ (I_2,I_2) & \{2\}\\
+0\notin P & \{a,a+1,\ldots\},\quad 3\le a\le 3\max(1,k)\\
+\bottomrule
+\end{array}
+\]
+The least common stabilization threshold over all pairs with
+$Q\subseteq I_k$ is $3\max(1,k)$.
+\end{thm}
+
+\textbf{Proof.}
+At length one the four unrestricted records all give $(I_1,I_1)$.
+At length two the thirteen records give exactly the four pairs in the
+first two rows. No longer chain admits a zero count. If $0\notin P$,
+persistence makes the set of lengths a tail beginning at its least
+element $a$. The single-length test in Theorem~3, applied with
+$\max(1,k)$, bounds $a$ from above. For positive $k$ the extremal
+chain in Theorem~1 forces the stated threshold. When $k=0$, the
+pair $(I_0,I_0)$ disappears between two and three, so the threshold
+cannot be less than three.\hfill$\square$
+
+\textbf{How the proof checks the reduction.}
+At each step the raw state encodes the current endpoint and a set of
+possible rival endpoints, each marked by whether a strict loss has
+occurred. The Lean lemma \texttt{scanCorrect} proves by induction that
+these flags describe exactly the paths with contained visible supports.
+An absent candidate start forces an absent rival start by containment.
+For each of the 35 states, each digit and each payment bit,
+\texttt{tagNext} checks both directions of the transition to the nine
+nonconstant count coordinates. The separate absent state carries just
+the count zero. Consequently \texttt{bridgeVerified} applies to both
+start modes and all lengths.
+
+\textbf{Finite witnesses.}
+At depth at most seven an eight-bit mask represents every possible
+count in a coordinate. The Lean checks follow every outgoing edge
+to a row of the next layer and verify a predecessor for every stored
+row. To embed the seventh layer in the eighth, each target supplies a
+predecessor and a digit. Comparing the full natural-number update
+preserves any eighth payment. For replacement, each nonempty filter
+uses either a witness with matching live coordinates or a violated credit
+bound. The empty filter is immediate. The final results
+\texttt{stableVerified}, \texttt{tailVerified} and \texttt{onsetIff}
+apply to real inputs, independently of the programs used for enumeration.
 \end{document}

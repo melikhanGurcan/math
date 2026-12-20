@@ -1,0 +1,640 @@
+{
+  "earlier": {
+    "ES2006a": {
+      "10": {
+        "continuous": {
+          "minimum": [
+            "17071/127842",
+            470
+          ],
+          "span_first": [
+            159,
+            17,
+            1119,
+            480
+          ],
+          "swaps_first": [
+            16,
+            276,
+            372,
+            470
+          ],
+          "undefined": false
+        },
+        "jump": {
+          "checked": 858668,
+          "full": 15783201,
+          "minimum": [
+            "13170/127097",
+            1202,
+            480,
+            -470
+          ],
+          "undefined": false
+        },
+        "zero": {
+          "span_first": [
+            260,
+            28,
+            1018
+          ],
+          "swaps_first": [
+            27,
+            466,
+            210
+          ]
+        }
+      },
+      "8": {
+        "continuous": {
+          "minimum": [
+            "5602/127395",
+            480
+          ],
+          "span_first": [
+            129,
+            6,
+            312,
+            370
+          ],
+          "swaps_first": [
+            6,
+            129,
+            312,
+            370
+          ],
+          "undefined": false
+        },
+        "jump": {
+          "checked": 734510,
+          "full": 15783201,
+          "minimum": [
+            "4661/128954",
+            1043,
+            380,
+            -470
+          ],
+          "undefined": false
+        },
+        "zero": {
+          "span_first": [
+            360,
+            10,
+            22
+          ],
+          "swaps_first": [
+            10,
+            360,
+            22
+          ]
+        }
+      }
+    },
+    "ES2008a": {
+      "10": {
+        "continuous": {
+          "minimum": [
+            "-253/4970",
+            430
+          ],
+          "span_first": [
+            0,
+            0,
+            0,
+            230
+          ],
+          "swaps_first": [
+            0,
+            0,
+            0,
+            230
+          ],
+          "undefined": false
+        },
+        "jump": {
+          "checked": 478890,
+          "full": 10609040,
+          "minimum": [
+            "-1759/22134",
+            883,
+            490,
+            -350
+          ],
+          "undefined": false
+        },
+        "zero": {
+          "span_first": [
+            29,
+            4,
+            772
+          ],
+          "swaps_first": [
+            3,
+            180,
+            198
+          ]
+        }
+      },
+      "8": {
+        "continuous": {
+          "minimum": [
+            "-2/429",
+            -470
+          ],
+          "span_first": [
+            0,
+            0,
+            0,
+            -500
+          ],
+          "swaps_first": [
+            0,
+            0,
+            0,
+            -500
+          ],
+          "undefined": false
+        },
+        "jump": {
+          "checked": 327429,
+          "full": 10609040,
+          "minimum": [
+            "-347/15470",
+            656,
+            -500,
+            340
+          ],
+          "undefined": false
+        },
+        "zero": {
+          "span_first": [
+            473,
+            4,
+            198
+          ],
+          "swaps_first": [
+            4,
+            473,
+            198
+          ]
+        }
+      }
+    },
+    "IS1004a": {
+      "10": {
+        "continuous": {
+          "minimum": [
+            "2713/10286",
+            500
+          ],
+          "span_first": [
+            160,
+            12,
+            597,
+            -440
+          ],
+          "swaps_first": [
+            9,
+            167,
+            597,
+            430
+          ],
+          "undefined": false
+        },
+        "jump": {
+          "checked": 128844,
+          "full": 8089393,
+          "minimum": [
+            "172/1251",
+            410,
+            -500,
+            500
+          ],
+          "undefined": false
+        },
+        "zero": {
+          "span_first": [
+            196,
+            12,
+            568
+          ],
+          "swaps_first": [
+            12,
+            196,
+            568
+          ]
+        }
+      },
+      "8": {
+        "continuous": {
+          "minimum": [
+            "816/5143",
+            -500
+          ],
+          "span_first": [
+            196,
+            6,
+            412,
+            -500
+          ],
+          "swaps_first": [
+            6,
+            196,
+            412,
+            -500
+          ],
+          "undefined": false
+        },
+        "jump": {
+          "checked": 90325,
+          "full": 8089393,
+          "minimum": [
+            "2115/20572",
+            410,
+            -500,
+            480
+          ],
+          "undefined": false
+        },
+        "zero": {
+          "span_first": [
+            390,
+            9,
+            218
+          ],
+          "swaps_first": [
+            9,
+            390,
+            218
+          ]
+        }
+      }
+    },
+    "IS1005a": {
+      "10": {
+        "continuous": {
+          "minimum": [
+            "9191/49772",
+            -490
+          ],
+          "span_first": [
+            113,
+            19,
+            799,
+            -290
+          ],
+          "swaps_first": [
+            15,
+            121,
+            784,
+            -490
+          ],
+          "undefined": false
+        },
+        "jump": {
+          "checked": 355651,
+          "full": 10415221,
+          "minimum": [
+            "8100/48683",
+            472,
+            -260,
+            -490
+          ],
+          "undefined": false
+        },
+        "zero": {
+          "span_first": [
+            128,
+            27,
+            783
+          ],
+          "swaps_first": [
+            27,
+            128,
+            783
+          ]
+        }
+      },
+      "8": {
+        "continuous": {
+          "minimum": [
+            "3239/49772",
+            -490
+          ],
+          "span_first": [
+            137,
+            6,
+            456,
+            -500
+          ],
+          "swaps_first": [
+            6,
+            137,
+            456,
+            -500
+          ],
+          "undefined": false
+        },
+        "jump": {
+          "checked": 306250,
+          "full": 10415221,
+          "minimum": [
+            "3133/50854",
+            498,
+            -500,
+            -490
+          ],
+          "undefined": false
+        },
+        "zero": {
+          "span_first": [
+            327,
+            16,
+            591
+          ],
+          "swaps_first": [
+            16,
+            327,
+            591
+          ]
+        }
+      }
+    },
+    "TS3007a": {
+      "10": {
+        "continuous": {
+          "minimum": [
+            "8139/79640",
+            -490
+          ],
+          "span_first": [
+            61,
+            16,
+            852,
+            -500
+          ],
+          "swaps_first": [
+            14,
+            1026,
+            362,
+            -500
+          ],
+          "undefined": false
+        },
+        "jump": {
+          "checked": 1481663,
+          "full": 16382806,
+          "minimum": [
+            "611/8163",
+            794,
+            490,
+            -490
+          ],
+          "undefined": false
+        },
+        "zero": {
+          "span_first": [
+            131,
+            27,
+            831
+          ],
+          "swaps_first": [
+            26,
+            232,
+            1263
+          ]
+        }
+      },
+      "8": {
+        "continuous": {
+          "minimum": [
+            "3711/39961",
+            -470
+          ],
+          "span_first": [
+            323,
+            14,
+            594,
+            -490
+          ],
+          "swaps_first": [
+            14,
+            323,
+            594,
+            -490
+          ],
+          "undefined": false
+        },
+        "jump": {
+          "checked": 1382593,
+          "full": 16382806,
+          "minimum": [
+            "3376/54717",
+            1149,
+            -470,
+            450
+          ],
+          "undefined": false
+        },
+        "zero": {
+          "span_first": [
+            396,
+            22,
+            549
+          ],
+          "swaps_first": [
+            22,
+            396,
+            549
+          ]
+        }
+      }
+    },
+    "TS3008a": {
+      "10": {
+        "continuous": {
+          "minimum": [
+            "431/2720",
+            -360
+          ],
+          "span_first": [
+            94,
+            24,
+            1038,
+            -360
+          ],
+          "swaps_first": [
+            24,
+            94,
+            1038,
+            -360
+          ],
+          "undefined": false
+        },
+        "jump": {
+          "checked": 1279529,
+          "full": 13761149,
+          "minimum": [
+            "7812/64885",
+            1194,
+            -360,
+            330
+          ],
+          "undefined": false
+        },
+        "zero": {
+          "span_first": [
+            115,
+            29,
+            1037
+          ],
+          "swaps_first": [
+            29,
+            115,
+            1037
+          ]
+        }
+      },
+      "8": {
+        "continuous": {
+          "minimum": [
+            "4634/65265",
+            480
+          ],
+          "span_first": [
+            232,
+            13,
+            670,
+            -450
+          ],
+          "swaps_first": [
+            11,
+            269,
+            633,
+            470
+          ],
+          "undefined": false
+        },
+        "jump": {
+          "checked": 1201150,
+          "full": 13761149,
+          "minimum": [
+            "3461/65170",
+            1092,
+            500,
+            -450
+          ],
+          "undefined": false
+        },
+        "zero": {
+          "span_first": [
+            430,
+            19,
+            701
+          ],
+          "swaps_first": [
+            19,
+            430,
+            701
+          ]
+        }
+      }
+    }
+  },
+  "single": {
+    "ES2011a": {
+      "10": {
+        "continuous": {
+          "minimum": [
+            "11211/56693",
+            -500
+          ],
+          "span_first": [
+            102,
+            28,
+            649,
+            -500
+          ],
+          "swaps_first": [
+            27,
+            125,
+            746,
+            -500
+          ],
+          "undefined": false
+        },
+        "jump": {
+          "checked": 671713,
+          "full": 11323110,
+          "minimum": [
+            "5228/28213",
+            196,
+            350,
+            -500
+          ],
+          "undefined": false
+        },
+        "zero": {
+          "span_first": [
+            139,
+            38,
+            714
+          ],
+          "swaps_first": [
+            37,
+            141,
+            730
+          ]
+        }
+      },
+      "8": {
+        "continuous": {
+          "minimum": [
+            "6023/56693",
+            470
+          ],
+          "span_first": [
+            163,
+            15,
+            656,
+            470
+          ],
+          "swaps_first": [
+            15,
+            163,
+            656,
+            470
+          ],
+          "undefined": false
+        },
+        "jump": {
+          "checked": 592627,
+          "full": 11323110,
+          "minimum": [
+            "438/5369",
+            789,
+            -500,
+            490
+          ],
+          "undefined": false
+        },
+        "zero": {
+          "span_first": [
+            284,
+            25,
+            656
+          ],
+          "swaps_first": [
+            25,
+            284,
+            656
+          ]
+        }
+      }
+    }
+  },
+  "tests": {
+    "exchanges": 19607,
+    "splits": 20439
+  }
+}

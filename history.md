@@ -81,3 +81,13 @@ There are 21 research drafts, 31 reference tables and 866 selected Lean declarat
 ## 20 December 2026 · Additional sites, shared centres and timing sensitivity
 
 The [delay-group study](preprints/group-ratio/) now derives a sharp joint formula for positive increments, the threshold-dependent ratio and an inverse budget test. [Joint projections](preprints/joint-projections/) gives a written proof with finite checks of the exact stabilization length. Its Lean upper bound has explicit hypotheses. A [new study](preprints/shared-centers/) investigates the cost of common hidden times. The [timing study](preprints/timing-blocks/) reports a shortest interval test on one additional meeting, a shortfall in the planned sample and separate exploratory results on earlier recordings. All four manuscripts remain research drafts.
+
+## 20 December 2026 · Installed sites, exact stabilization and timing changes
+
+[Fixed installations](preprints/anchored-sites/) separate an obstruction in an existing graph from a shortage of empty slots. Planning for a known increase may cost one additional group. The earlier [redesign bounds](preprints/group-ratio/) continue to allow a new layout at each total.
+
+[Joint support projections](preprints/joint-projections/) now prove the trajectory correspondence and the four remaining finite premises in Lean. The stabilization result includes cap zero, and the classification distinguishes the first two lengths. This supersedes the conditional proof status recorded earlier. The numerical counts of distinct spectra remain computations.
+
+[Shared hidden times](preprints/shared-centers/) now cover any number of zero radii when at least two centres are available. A one-centre characterization describes the exceptional gaps. [Timing shifts](preprints/timing-blocks/) add an exchange budget and a single timing change. No new meeting triple was obtained on retry. The additional measurements are exploratory.
+
+The previous audit description retained a stale total. The current total counts the explicit queries in [Audit.lean](lean/Audit.lean), independently of the number of article statements.

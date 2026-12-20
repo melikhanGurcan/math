@@ -1,0 +1,327 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=1in,headheight=15pt,headsep=18pt,footskip=30pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage{tikz}
+\pdfinfoomitdate=1
+\pdftrailerid{}
+\pdfsuppressptexinfo=15
+\pdfinfo{
+ /Title (Adding pulse sites without moving the original layout)
+ /Author <feff004d0065006c0069006b00680061006e0020004700fc007200630061006e>
+ /Creator () /Producer ()
+}
+\pagestyle{myheadings}
+\markright{\small\textsf{ACOUSTIC INVERSE PROBLEMS}\hfill\textsf{RESEARCH DRAFT}\qquad}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\setlength{\emergencystretch}{1em}
+\newcommand{\R}{\mathbb R}
+\newcommand{\ce}[1]{\left\lceil #1\right\rceil}
+\newcommand{\heading}[1]{\par\addvspace{9pt}{\large\bfseries #1\par}\nobreak}
+\newcommand{\A}{\mathsf A}
+\newcommand{\B}{\mathsf B}
+\newcommand{\C}{\mathsf C}
+\newtheorem{thm}{Theorem}
+\begin{document}
+\thispagestyle{plain}
+{\small\textsf{ACOUSTIC INVERSE PROBLEMS}\hfill\textsf{20 DECEMBER 2026 \quad / \quad RESEARCH DRAFT}}\par
+\vspace{4pt}\hrule\vspace{13pt}
+{\LARGE\bfseries Adding pulse sites without moving\\[2pt]the original layout\par}
+\vspace{5pt}
+{\large Melikhan G\"urcan}\hfill Dizzy Audio Yaz\i l\i m A.\c S. \enspace$\cdot$\enspace Istanbul, T\"urkiye\par
+\vspace{-3pt}
+{\small\textit{Correspondence}\enspace\texttt{team@dizzyaudio.com}\hfill\textit{Author}\enspace\texttt{melikhangurcan@hotmail.com}\par}
+\vspace{6pt}
+\textbf{Abstract.}
+We keep the observation times, the wall range and every original
+pulse site fixed. With new sites confined to reserved delay groups,
+two tests determine feasibility. An unused graph can cause a delayed
+failure. Planning for a specified increase costs at most one more
+group than redesigning the final layout freely. When new sites can
+also join occupied groups, we give an exact test with arbitrary
+permitted pairs. A locally maximal choice can lose any fixed factor.
+
+\heading{1 \quad A third site can invalidate a two-site catalogue}
+Take three ordinary observation windows per receiver. Allow one
+missed path and no unoccupied window at each receiver. In the first
+delay group put the two edges $01,02$, one site per edge. Reserve
+two further groups before selecting the observation times. Each
+selected site emits one pulse at a free time. It supplies two
+arrivals, a direct path and an echo, unless a path is dropped.
+
+The two original sites can hit all three windows, while one pulse
+alone cannot. Now add any third site. Both original pulses can still
+hit their pairs, and the new site can hit one window singly, dropping
+its echo. Repeated hits are allowed. Three pulses have become possible,
+so the count set $\{2\}$ cannot survive the addition.
+
+\begin{center}
+\begin{tabular}{lcccl}
+\toprule
+Layout & Group 0 & Group 1 & Group 2 & Possible counts\\
+\midrule
+Initial & $01,02$ & --- & --- & $\{2\}$\\
+One extension & $01,02$ & $01$ & --- & $\{2,3\}$\\
+Redesign & $01$ & $01$ & $01$ & $\{2\}$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+A redesign uses three different groups, each containing one edge.
+Two pulses suffice by using one full pair and one single hit.
+Three pulses would need at least two full pairs from a common
+group. The redesign changes the original sites. We ask when the
+original layout itself can be extended.
+
+\newpage
+\heading{2 \quad Testing an installed layout}
+Use the separated schedules of [1, Section 2] with $g+R$ delay
+groups fixed in advance. There are $N$ windows at each of two
+receivers, with $n$ ordinary labels. The first $g$ slots carry
+simple graphs $G_i$ on the ordinary labels, with $M$ edges in
+total. Every edge gives one site. The remaining $R$ slots are empty.
+We keep all observation times, their perturbations, the wall range,
+the original edges and their site coordinates fixed. In this section
+all $h\ge1$ new sites must use those $R$ reserved slots.
+
+Let $D,F$ be the smaller of the two receivers' allowances for missed
+paths and unoccupied windows, respectively. Put $B=N-F$, $t=B-D$
+and suppose $2\le t\le n\le N$. Take the initial nonempty count set
+$K$ to lie in $[D+\lceil t/2\rceil,B-1]_{\mathbb Z}$. By [1], a group
+with $m_i$ edges, $v_i$ incident labels and matching number $\nu_i$
+contributes nothing if $v_i<t$. Otherwise its interval at total
+site count $s$ is
+\[
+ [L_i,\min(s,m_i+D)]_{\mathbb Z},\qquad
+ L_i=B-\min\{\lfloor\min(B,v_i)/2\rfloor,\nu_i\}.
+\]
+Reversed intervals are empty. Take the union over groups. Here
+$s$ includes sites outside group $i$ since any such site can
+supply a single hit. For $v_i\ge t$, the inequalities $v_i\le 2m_i$
+and $v_i\le m_i+\nu_i$ imply $L_i\le m_i+D$.
+
+Define the first unwanted count from the retained graphs by
+\[
+ A=\min_{\substack{0\le i<g,\ v_i\ge t\\m_i+D>M}}
+       \max(M+1,L_i),\qquad \min\varnothing=+\infty.
+\]
+Set $s=M+h$ and $j=\max(0,B-s-1)$. Write $P=\max\{t-1,\binom{t-1}2\}$,
+$Q_0=0$, and $U_j=\max(P,Q_j)$. For $j>0$ define $Q_j$ by
+\[
+ \max\left\{n-1+\binom{2j-1}2,\quad j(n-j)+\binom j2,\quad
+                    \binom{\min(n,2j+1)}2\right\},
+\]
+omitting the third term unless $t\le 2j+1$. The initial count set
+ensures $2j\le t$.
+
+\begin{thm}
+The given layout admits an extension by exactly $h$ sites in the
+reserved slots preserving $K$ if and only if
+\[
+                 \boxed{\ M+h<A\qquad\text{and}\qquad h\le R U_j.\ }
+\]
+\end{thm}
+
+\newpage
+\heading{3 \quad Why an unused graph can matter}
+\textbf{Proof of Theorem 1.}
+Raising the site cap leaves every contribution at or below $M$
+unchanged. For $v_i\ge t$ and $m_i+D>M$, the smallest new count
+from group $i$ is $\max(M+1,L_i)$ as soon as the cap reaches it.
+Every other old group gives no new count. All counts above $M$ are
+forbidden. This proves the first test, even if new edges could be
+added to old graphs, since adding edges can only increase $m_i,v_i,\nu_i$.
+
+For the second test, the largest target count is strictly below $s$.
+The spare group bound of [1, Sections 5--6] therefore uses
+$j=\max(0,B-s-1)$. Every added group preserving the target has at
+most $U_j$ edges, and every size from zero to $U_j$ can be chosen
+without contributing a count outside $K$. Thus any $h\le R U_j$
+can be distributed over the reserved slots. Each new edge
+$ab$, $a<b$, in slot $i$ has position $(W_i-T_b+T_a)/2$ for the
+original nominal wall $W_i$ and centres $T_a,T_b$. Separation of the
+original grid for all $g+R$ slots makes these positions distinct.
+The two tests suffice. \hfill$\square$
+
+\textbf{Minimality of the first example.}
+Failure of the first test requires $D>0$ since $m_i\le M$.
+Consequently $N\ge B\ge3$ and $M\ge D+\lceil t/2\rceil\ge2$.
+It also requires $n\ge3$, since with $n=2$ a simple graph has
+at most one edge and $M\ge D+1$. Section 1 realizes all three
+minima simultaneously. Lack of reserve slots is a separate obstruction.
+
+\textbf{Delayed failure.}
+Take $N=11$, $n=t=6$, $D=5$, $F=0$ and $M=8$. Use three disjoint
+edges in the first group and a five-edge star in the second.
+The matching gives exactly eight pulses. The star gives exactly ten
+when the cap allows it. Its five edges share a centre, so at most
+one unit can be saved relative to eleven single hits.
+
+\begin{center}
+\begin{tabular}{rccc}
+\toprule
+Site cap & Matching & Star & Union from old groups\\
+\midrule
+8 & $\{8\}$ & $\varnothing$ & $\{8\}$\\
+9 & $\{8\}$ & $\varnothing$ & $\{8\}$\\
+10 & $\{8\}$ & $\{10\}$ & $\{8,10\}$\\
+\bottomrule
+\end{tabular}
+\end{center}
+One extra site in a reserved slot preserves $\{8\}$. Two extra
+sites force ten, even if each new group alone contributes no count.
+Checking only the groups that originally contributed would miss this failure.
+
+\newpage
+\heading{4 \quad Planning the initial layout}
+Suppose instead that the first layout can be chosen in anticipation
+of $h$ new sites. Fix the target $K$, budgets and $M$. Write the
+maximal runs of $K$ as $[a_l,b_l]_{\mathbb Z}$ for $1\le l\le r$,
+and set $S=\sum_l(b_l-D)$. Assume $M\ge\max(S,b_r)$. Sites added
+later still use only the reserved slots.
+
+\begin{thm}
+The least numbers of initial and reserved slots are attained together.
+With $j$ as in Theorem 1, they are
+\[
+ g_{\rm init}=r+\left\lceil\frac{M-S}{U_j}\right\rceil,\qquad
+ R_{\rm min}=\left\lceil\frac{h}{U_j}\right\rceil .
+\]
+Their sum exceeds the least group count for a free redesign at
+$M+h$ by one precisely when the remainders of $M-S$ and $h$
+modulo $U_j$ are both positive and sum to at most $U_j$.
+Otherwise the costs agree.
+\end{thm}
+
+\textbf{Proof.}
+At the future cap the retained graphs alone must still give exactly
+$K$. They already gave all of $K$, and no unwanted count is permitted.
+Each $b_l$ therefore needs its own group of exactly $b_l-D$ edges,
+since $b_l<M+h$. All remaining groups have at most $U_j$ edges.
+Conversely the run constructions in [1, Section 5] use precisely
+$S$ edges. The remaining $M-S$ edges fit into the stated number of
+additional initial slots by the spare group construction at cap $M+h$.
+Lowering that cap to $M$ leaves all target counts attainable.
+Theorem 1 now gives the reserve requirement. Free redesign costs
+$r+\lceil(M-S+h)/U_j\rceil$ by [1]. Subtracting the ceilings gives
+the remainder test. \hfill$\square$
+
+For $n=N=4$, $D=F=0$, $K=\{2\}$, $M=3$ and $h=1$ we have $U_j=3$
+and $M-S=1$. A matching of two edges realizes the target. A single
+edge uses a second slot. The new edge needs a third slot under the
+reservation rule, whereas the two single edges fit together on
+three vertices in a redesign.
+
+\textbf{Verification.}
+The Lean theorem \texttt{Anchored.exact} tests a given schedule
+using the arrival equations. Theorems \texttt{stages} and
+\texttt{costIdentity} prove the physical planning criterion and the split
+cost identity. Slot counts refer to the separated synthetic model.
+
+\newpage
+\heading{5 \quad Adding edges at occupied slots}
+
+The previous rule protects the occupied slots by keeping every edge
+set fixed. Here we allow additions to them. Slot $i$ already contains
+$E_i$ and can accommodate any subset of a specified edge set $Z_i$
+containing $E_i$. Here $Z_i$ denotes an edge set, distinct from the
+wall parameter $W_i$ of Section 3. The masks may differ across slots.
+Use $g'$ slots in all, including empty ones. Put $s\ge M=\sum_i |E_i|$.
+Allow $K$ to be any initial count set, including the empty set.
+
+For each slot, compute the contribution $I_s(H)$ of an edge set $H$
+by the interval rule of Section 2. Call $H$ safe at $s$ if
+$I_s(H)\subseteq K$. This is a local test at the proposed final total,
+even if the number of edges in a trial graph exceeds $s$. Set
+\[
+ C_i(s)=\max\{|H|:E_i\subseteq H\subseteq Z_i,\ I_s(H)\subseteq K\},
+ \qquad \max\varnothing=0.
+\]
+\begin{thm}
+Exactly $s$ sites are attainable with the original count set if and
+only if
+\[
+    I_s(E_i)\subseteq K\quad\text{for all }i,\qquad
+    s\le\sum_{i=1}^{g'} C_i(s).
+\]
+The feasible totals form an initial integer interval starting at $M$.
+Every order of inserting the edges of a successful extension preserves $K$.
+\end{thm}
+\textbf{Proof.}
+Graph inclusion increases neither the lower endpoint nor the chance
+of failing the vertex quota. The upper endpoint can only increase
+when edges or sites are added. Thus, at a fixed cap, a safe graph
+remains safe upon deleting any added edges. A successful installation
+satisfies both tests. Conversely the first test makes every local
+family nonempty. From a maximizer, deleting added edges gives every
+size from $|E_i|$ to $C_i(s)$. The second test lets us choose sizes
+summing to $s$. The resulting union lies in $K$ by safety and
+contains $K$ by monotonicity. The same inclusions hold between the
+initial and final installations.\hfill$\square$
+
+Independent enumeration uses $\sum_i 2^{|Z_i\setminus E_i|}$
+local trials at a fixed $s$, instead of their product. One can search
+the total by bisection. The local problem can still be exponential.
+The Lean proof, \texttt{GroupFill}, works at the graph level. To
+install any allowed pair, use the fixed coordinates from Section 3.
+
+\newpage
+\heading{6 \quad A locally maximal choice can lose any fixed factor}
+
+The freedom to insert the edges of a successful plan in any order
+does not justify accepting every currently safe edge. Let $n=N\ge4$,
+$D=F=0$ and $c=\lceil n/2\rceil$. Put a minimum edge cover of the
+$n$ labels in the first slot. It has $c$ edges, obtained by pairing
+the labels and joining a leftover label to one already paired.
+The only possible count is $c$. Leave the second slot empty with
+all pairs allowed.
+
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,thick,
+v/.style={circle,draw=black!75,fill=white,minimum size=5mm,inner sep=1pt,font=\scriptsize}]
+\foreach \x in {0,5.9}{
+  \foreach \i in {0,...,5}{\path (\x,0) ++(90-60*\i:1.4) coordinate (p\i);}
+  \ifdim\x pt=0pt
+     \foreach \a/\b in {0/1,2/3,4/5}{\draw[orange!80!black] (p\a)--(p\b);}
+  \else
+     \foreach \a in {0,...,3}{\foreach \b in {1,...,4}{
+       \ifnum\a<\b\draw[blue!65!black] (p\a)--(p\b);\fi}}
+  \fi
+  \foreach \i in {0,...,5}{\node[v] at (p\i) {\i};}
+}
+\node[font=\small] at (0,-2) {Locked at 3 sites};
+\node[font=\small] at (5.9,-2) {Capacity of 10 sites};
+\end{tikzpicture}
+\end{center}
+
+\begin{thm}
+The second slot has a maximal safe choice of size $c$, yet its
+maximum safe size is $\binom{n-1}{2}$.
+\end{thm}
+\textbf{Proof.}
+A graph missing a label contributes no count. A graph on all labels
+contributes its full edge count, since every one of its sites can pulse.
+It has at least $c$ edges. Exactly $c$ edges give exactly the target,
+as fewer pulses cannot cover all labels. Hence a second minimum edge
+cover is safe and cannot be enlarged. A clique on $n-1$ labels attains
+the largest size among graphs missing a label. This exceeds $c$ for
+$n\ge4$. The ratio grows without bound.\hfill$\square$
+
+\texttt{GroupGreedy} proves the safety test, maximal cover, clique,
+upper bound and unbounded ratio. The program checks 658,560 total-size
+decisions against explicit enumeration and separately tests 3,083
+reserve decisions. These checks concern synthetic catalogues.
+
+\small
+\textbf{Reference}\par
+[1] M. G\"urcan. How many delay groups realize a prescribed set of
+source counts? Research draft in this collection, 20 December 2026.\par
+\textbf{Research disclosure.}
+Melikhan G\"urcan developed a proprietary AI research architecture at
+Dizzy Audio Yaz\i l\i m A.\c S. OpenAI ChatGPT and Codex assisted with
+mathematics, proofs, software, tests and writing. The accompanying checks
+run independently of the private system. This draft awaits peer review.
+
+\smallskip
+\textsf{CC BY 4.0 \quad / \quad Melikhan G\"urcan \quad / \quad creativecommons.org/licenses/by/4.0/}
+\end{document}

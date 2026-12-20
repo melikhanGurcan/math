@@ -38,7 +38,7 @@ when a common placement attains the individual minima. Given only the
 record sizes, the individual optima and the window budget, we determine
 every attainable loss from sharing. The upper bound works for any finite
 number of receivers. The construction realizing every integer in the
-range allows unequal positive widths. Separate drop quotas require a
+range allows any radii for at least two centres. We classify the one-centre exceptions. Separate drop quotas require a
 different test. Four arrivals suffice to defeat every nonnegative
 weighted comparison at once.
 
@@ -256,13 +256,83 @@ prove the two-record criterion and bound for equal radii.
 \texttt{SharedCenterRows} verifies the row selection and balanced upper
 estimate for any finite number of rows. \texttt{SharedCenterQuota}
 proves the interval recurrence. \texttt{SharedCenterWall} checks the
-one-site example. The station construction, interpolation
-and minimality arguments are written proofs. Exact computations compare
+one-site example. Section 5 gives a formal station construction for $h\ge2$. The motion proof in Section 3 and the minimality arguments are written proofs. Exact computations compare
 24,752 frontiers and 1,316 coverage profiles. Actual acoustic geometry
 may constrain the residual times and preclude the extremal arrangements.
 
 \small
-\textbf{Reference}\par
+\newpage
+\small
+\heading{5 \quad Which widths can leave gaps?}
+For freely chosen indexed times, two available centres suffice to remove
+the restriction on the number of zero radii in Theorem 1. Even with
+one centre, the record sizes determine exactly which losses can occur.
+
+\begin{thm}
+For $h\ge2$, (2) holds for arbitrary nonnegative radii. For $h=1$,
+put $B=\max_i W_i$. The possible pooled hit counts $C$ are precisely
+\[
+  C\ge B,\qquad C=\sum_i x_i,\qquad
+  x_i\in
+  \begin{cases}
+  [0,\min(D_i,W_i)]\cup\{W_i\},&\varepsilon_i=0,\\
+  [0,W_i],&\varepsilon_i>0.
+  \end{cases}
+\]
+All intervals here contain integers only. The loss is $\sum_i W_i-C$.
+\end{thm}
+
+\textit{Two or more centres.}
+Use the balanced stations of Section 2. Reserve a new position in each
+column, keeping every pair of distinct positions farther apart than
+twice the largest radius. To move a nonempty main station to the
+reserved position, transfer all but one of its indices, one by one,
+to another main station in the same row. Move the last index to the
+reserved position, then bring back the transferred indices there,
+again one by one. An empty station requires no transfer.
+
+Each row retains all its main hits. If the row has extras, its $h$
+main stations stay nonempty at distinct positions, so replacing one
+by a singleton extra never improves coverage. Each step changes just
+one indexed time, so the optimum changes by at most one. Alignment
+reaches full coverage of the main indices from the lower endpoint $F$.
+The construction changes the data between instances and requires no
+continuous motion.
+
+\textit{One centre.}
+Count the hits $x_i$ at an optimal common centre. For a point receiver,
+if $x_i<W_i$, a different point has $W_i$ indices. Thus $x_i\le D_i$.
+Conversely, put $x_i$ point hits at the origin. If $x_i<W_i$, put
+$W_i$ more at a private point. Put any remaining indices at distinct
+private singletons. Place all positive-radius rows at separate main
+stations of size $W_i$ with private singleton extras, all positions
+well separated. The initial optimum is $\max(B,\sum_{\varepsilon_i=0}x_i)
+\le C$. Move the positive-radius stations to the origin by Section 3,
+keeping every extra far outside the motion region. Individual optima
+stay fixed. The final pooled optimum is at least $C$, so some step
+attains it.\hfill$\square$
+
+\textbf{Two point receivers.}
+For $h=1$ and $a=W_1\le b=W_2$, setting $x_2=b$ gives all
+scores from $b$ to $b+\min(a,D_1)$. Setting $x_1=a$ also gives the
+interval from $b$ to $a+\min(b,D_2)$ when nonempty. If both are
+strictly below their maxima, their sum is at most $b+\min(a,D_1)$.
+Including $a+b$ and subtracting from $a+b$ gives
+\[
+   \{0\}\ \cup\ [\min((a-D_1)_+,(b-D_2)_+),a].
+\]
+With $a=b=5$ and $D_1=D_2=1$, the losses are $0,4,5$.
+With $h=2$ the same sizes and individual coverages give $0,1,2,3,4$.
+
+\small
+\textbf{Verification.}
+\texttt{poolWitnesses} proves the incidence guarantee. \texttt{allScores}
+constructs real weighted stations for $h\ge2$. \texttt{onePoint}
+proves the two-point-receiver formula in finite histograms. The mixed
+one-centre proof is written. Among 2,938 two-row profiles from 82,984
+histograms ($0\le n_1\le n_2\le 9$, $1\le h\le4$), all 230 with gaps had one centre. The three-row transfer tests covered 3,888 configurations.
+
+\par\textbf{Reference}\par
 [1] M. G\"urcan. Source counts with hidden acoustic peaks. Research draft,
 20 December 2026. Companion paper in this collection.\par
 \textbf{Research disclosure.}

@@ -11,6 +11,14 @@ In ES2011a the shortest interval is 139 seconds at the original alignment. Only 
 
 [Acquisition record and reproduction](../../computations/timing-blocks/) · [Fixed plan](../../computations/timing-blocks/plan.md) · [Exact table theorem](../../lean/IntervalCertificates/PairedInterval.lean) · [Earlier study](../microphone-pairs/)
 
+## Limited swaps and a change in timing
+
+On the same ES2011a data at nominal alignment, 38 exchanges suffice within 139 seconds. Limiting the budget to 37 requires at least 141 seconds. In a synthetic example, switching once between two alignments can reverse the sign even when both alignments separately have positive contrasts. Four positions are necessary and sufficient in the stated model.
+
+[Swap budget](../../lean/IntervalCertificates/PairedBudget.lean) · [Span tradeoff](../../lean/IntervalCertificates/PairedTradeoff.lean) · [Single switch](../../lean/IntervalCertificates/PairedJump.lean) · [Further calculations](../../computations/timing-blocks/robustness.md) · [Retry plan](../../computations/timing-blocks/retry.md)
+
+The renewed attempt to obtain the 15 incomplete triples produced no additional complete meeting. Results about the seven previously available meetings are exploratory. No equal-room mean is reported for the new cohort.
+
 ## Citation
 
 Gürcan, Melikhan (2026). *Timing shifts and the shortest interval that can erase a contrast*. Research draft, Dizzy Audio Yazılım A.Ş. Include the revision identifier. The underlying AMI Consortium data and annotations are CC BY 4.0.

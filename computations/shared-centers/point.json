@@ -1,0 +1,14 @@
+{
+  "three_rows": {
+    "configurations": 3888,
+    "independent_interval_checks": 512,
+    "profiles": 252
+  },
+  "two_rows": {
+    "gaps": 230,
+    "histograms": 82984,
+    "one_centre": 1201,
+    "profiles": 2938,
+    "scores": 10926
+  }
+}

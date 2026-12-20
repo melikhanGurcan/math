@@ -280,6 +280,199 @@ two extreme offsets cannot characterize all loss of sign.
 nonpositive contrast.}
 \end{center}
 
+\newpage
+\heading{5\quad A bound on both the span and the number of exchanges}
+
+How many labels have to change inside a 139-second interval?
+We now count both the span of the damage and the number of disjoint
+$O,S$ exchanges inside it. Each exchange changes two labels. Write
+$r=\max(0,\lceil D/(m+n)\rceil)$ for the required decrease of the $O$ sum.
+
+\begin{thm}
+The largest decrease in the $O$ sum achievable with up to $k$ exchanges
+inside a fixed interval is
+\[
+ C_k=\min\{C,2k,k+\min(a_+,b_-)\},
+\]
+with an attaining selection. Some budget can erase the sign if and only if
+$r\le C$. In that case the least sufficient budget is
+\[
+ k_* = \max\{\lceil r/2\rceil,\ r-\min(a_+,b_-)\}.
+\]
+\end{thm}
+\begin{proof}
+Pair $O$ scores in descending order with $S$ scores in ascending order.
+The first $p=\min(a_+,b_-)$ pairs each give two units. After that, at most
+one side has unused unit scores of the favorable sign. Pair those with
+zeros on the other side for
+$q=\min(a_+-p,b_0)+\min(b_--p,a_0)$ further units. Thus $2p+q=C$.
+No selection beats the first $k$ profitable pairs, stopping earlier if
+these run out. Indeed, the total gain is bounded by $C$, by $2k$ and
+by $k+p$ because at most $p$ pairs can gain two. Our choice meets the
+least of the three bounds. Solving $r\le C_k$ gives the formula.
+\end{proof}
+
+\textbf{Two priorities.}
+For minimum exchanges first, compute $k_*$ on the whole recording,
+then scan for the shortest interval with $C_{k_*}\ge r$. For minimum
+span first, scan with $C\ge r$ and compare $k_*$ on the shortest
+successful intervals. Break remaining ties by earliest start. Both scans
+are linear by Section 2, since $C_k$ is monotone under enlargement.
+Requiring \emph{exactly} $k$ exchanges could force unprofitable pairs.
+
+\textbf{An unbounded difference without excluded seconds.}
+Let $m\ge4$. Use two $O$ scores of $+1$, followed by $m-1$ zero $S$
+scores and a final $S$ score of $-1$. Then $D=2m+2$ and $r=2$.
+A single exchange must use the last position and one of the first two.
+The shortest such span is $m+1$. With two exchanges the first four
+positions suffice. A shorter span cannot contain two disjoint pairs or
+the one pair with gain two. Thus allowing just one extra exchange can
+shrink the required span by an arbitrarily large factor.
+
+\begin{center}
+\begin{tikzpicture}[x=.8cm,y=.5cm,font=\small]
+\foreach \i/\s in {1/{+1},2/{+1},3/0,4/0,5/0,6/0,7/0,8/0,9/0,10/{-1}}
+  \node at (\i,0) {$\s$};
+\foreach \i/\s in {1/O,2/O,3/S,4/S,5/S,6/S,7/S,8/S,9/S,10/S}
+  \node at (\i,-1) {$\s$};
+\node[anchor=east] at (.15,0) {Score};
+\node[anchor=east] at (.15,-1) {Label};
+\node[anchor=east] at (.15,-2.2) {One swap};
+\node[anchor=east] at (.15,-3.4) {Two swaps};
+\draw[<->,thick] (2,-2.2) -- (10,-2.2);
+\draw[<->,thick] (1,-3.4) -- (4,-3.4);
+\draw[<->,thick] (2,-3.9) -- (3,-3.9);
+\node[anchor=west] at (10.6,-2.2) {9 seconds};
+\node[anchor=west] at (10.6,-3.4) {4 seconds};
+\end{tikzpicture}
+
+{\small At $m=8$, exchanging positions 2 and 10 suffices. With one extra
+swap the last six positions can be left outside the interval.}
+\end{center}
+
+\textbf{Checks.}
+\texttt{PairedBudget.lean} proves both formulas.
+\texttt{PairedTradeoff.lean} proves the span statements for explicit
+interval counts in the example. On all 19,607 small strings from
+Section 2, both priorities agree with enumerating disjoint exchanged sets.
+
+\newpage
+\heading{6\quad One change in alignment}
+
+A constant offset can conceal vulnerability to a single change.
+At a boundary $j$, read the first $j$ labels at offset $d$ and the rest
+at offset $e$. Do not exchange any labels. The recording and its scores
+remain fixed. Empty parts and equal offsets are allowed, so the minimum
+over splits cannot exceed the minimum for a single offset.
+
+\begin{thm}
+Suppose both labelings use only $O$ and $S$ and both contrasts are
+positive. Four positions suffice for a split to produce a negative
+contrast. With fewer positions every defined split contrast is positive.
+\end{thm}
+\begin{proof}
+For $N$ scores put $u_i=NZ_i-\sum_j Z_j$. These numbers sum to zero and
+the sum over $O$ equals $D$. With two or three positions, at least one
+of the positive or negative signs occurs only once. A unique positive
+position must be in $O$ under both labelings. A unique negative must be in
+$S$ under both. If both signs are unique, the conclusion follows. If just
+one sign is unique, all remaining positions have the opposite sign.
+In a defined split the class without the unique position is nonempty
+and retains that opposite sign. Hence the margin is positive.
+
+\begin{center}
+\begin{tabular}{@{}lrrrrc@{}}
+\toprule
+Position & 1 & 2 & 3 & 4 & $\Delta$ \\
+\midrule
+Score & $-1$ & $-1$ & 0 & 1 & \\
+First labeling & $O$ & $S$ & $O$ & $O$ & $1$ \\
+Second labeling & $S$ & $O$ & $S$ & $O$ & $1/2$ \\
+Split after position 1 & $O$ & $O$ & $S$ & $O$ & $-1/3$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+The table gives the required reversal on four positions.
+\end{proof}
+
+\textbf{Arbitrarily small offsets can suffice.}
+Here is a synthetic realization under the midpoint rule. One track
+covers all midpoints. At each of the first two midpoints $t$ of seconds
+one and three, give a second track a mark $[t-20,t)$ in milliseconds.
+In second two use $[t,t+20)$, and in second four use $[t-20,t+20)$.
+The two original labelings apply on $[-10,0)$ and $[0,10]$ ms, respectively. A split from
+$-\varepsilon$ to $+\varepsilon$ works for any $0<\varepsilon\le10$ ms.
+To realize the scores, put one unit impulse at index 800 of each block
+in channel 01. In each other channel use the same index for a pass.
+For a failure move only the last block's impulse to 809. This gives
+the required lags at quota ten. The remaining samples are zero. The example imposes no propagation law.
+
+\textbf{Formal scope.}
+\texttt{PairedJump.lean} checks the centering identity, the cases of
+two and three positions, and the four-position margins. The synthetic
+placement and the recording analysis are separate arguments.
+
+\newpage
+\heading{7\quad Testing both sensitivity models}
+
+\textbf{Acquisition.}
+We fixed a second local plan before retrying the fifteen incomplete
+meetings. There was no external timestamp. Eleven of 45 channels were
+available in this pass. The other 34 returned HTTP 503. No complete
+triple was obtained. The planned new three-room comparison remains
+undefined. The following two checks are exploratory and use only the
+previously reported records, keeping ES2011a separate.
+
+\textbf{Exchange budget.}
+In ES2011a with ten lags and zero offset, minimizing exchanges first
+gives 37 swaps in 141 seconds starting at retained index 730. Minimizing
+span first gives 38 in 139 seconds at index 714. Over all constant offsets
+in $[-500,500]$ ms these become 27 in 125 seconds and 28 in 102 seconds,
+respectively. Both use $-500$ ms. The difference can be larger.
+In the earlier ES2008a at zero offset, three swaps need 180 seconds,
+whereas four need only 29.
+
+\textbf{Searching all splits.}
+For each offset keep prefix and suffix tables $(n,m,\sum_O Z,\sum_S Z)$.
+At a split, add the prefix at one offset and the suffix at another.
+Compare the resulting fractions by cross multiplication, preferring the
+earliest split, then the smallest first and second cell representatives.
+At split zero check all suffixes. On advancing the split, omit offset
+pairs giving the same label at the transferred position. They yielded
+identical labels at the preceding split. Among prefixes with the same
+transferred label and table retain only the earliest representative,
+and similarly for suffixes. This preserves every minimum and tie rule.
+With $H$ offset cells and $N$ seconds, the worst case still requires
+$O(NH^2)$ time. For these seven records across two quotas, 9,889,842
+table comparisons suffice. Direct enumeration of all 172,727,840 triples
+reproduced the same minima and witnesses.
+
+\begin{center}
+\small
+\begin{tabular}{@{}lrrrrrrr@{}}
+\toprule
+& \multicolumn{5}{c}{Ten lags} & \multicolumn{2}{c}{Eight lags}\\
+\cmidrule(lr){2-6}\cmidrule(l){7-8}
+Meeting & Fixed & Split & $j$ & $d$ & $e$ & Fixed & Split \\
+\midrule
+ES2011a & 19.77 & 18.53 & 196 & 350 & $-500$ & 10.62 & 8.16\\
+\midrule
+ES2006a & 13.35 & 10.36 & 1202 & 480 & $-470$ & 4.40 & 3.61\\
+ES2008a & $-5.09$ & $-7.95$ & 883 & 490 & $-350$ & $-0.47$ & $-2.24$\\
+IS1004a & 26.38 & 13.75 & 410 & $-500$ & 500 & 15.87 & 10.28\\
+IS1005a & 18.47 & 16.64 & 472 & $-260$ & $-490$ & 6.51 & 6.16\\
+TS3007a & 10.22 & 7.48 & 794 & 490 & $-490$ & 9.29 & 6.17\\
+TS3008a & 15.85 & 12.04 & 1194 & $-360$ & 330 & 7.10 & 5.31\\
+\bottomrule
+\end{tabular}
+\end{center}
+{\small Minima in percentage points. Both offsets range independently
+over $[-500,500]$ ms. The witness gives the prefix length in seconds
+and both offsets in milliseconds for quota ten. Each minimum is within
+one meeting. The split lowers every listed minimum but changes none
+of their signs. The four-position reversal is a synthetic example.}
+
+
 \small
 \textbf{Scope and sources.}
 Repeated seconds are dependent. These stresses do not estimate error

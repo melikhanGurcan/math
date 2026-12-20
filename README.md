@@ -7,7 +7,11 @@
 
 Melikhan Gürcan developed a **proprietary AI research architecture** at Dizzy Audio Yazılım A.Ş. to investigate mathematical questions arising from acoustic inverse problems. The system supported this work on sparse certificates in linear optimization. The formal proofs and exact calculations can be checked without access to it.
 
-**How many new sites will a group budget cover?** With 18 ordinary labels, threshold nine and two groups initially required, six groups suffice for every increase up to 21 sites in the separated model. Adding 22 can require seven groups. The same integer formula works for every allowed parameter choice. [Read Section 10](preprints/group-ratio/paper.pdf) · [Verify the inverse criterion](lean/IntervalCertificates/GroupAllowance.lean)
+**Can a fixed layout accept another site?** Two sites can already prevent adding a third, however many empty groups remain. Planning for a known increase in advance costs at most one group beyond redesign. In a different model allowing new edges in occupied groups, one choice stops after three additions while another allows ten. [Read the paper](preprints/anchored-sites/) · [Inspect the installation test](lean/IntervalCertificates/GroupAnchoredSchedule.lean) · [Check the unbounded gap](lean/IntervalCertificates/GroupGreedy.lean)
+
+**At what chain length do support counts stabilize?** For a chain of pentagons, limit every inclusion-minimal support to at most $k$ designated rows. The pairs of count sets attainable at each length stop changing at exactly $3\max(1,k)$, including $k=0$. [Read the proof](preprints/joint-projections/) · [Check the onset theorem](lean/IntervalCertificates/JointTriple.lean)
+
+**How many new sites will a group budget cover under redesign?** With 18 ordinary labels, threshold nine and two groups initially required, six groups suffice for every increase up to 21 sites in the separated model. Adding 22 can require seven groups. The same integer formula works for every allowed parameter choice. [Read Section 10](preprints/group-ratio/paper.pdf) · [Verify the inverse criterion](lean/IntervalCertificates/GroupAllowance.lean)
 
 **What happens if receivers have to agree on hidden times?** Two receivers may each cover five arrivals using two windows and still have to discard four arrivals when the centres must agree. Four is the largest possible extra loss with those coverage counts. [Read the proof](preprints/shared-centers/) · [Inspect the wall example](lean/IntervalCertificates/SharedCenterWall.lean)
 
@@ -33,7 +37,7 @@ Melikhan Gürcan developed a **proprietary AI research architecture** at Dizzy A
 
 ## Reproduce the evidence
 
-From the repository root use Python 3.11 or later. The 38 reference tables can be reproduced with the standard library. Repeating the optional signal extraction requires the original recordings and the dependencies listed with each study. For the formal proofs use the [pinned Lean environment](lean/).
+From the repository root use Python 3.11 or later. The 41 reference tables can be reproduced with the standard library. Repeating the optional signal extraction requires the original recordings and the dependencies listed with each study. For the formal proofs use the [pinned Lean environment](lean/).
 
 ~~~sh
 python3 -IB computations/verify.py
@@ -42,9 +46,15 @@ lake build
 lake env lean Audit.lean
 ~~~
 
-The audit reports the axioms of 866 selected declarations. It does not measure how much of each paper has been formalized. The [catalogue](CONTENTS.md) distinguishes machine-checked results, written proofs and finite computations.
+The audit reports the axioms of 1,265 selected declarations. It does not measure how much of each paper has been formalized. The [catalogue](CONTENTS.md) distinguishes machine-checked results, written proofs and finite computations.
 
 ## Acoustic inverse problems
+
+[**Adding pulse sites without moving the original layout**](preprints/anchored-sites/paper.pdf)
+
+The reserved slots of a fixed installation have a computable capacity. An initially silent group can become active at a later size and produce a forbidden count. The paper distinguishes this obstruction from the price of planning ahead.
+
+[Article and citation](preprints/anchored-sites/) · [Two stages](lean/IntervalCertificates/GroupAnchoredStages.lean) · [Allowed edges](lean/IntervalCertificates/GroupFill.lean) · [Calculation](computations/anchored-sites/)
 
 [**Gaps in source counts from direct and reflected arrivals**](preprints/acoustic-catalogues/paper.pdf)
 
@@ -128,7 +138,7 @@ Three AMI recordings provide 3,331 complete seconds. Using all ten correlation l
 
 [**Joint prescription of all and minimal support counts**](preprints/joint-projections/paper.pdf)
 
-In a chain of pentagons, suppose every inclusion-minimal support uses at most $k$ designated rows. Then every support uses at most $3k$ such rows. Both maxima occur together for every positive $k$. A finite test decides which two sets of counts can occur on the same input, allowing any positive chain length. The exact stabilization length is $3k$ by a written proof with finite checks. [Lean](lean/IntervalCertificates/JointGrowth.lean) proves the lower bound and makes the remaining assumptions of the upper bound explicit.
+In a chain of pentagons, suppose every inclusion-minimal support uses at most $k$ designated rows. Then every support uses at most $3k$ such rows. Both maxima occur together for every positive $k$. A finite test decides which two sets of counts can occur on the same input, allowing any positive chain length. The [formal proof](lean/IntervalCertificates/JointTriple.lean) establishes the exact threshold, including the exceptional short lengths. The count of distinct pairs at a particular larger cap is a separate computation.
 
 [Article and citation](preprints/joint-projections/) · [Sharp bound](lean/IntervalCertificates/JointSharp.lean) · [Decision procedure](lean/IntervalCertificates/JointDecision.lean) · [Calculations](computations/joint-projections/)
 
@@ -190,7 +200,7 @@ The [catalogue](CONTENTS.md) maps claims to declarations. The [revision history]
 
 ## Research disclosure
 
-OpenAI ChatGPT and Codex assisted with mathematical arguments, counterexamples, formal proofs, software, tests and writing. The author is responsible for the claims and their presentation. The twenty-three manuscripts await peer review. The results do not establish research priority, autonomous discovery or field performance. The private system is outside the scope of the [licenses](LICENSE.md).
+OpenAI ChatGPT and Codex assisted with mathematical arguments, counterexamples, formal proofs, software, tests and writing. The author is responsible for the claims and their presentation. The twenty-four manuscripts await peer review. The results do not establish research priority, autonomous discovery or field performance. The private system is outside the scope of the [licenses](LICENSE.md).
 
 ## Research and collaboration
 

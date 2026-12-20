@@ -30,3 +30,11 @@ The smallest examples use two, three and four indices respectively for incompati
 Use one through four receivers, one through four centres, and all nondecreasing lists of individual coverages from zero through six. Each row with at least as many hits as centres gets two extra isolated arrivals. All windows have full width one. At each step move just one arrival by one unit until stations in every column coincide. A prefix program computes the exact maximum hit count by considering whether a final arrival is skipped or covered by a window ending there.
 
 The 1,316 profiles use 49,280 moves and realize 8,737 distinct pairs of profile and loss. The program checks the starting loss, individual coverage after every move, change of at most one in the pooled optimum, final loss zero and attainment of the full integer interval. Related profiles and moves share inputs. The checks establish agreement on this finite family.
+
+## Zero-width exceptions
+
+[Point check](point.py) · [Reference output](point.json)
+
+Run `python3 -IB point.py` or `python3 -IBO point.py`. Both commands should match the second reference output. For two point receivers, sort time columns by the pair of nonnegative arrival multiplicities and omit zero columns. This enumerates the possible histograms up to time relabelling. The top $h$ column sums give the pooled optimum. For each pair of record sizes $0 \le n_1 \le n_2 \le 9$ and each $h$ from one to four, group by both individual optima. The 82,984 histograms give 2,938 profiles and 10,926 pairs of profile and loss. All 230 profiles missing an intermediate loss have $h=1$.
+
+The transfer construction also runs on 252 three-receiver profiles with radii zero, zero and two. Use every nondecreasing triple of coverages from zero through six and two through four centres. Each row with at least $h$ hits gets two isolated extras. The minimum pitch of eight exceeds twice the largest radius. The 3,888 configurations include 512 checks by a second method that branches on a least right endpoint for records with at most five main hits in total. These are finite consistency checks and may revisit the same configurations.
