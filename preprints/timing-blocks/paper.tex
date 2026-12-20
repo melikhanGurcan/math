@@ -1,0 +1,298 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=1in,headheight=15pt,headsep=18pt,footskip=30pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage{tikz}
+\pdfinfoomitdate=1
+\pdftrailerid{}
+\pdfsuppressptexinfo=15
+\pdfinfo{
+ /Title (Timing shifts and the shortest interval that can erase a contrast)
+ /Author <feff004d0065006c0069006b00680061006e0020004700fc007200630061006e>
+ /Creator () /Producer ()
+}
+\pagestyle{myheadings}
+\markright{\small\textsf{ACOUSTIC INVERSE PROBLEMS}\hfill\textsf{RESEARCH DRAFT}\qquad}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\setlength{\emergencystretch}{1em}
+\newcommand{\R}{\mathbb R}
+\newcommand{\ce}[1]{\left\lceil #1\right\rceil}
+\newcommand{\heading}[1]{\par\addvspace{9pt}{\large\bfseries #1\par}\nobreak}
+\newcommand{\A}{\mathsf A}
+\newcommand{\B}{\mathsf B}
+\newcommand{\C}{\mathsf C}
+\newtheorem{thm}{Theorem}
+\begin{document}
+\thispagestyle{plain}
+{\small\textsf{ACOUSTIC INVERSE PROBLEMS}\hfill\textsf{20 DECEMBER 2026 \quad / \quad RESEARCH DRAFT}}\par
+\vspace{4pt}\hrule\vspace{13pt}
+{\LARGE\bfseries Timing shifts and the shortest interval\\[2pt]that can erase a contrast\par}
+\vspace{5pt}
+{\large Melikhan G\"urcan}\hfill Dizzy Audio Yaz\i l\i m A.\c S. \enspace$\cdot$\enspace Istanbul, T\"urkiye\par
+\vspace{-3pt}
+{\small\textit{Correspondence}\enspace\texttt{team@dizzyaudio.com}\hfill\textit{Author}\enspace\texttt{melikhangurcan@hotmail.com}\par}
+\vspace{6pt}
+\textbf{Abstract.}
+A positive contrast on two annotation classes can depend on the timing
+of the marks. We distinguish moving all marks by a common offset from
+reassigning labels in a single interval. For scores in $\{-1,0,1\}$ two
+minima of local cell counts give the exact effect of the worst reassignment.
+This leads to a linear search for the shortest damaging interval.
+One of sixteen new meeting recordings was available on all required
+channels. Its sign survives every common offset up to half a second in
+either direction. A separate analysis of six earlier meetings finds an
+example with two disjoint ranges of offsets that erase the sign.
+
+\heading{1\quad Scores and two kinds of error}
+
+We build on a paired microphone comparison [1]. For each retained second,
+record whether two channels admit a common lag within the specified
+tolerance. Let
+\[
+ Z_i={\bf1}\{\text{01 and 02 pass}\}-{\bf1}\{\text{01 and 05 pass}\}.
+\]
+The two kinds of agreement both receive score zero. Each second has
+a label $O$ for marked overlap, $S$ for single-track activity, or $X$ for
+other. With $n=|O|$ and $m=|S|$ both positive, put
+\[
+ D=m\sum_{i\in O}Z_i-n\sum_{i\in S}Z_i,\qquad
+ \Delta=\overline Z_O-\overline Z_S=\frac{D}{mn}.
+\]
+A positive sign indicates a larger change in compatibility in $O$.
+It does not identify the active speakers.
+
+\textbf{An alignment shift.} Keep the audio fixed. At each time used
+to determine a label, look up the word marks $d$ milliseconds later.
+One offset applies to the whole meeting. This can change all three
+class sizes. We recompute the denominator at each offset.
+
+\textbf{A single damaged interval.} With the alignment fixed, choose an
+interval of consecutive seconds. Inside it permute the $O$ and $S$ labels
+arbitrarily among their positions. Leave all $X$ positions fixed, but
+count them in the interval length. Outside it keep every label. We ask
+for the least length that can make $D$ nonpositive. Its value is zero
+if $D\le 0$ already. This constraint distinguishes a local disturbance
+from exchanges between arbitrary moments in [1].
+
+\begin{center}
+\begin{tikzpicture}[x=1.35cm,y=.56cm,font=\small]
+\fill[black!8] (.53,-2.4) rectangle (3.47,.44);
+\foreach \y/\what in {0/Score,-1/Original,-2/Permuted}
+  \node[anchor=east] at (.37,\y) {\what};
+\foreach \x/\score/\old/\new in {1/+1/O/S,2/0/X/X,3/0/S/O,4/0/X/X,5/-1/S/S}{
+  \node at (\x,0) {$\score$};
+  \node at (\x,-1) {$\old$};
+  \node at (\x,-2) {$\new$};}
+\node[anchor=west] at (5.6,-1) {$\Delta=3/2$};
+\node[anchor=west] at (5.6,-2) {$\Delta=0$};
+\end{tikzpicture}
+\end{center}
+{\small A five-second example. Swapping the first and third labels erases
+the contrast. Every shorter interval contains at most one eligible label.}
+
+\newpage
+\heading{2\quad A sharp criterion and a linear scan}
+
+Within a proposed interval let $a_+,a_0,a_-$ count the scores $1,0,-1$
+in $O$, and let $b_+,b_0,b_-$ be the corresponding counts in $S$.
+Define
+\[
+ C=\min(a_+,b_-+b_0)+\min(b_-,a_++a_0).
+\]
+
+\begin{thm}
+The largest possible decrease of the local $O$ sum is $C$.
+An allowed reassignment makes the global contrast nonpositive if and
+only if $D\le (m+n)C$.
+\end{thm}
+\begin{proof}
+Among the pooled local $O$ and $S$ positions, assign $O$ to the
+$a_++a_0+a_-$ lowest scores. This minimizes its sum by an exchange
+argument. In detail, any selected score greater than an unselected one
+can be replaced to decrease the sum. The least number of positive
+scores left in $O$ is
+$\max(0,a_+-b_--b_0)$, since $b_-+b_0$ extra nonpositive positions
+are available. The largest possible number of negative scores in $O$ is
+$a_-+\min(b_-,a_++a_0)$. The same sorted choice attains both counts.
+Subtracting its sum from the original yields $C$. Every unit lost by $O$
+is gained by $S$, reducing $D$ by $m+n$.
+\end{proof}
+
+\textbf{Finding the shortest interval.}
+The four relevant counts never decrease when a block is enlarged.
+Thus $C$ is monotone under inclusion. Sweep the right endpoint from
+left to right, starting with a left endpoint at the first second.
+Add the incoming counts. While the current interval succeeds, record it
+and remove its leftmost second. Among all recorded intervals take the
+shortest, then the earliest on ties.
+
+Every discarded left endpoint already had a successful interval ending
+no later, so keeping it could only give a longer interval. When an
+interval fails at a fixed right endpoint, moving its left endpoint
+farther right cannot restore success. These two facts rule out missing
+a better interval. On the whole recording one can allocate the $n$
+lowest eligible scores to $O$, so a solution exists. Each endpoint
+advances at most once per second. With scores and labels available,
+the scan takes linear time and a constant number of counters. The reference
+implementation also stores one category per second.
+
+\textbf{A lower bound from the margin alone.}
+Since $C\le a_+ + b_-$, every successful interval contains at least
+$\lceil D/(m+n)\rceil$ eligible seconds for $D>0$. The bound is sharp
+when all its positions can be paired across classes with opposite unit
+scores and $D$ requires their full reduction. Long runs of $X$, or an
+absence of low scores in $S$, can make the true interval much longer.
+
+\textbf{Checks.}
+The Lean file \texttt{PairedInterval.lean} certifies the local table
+optimum, the global margin test and monotonicity. Separately we compared
+the scan with direct enumeration of label assignments on every sequence
+of lengths one to five over seven symbols. There are six eligible
+label-score pairs and one symbol for $X$. All 19,607 outcomes agreed,
+including ties and undefined contrasts. The lookup and scan code remain
+outside the formal proof.
+
+\newpage
+\heading{3\quad A planned test with incomplete coverage}
+
+We fixed a local plan before requesting new recordings, without an
+external timestamp. It excluded all nine earlier AMI series. We sought
+two available meetings in each of three rooms in a specified order.
+Fifteen of sixteen candidates still lacked at least one channel after
+two attempts, with HTTP 503 responses. Only ES2011a in Edinburgh had
+a complete triple. The planned three-room mean is undefined. We report
+this meeting without substituting any earlier observation.
+
+\textbf{Measurements.}
+Use mono 16-bit PCM at 16 kHz. Start at sample zero, discard any
+trailing partial second, and trim the first and last two seconds so
+all offsets use the same audio. Split each remaining second into ten
+blocks. On each block choose the smallest maximizing integer lag
+\[
+ \mathop{\rm arg\,max}_{-10\le j\le10}
+ \sum_{i=10}^{1589} x_i y_{i+j},
+\]
+where $x$ is Array1 channel 01 and $y$ is 02 or 05. Use signed products,
+including silence, so a full tie gives $-10$. A pair passes if all ten lags
+span at most eight samples. A secondary test allows any eight of the ten
+to meet the same span.
+
+At the shifted midpoints of the ten blocks count distinct active word
+tracks. A timed non-punctuation word covers its start but excludes its
+end. At least two midpoints with multiple tracks give $O$. If none
+has multiple tracks and at least five have one, assign $S$. All other
+seconds are $X$. The word times use forced alignment [2].
+
+\begin{center}
+\small
+\begin{tabular}{@{}lrrrrrrrrrrrr@{}}
+\toprule
+$d$ (s)&$-2$&$-1$&$-.5$&$-.2$&$-.1$&0&.1&.2&.5&1&2&Rot.\\
+\midrule
+Ten&6.28&12.49&19.77&26.46&26.40&26.77&27.86&26.39&27.37&18.95&6.98&0.91\\
+Eight&$-0.66$&5.74&11.59&14.95&16.20&17.24&17.26&17.26&10.94&7.91&3.04&2.16\\
+\bottomrule
+\end{tabular}
+\end{center}
+{\small ES2011a. Contrasts in percentage points. The final column rotates
+the unshifted labels forward in lookup by 554 seconds, with wraparound.
+This is a descriptive negative control.}
+
+Of 1,109 retained seconds, 179 are $O$, 627 are $S$ and 303 are $X$ at
+zero offset. With all ten lags required,
+$\Delta=125/179-270/627$. The shortest successful interval has length
+139 seconds and starts at retained index 714, counting from zero.
+With eight required the shortest has length 284. Interval length depends
+on where the scores occur, as well as on the initial contrast.
+
+\textbf{Checking the 139-second witness.}
+Here $D=30{,}045$ and $m+n=806$, so $C$ must be at least 38. In the
+half-open interval $[714,853)$ the three counts in descending score order
+are $(38,11,0)$ for $O$ and $(41,38,0)$ for $S$. The remaining eleven
+positions have label $X$. Exchanging the 38 positive $O$ positions with
+38 zero $S$ positions suffices. Scanning all intervals of length 138
+gives a maximum $C$ of 37. Monotonicity eliminates every shorter length.
+
+\newpage
+\heading{4\quad Exploratory analysis of continuous offsets}
+
+After the discrete results we examined every real offset from $-500$ to
+$500$ ms. For a word endpoint $t$ measured in milliseconds from the
+recording start and a retained midpoint $2050+100j$, a change is possible
+only at $d=t-2050-100j$. All usable endpoints were integer milliseconds.
+Take the union of candidate residues modulo 100 and include both ends
+of the search range. Between successive candidates every label is
+constant. Because word intervals are left-closed and right-open, evaluate
+the left endpoint and include $500$ separately. The 101 resulting cells
+for ES2011a give a minimum of 19.77 points for ten lags and 10.62 for
+eight. Over all these offsets the shortest damaging block for ten lags
+has length 102 seconds.
+
+\textbf{Six older recordings, kept separate.}
+After the first new extraction, before inspecting its numerical contrast,
+we added a comparison on the earlier panel. Their original baselines
+were already known. These 7,084 retained seconds do not fill gaps in
+the planned test. Two unaligned ES2008a words were omitted.
+
+\begin{center}
+\small
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+Meeting & Baseline & Block (s) & Minimum & Earliest $d$ (ms) & Rotation \\
+\midrule
+ES2006a&21.26&260&13.35&470&3.77\\
+ES2008a&6.68&29&$-5.09$&430&$-11.57$\\
+IS1004a&35.93&196&26.38&500&$-4.79$\\
+IS1005a&32.94&128&18.47&$-490$&$-11.83$\\
+TS3007a&17.03&131&10.22&$-490$&$-8.29$\\
+TS3008a&19.57&115&15.85&$-360$&$-1.78$\\
+\bottomrule
+\end{tabular}
+\end{center}
+{\small Ten lags. Contrasts in percentage points. Block length uses the
+original alignment. Each rotation looks ahead by half the retained length,
+rounded down. The minimum is over the full continuous range.}
+
+Averaging within rooms and then equally across rooms gives 22.23 points
+at baseline. Minimizing with a common shift gives 16.75 points. Allowing
+a separate shift per meeting gives 13.19 points, below the discrete
+result of 13.41. For ES2008a the exact nonpositive set in milliseconds
+is $[230,260)\cup[270,500]$. The gap illustrates why checking only the
+two extreme offsets cannot characterize all loss of sign.
+
+\begin{center}
+\begin{tikzpicture}[x=.042cm,y=.5cm,font=\small]
+\draw[thin] (200,0) -- (500,0);
+\foreach \x in {200,230,260,270,500} {
+  \draw (\x,.18) -- (\x,-.18);}
+\foreach \x in {200,230,260,500}
+  \node[below] at (\x,-.18) {\x};
+\node[above] at (270,.18) {270};
+\foreach \x/\y in {230/260,270/500}
+  \draw[line width=1.8pt] (\x,0) -- (\y,0);
+\foreach \x in {230,270,500}
+  \fill (\x,0) circle (2pt);
+\draw[fill=white] (260,0) circle (2pt);
+\node[above] at (390,.18) {$\Delta\le0$};
+\end{tikzpicture}
+
+{\small ES2008a, detail from 200 to 500 ms. Heavy segments have
+nonpositive contrast.}
+\end{center}
+
+\small
+\textbf{Scope and sources.}
+Repeated seconds are dependent. These stresses do not estimate error
+probabilities, source counts or rescue performance.
+[1] M.~G\"urcan, \emph{Paired lag tests across three meeting rooms} (2026).
+[2] AMI Consortium, \emph{AMI Meeting Corpus}, CC BY 4.0.
+See \texttt{computations/timing-blocks} for source links and exact results.
+\textbf{Research disclosure.}
+Melikhan G\"urcan developed a proprietary AI research architecture at
+Dizzy Audio Yaz\i l\i m A.\c S. OpenAI ChatGPT and Codex assisted with
+mathematics, proofs, software, tests and writing. The accompanying checks
+run independently of the private system. This draft awaits peer review.
+
+\smallskip
+\textsf{CC BY 4.0 \quad / \quad Melikhan G\"urcan \quad / \quad creativecommons.org/licenses/by/4.0/}
+\end{document}

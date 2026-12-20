@@ -1,0 +1,19 @@
+{
+  "intervals": {
+    "false_all_prices": 138,
+    "false_pooled": 1432,
+    "frontiers": 24752,
+    "incompatible": 2090,
+    "quotas": 236912
+  },
+  "least_size": {
+    "false_all_prices": 4,
+    "false_pooled": 3,
+    "incompatible": 2
+  },
+  "spectrum": {
+    "gap_values_by_profile": 8737,
+    "moves": 49280,
+    "profiles": 1316
+  }
+}

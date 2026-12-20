@@ -38,10 +38,9 @@ At two consecutive site counts we prescribe the same set of feasible
 source counts and minimize the number of groups separately. For
 $n\ge2$ ordinary observation labels, the largest ratio of these minima
 is $n$ except at $n=3$, where a triangle gives four. We prove a
-stronger bound of $n-1$ when at least three ordinary labels must
-be covered by pairs. We also characterize equality in the general
-bound. The result concerns a separated acoustic model with synthetic
-window timings.
+sharp bound for any number of added sites, identify all equality
+cases in the general bound and invert the result for a fixed group
+budget. The model assumes separated synthetic window timings.
 
 \heading{1 \quad The exception at three labels}
 Suppose three ordinary windows and one late window must all be
@@ -213,7 +212,324 @@ for every allowed perturbation of their nominal windows.
 \hfill$\square$
 
 \newpage
-\heading{5 \quad Schedules and verification}
+\heading{5 \quad The sharp bound for any number of additional sites}
+
+Knowing the initial number of groups improves the multiplicative
+estimate. Put $Q=L(n)-1$. A positive increment can be arbitrarily
+large, and the initial design can have any positive cost.
+
+\begin{thm}
+Fix $n\ge2$ and integers $a,h\ge1$. Among the admissible instances
+with $g(M)=a$, the largest value of $g(M+h)$ is
+\[
+                  \boxed{aQ+h}.
+\]
+An instance attains this value if and only if $t=2$ and $M=aQ$.
+One choice of budgets and target attains the bound for every $h$.
+\end{thm}
+
+\begin{proof}
+If $t\ge3$, the argument for (3) gives
+\[
+ g(M+h)\le r+\ce{(M+1-S)/P}+\ce{(h-1)/P}
+           \le (n-1)a+h-1.
+\]
+Indeed the first two terms together are at most $(n-1)a$ by
+Section 4, and $P\ge1$. This is strictly below $aQ+h$.
+
+For $t=2$ the only target is $\{B-1\}$ and $M\ge B-1$.
+Consequently $M+h\ge B$ and $g(M+h)=M+h$. When $M=B-1$,
+we have $a=\ce{M/Q}$, so $M\le aQ$. When $M\ge B$,
+we have $a=M$, giving the same inequality. In this second case
+$M=aQ$ is possible exactly when $n=2$. In either case the
+shortfall from the bound is $aQ-M$.
+
+For attainment take $M=aQ$, $N=M+1$, $F=0$, $D=N-2$ and
+$K=\{M\}$. Then $N\ge Q+1\ge n$ and the single run has
+cost $S=1\le M$. The first case gives $g(M)=a$ and the same
+data give $g(M+h)=aQ+h$ for all $h\ge1$. The site arrangements
+can depend on $h$.
+\end{proof}
+
+For example, with three ordinary labels and two initial groups,
+five additional sites can raise the minimum to eleven groups.
+For one additional site the sharp ratio is $Q+1/a$, recovering
+(1) when $a=1$.
+
+\textbf{Formal verification.}
+The theorem \texttt{scheduleEquality} in \texttt{GroupEquality}
+gives the equality test in (1). The module \texttt{GroupHorizonSharp}
+proves the bound, equality test and simultaneous attainment for all
+positive increments with the allowed timing errors.
+
+\newpage
+\heading{6 \quad The exact factor at a fixed threshold}
+Two parameters suffice to find the worst increase. In the notation of
+Section 3 let $Q_j$ denote the active capacity at $k=j$, with $Q_0=0$.
+Set $U_j=\max(P,Q_j)$ and $q=Q_{\lfloor t/2\rfloor}$.
+
+\begin{thm}
+For each $2\le t\le n$, fixing both $n$ and $t$, the largest possible
+ratio $g(M+1)/g(M)$ is the integer
+\[
+ R(n,t)=\max_{c\le y<t}
+ \left(1+\ce{\frac{q+1-y}{U_{\max(0,t-y-2)}}}\right),
+ \qquad y\in\mathbb Z .
+\]
+Each term is attained with a single initial group.
+\end{thm}
+
+\textbf{Proof.}
+By the capacity formula, $q\ge n-1$ and $q\ge\binom t2$, so $q\ge P$.
+The matching constraint relaxes as $j$ grows, hence $U_j\le q$
+for $2j\le t$. Write $A=R(n,t)$.
+Taking $y=t-1$ gives $A\ge2$ and
+$q+1\le t-1+(A-1)P$, in particular $q\le AP$.
+
+Put $g=g(M)$ and let $V$ be the new spare capacity at $M+1$.
+At $M$ the $i$th run has allowance $w_i=b_i-D$, replaced by $Q_k$
+when $M=b_i$. The exact minimum formula [1, Theorem 1] gives
+$M\le\sum_i w_i+(g-r)U_k$. At $M+1$ all allowances are $b_i-D$.
+We claim $w_i+1\le b_i-D+(A-1)V$ for every $i$.
+When $M>b_i$, this follows from $A\ge2$ and $V\ge1$.
+When $M=b_i$, put $y=b_i-D$. Then $V=U_{\max(0,t-y-2)}$
+and $w_i\le q$, so the claim follows from the term for $y$.
+Since $r\ge1$ and $U_k\le q\le AV$, we obtain
+\[
+ M+1\le S+r(A-1)V+(g-r)AV=S+(Ag-r)V.
+\]
+The same minimum formula yields $g(M+1)\le Ag$.
+
+Conversely, for any allowed $y$ take $M=q$, $D=q-y$, $N=D+t$,
+$F=0$ and $K=[D+c,M]_{\mathbb Z}$. Here $N\ge n$.
+The first allowance is $q$, giving $g(M)=1$.
+The new allowance is $y$, and the new spare capacity is exactly
+the denominator for $y$. This gives the claimed factor.
+\hfill$\square$
+
+\textbf{An interior choice can be essential.}
+For $n=18$ and $t=9$ we have $q=62$, $P=28$.
+For $y=5,6,7,8$ the spare capacities are $33,28,28,28$ and the
+factors are $3,4,3,3$. Testing just the two ends would give a false bound.
+
+\newpage
+\heading{7 \quad The sharp uniform bound for three or more required labels}
+\begin{thm}
+For each $n\ge3$,
+\[
+ \boxed{\displaystyle
+ \max_{3\le t\le n}R(n,t)=
+ \begin{cases}
+  4 & n=5,\\
+  \lfloor(2n+1)/3\rfloor & n\ne5 .
+ \end{cases}}
+\]
+For $n\ge4$ a threshold of four attains this maximum.
+\end{thm}
+
+\textbf{Proof.}
+When $t=3$ only $y=2$ occurs, giving
+$R(n,3)=1+\ce{(\max(n-1,3)-1)/2}$.
+For $t=4$ both denominators are three, so $y=2$ maximizes the factor.
+Here $q=\max(n+2,2n-3,\binom{\min(n,5)}2)$, which is
+six at $n=4$, ten at $n=5$, and $2n-3$ for $n\ge6$
+except that $q=10$ at $n=6$. Thus $R(n,4)=1+\ce{(q-1)/3}$
+gives the displayed values and dominates $R(n,3)$.
+
+For $t\ge5$ set $s=\lfloor(n-1)/2\rfloor\ge2$.
+We show $q\le sP$, where $P=\binom{t-1}2\ge6$.
+For the first capacity, $n-1\le 2s+1\le6(s-1)$ gives
+\[
+ n-1+\binom{2k-1}2\le n-1+P\le sP.
+\]
+For the second, $k\le t-3$ and $3(t-3)\le P$.
+In fact $2P-6(t-3)=(t-4)(t-5)\ge0$.
+Since $n-1\le3s$, this yields
+\[
+ k(n-k)+\binom k2\le k(n-1)\le sP .
+\]
+For the clique term, $t=5$ gives at most ten, and $t=6$ with
+$n=6$ gives at most fifteen. Both fit within $2P$.
+Otherwise $n\ge7$, $s\ge3$ and
+$\binom{t+1}2\le3P$ for $t\ge6$.
+Thus $R(n,t)\le s+1=\lfloor(n+1)/2\rfloor$, which is at most
+the stated maximum. \hfill$\square$
+
+The earlier $n-1$ bound is sharp at $n=3,4,5$ only.
+For instance at $n=100$ requiring at least three labels reduces the
+largest factor from 100 to 67.
+
+\newpage
+\heading{8 \quad Fixing the threshold, initial cost and number of new sites}
+
+A single finite formula also handles several new sites. Use $q$ and
+$U_j$ from Section 6. Both designs still realize the same target with
+the same budgets.
+
+\begin{thm}
+Fix $2\le t\le n$ and integers $a,h\ge1$. Among all admissible
+instances with $g(M)=a$, the largest possible $g(M+h)$ is
+\[
+ E(n,t,a,h)=
+ \max_{\substack{c\le y<t\\ y\in\mathbb Z}}
+ \left(1+\ce{\frac{aq+h-y}{U_{\max(0,t-y-h-1)}}}\right).
+\]
+Every term can be obtained with a single target run.
+\end{thm}
+
+\begin{proof}
+Set $y=\min(t-1,M-D)$. Since $M\ge b_r\ge D+c$, this is an
+admissible index. At $M+h$ no run endpoint meets the site cap.
+The matching parameter there is
+$\max(0,B-(M+h)-1)=\max(0,t-y-h-1)$.
+Denote the resulting spare capacity by $V$.
+
+At $M$, the total run allowance can exceed $S$ only through
+the last run. If $M=b_r$, the increase is at most $q-y$ since
+$y=b_r-D$. Otherwise the increase is zero and $q\ge t-1\ge y$.
+Each further group holds at most $q$ sites. Hence
+\[
+ M \le S+q-y+(a-r)q .
+\]
+Write $A$ for the term indexed by $y$ in the maximum. Then
+$aq+h\le y+(A-1)V$. Since $a\ge r$, $y\le q$ and $V\le q$,
+we have $(A-1)V\ge aq+h-y\ge(r-1)V$, giving $A\ge r$.
+Moreover,
+\[
+ M+h+(r-1)V\le S+aq+h-y\le S+(A-1)V .
+\]
+Thus $M+h\le S+(A-r)V$ and the minimum formula gives
+$g(M+h)\le A$.
+
+Conversely, choose any admissible $y$ and take $M=aq$,
+$D=M-y$, $N=D+t$, $F=0$ and $K=[D+c,M]_{\mathbb Z}$.
+Here $M\ge q\ge n-1$ and $N\ge n$. The first allowance and
+spare capacity both equal $q$, giving $g(M)=a$. The new allowance
+is $y$ and the new capacity is $V$, giving exactly the term for $y$.
+\end{proof}
+
+When $h+1\ge\lfloor t/2\rfloor$, every denominator is $P$.
+The maximum then reduces to $1+\ce{(aq+h-c)/P}$. For example,
+$n=18$, $t=9$, $a=2$ and $h=3$ give $1+\ce{122/28}=6$ groups.
+The Lean theorems \texttt{stepSchedule} and \texttt{stepAttained}
+verify the bound and attainment for the perturbed schedules.
+
+\newpage
+\heading{9 \quad One cutoff for every initial cost and step size}
+
+The maximization in Section 8 reduces to a single endpoint. Its
+location depends on the step size and the two label counts, and is
+independent of the initial minimum. Define
+\[
+ J=\max\{j\in[0,\lfloor t/2\rfloor]_{\mathbb Z}:Q_j\le P\},
+ \qquad Y=\max(c,t-h-1-J).
+\]
+The cutoff exists because $Q_0=0$.
+
+\begin{thm}
+For all integers $a,h\ge1$, the sharp upper bound on $g(M+h)$
+subject to $g(M)=a$ is
+\[
+ \boxed{\displaystyle 1+\ce{\frac{a q+h-Y}{P}} .}
+\]
+The endpoint $Y$ attains this bound. Ties are possible.
+\end{thm}
+
+\textbf{Proof.}
+First $Q_{j+1}\ge Q_j+1$ for $0\le j<\lfloor t/2\rfloor$.
+Indeed $Q_1\ge n-1\ge1$. For $j\ge1$ the first capacity term
+in Section 3 increases by $4j-1$, and the second by $n-j-1\ge1$.
+The third cannot occur at $j$ since $2j+1<t$.
+Consequently $U_j=P$ for $j\le J$ and $U_j\ge P+j-J$
+for $j>J$.
+
+Put $j(y)=\max(0,t-y-h-1)$.
+At $Y$ the capacity $U_{j(Y)}$ is $P$.
+Set $b=\ce{(a q+h-Y)/P}$.
+We have $b\ge1$ because $q\ge n-1\ge Y$.
+If $y\ge Y$, then $a q+h-y\le bP\le bU_{j(y)}$.
+If $c\le y<Y$, we have $Y>c$ and $j(y)=J+Y-y$.
+Thus
+\[
+ a q+h-y\le bP+Y-y\le b(P+Y-y)\le bU_{j(y)}.
+\]
+In both cases the term in Section 8 is at most $1+b$, with
+equality at $Y$.
+\hfill$\square$
+
+\textbf{Computation.}
+Binary search finds $J$ in at most $\lceil\log_2(\lfloor
+t/2\rfloor+1)\rceil$ capacity comparisons. For fixed $n,t$ the same
+cutoff then serves each new $a,h$ with a constant number of integer
+operations. These counts exclude the bit cost of arithmetic.
+Before rounding, the numerator $a q+h-Y$ increases by two per
+additional site while $Y$ decreases and by one once $Y=c$.
+
+For $n=18,t=9$, the cutoff is $J=1$. One added site gives $Y=6$.
+Two added sites give $Y=5$, and the same endpoint works for all
+larger steps.
+
+\newpage
+\heading{10 \quad How many new sites fit a group budget?}
+
+Suppose we can afford $z\ge1$ delay groups in the second design.
+The initial design requires exactly $a$ groups, but its detailed
+target and loss allowances may vary over the class in Section 8.
+We seek a guarantee that holds for every such instance, allowing
+a fresh design at the new site count. Put
+\[
+            d=(z-1)P-aq.
+\]
+
+\begin{thm}
+For a positive integer $h$, every admissible instance with fixed
+$n,t,a$ has $g(M+h)\le z$ if and only if
+\[
+  h\le H_z=\max\left\{0,\ d+c,\
+       \left\lfloor\frac{d+t-1-J}{2}\right\rfloor\right\}.
+\]
+Here $H_z=0$ means no positive increment is guaranteed.
+\end{thm}
+
+\begin{proof}
+Section 9 and attainment in Section 8 reduce the question to
+$a q+h-Y\le(z-1)P$. Substituting $Y$ gives
+\[
+ h\le d+\max(c,t-h-1-J).
+\]
+This holds exactly when $h\le d+c$ or $2h\le d+t-1-J$.
+Taking the larger integer threshold and discarding negative
+increments gives the formula.
+\end{proof}
+
+\textbf{A budget of six.}
+Consider $n=18$, $t=9$ and $a=2$. Then $q=62$, $P=28$, $J=1$
+and $c=5$. At $z=6$ the signed balance $d$ equals 16, so $H_6=21$.
+The next site can force seven groups. At $z=5$, even one new site
+can exceed the budget.
+
+\begin{center}
+\begin{tabular}{rrrrrrr}
+\toprule
+Sites added $h$ & 1 & 2 & 3 & 20 & 21 & 22\\
+\midrule
+Maximizing endpoint $Y$ & 6 & 5 & 5 & 5 & 5 & 5\\
+Numerator $a q+h-Y$ &119 &121 &122 &139 &140 &141\\
+Worst group count &6 &6 &6 &6 &6 &7\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\textbf{Formal statement.}
+In \texttt{GroupAllowance}, \texttt{coversIff} quantifies over the
+original schedule problem, including perturbations. When the guarantee
+fails there is an instance beyond budget. Other instances at the same
+parameters may still fit. The calculation checks both sides of the
+threshold for 31,821 choices of $(n,t,a,z)$, including 10,605 with
+no guaranteed positive increment.
+
+\newpage
+\heading{11 \quad Schedules and verification}
 \textbf{A numerical example.}
 For the triangle in Section 1 the centres at the first receiver are
 $0,16,48,120$. Use wall parameter $W=60$. The sites $22,14,6$
@@ -248,11 +564,11 @@ Largest ratio & 2 & 4 & 4 & 5 & 6 & 7\\
 \end{center}
 
 All 222,473 comparisons passed, including 196,343 cases with $t\ge3$.
-The separate timing calculation checks 126 explicit schedules through
-64 ordinary labels. Lean proves both upper bounds and attainment for
-every $n\ge2$. The characterization of all equality cases is a
-written argument with finite checks. These synthetic results do not
-test any detector on real signals.
+We also checked 126 schedules, 383,347 comparisons with site
+increments up to 13 and 1,314 maxima against enumerated graph
+profiles. A separate search through $n=128$ compared 219,376
+queries with the full endpoint formula. These checks concern
+synthetic designs. They do not test a detector on real signals.
 
 \small
 \textbf{Reference}\par

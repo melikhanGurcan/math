@@ -31,3 +31,11 @@ All 222,473 comparisons include the equality criterion in Theorem 1. The subset 
 For each $n$ from 2 through 64 the program constructs two schedules, one before the increase and one after. It checks distinct positions, pulse counts, direct and reflected arrivals at both receivers, drop budgets and window occupancy. It uses a zero relative clock offset. All retained arrivals coincide with nominal centres. The 126 schedules are synthetic.
 
 The triangle records store nominal times at the first receiver, site positions and the wall parameter. Each assignment gives a zero-based site index followed by the direct and reflected labels. A null reflected label means that both receivers drop the echo.
+
+## Additional checks
+
+Run each script with Python 3.11 or later and compare its output with the JSON file of the same stem.
+
+- [restricted.py](restricted.py) checks the cutoff against all endpoints for 219,376 parameter choices through 128 labels. In 63 of the one-site tests, trying only the two extreme endpoints misses the maximum.
+- [horizons.py](horizons.py) uses the graph profiles from the companion calculation through seven ordinary labels. It compares increments 1, 2, 3, 4, 8 and 13 up to a final size of 56. It checks 383,347 feasible transitions and 1,314 maxima whose extremal constructions fit the enumerated range.
+- [allowance.py](allowance.py) tests the inverse guarantee on 31,821 budgets through 52 ordinary labels by maximizing over every endpoint at the claimed cutoff when positive and one site beyond it. The zero result means that no positive increase is guaranteed across the class.

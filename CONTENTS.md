@@ -55,7 +55,25 @@ The [real perturbation theorem](lean/IntervalCertificates/PeakCounts.lean) class
 | Claim | Evidence |
 |---|---|
 | Largest factor from one additional candidate site | [scheduleRatio](lean/IntervalCertificates/GroupRatio.lean), [ratioAttained](lean/IntervalCertificates/GroupRatioSharp.lean) and [cases](computations/group-ratio/) |
-| Stronger factor for at least three required labels after losses | [manyRatio](lean/IntervalCertificates/GroupRatio.lean) |
+| Exact equality conditions and sharp growth for all positive increments | [scheduleEquality](lean/IntervalCertificates/GroupEquality.lean), [allHorizons and scheduleHorizons](lean/IntervalCertificates/GroupHorizonSharp.lean) |
+| Sharp factor with a fixed threshold and uniform factor for thresholds at least three | [fixedSchedule and fixedAttained](lean/IntervalCertificates/GroupRestricted.lean), [manyExact](lean/IntervalCertificates/GroupRestrictedLimit.lean) |
+| Sharp estimate at fixed threshold and initial minimum | [stepSchedule and stepAttained](lean/IntervalCertificates/GroupFixedEnvelopeSharp.lean), [stepFormula](lean/IntervalCertificates/GroupRestrictedSearch.lean) |
+| Number of extra sites guaranteed at a fixed budget | [coversIff](lean/IntervalCertificates/GroupAllowance.lean), [boundary checks](computations/group-ratio/allowance.py) |
+
+[The cost of sharing hidden time windows](preprints/shared-centers/paper.pdf) · [LaTeX](preprints/shared-centers/paper.tex) · [Article map](preprints/shared-centers/)
+
+| Claim | Evidence |
+|---|---|
+| Simultaneous optimality and two-receiver cost | [criterion](lean/IntervalCertificates/SharedCenter.lean) and [gapBound](lean/IntervalCertificates/SharedCenterBound.lean) |
+| Several receivers | [balancedUpper](lean/IntervalCertificates/SharedCenterRows.lean) and [quota calculation](lean/IntervalCertificates/SharedCenterQuota.lean) with written geometric arguments and [tests](computations/shared-centers/) |
+| One source with a shared wall | [separateWall and wall](lean/IntervalCertificates/SharedCenterWall.lean) |
+
+[Timing shifts and the shortest interval that can erase a contrast](preprints/timing-blocks/paper.pdf) · [LaTeX](preprints/timing-blocks/paper.tex) · [Article map](preprints/timing-blocks/)
+
+| Claim | Evidence |
+|---|---|
+| Reassigning labels within an interval at fixed class totals | [capacityMono, capacitySharp and blockIff](lean/IntervalCertificates/PairedInterval.lean) |
+| Shortest intervals and timing sensitivity | [Protocol](computations/timing-blocks/plan.md), [supplement](computations/timing-blocks/supplement.md) and [calculation](computations/timing-blocks/). Signal processing and scans are outside Lean. |
 
 [Testing a common time shift on binaural room responses](preprints/binaural-timing/paper.pdf) · [LaTeX](preprints/binaural-timing/paper.tex) · [Research note](preprints/binaural-timing/)
 
@@ -299,6 +317,8 @@ The uniform theorem quantifies over the other slopes. Different product cells ne
 | Finite search across all positive lengths and stability for lengths at least $3k+3$ when minimal counts are at most $k$ | [jointIff, stableTest](lean/IntervalCertificates/JointBound.lean), [testIff](lean/IntervalCertificates/JointDecision.lean) |
 | Full intervals attained together and 40 possible pairs when minimal counts are at most three | Written construction and [finite classification](computations/joint-projections/) |
 | Counts through a minimal-support limit of eight and persistence | [State computation](computations/joint-projections/growth.py) with [witness checks](computations/joint-projections/growth.json) |
+| Exact stabilization at $3k$ | [Unconditional lower bound and conditional upper bound](lean/IntervalCertificates/JointGrowth.lean), [written proof](preprints/joint-projections/) and [finite checks](computations/joint-projections/stability.py) |
+| Counts through nine and check on the original 35 states | [Count table](computations/joint-projections/stability.json), [prefix check](computations/joint-projections/raw.py) |
 
 ### [Gaps in seven-block certificate supports](preprints/seven-block-gaps/paper.pdf)
 

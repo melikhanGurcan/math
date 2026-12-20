@@ -1,0 +1,276 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=1in,headheight=15pt,headsep=18pt,footskip=30pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage{tikz}
+\pdfinfoomitdate=1
+\pdftrailerid{}
+\pdfsuppressptexinfo=15
+\pdfinfo{
+ /Title (The cost of sharing hidden time windows)
+ /Author <feff004d0065006c0069006b00680061006e0020004700fc007200630061006e>
+ /Creator () /Producer ()
+}
+\pagestyle{myheadings}
+\markright{\small\textsf{ACOUSTIC INVERSE PROBLEMS}\hfill\textsf{RESEARCH DRAFT}\qquad}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\setlength{\emergencystretch}{1em}
+\newcommand{\R}{\mathbb R}
+\newcommand{\ce}[1]{\left\lceil #1\right\rceil}
+\newcommand{\heading}[1]{\par\addvspace{9pt}{\large\bfseries #1\par}\nobreak}
+\newcommand{\A}{\mathsf A}
+\newcommand{\B}{\mathsf B}
+\newcommand{\C}{\mathsf C}
+\newtheorem{thm}{Theorem}
+\begin{document}
+\thispagestyle{plain}
+{\small\textsf{ACOUSTIC INVERSE PROBLEMS}\hfill\textsf{20 DECEMBER 2026 \quad / \quad RESEARCH DRAFT}}\par
+\vspace{4pt}\hrule\vspace{13pt}
+{\LARGE\bfseries The cost of sharing hidden time windows\par}
+{\large Melikhan G\"urcan}\hfill Dizzy Audio Yaz\i l\i m A.\c S. \enspace$\cdot$\enspace Istanbul, T\"urkiye\par
+\vspace{-3pt}
+{\small\textit{Correspondence}\enspace\texttt{team@dizzyaudio.com}\hfill\textit{Author}\enspace\texttt{melikhangurcan@hotmail.com}\par}
+\vspace{6pt}
+\textbf{Abstract.}
+Two receivers can each explain every missing arrival with a single
+hidden window and still disagree about its location. We characterize
+when a common placement attains the individual minima. Given only the
+record sizes, the individual optima and the window budget, we determine
+every attainable loss from sharing. The upper bound works for any finite
+number of receivers. The construction realizing every integer in the
+range allows unequal positive widths. Separate drop quotas require a
+different test. Four arrivals suffice to defeat every nonnegative
+weighted comparison at once.
+
+\heading{1 \quad When do the individual optima agree?}
+Fix all predicted times and remove arrivals explained by visible peaks.
+Each remaining index belongs to one receiver. Coincident arrivals keep
+distinct indices. The receivers use a common time coordinate. A set of
+at most $h$ real centres is available to all of them. Receiver $i$
+accepts an arrival at $t$ if some centre lies in
+$[t-\varepsilon_i,t+\varepsilon_i]$ for a fixed radius
+$\varepsilon_i\ge0$. A centre may hit any number of indices. Each
+uncovered index costs one drop. All budgets are nonnegative integers.
+
+For receiver $i$, let $n_i$ be its size and $D_i$ its minimum drops if
+it chooses its own $h$ centres. Put $W_i=n_i-D_i$. Let $D$ be the
+minimum total drops with a common placement and write
+\[
+  \Delta=D-\sum_i D_i .
+\]
+All minima exist since there are finitely many coverage patterns.
+Every common placement costs at least $D_i$ on side $i$. Consequently
+$\Delta\ge0$, with equality precisely when one placement attains every
+individual optimum.
+
+\textbf{A certificate.}
+For a common radius $\varepsilon$, let $\omega(P)$ be the largest
+number of indices of $P$ in any closed interval of length
+$2\varepsilon$. By the one-record identity of [1] applied to the
+disjoint union of indices, simultaneous optimality is equivalent to
+\[
+  |P| \le \sum_i D_i + h\,\omega(P)
+          \qquad\text{for every subset }P.                       \tag{1}
+\]
+For nonempty $P$ it suffices to start intervals at its indexed times.
+A single violation rules out agreement. With $h=1$, two singleton
+records at distance greater than the full width have $D_1=D_2=0$
+and $\Delta=1$. With fewer indices disagreement is impossible.
+
+\textbf{A shared wall.}
+In the synthetic geometry of [1], take one site at 22, an unknown
+emission $e$, wall $58\le W\le62$ and relative clock $|c|\le2$.
+At receiver $y=0,1$ the direct and reflected times are
+$e+22-y+cy$ and $e+W-22-y+cy$. Require a visible hit in $[21,23]$
+on side zero and $[36,38]$ on side one. Times at each receiver differ
+by at least 14. Since a given path shifts by at most one unit upwards,
+only a direct hit on side zero and a reflected hit on side one can
+serve both displays. The two remaining times differ by
+$W-44+1-c\ge13$. With one hidden window of radius one, simultaneous
+zero drops are impossible throughout the parameter box. At
+$e=c=0$, $W=60$, separate windows suffice, and one common window plus
+one drop suffices.
+
+\newpage
+\heading{2 \quad The largest possible cost of sharing}
+Fix $h\ge1$ and finitely many receivers, at least one. Keep $n_i$,
+$W_i$ and the receiver radii fixed. The counts obey
+$\min(h,n_i)\le W_i\le n_i$ since a centre can cover a single index.
+Define
+\[
+ q=\left\lfloor\frac{\max_i W_i}{h}\right\rfloor,\qquad
+ L=hq,\qquad E=\sum_i (W_i-L)_+,\qquad F=L+\min(h,E),
+\]
+where $x_+=\max(x,0)$. If $h=0$, the loss is always zero.
+
+\begin{thm}
+A common placement covers at least $F$ indices. If at most one
+radius is zero and the residual times vary freely, the possible losses are
+exactly
+\[
+ \boxed{\quad 0,1,\ldots,\sum_i W_i-F.\quad}                     \tag{2}
+\]
+\end{thm}
+
+\textit{The guarantee.}
+For each receiver take an optimal individual placement. Assign each
+covered index to one centre that hits it. Pad with empty groups to get
+$h$ groups per receiver. Thus each row has $h$ integer weights summing
+to $W_i$. Selecting any $h$ entries yields at least their combined
+weight by pooling the associated centres. Repeated centres cost only
+one each, and assigned indices never overlap.
+
+Choose a row $p$ with maximum total. Call entries above $q$ heavy. If
+there are at least $h$ heavy entries, choose any $h$ of them. They
+weigh at least $L+h$. Otherwise replace as many nonheavy entries of
+row $p$ as there are heavy entries outside it, using each such heavy
+entry once. There is room since fewer than $h$ entries are heavy in
+total. Each replacement gains at least its incoming weight minus $q$.
+The final weight is at least
+\[
+ W_p+\sum_{i\ne p}\sum_{j=1}^h (w_{ij}-q)_+
+ \ \ge\ W_p+\sum_{i\ne p}(W_i-L)_+=L+E,
+\]
+where $w_{ij}$ are the row entries. This proves the guarantee even
+for arbitrary sets of indices coverable by each available centre.
+
+\textit{Attaining the worst loss.}
+Distribute $W_i$ indices as evenly as possible over $h$ stations in
+row $i$. Put each remaining index at its own extra station. Initially
+all stations are farther apart than the largest full width. Extra
+stations are needed only on rows with $W_i\ge h$, whose $h$ main
+stations are all nonempty. Thus each individual optimum is unchanged.
+The main station sizes are at most $q+1$, and exactly $E$ of them
+equal $q+1$. The claim about the count follows by considering the
+rows with $W_i>L$, where the sizes are $q$ or $q+1$. If extra
+stations occur then $q\ge1$, so none of them exceeds $q$.
+Hence any $h$ centres can cover at most $L+\min(h,E)$ indices. This
+construction also gives the worst loss at zero radius.
+
+\newpage
+\heading{3 \quad Filling the whole interval}
+\textit{Completion of the proof.}
+Reserve a separate time interval for each of the $h$ columns. Make the
+intervals long enough to put all main stations of their respective
+columns at the initial spacings in Section 2. Keep the intervals and
+the extra stations separated by more than the largest full width.
+
+Within each column, move all main stations to a single common location.
+If a receiver has zero radius, use its location as the destination,
+even for an empty station. Move each other station in steps no larger
+than its own positive full width, taking
+its indices one at a time during each step. Throughout a step its
+indices fit into one window of their receiver. Distinct columns and
+extra stations still need distinct centres. Hence each $W_i$ is
+unchanged. The pooled optimum changes by at most one at each move,
+since every fixed placement changes its number of hits by at most one.
+At the end $h$ centres cover all main indices. The loss starts at
+$\sum_i W_i-F$, ends at zero, and visits every intermediate integer.
+\hfill$\square$
+
+\begin{center}
+\begin{tikzpicture}[x=0.93cm,y=0.66cm]
+\foreach \g/\lab in {0/First column,5.3/Second column}{
+  \draw[rounded corners,black!28] (\g-.6,-.8) rectangle (\g+4.6,1.6);
+  \node[font=\small,above] at (\g+2,1.6) {\lab};}
+\foreach \x/\a/\b in {0/3/3,5.3/2/2}{
+  \foreach \i in {1,...,\a} \fill[blue!70!black] (\x,.35*\i) circle (2.4pt);
+  \foreach \i in {1,...,\b} \fill[orange!85!black] (\x+4,.35*\i) circle (2.4pt);
+  \draw[->] (\x+3.65,0) -- (\x+.35,0);
+  \node[font=\footnotesize] at (\x+2,-.42) {one index per move};}
+\end{tikzpicture}
+
+{\small Two rows of five. The best two stations cover six. Aligning each column gives ten hits.}
+\end{center}
+
+\textbf{The zero-width boundary.}
+Interpolation can fail with two zero radii. Take $h=1$, all radii
+zero, and $W_i=n_i$ for every $i$. Each nonempty record is concentrated
+at one point. The possible pooled hit counts are exactly the subset
+sums of the $W_i$ that are at least $\max_i W_i$. A largest coincident
+group gives such a sum. Conversely put any such subset together and
+all remaining records at distinct points elsewhere. For two sizes
+five and five, the only losses are zero and five.
+
+\textbf{Two receivers.}
+Write $a\le b$ for their individual coverages. The worst loss equals
+$a$ precisely when $[a,b]$ contains a multiple of $h$. Indeed, if
+$a\le L$, then $F=b$. If $a>L$, both $h$ and $E$ exceed $b-L$, so
+$F>b$. For $a=b=5$, $h=2$, (2) gives losses from zero through four.
+
+For a common radius there is another derivation of the bound. Choose
+a subset $P$ attaining the pooled identity $|P|=D+h k$, with
+$k=\omega(P)$, as in [1]. Its part in each receiver has size at most
+$D_i+\min(W_i,hk)$ by the individual placement. Thus
+\[
+ \Delta\le\min(a,hk)+\min(b,hk)-hk .
+\]
+The maximum over integer $k\ge0$ occurs at $\lfloor a/h\rfloor$ or
+its successor. Writing $m=h\lfloor a/h\rfloor$, the value is
+$\max(m,\min(a,a+b-m-h))$. This equals $a$ if $b\ge m+h$ and
+$\max(m,a+b-m-h)$ otherwise, in agreement with (2).
+
+\newpage
+\heading{4 \quad Two separate drop quotas}
+Let $d,e$ be allowed drops, possibly larger than the individual minima.
+Testing $D_1\le d$, $D_2\le e$ and $D\le d+e$ can give a false positive.
+Take two times too far apart for one window, with $h=1$. Put all of
+one receiver's arrivals at the first time and all of the other's at
+the second. The table lists the componentwise minimal drop pairs.
+
+\begin{center}
+\begin{tabular}{cccc}
+\toprule
+Sizes & Pairs & Quotas & Failed test for sufficiency\\
+\midrule
+$(1,2)$ & $(0,2),(1,0)$ & $(0,1)$ & Individual and pooled minima\\
+$(2,2)$ & $(0,2),(2,0)$ & $(1,1)$ & All nonnegative weightings\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The first example needs at least three indices. With at most two, either
+one receiver is empty or each has size one. If either such receiver can
+drop its index, serve the other, and if neither can, the pooled test
+is exact. In the second example every weighted minimum is
+$2\min(\alpha,\beta)\le\alpha+\beta$ for $\alpha,\beta\ge0$.
+Four indices are necessary. If one side has size one, a permissive
+quota there leaves only the other optimum to check. A zero quota there
+can be enforced by giving that side weight greater than the other
+record's size and the other side weight one. The empty case is immediate.
+
+\textbf{Exact recurrence.}
+Allow even a different nonempty closed interval $[l_j,r_j]$ of legal
+centres for each index. Take an index $i$ minimizing $r_i$. Either drop
+it, charging its side, or spend one centre at $r_i$ and remove all
+indices with $l_j\le r_i$. A centre serving $i$ can slide right to
+$r_i$ without losing any hit by minimality of $r_i$. Skip unaffordable
+branches. The empty record accepts. Sorting by right endpoint and
+remembering the last chosen centre lets a scan skip already covered
+indices. With $N$ indices a direct table uses at most
+$O((N+1)^2(h+1)(d+1)(e+1))$ states, including the empty history.
+
+\textbf{Checks and scope.}
+The Lean modules \texttt{SharedCenter} and \texttt{SharedCenterBound}
+prove the two-record criterion and bound for equal radii.
+\texttt{SharedCenterRows} verifies the row selection and balanced upper
+estimate for any finite number of rows. \texttt{SharedCenterQuota}
+proves the interval recurrence. \texttt{SharedCenterWall} checks the
+one-site example. The station construction, interpolation
+and minimality arguments are written proofs. Exact computations compare
+24,752 frontiers and 1,316 coverage profiles. Actual acoustic geometry
+may constrain the residual times and preclude the extremal arrangements.
+
+\small
+\textbf{Reference}\par
+[1] M. G\"urcan. Source counts with hidden acoustic peaks. Research draft,
+20 December 2026. Companion paper in this collection.\par
+\textbf{Research disclosure.}
+Melikhan G\"urcan developed a proprietary AI research architecture at
+Dizzy Audio Yaz\i l\i m A.\c S. OpenAI ChatGPT and Codex assisted with
+mathematics, proofs, software, tests and writing. The accompanying checks
+run independently of the private system. This draft awaits peer review.
+
+\smallskip
+\textsf{CC BY 4.0 \quad / \quad Melikhan G\"urcan \quad / \quad creativecommons.org/licenses/by/4.0/}
+\end{document}

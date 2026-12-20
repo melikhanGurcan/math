@@ -1,0 +1,18 @@
+# Timing shifts and the shortest interval that can erase a contrast
+
+Melikhan Gürcan · Dizzy Audio Yazılım A.Ş. · 20 December 2026 · Istanbul, Türkiye  
+Institutional correspondence · [team@dizzyaudio.com](mailto:team@dizzyaudio.com)  
+Direct author contact · [melikhangurcan@hotmail.com](mailto:melikhangurcan@hotmail.com)  
+Research draft · [PDF](paper.pdf) · [LaTeX](paper.tex) · [License](../../LICENSE.md)
+
+**How local can a damaging label error be?** For a three-valued paired score, two minima of cell counts give the largest possible reduction in a class sum inside any specified interval. A linear scan then gives the shortest interval whose relabeling can erase the sign. This adversary preserves class sizes and leaves excluded seconds unchanged.
+
+In ES2011a the shortest interval is 139 seconds at the original alignment. Only this meeting supplied all three channels from 16 new candidates. The planned three-room comparison could not be completed. A separate exploratory analysis of six earlier meetings finds two disjoint ranges of timing shifts where one meeting loses its positive sign.
+
+[Acquisition record and reproduction](../../computations/timing-blocks/) · [Fixed plan](../../computations/timing-blocks/plan.md) · [Exact table theorem](../../lean/IntervalCertificates/PairedInterval.lean) · [Earlier study](../microphone-pairs/)
+
+## Citation
+
+Gürcan, Melikhan (2026). *Timing shifts and the shortest interval that can erase a contrast*. Research draft, Dizzy Audio Yazılım A.Ş. Include the revision identifier. The underlying AMI Consortium data and annotations are CC BY 4.0.
+
+Use two passes of pdfLaTeX with AMS packages, geometry, TikZ and booktabs.

@@ -51,3 +51,33 @@ The first command checks the results. The optional second command exports witnes
 5. Breadth-first search retains one shortest word per record. The unrestricted search covers lengths 1 through 26. The absent-start search covers lengths 0 through 24 because leading zeros preserve the absent start. The earlier procedure with unrestricted masks then checks 21,087 witnesses, including witnesses for the intervening lengths before the prefix construction applies.
 
 In each row of `counts`, the first entry of `first_occurrences` counts pairs first realized at length one, the second at length two, and so on. Each witness row is `[p,q,u,extra,v]`. Bits set in `p` and `q` give the two count sets, with bit zero representing count zero. The shortest positive witness is `u`. When `v` is a string, it is a shortest absent-start word, possibly empty. The word `020` followed by `v` realizes the pair, and inserting zeros between those parts gives all longer lengths. The array `extra` gives a word for each strictly intermediate length in increasing order. A null `v` denotes an exceptional pair. The SHA-256 value `witness_digest` covers the compact JSON output without the final newline.
+
+## The exact stabilization length
+
+[Prefix calculation](stability.py) · [Reference output](stability.json) · [Formal deductions](../../lean/IntervalCertificates/JointGrowth.lean) · [Theorem 3, page 6](../../preprints/joint-projections/paper.pdf)
+
+For any integer $k\ge1$, all pairs attainable under the cap on minimal counts are the same at each unrestricted length $m\ge3k$. The pair with an all-support count of $3k$ in Theorem 1 requires at least that length. At nine the persistent count is 15,694. The four additional pairs that contain zero appear only on short chains.
+
+~~~sh
+python3 -IB stability.py | diff -u stability.json -
+python3 -IB stability.py --witnesses > prefixes.json
+~~~
+
+The proof uses fixed finite tables independent of the chosen bound. The optional output lists extension and replacement witnesses. Each extension is a pair of words of lengths seven and eight reaching the same full record. Each replacement lists the live coordinate indices, the seven-digit absent-start input and a seven-digit unrestricted witness. Equality is required only on the listed indices. The hashes cover sorted arrays in compact JSON without a trailing newline.
+
+### How the prefix test works
+
+Index the masks from zero through eight in the order returned by `growth.py`. The ordinary classes have indices 0 through 3, the minimal classes 4 through 8. Each automaton also has a constant contribution from absence. The nine masks initially have bit zero set for indices 0 through 6 in the unrestricted case and are empty in the absent-start case. At termination all indices contribute to their respective output except 5.
+
+1. Trace the accepting classes backwards under each digit, retaining an incoming index if either payment choice works. The five subsets reached by this recursion appear in `cases`. Two records agreeing on the indices read by a suffix give the same result after that suffix. Each digit transition is read from the nine distinct even bit positions in a test record. The constant contribution from absence uses bit 1. For input index $i$, bits $2+2i$ and $3+2i$ represent costs zero and one. These give the rows of `Growth.codes`.
+2. The minimal classes have allowances $(2,1,0,1,1)$. A live minimal class at depth $r$ carrying a count $c$ must satisfy $3c\le r+a_i$ on every successful word of length $3k$ with minimal counts bounded by $k$. The formula follows by summing the edge inequalities along an accepting continuation. At depth seven the test leaves 4,745 combinations of a record and a live set. The projected restrictions number 222 across the five sets.
+3. The four finite checks in the formal statement are `early` (no loss of zero-free pairs on short unrestricted layers), `extension` (all 1,351 records at length seven occur at eight), `little` (two start modes give the same capped results at lengths three and six with bounds one and two), and `replacement` (all 4,745 surviving restrictions have unrestricted witnesses). The first test is part of `growth.validate`, called before generating the replacements. The quotient correspondence `bridge` is a further hypothesis. Its argument uses the rival construction and partition refinement. The Lean statements do not certify the Python program.
+4. The separate counting pass stores records indexed by a live set at each depth. For each desired destination live set and digit, use the predecessor set for that digit, update, erase coordinates outside the destination set, and apply the allowance check. Skipping coordinates cannot suppress a contribution to any retained destination. Every retained record is realized by an actual prefix, by induction. For each successful whole word the live set of its actual suffix is one of the five, and its record survives by the necessary inequality. Read the terminal set at depths $3,6,\ldots,27$. In `counts`, each digest covers the sorted compact JSON array of persistent mask pairs. The total adds three exceptional pairs for $k=1$ and four for larger $k$.
+
+The optional `--bound` controls the counting pass from one through ten. The proof of the length threshold itself uses no such limit.
+
+## Checking the original states
+
+Run `python3 -IB raw.py` in this directory and compare with [raw.txt](raw.txt). This calculation reuses the original 35-state transitions from [check.py](check.py). It bypasses partition refinement, the nine-coordinate update and the live-set formulas. For each of the two final tests, pull its accepting set back through every sequence of payment bits for a given suffix. Keep the two families of nonempty preimages together. Closing under prepending digits produces 367 contexts using 20 distinct tests. A prefix agrees on one test when the unions of its count sets on that test agree. For a fixed suffix and payment sequence the same shift is added to either union, hence matching all the tests of a context suffices.
+
+The program checks the short layers, extensions of all 2,702 length-seven unrestricted records by signatures and 1,492,956 combinations of absent records with backward contexts. It finds an unrestricted replacement for each of the 185,182 combinations surviving the height test. This is a second implementation of the finite part using the same underlying graph.

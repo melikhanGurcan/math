@@ -7,6 +7,10 @@
 
 Melikhan Gürcan developed a **proprietary AI research architecture** at Dizzy Audio Yazılım A.Ş. to investigate mathematical questions arising from acoustic inverse problems. The system supported this work on sparse certificates in linear optimization. The formal proofs and exact calculations can be checked without access to it.
 
+**How many new sites will a group budget cover?** With 18 ordinary labels, threshold nine and two groups initially required, six groups suffice for every increase up to 21 sites in the separated model. Adding 22 can require seven groups. The same integer formula works for every allowed parameter choice. [Read Section 10](preprints/group-ratio/paper.pdf) · [Verify the inverse criterion](lean/IntervalCertificates/GroupAllowance.lean)
+
+**What happens if receivers have to agree on hidden times?** Two receivers may each cover five arrivals using two windows and still have to discard four arrivals when the centres must agree. Four is the largest possible extra loss with those coverage counts. [Read the proof](preprints/shared-centers/) · [Inspect the wall example](lean/IntervalCertificates/SharedCenterWall.lean)
+
 **How much can one extra candidate site change a design?** In the separated-window model the largest possible factor in the minimum number of delay groups is $n$ for $n$ ordinary labels, with one exception. For three labels the factor is four. Both the upper bound and designs attaining it are proved for the stated target class. [Read the theorem](preprints/group-ratio/paper.pdf) · [Check the bound](lean/IntervalCertificates/GroupRatio.lean) · [Check attainment](lean/IntervalCertificates/GroupRatioSharp.lean)
 
 **Does the microphone effect repeat?** In six further meetings across three rooms, changing the second microphone increased compatibility more during marked overlap than during single-track activity. The mean contrast was 22.21 percentage points. In one meeting three exchanges of annotation labels could erase the sign. [Read the paired study](preprints/microphone-pairs/) · [Inspect the fixed plan](computations/microphone-pairs/plan.md) · [Reproduce the numbers](computations/microphone-pairs/)
@@ -29,7 +33,7 @@ Melikhan Gürcan developed a **proprietary AI research architecture** at Dizzy A
 
 ## Reproduce the evidence
 
-From the repository root use Python 3.11 or later. The 31 reference tables can be reproduced with the standard library. Repeating the optional signal extraction requires the original recordings and the dependencies listed with each study. For the formal proofs use the [pinned Lean environment](lean/).
+From the repository root use Python 3.11 or later. The 38 reference tables can be reproduced with the standard library. Repeating the optional signal extraction requires the original recordings and the dependencies listed with each study. For the formal proofs use the [pinned Lean environment](lean/).
 
 ~~~sh
 python3 -IB computations/verify.py
@@ -74,7 +78,7 @@ One additional site can raise the minimum number of delay groups from one to $n$
 
 [**The sharp increase in delay groups from one extra site**](preprints/group-ratio/paper.pdf)
 
-Hold the target counts and receiver budgets fixed as the site total goes from $M$ to $M+1$. Three ordinary labels, four windows, two allowed drops and no spurious windows give a sharp example. Requiring three as the sole count needs one group at three sites and four groups at four sites.
+Hold the target counts and receiver budgets fixed as the site total goes from $M$ to $M+1$. Three ordinary labels, four windows, two allowed drops and no spurious windows give a sharp example. Requiring three as the sole count needs one group at three sites and four groups at four sites. The extension gives the sharp maximum for any positive number of new sites and any initial minimum, and inverts the formula for a fixed group budget.
 
 [Article and citation](preprints/group-ratio/) · [Bound and schedule theorem](lean/IntervalCertificates/GroupRatio.lean) · [Calculations](computations/group-ratio/)
 
@@ -96,6 +100,18 @@ Rounding each timestamp separately at zero clock offsets admits six of the 96 se
 
 [Article and citation](preprints/clock-rounding/) · [Finite criterion](lean/IntervalCertificates/PhaseCriterion.lean) · [Sharp bounds](lean/IntervalCertificates/PhaseBounds.lean) · [Calculations](computations/clock-rounding/)
 
+[**The cost of sharing hidden time windows**](preprints/shared-centers/paper.pdf)
+
+The paper gives a simultaneous optimality test, a bound on the cost of sharing centres and a construction for every intermediate loss under stated radius conditions. It also tests the constraint in a two-receiver example with an unknown emission time.
+
+[Article and citation](preprints/shared-centers/) · [Two receivers](lean/IntervalCertificates/SharedCenterBound.lean) · [Calculations](computations/shared-centers/)
+
+[**Timing shifts and the shortest interval that can erase a contrast**](preprints/timing-blocks/paper.pdf)
+
+In the one new meeting with complete data, 139 seconds is the shortest interval in which a rearrangement of labels can erase the positive contrast. Fifteen other candidate meetings lacked at least one accessible channel, so the planned three-room comparison remains open. A separate analysis of earlier meetings finds sensitivity to subsecond shifts.
+
+[Article and citation](preprints/timing-blocks/) · [Interval test](lean/IntervalCertificates/PairedInterval.lean) · [Data and selection](computations/timing-blocks/)
+
 [**Paired lag tests across three meeting rooms**](preprints/microphone-pairs/paper.pdf)
 
 We compare both pairs in the same 7,108 seconds and give an exact test for how many exchanges of labels change the conclusion. Equal room weights preserve the distinction between meetings and seconds.
@@ -112,7 +128,7 @@ Three AMI recordings provide 3,331 complete seconds. Using all ten correlation l
 
 [**Joint prescription of all and minimal support counts**](preprints/joint-projections/paper.pdf)
 
-In a chain of pentagons, suppose every inclusion-minimal support uses at most $k$ designated rows. Then every support uses at most $3k$ such rows. Both maxima occur together for every positive $k$. A finite test decides which two sets of counts can occur on the same input, allowing any positive chain length.
+In a chain of pentagons, suppose every inclusion-minimal support uses at most $k$ designated rows. Then every support uses at most $3k$ such rows. Both maxima occur together for every positive $k$. A finite test decides which two sets of counts can occur on the same input, allowing any positive chain length. The exact stabilization length is $3k$ by a written proof with finite checks. [Lean](lean/IntervalCertificates/JointGrowth.lean) proves the lower bound and makes the remaining assumptions of the upper bound explicit.
 
 [Article and citation](preprints/joint-projections/) · [Sharp bound](lean/IntervalCertificates/JointSharp.lean) · [Decision procedure](lean/IntervalCertificates/JointDecision.lean) · [Calculations](computations/joint-projections/)
 
@@ -174,7 +190,7 @@ The [catalogue](CONTENTS.md) maps claims to declarations. The [revision history]
 
 ## Research disclosure
 
-OpenAI ChatGPT and Codex assisted with mathematical arguments, counterexamples, formal proofs, software, tests and writing. The author is responsible for the claims and their presentation. The twenty-one manuscripts await peer review. The results do not establish research priority, autonomous discovery or field performance. The private system is outside the scope of the [licenses](LICENSE.md).
+OpenAI ChatGPT and Codex assisted with mathematical arguments, counterexamples, formal proofs, software, tests and writing. The author is responsible for the claims and their presentation. The twenty-three manuscripts await peer review. The results do not establish research priority, autonomous discovery or field performance. The private system is outside the scope of the [licenses](LICENSE.md).
 
 ## Research and collaboration
 

@@ -77,3 +77,7 @@ The collection contains nineteen research drafts. The [calculation runner](compu
 Five papers have additional results. [Hidden peaks](preprints/hidden-peaks/) gives tight and rejecting certificate sizes. [Group counts](preprints/group-counts/) includes a second proof. [Clock rounding](preprints/clock-rounding/) identifies a minimal five-label case. [Clock paths](preprints/clock-paths/) proves the interval sum and inversion. [Joint projections](preprints/joint-projections/) expands the finite count and investigates persistence.
 
 There are 21 research drafts, 31 reference tables and 866 selected Lean declarations in the axiom audit. Publication here records the current state of the work. Scientific priority, independent review and field performance remain open.
+
+## 20 December 2026 · Additional sites, shared centres and timing sensitivity
+
+The [delay-group study](preprints/group-ratio/) now derives a sharp joint formula for positive increments, the threshold-dependent ratio and an inverse budget test. [Joint projections](preprints/joint-projections/) gives a written proof with finite checks of the exact stabilization length. Its Lean upper bound has explicit hypotheses. A [new study](preprints/shared-centers/) investigates the cost of common hidden times. The [timing study](preprints/timing-blocks/) reports a shortest interval test on one additional meeting, a shortfall in the planned sample and separate exploratory results on earlier recordings. All four manuscripts remain research drafts.

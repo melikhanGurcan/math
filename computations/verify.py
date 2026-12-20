@@ -35,6 +35,13 @@ TABLES = (
     ("group-ratio", "check.py", "expected.json"),
     ("hidden-peaks", "loads.py", "loads.json"),
     ("joint-projections", "growth.py", "growth.json"),
+    ("group-ratio", "restricted.py", "restricted.json"),
+    ("group-ratio", "horizons.py", "horizons.json"),
+    ("group-ratio", "allowance.py", "allowance.json"),
+    ("joint-projections", "stability.py", "stability.json"),
+    ("joint-projections", "raw.py", "raw.txt"),
+    ("shared-centers", "check.py", "expected.json"),
+    ("timing-blocks", "check.py", "expected.json"),
     ("support-languages", "check.py", "expected.json"),
 )
 

@@ -1,0 +1,48 @@
+{
+  "exact_maxima": 1314,
+  "rows": [
+    {
+      "attained_totals": 9429,
+      "comparisons": 7956,
+      "equality": 7956,
+      "maxima_in_grid": 305,
+      "n": 2
+    },
+    {
+      "attained_totals": 4750,
+      "comparisons": 15607,
+      "equality": 100,
+      "maxima_in_grid": 200,
+      "n": 3
+    },
+    {
+      "attained_totals": 5311,
+      "comparisons": 37961,
+      "equality": 100,
+      "maxima_in_grid": 249,
+      "n": 4
+    },
+    {
+      "attained_totals": 4046,
+      "comparisons": 59430,
+      "equality": 74,
+      "maxima_in_grid": 204,
+      "n": 5
+    },
+    {
+      "attained_totals": 3330,
+      "comparisons": 107946,
+      "equality": 58,
+      "maxima_in_grid": 188,
+      "n": 6
+    },
+    {
+      "attained_totals": 2908,
+      "comparisons": 154447,
+      "equality": 49,
+      "maxima_in_grid": 168,
+      "n": 7
+    }
+  ],
+  "total": 383347
+}

@@ -1,0 +1,5 @@
+35 states, 367 contexts, 20 tests
+at 3 matched 4 capped pairs
+at 6 matched 12 capped pairs
+2702 raw extension candidates verified
+4068 raw absent records, 1492956 tested, 185182 live combinations matched

@@ -1,0 +1,81 @@
+{
+  "cutoff_comparisons": 33673,
+  "endpoint_evaluations": 4652388,
+  "first_interior": {
+    "P": 28,
+    "cutoff": 1,
+    "factors": [
+      3,
+      4,
+      3,
+      3
+    ],
+    "n": 18,
+    "q": 62,
+    "t": 9,
+    "y": 6
+  },
+  "n_max": 128,
+  "n_min": 2,
+  "queries": 219376,
+  "threshold_at_least_three": [
+    [
+      3,
+      2
+    ],
+    [
+      4,
+      3
+    ],
+    [
+      5,
+      4
+    ],
+    [
+      6,
+      4
+    ],
+    [
+      7,
+      5
+    ],
+    [
+      8,
+      5
+    ],
+    [
+      9,
+      6
+    ],
+    [
+      10,
+      7
+    ],
+    [
+      11,
+      7
+    ],
+    [
+      12,
+      8
+    ],
+    [
+      18,
+      12
+    ],
+    [
+      64,
+      43
+    ],
+    [
+      100,
+      67
+    ],
+    [
+      128,
+      85
+    ]
+  ],
+  "threshold_pairs": 8128,
+  "unit_cases_both_ends_fail": 63
+}

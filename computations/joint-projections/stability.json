@@ -1,0 +1,158 @@
+{
+  "small_counts": [
+    4,
+    12
+  ],
+  "seven_prefixes": 1351,
+  "eight_prefixes": 2846,
+  "extensions": 1351,
+  "extension_digest": "031bb4fa6c437d3a1bf4a9663e64c11aaa3fd3c3b2ee32569ec019673adf3a2e",
+  "cases": [
+    {
+      "live": [],
+      "projected": 1
+    },
+    {
+      "live": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "projected": 85
+    },
+    {
+      "live": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        6,
+        7,
+        8
+      ],
+      "projected": 88
+    },
+    {
+      "live": [
+        0,
+        1,
+        2,
+        4,
+        5,
+        7,
+        8
+      ],
+      "projected": 35
+    },
+    {
+      "live": [
+        0,
+        4
+      ],
+      "projected": 13
+    }
+  ],
+  "replacements": 4745,
+  "replacement_digest": "e59f14899df5e5838451cc7b53e51d74061f53c97130364d72f0c4987277b96e",
+  "records_by_depth": [
+    9,
+    24,
+    42,
+    51,
+    93,
+    201,
+    222,
+    319,
+    669,
+    711,
+    970,
+    2018,
+    2111,
+    2796,
+    5910,
+    6133,
+    8048,
+    16950,
+    17521,
+    22728,
+    47120,
+    48588,
+    62485,
+    127439,
+    131244,
+    167703,
+    337459
+  ],
+  "counts": [
+    {
+      "k": 1,
+      "persistent": 4,
+      "total": 7,
+      "first_stable_length": 3,
+      "pairs_digest": "2ed7c288812a97d048dd0d6af0d0b289b69f5983cdd796ceb8df192e146ff334"
+    },
+    {
+      "k": 2,
+      "persistent": 12,
+      "total": 16,
+      "first_stable_length": 6,
+      "pairs_digest": "5f415e54c3d7916099a2f044be9302bc18b743ed098b4f3ffeed742c8ec1b05b"
+    },
+    {
+      "k": 3,
+      "persistent": 36,
+      "total": 40,
+      "first_stable_length": 9,
+      "pairs_digest": "f6ac67e3d45d25cfe97cb567846293e37d1e29c001ad59c77dabbf09e66d4a5f"
+    },
+    {
+      "k": 4,
+      "persistent": 105,
+      "total": 109,
+      "first_stable_length": 12,
+      "pairs_digest": "844a20c3b394811919f923c1e6eac4999910ca09bfd70b1625862f74a1064732"
+    },
+    {
+      "k": 5,
+      "persistent": 297,
+      "total": 301,
+      "first_stable_length": 15,
+      "pairs_digest": "db2a5b50be8811fdf8692b8271da65c9582510815b040c452923e53e60e3dba7"
+    },
+    {
+      "k": 6,
+      "persistent": 820,
+      "total": 824,
+      "first_stable_length": 18,
+      "pairs_digest": "a88a92d28f9147f182d85bfba7db3bc9fb5520a432056f4a46804c4f6beba8fa"
+    },
+    {
+      "k": 7,
+      "persistent": 2224,
+      "total": 2228,
+      "first_stable_length": 21,
+      "pairs_digest": "d604111434a28be6a4cc250ec670ce22dbd8a0a5685fddf195944f945d389bb5"
+    },
+    {
+      "k": 8,
+      "persistent": 5945,
+      "total": 5949,
+      "first_stable_length": 24,
+      "pairs_digest": "1b693b45bc3133b4a66249ea27c0d9deccaece7bbaa17a250130d4f654150d91"
+    },
+    {
+      "k": 9,
+      "persistent": 15694,
+      "total": 15698,
+      "first_stable_length": 27,
+      "pairs_digest": "7f3020553a7614b8306cc840122a7f9862c9a2c49044279a1a727a8995e19150"
+    }
+  ]
+}

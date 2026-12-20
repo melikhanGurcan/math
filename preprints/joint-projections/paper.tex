@@ -39,8 +39,8 @@ if every minimal support uses at most $k$ extra rows, every support uses
 at most $3k$. The factor is sharp for every positive $k$. We give a finite
 decision procedure for prescribing both sets of counts on the same real
 input, with no specified chain length. For $k=3$ there are exactly forty
-possible pairs over all positive lengths. The appendix counts through $k=8$ and proves persistence
-without a bound on $Q$.
+possible pairs over all positive lengths. The attainable pairs stabilize at exactly $3k$ for every
+positive $k$. We prove this by a finite prefix calculation.
 
 \heading{1 \quad Two projections of the same family}
 A chain of length $m\ge1$ has real slopes $t_0,\dots,t_{m-1}$. Its
@@ -189,7 +189,7 @@ One can use $k=\max(Q\cup\{0\})$. There are at most
 $7^{3k}+\sum_{m=1}^{3k+2}7^m$ words to test. For each word there are
 finitely many state paths and bit sequences. Compare their visible
 supports by inclusion, then compare both count sets. This procedure
-decides existence, without a claim of efficiency or an optimal cutoff.
+decides existence. Appendix B reduces the search for zero-free targets to one length.
 When it succeeds, a real witness follows by substituting the slopes
 $-2,-1,-1/2,0,1/2,1,2$ in digit order.
 
@@ -261,7 +261,7 @@ checks run independently of the private system. This draft awaits peer review.
 \smallskip
 \textsf{CC BY 4.0 \quad / \quad Melikhan G\"urcan \quad / \quad creativecommons.org/licenses/by/4.0/}
 \newpage
-\heading{Appendix \quad Counting pairs up to a bound of eight}
+\heading{Appendix A \quad Counting pairs up to a bound of eight}
 
 For each $k$ call a pair \emph{persistent} if it occurs at every
 sufficiently large length. The table counts distinct pairs over all
@@ -285,8 +285,8 @@ k&\text{All pairs}&\text{Persistent}&\text{First stable length}\\
 \]
 \textbf{Finite finding.}
 For $1\le k\le8$, the first stable length is $3k$. The extremal
-pair of Theorem~1 requires at least this many positions. The exact
-onset for larger $k$ remains open here.
+pair of Theorem~1 requires at least this many positions. Appendix B
+establishes the same onset for all positive bounds.
 
 \textbf{Counting states.}
 The comparison in Section~4 generates 35 states consisting of a path
@@ -336,4 +336,78 @@ records respectively, including the empty absent-start record.
 The search checks the first occurrence of every pair and verifies
 21,087 witness words by the original comparison without overflow.
 These computations are separate from the formal decision theorem.
+\newpage
+\heading{Appendix B \quad The first stable length for every bound}
+
+\begin{thm}
+For every $k\ge1$ the first stable length is $3k$. In fact, the
+absent-start test of Theorem~2 works at every length $m\ge3k$.
+If $0\notin P$, existence at some positive length is equivalent to
+existence at length $3k$.
+\end{thm}
+\textbf{Proof with a finite computation.}
+For $m\ge3k$, a pair attainable at length $m$ has $0\notin P$.
+By persistence it occurs at length $m+3$, hence passes the absent-start
+test. For the converse it suffices by persistence to realize every
+passing pair at length $3k$. For $k=1,2$, direct comparison gives
+respectively four and twelve pairs in either start mode with identical
+sets of pairs. Now let $k\ge3$. We will replace the first seven digits
+of any passing absent-start word, leaving the suffix unchanged.
+
+\textbf{What the suffix can read.}
+The two absent classes in Appendix A each carry the constant count
+set $\{0\}$. Number the remaining classes $0,\ldots,8$, the first
+four for $P$, the last five for $Q$, in the order of the accompanying
+calculation. For a suffix $v$ let $S(v)$ consist of the classes with
+some accepting continuation on $v$. The empty suffix reads all
+coordinates except 5. For a prepended digit, take the predecessors
+of the current set under either payment choice. Matching the count
+sets on $S(v)$ suffices for equal outputs after $v$, by induction.
+Taking predecessors until closure gives the five sets in the table.
+
+\textbf{A necessary filter.}
+For classes $4$ through $8$ the respective remaining free-step
+allowances $a_i$ are $2,1,0,1,1$. Every transition $i\to j$ between
+these classes with payment $b$ satisfies $1+a_j\le a_i+3b$.
+A prefix of length $r$ reaching $i\in S(v)$ with count $c$ can
+continue to acceptance with some $d$ more payments. Summing the
+inequalities gives $3k-r\le a_i+3d$. Since $c+d\le k$, we need
+$3c\le r+a_i$. Apply this test to every count in each live $Q$ class.
+
+\[
+\begin{array}{lr}
+\toprule
+S(v)&\text{Distinct surviving restrictions at }r=7\\
+\midrule
+\varnothing &1\\
+\{0,1,2,3,4,5,6,7,8\}&85\\
+\{0,1,2,3,4,6,7,8\}&88\\
+\{0,1,2,4,5,7,8\}&35\\
+\{0,4\}&13\\
+\bottomrule
+\end{array}
+\]
+
+Among 2,317 absent-start records at seven digits there are 4,745
+surviving record and filter combinations. Every restriction in the
+table occurs on some unrestricted seven-digit word. This finite
+inclusion proves the replacement. Theorem~1 excludes any earlier
+onset. The final assertion follows by persistence.\hfill$\square$
+
+\textbf{Counting without a fixed overflow threshold.}
+At every depth $r$, store the surviving restrictions for each of
+the five filters. To update a filter, use its predecessor for each
+digit, advance, restrict and test. No valid word is lost by the
+necessary condition. Each surviving record has a prefix witness,
+since discarded coordinates cannot affect the update. Read the
+empty-suffix filter at $r=3k$ and enforce the actual cap. This
+gives 15,694 persistent pairs for $k=9$, and 15,698 in total.
+
+\textbf{Verification scope.}
+The Lean file \texttt{JointGrowth} checks the local transitions,
+inductive deductions and lower bound. The upper bound assumes the
+quotient correspondence of Appendix~A and four finite comparisons.
+For $k\ge3$ only the extension and replacement comparisons are
+needed for stabilization. The programs \texttt{growth.py} and
+\texttt{stability.py} check the finite data separately.
 \end{document}

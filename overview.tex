@@ -20,7 +20,7 @@
 \newcommand{\checkdir}[2]{\folder{computations/#1}{#2}}
 \newcommand{\sep}{\enspace{\color{ink}$\cdot$}\enspace}
 \newcommand{\topline}[1]{%
-  {\small\sffamily\color{ink}MATHEMATICS\hfill 20 DECEMBER 2026\qquad OVERVIEW\enspace #1 / 8\par}
+  {\small\sffamily\color{ink}MATHEMATICS\hfill 20 DECEMBER 2026\qquad OVERVIEW\enspace #1 / 9\par}
   \vspace{4pt}{\color{ink}\hrule}\vspace{8pt}}
 \newcommand{\family}[2]{\par\addvspace{12pt}%
   {\Large\bfseries\color{ink}{\color{link}\sffamily #1}\enspace #2\par}\nobreak}
@@ -395,7 +395,7 @@ can give very different answers on the same recordings.
 \topline{8}
 \family{08}{When is the increase largest?}
 \paper{The sharp increase in delay groups from one extra site}
-In the separated model, fix the target set, the windows and the
+In the separated model, fix the target set, the window counts and the
 loss budgets. Allow the design to change. With $n$ ordinary labels and
 $M$ sites, let $g(M)$ be the least number of groups. In the paper's
 target class the largest possible ratio $g(M+1)/g(M)$ is $n$ for
@@ -437,10 +437,60 @@ only three paths.
 \resources{hidden-peaks}{\lean{HiddenSpectrum}{Sizes}\sep
 \lean{HiddenRefutation}{Rejection}}
 
-\paper{Checking the results}
-The \file{CONTENTS.md}{proof catalogue} distinguishes written arguments,
-\folder{lean}{Lean~4 proofs} and \file{computations/verify.py}{exact computations}.
-No study establishes human detection in field conditions.
+
+\footline{\lean{GroupEquality}{Equality cases}\sep\lean{GroupHorizonSharp}{Multiple sites}\sep\lean{GroupAllowance}{Budget}}
+
+\newpage
+\topline{9}
+\family{09}{What does a fixed budget guarantee?}
+
+\paper{Adding 21 sites or 22}
+Suppose there are 18 ordinary labels, nine labels must be covered
+by pairs and the initial optimum is two groups. Each design may be
+reoptimized. With six groups, any increase through 21 sites is possible.
+At 22 additional sites some targets require seven groups.
+
+\begin{center}
+\begin{tabular}{@{}rrrrrrr@{}}
+\toprule
+Added sites & 1 & 2 & 3 & 20 & 21 & 22\\
+Worst minimum & 6 & 6 & 6 & 6 & 6 & \textbf{7}\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+A single cutoff determines the exact maximum for any initial
+minimum and positive increment. Inverting it gives the largest
+increment guaranteed to fit the group budget.
+\resources{group-ratio}{\lean{GroupRestrictedSearch}{Cutoff}\sep
+\lean{GroupAllowance}{Inverse}\sep\checkdir{group-ratio}{Checks}}
+
+\paper{The cost of sharing hidden time windows}
+Each of two receivers can cover five arrivals with two time
+windows. Requiring common centres can leave four of the ten
+arrivals uncovered. Under the stated free placement and positive
+radius assumptions, every extra loss from zero to four occurs.
+\resources{shared-centers}{\lean{SharedCenterBound}{Bound}\sep
+\lean{SharedCenterWall}{Wall example}\sep\checkdir{shared-centers}{Checks}}
+
+\paper{Timing shifts and the shortest interval that can erase a contrast}
+In the one additional meeting with all three channels available,
+the smallest interval whose relabelling can erase the contrast
+spans 139 seconds. The planned comparison across three rooms remains
+open. Six earlier recordings provide a separate sensitivity analysis.
+\resources{timing-blocks}{\lean{PairedInterval}{Label test}\sep
+\checkdir{timing-blocks}{Plan and data}}
+
+\paper{Exactly when the count sets stabilize}
+For the pentagon chain with minimal counts at most $k\ge1$, the
+attainable pairs stabilize at length $3k$. The proof uses finite
+checks. Lean proves sharpness and a conditional upper bound. At
+$k=9$, 15,694 pairs persist from length 27.
+\resources{joint-projections}{\lean{JointGrowth}{Hypotheses}\sep
+\checkdir{joint-projections}{Finite tests}}
+
+The \file{CONTENTS.md}{catalogue} maps each claim to its evidence.
+The acoustic studies do not establish human detection in the field.
 
 \small
 \textbf{Research disclosure.}
