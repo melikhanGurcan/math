@@ -20,7 +20,7 @@
 \newcommand{\checkdir}[2]{\folder{computations/#1}{#2}}
 \newcommand{\sep}{\enspace{\color{ink}$\cdot$}\enspace}
 \newcommand{\topline}[1]{%
-  {\small\sffamily\color{ink}MATHEMATICS\hfill 21 DECEMBER 2026\qquad OVERVIEW\enspace #1 / 16\par}
+  {\small\sffamily\color{ink}MATHEMATICS\hfill 21 DECEMBER 2026\qquad OVERVIEW\enspace #1 / 17\par}
   \vspace{4pt}{\color{ink}\hrule}\vspace{8pt}}
 \newcommand{\family}[2]{\par\addvspace{12pt}%
   {\Large\bfseries\color{ink}{\color{link}\sffamily #1}\enspace #2\par}\nobreak}
@@ -864,6 +864,59 @@ $\varphi^{-5}pC$, where $\varphi$ is the golden ratio. This
 normalization uses $pC$ regardless of the optimum cost.
 \resources{masked-capacity}{\lean{GroupGapSharp}{Smallest examples}\sep
 \lean{GroupGapHeight}{Scalar bound}}
+
+\footline{\file{CONTENTS.md}{Manuscripts and proofs}\sep
+\href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}\sep Melikhan G\"urcan}
+\newpage
+\topline{17}
+\family{17}{One step before the width test works}
+
+\paper{Which pairs fit the available space?}
+Cap the minimal counts at $k\ge4$. At length $3k-3$, exactly
+$k-1$ stable pairs pass the width test yet cannot occur, for either
+start. With $k=5$, the following counts use all $297$ stable pairs.
+\begin{center}
+\begin{tabular}{lrrrr}
+\toprule
+Length & 12 & 13 & 14 & 15\\
+\midrule
+Pass the width test & 290 & 295 & 296 & 297\\
+Can occur & 286 & 295 & 296 & 297\\
+\bottomrule
+\end{tabular}
+\end{center}
+Lean checks the reduction to a finite comparison. The program
+checks the comparison separately.
+\resources{joint-projections}{\lean{JointEarlyReduction}{Reduction}\sep
+\checkdir{joint-projections}{Words and comparisons}}
+
+\paper{When an average shortens a proof}
+Keep the same scores across rows and vary their split between
+two classes. For a valid positive target on the difference of
+means, two affine pieces suffice. A zero target needs one.
+For a negative target and $K$ distinct class shares the sharp
+bound is $\max(1,\lfloor K/2\rfloor)$. One sign sequence needs
+four pieces on eight boundaries and five on all 161 proper prefixes.
+\resources{timing-blocks}{\lean{PairedMeanSigns}{Sign blocks}\sep
+\checkdir{timing-blocks}{Exact tests}}
+
+\paper{A slower correction without ties}
+Seven rows give update counts $4,4,5$ with distinct slopes and a
+unique maximizing pair at each visited failure. The counts survive
+independent changes of up to $1/100$ in each of the 28 entries.
+An interval calculation certifies the box. Whether six rows suffice
+remains open. The comparison counts updates.
+\resources{clock-repair}{\lean{ClockUniqueCounts}{A 13-row example}\sep
+\checkdir{clock-repair}{Seven-row box}}
+
+\paper{What changes when charges are integers?}
+For an upward closed family, integer item charges at most one
+make the price bound exact at every feasible size floor. For
+larger caps we give sharp gaps before and after rounding. If a
+single instance attains two sharp unrounded heights in the stated
+graph model, it attains each height between them.
+\resources{masked-capacity}{\lean{GroupIntUnit}{Exact prices}\sep
+\checkdir{masked-capacity}{Integer tests}}
 
 \footline{\file{CONTENTS.md}{Manuscripts and proofs}\sep
 \href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}\sep Melikhan G\"urcan}

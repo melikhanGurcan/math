@@ -276,3 +276,36 @@ Run in this directory with the Lean sources present. The standard library suffic
 **Sharpness.** A second scan uses 1,981 transitions through depth nine. It tracks low counts and the full count in the first projection, together with a subset of the high minimal counts. Depth nine reproduces the rows at six after shifting the full and minimal counts. The [obstruction](../../lean/IntervalCertificates/JointShortExclusion.lean) rules out a missing count two at full width $3k-3$ for every $k\ge3$. The program replays the [word family](../../lean/IntervalCertificates/JointShortGap.lean) in the unmerged states at caps 3 through 64 for both starts, and enumerates visible supports directly at caps 3 and 4. Five altered inputs test rejection of a wrong length, a short block, an incorrect block action, inconsistent starts and an out-of-range digit.
 
 **Additional finite comparisons.** A paired scan keeps both start rows for every digit string, merging only identical pairs of rows. From lengths three through seven every unrestricted output has a representative with identical rows. At length seven all 1,351 unrestricted rows have one. Replacing just the first seven digits therefore gives a common word for each unrestricted output at every longer length. At cap two the scan compares actual sets against the width restriction through length six, including the exceptional absent start. These two extra calculations are separate from the general Lean proof.
+
+## The first failure of width
+
+[Theorem 11, Appendix J](../../preprints/joint-projections/paper.pdf) · [Finite language check](early.py) · [Results](early.json) · [Words](../../lean/IntervalCertificates/JointEarlyWords.lean) · [Reduction](../../lean/IntervalCertificates/JointEarlyReduction.lean)
+
+Let $m=3k-3$ and $k\ge4$. Of the stable pairs with every first count at most $m$, exactly $k-1$ fail at length $m$, identically for both starts. Every failure has width $m$ or $m-1$. Exactly $k$ more stable pairs have width $m+1$. The increase from $m$ to $m+1$ is therefore $2k-1$.
+
+~~~sh
+python3 -IB early.py | diff -u early.json -
+python3 -IBO early.py | diff -u early.json -
+~~~
+
+Run here with the repository layout intact. Only the Python standard library is required. The program obtains the 35-state transitions and the live-class construction through [shortening.py](shortening.py) and [terminal.py](terminal.py). It rebuilds all automata in memory. No stored automaton or result file is used as an input.
+
+**How the calculation reaches every cap.** Clock $h$ compares lengths $h-2$ and $h-3$. Each of the five filters carries a short list and a list of residual long rows. At $h=13$ the two short lists agree across starts. Subsequent short steps require a live all-support count at least $h-6$. On the long side remove any row that the short lists match on the filter. The removed rows have witnesses from both modes after every continuation. The retained short lists cover all final counts within three of the short length.
+
+For $h=3b+p$, encode each row in $b+1$ symbols. Each symbol records the next three bits per all-support coordinate and the next bit per minimal coordinate. The function `fit` uses samples at $5\le b\le13$ to propose deterministic automata. Three tests certify the relevant language identities.
+
+1. `base_test` checks every accepted string of length at most six at phase zero against the exact lists at clock 15.
+2. `closure` uses the one-digit images of the predecessor automata, the live credit test, the short width requirement and residual subtraction. A product search checks both directions of the recurrence. Into phase zero, strings of length at most six are handled by the base. The other two phases have no length restriction. Equality at each clock follows by induction.
+3. `final_language` projects onto the two unions. It checks the complete catalogue at widths $m-1,m,m+1$ and the residual difference after excluding widths above $m$. The difference test covers **every lower width**, including empty $P$. The target tracks the first and last fields of the first projection, the locations of low holes in the second, the number and adjacency of holes and the last bit before padding.
+
+| Result field | Meaning |
+|---|---|
+| `base_short_residual_sizes` | Five short list sizes then five residual sizes at clock 15 |
+| `kind_phase_filter_candidate_image_product` | List kind (0 short, 1 residual), phase, filter, candidate state count, determinized image size and reachable product size |
+| `state_totals` | Sums over the 30 checks, namely 2,200 candidate, 9,119 image and 20,344 product states |
+| `projected_short_residual_product` | 119 short states, 56 residual states and 12,428 product states in the output test |
+| `cap_eligible_absent_free_missing_absent_missing_free` | Cap, eligible count, two attainable counts, then both sets of missing mask pairs |
+| `word_starts_visible` | 546 word and start combinations replayed in the 35 original states at caps 4 through 24, including six directly enumerated visible-support checks at cap four |
+| `altered_cases_rejected` | A removed base word, a spurious accepting state and a wrong rule excluding simultaneous holes at one and three |
+
+Full scans at caps 3, 4 and 5 bypass the width filter and residual subtraction. These give 29 and 24 attainable pairs at cap three, 96 in either mode at four and 286 in either mode at five. The small scans share the weighted transitions with the main calculation. Lean proves the word construction, preservation of matching under continuation, coverage of retained high counts and the reduction to the terminal comparison. The language tests and their implementation are outside the Lean proof.

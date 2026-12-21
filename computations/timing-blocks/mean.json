@@ -1,0 +1,20 @@
+{
+  "endpoint tests across both panels": 653138,
+  "negative checks": [
+    "merged cut",
+    "new prefix pair",
+    "one interior touch"
+  ],
+  "nonconstant families": 17,
+  "positive selected families": 15,
+  "proper prefixes": 25024,
+  "signed prefix families": 32,
+  "triple grid": {
+    "1 piece": 4896,
+    "2 piece": 210,
+    "cases": 11250,
+    "infeasible": 6144,
+    "interior violations only": 654,
+    "valid repeated share": 4656
+  }
+}

@@ -44,7 +44,7 @@ pairs stabilize at exactly $3k$ for every positive $k$. For $k\ge2$, if
 $P$ reaches $3k-1$ or higher, both sets are positive integer intervals
 with just two possible endpoint pairs. For $k\ge2$ a width test
 selects all attainable pairs from the stable set from length $3k-2$ on.
-This threshold is sharp for unrestricted inputs.
+For $k\ge4$, exactly $k-1$ pairs pass but cannot occur one step earlier.
 
 \heading{1 \quad Two projections of the same family}
 A chain of length $m\ge1$ has real slopes $t_0,\dots,t_{m-1}$. Its
@@ -1154,5 +1154,232 @@ Lean proves the width test, the common word at the threshold and
 sharpness for unrestricted starts and for absent starts with $k\ge3$.
 The paired scan and the early absent-start counts at cap two use
 \texttt{shortening.py}.
+
+\newpage
+\heading{Appendix J \quad The first failure of the width test}
+
+Write $J_i=\{1,\ldots,i\}$, $m=3k-3$ and $d=m-1$. Call a pair
+eligible when it belongs to the stable set $R_k$ and $P\subseteq I_m$.
+The two starts agree at this length once $k\ge4$.
+
+\begin{thm}[With a finite language computation]
+For $k\ge4$ exactly $k-1$ eligible pairs fail at length $m$ in either
+mode. With $0\le j\le k-3$, they are
+\[
+ \begin{array}{ll}
+ J_m\setminus\{2\}, &J_k\setminus\{2\},\\[2pt]
+ J_d\setminus H_j, &J_k\setminus\{j+1,j+2\},
+ \end{array}
+ \quad
+ H_j=
+ \begin{cases}
+ \{1,2\}&j=0,\\
+ \{3\}&j=1,\\
+ \varnothing&j\ge2.
+ \end{cases}
+\]
+Their first length is $m+1$. With $N=|R_k|$, the sizes in either mode
+at lengths $m,m+1,m+2,m+3$ are $N-2k-1,N-2,N-1,N$.
+\end{thm}
+
+\textbf{A catalogue near the boundary.}
+Here and below a width $w$ means $\max P=w$. There are
+$k(k+1)/2+5$ stable pairs of widths $d,m$ combined, and a further
+$k$ of width $m+1$. Express the pairs by the holes in $J_w,J_k$
+respectively. Write $-$ for no holes.
+\begin{center}
+\begin{tabular}{clll}
+\toprule
+Width & Holes in $P$ & Holes in $Q$ & Range\\
+\midrule
+$d,m,m+1$ & $-$ & $-$ &\\
+$d,m,m+1$ & $\{1\}$ & $\{1\}$ &\\
+$d,m,m+1$ & $-$ & $\{i\}$ & $2\le i\le k-1$\\
+$d,m$ & $-$ & $\{k\}$ &\\
+$d,m$ & $\{2\}$ & $\{2\}$ &\\
+$d$ & $H(i,t)$ & $\{i,t\}$ & $1\le i<t\le k-1$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Here $H(1,2)=\{1,2\}$ and $H(2,3)=\{3\}$. For the remaining
+choices use $\{1\}$ if $i=1$ and $\varnothing$ otherwise. Thus the
+first two widths contribute $2(k+2)+\binom{k-1}{2}$ pairs. Among
+them the lost pairs are precisely the double holes with $t=i+1$
+and the simultaneous hole at two at width $m$. The next pages
+prove both the catalogue and the loss statement, including exclusion
+of any losses below width $d$.
+
+\newpage
+\heading{Appendix J continued \quad Constructing the missing pairs}
+
+For the single hole in each projection use the word from Appendix I.
+For each double hole use
+\[
+       531(631)^{k-3-j}\,6600\,(631)^j .
+\]
+Both words have length $m+1$ and work in both modes. Here is a
+direct verification of the second formula. After $531$, only classes
+3 and 6 of the nine nonconstant classes are occupied. Their sets
+are $(J_3,J_1)$. Starting with sets $(X,Y)$ in those two classes
+alone, the updates of Appendix B return to the same two classes
+with sets
+\[
+\begin{array}{c|ll}
+631 & \{1,2\}\cup(X+\{1,2,3\}) & \{1\}\cup(Y+1)\\
+6600 & X+2 & Y+2 .
+\end{array}
+\]
+Here $X+B$ consists of sums $x+b$ with $x\in X$ and $b\in B$.
+Writing $a=k-3-j$, the left repetitions give $(J_{3a+3},J_{a+1})$.
+The middle block shifts both sets by two. Each subsequent $631$
+advances both holes of the second set by one. The first set omits
+only 3 after one such block, and has no holes after two or more.
+Its endpoint is $3a+5+3j=d$. The second endpoint is $a+3+j=k$.
+The varying hole locations distinguish the $k-2$ pairs, and the
+other example has larger width.
+
+\textbf{From two lengths to one clock.}
+Compare a long absent-start prefix of length $h-2$ with short prefixes
+of length $h-3$ in both modes, ending at $h=3k$. In each of the five
+filters keep the nine sets of live counts, zeroing unused coordinates.
+At every update apply $3c\le h+a_i$ to all live minimal counts.
+Indeed, the remaining suffix has length $3k-h$ in either comparison.
+At the last step this is exactly the desired cap, since $a_i\le2$.
+
+Retain every short row through $h=13$. Subsequently require a live
+first count $c\ge h-6$. Such a path at clock $h+1$ must come from
+a live predecessor at clock $h$ with count at least $h-6$. Fresh
+activation pays only one. This pruning therefore gives the exact
+short rows satisfying the threshold. The two short lists agree at
+$h=13$ by direct comparison and follow the same recurrence thereafter.
+
+\textbf{Small caps.}
+For $k=3,4,5$ direct scans of both lengths omit the width pruning
+and the residual subtraction. This also checks the boundary where
+the two starts begin to agree. The counts are
+\begin{center}
+\begin{tabular}{rrrrr}
+\toprule
+$k$ & $m=3k-3$ & Eligible & Absent at $m$ & Unrestricted at $m$\\
+\midrule
+3&6&31&29&24\\
+4&9&99&96&96\\
+5&12&290&286&286\\
+\bottomrule
+\end{tabular}
+\end{center}
+\newpage
+\heading{Appendix J continued \quad Residual rows and an exact invariant}
+
+Start the long scan at $h=3$ by taking one step from absence.
+At each clock, including the first, remove any long row matched
+on that filter by retained short rows from both modes. The short
+words may differ. Extend only the residual rows. This removal
+remains valid under every continuation by the predecessor-filter
+property. A short witness can still be extended after it has fallen
+below the threshold for retention.
+
+At $h=3k$ take both output unions in filter 2. Let $B$ be the
+residual outputs and $A$ the retained short outputs, at $k\ge5$.
+Theorem~10 identifies the long outputs with the stable pairs of
+width at most $m+1$, including $P=\varnothing$. All short outputs
+are long outputs by persistence. For widths at least $d$ the short
+scan is exact. Hence $A\cup B$ gives the exact catalogue at widths
+$d,m,m+1$ upon restriction to those widths. Every eligible failure,
+at any width, belongs to
+\[
+              \{(P,Q)\in B\setminus A:P\subseteq I_m\}.
+\]
+If this difference consists exactly of the displayed exceptions,
+each of width at least $d$, it gives all and only the failures.
+
+The scan at four checks the catalogue and the actual difference sets
+in both modes. The three missing pairs have masks $(502,18)$,
+$(504,24)$ and $(1018,26)$, with bit $c$ of each mask representing
+count $c$. The list $2\le j\le k-3$ is empty here. At three, both
+modes lose $(56,8)$ and $(122,10)$. The unrestricted start also
+loses $(8,8),(10,10),(24,8),(26,10)$ and $(58,10)$.
+
+\textbf{Proving the row lists for every clock.}
+Write $h=3b+p$, $p=0,1,2$. From $h=15$ on, count zero is absent
+in the live rows. This is checked at 15 and preserved since a new
+activation contributes 1. Encode a row as $b+1$ symbols. Symbol
+$t$, $1\le t\le b+1$, holds the three bits at counts $3t-2,3t-1,3t$
+in each of the first four coordinates and the bit at count $t$ in
+each remaining coordinate. Position bounds for the first set and
+the credit inequalities for the second ensure that this is lossless.
+
+The program \texttt{early.py} constructs 30 deterministic automata,
+one per list, phase and filter. It proposes them from finite samples
+at $5\le b\le13$ by merging nodes in a prefix tree whose possible
+accepting continuations through length five coincide, also recording
+depth capped at five. These proposals have no evidential role until
+checked. The phase-zero languages up to length six are compared
+exactly with the rows at clock 15, which have length six. The short
+and residual list sizes in filter order are respectively
+$(0,388,366,161,20)$ and $(0,26,26,8,1)$.
+
+\newpage
+\heading{Appendix J continued \quad Checking language identities}
+
+For each destination phase and filter, compute the union of the seven
+one-digit images from the predecessor automata. A state in the
+image construction records the chosen digit, the source state and
+nine carry bits. Initially the carries are the contributions at
+count one from absence. Scan symbols in increasing count order.
+For each live edge, shift the incoming field by its payment, taking
+the bitwise union with other incoming fields and the current carry.
+Emit the low three bits or low bit as applicable. Retain the excess
+bit as the next carry. At the transition into phase zero append the
+last carry as a symbol, even when blank. Otherwise require zero final
+carry, since an overflow would violate the position or credit bound.
+
+Determinize by keeping the set of possible image states. A live
+minimal bit in the last symbol is allowed exactly when $p+a_i\ge3$.
+All earlier bits meet credit. Track the number $w'$ of trailing
+zeros in the union of the first four fields, capped at ten, starting
+at ten. A final value $w'\le9-p$ implements $c\ge h-6$. For each
+short list compare its language to this filtered image. For each
+residual list apply credit alone and subtract the destination short
+language. Test equality by visiting every reachable product state
+and comparing acceptance. Into phase zero require the identity
+only for lengths above six, since the base handles shorter strings.
+The 30 tests visit 20,344 product states. Induction on $h$ proves
+the lists exact at all subsequent clocks.
+
+\textbf{Output test.}
+Project each symbol onto its two unions. For $h=3k$, widths $d,m,m+1$
+give $w'=7,6,5$ respectively. Eligibility in $B$ requires $w'\ge6$.
+A separate recognizer for the table reads the first three-bit field
+for the low holes and checks that each intermediate field is 7.
+The last three fields must be $(3,0,0),(7,0,0)$ or $(7,1,0)$ in the
+three respective cases. In the second projection it delays one
+bit to exclude the final padding zero, recording the number of
+holes up to three, their incidences at positions 1 through 3,
+adjacency and the last unpadded bit. This suffices to apply every
+row of the table and mark the losses. The product over all 16
+symbols reaches 12,428 states. At each, both the catalogue and
+difference acceptance tests agree with the proposed predicates.
+
+\textbf{Conclusion.}
+At every $k\ge4$, exactly $k$ stable pairs have width $m+1$, and
+Theorem~9 gives two with larger width. The $N-k-2$ eligible pairs
+lose a further $k-1$ at length $m$. This leaves $N-2k-1$ attainable
+pairs in each mode, and the two sets coincide. All exceptions occur
+at $m+1$. Their widths are at least $d\ge8$, so persistence would
+carry any earlier realization to $m$. This proves minimality. The
+increase at $m+1$ is $2k-1$, followed by two increases of one by
+Theorem~10.\hfill$\square$
+
+\textbf{Verification boundary.}
+The module
+\texttt{JointEarlyWords} proves the two-run construction and its projections. The induction for retaining short prefixes,
+extending matched prefixes and reducing the exact length claim to
+the terminal difference is in \texttt{JointEarlyReduction}. Its
+\texttt{viaComparison} and \texttt{firstLength} theorems take the
+terminal comparison as a hypothesis. The automata, the catalogue
+and this last comparison are checked separately by \texttt{early.py}.
+The reported numbers of states depend on the construction and
+are not minimality claims for the automata.
 
 \end{document}

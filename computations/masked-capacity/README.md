@@ -264,3 +264,20 @@ The second step checks all size inequalities and requires minimizing sizes cover
 | `ratios` | Entries `p, d, i, gap/(pC)` use Fibonacci parameters and the proved cycle formula. These larger entries are arithmetic evaluations only. |
 
 The small and larger checks allow signed lower costs directly to test the exchange theorem. For an original signed *switch* reward, first reduce the masks as in Section 22. The gap height compares the integer minimum with a real-valued one-price bound. A fractional dual value may still certify the integer minimum after rounding.
+
+## Integer charges and simultaneous sharp positions
+
+[Sections 32–38](../../preprints/masked-capacity/paper.pdf) · [Program](integer.py) · [Reference output](integer.json) · [Two positions](../../lean/IntervalCertificates/GroupIntPair.lean) · [Fixed-cap inequality](../../lean/IntervalCertificates/GroupIntScale.lean)
+
+Run `python3 -IB integer.py` in this directory and compare standard output with `integer.json`. The standard-library program uses integer arithmetic and rational intervals. It does not call the preceding graph or envelope routines. All checks raise exceptions on failure, including under Python optimization.
+
+| Key | Scope and interpretation |
+|---|---|
+| `unit` | Construct upward closed families recursively by nested slices at the last coordinate. Test all 167 nonempty families on four items, all price lists in `{-2,0,K}^4` for each of `K=1,3` and every floor from 0 to 4. The minimum is compared with the larger of the bounds at prices 0 and K on 67,635 floors per K. A separate two-item example checks failure without upward closure. |
+| `cycles` | For every `3 ≤ p ≤ 8` and `2 ≤ d < p`, fix d edges of one alternating matching. Search each subgraph by bipartite augmentation. Of 42,672 subgraphs, 2,787 admit a perfect matching. For each `1 ≤ i < d` and `2 ≤ C ≤ 9`, calculate the proposed prices and enumerate actual feasible costs. Across 448 targets this scores 68,528 feasible subgraphs, counting repeats under different charges. All 448 attain the predicted gap, and 361 retain a positive gap after rounding. |
+| `cycles.examples` | Each row gives `[p,d,i,C,primal,d × dual,d × gap,rounded gap]`. The primal is a minimum over sizes at least `p+i`. To verify dual optimality, the program takes the line through the least costs at sizes p and p+d. It checks positive slope and strict separation of every other size. Those two supporting options certify optimality throughout the interval. |
+| `cycles.multisets` | For `3 ≤ d < p ≤ 7` and `2 ≤ C ≤ 5`, assign all pairs of nondecreasing price lists in `1,…,C` on the two optional alternating classes. This panel checks 69,935 pairs. Of them 5,540 have the prescribed adjacent minimizing sizes. The experiment makes no assumption that a price list attaining an individual maximum is uniform. |
+| `cycles.pairs` | Of 140 choices `(p,d,C,i,k)` with `1 ≤ i < k < d` in that panel, 56 admit simultaneous maxima. The search compares observed pairs with the criterion in Section 35 and checks all intervening positions on the same instance. It also checks every constant cycle proposed by the criterion. Six triples `(p,d,C)` realize a whole sharp run. These figures count unrounded maxima. |
+| `scale` | For caps 2 through 200, `winners` records the maximizing integer price in cap order. The program brackets each square root using integer square root at scale `10^18`, leaves its squared factor exact and requires strictly separated winning intervals. Rows of `bounds` give cap, winner and lower and upper rationals through cap six. A separate comparison for all 27,397 reduced fractions `0 < A/B < 1` with `B ≤ 300` isolates the radical and checks the signs before squaring. |
+
+The construction panel and the multiset search share the graph enumeration. These finite checks verify examples and comparisons. The universal statements and the limiting argument have separate proofs in the paper.

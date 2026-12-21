@@ -69,3 +69,9 @@ A three-position profile has discrete minimum 3/2 and a mixture at 4/3. Fixing o
 ## A movable endpoint
 
 The [anchor calculation](anchor.md) derives the exact length returned by the supporting-pair routine on the contact family. A single prefix merge suffices to recover the optimal count. Reproduce the [short table](anchor.json) with `python3 -IB anchor.py` or the [extended table](anchor-full.json) with `python3 -IB anchor.py --full`. The additional negative-anchor scan was chosen after examining the first grid.
+
+## A pooled mean affine in the class share
+
+With the same positions retained, the pooled mean is constant. A positive target needs at most two Bernstein pieces whenever all mixtures pass. At target zero one constant centre suffices. A negative target can require many pieces, with exact counts for a sequence of sign blocks. The calculation also treats varying pooled means that are affine in the first share. It compares 11,250 synthetic triples with direct segment tests and checks 25,024 proper prefixes.
+
+[Method and formal scope](mean.md) · [Exact calculation](mean.py) · [Results](mean.json) · [Sections 30–33](../../preprints/timing-blocks/paper.pdf)

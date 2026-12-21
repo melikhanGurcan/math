@@ -46,7 +46,7 @@ attaining comparison identifies at most three choices to explore when
 discarding observations to improve a positive optimum. The result
 includes ties, one-point clock ranges and empty families. We also prove strict descent of pivot rates. Grouping triples by their
 middle slope gives a sharp bound of $\max(0,g-2)$ failed groups for
-$g$ distinct slopes. The two failure counts can differ by unbounded factors in either direction. Resolving both batches can take arbitrarily many updates even when each separate rule needs just three.
+$g$ distinct slopes. The two failure counts can differ by unbounded factors in either direction. Resolving both batches can take arbitrarily many updates even when each separate rule needs just three, even with distinct slopes.
 
 \heading{1 \quad A discrepancy invisible in every pair}
 Let $-1\le c\le 1$. Three predictions of the same time are
@@ -1104,6 +1104,274 @@ A different implementation might infer that many entries can be
 skipped. An initial sort adds $O(n\log n)$ on unordered inputs.
 The coefficients grow exponentially in $m$, and these arithmetic
 counts do not determine the cost of exact integer operations.
+
+\heading{Why separate equal slopes?}
+
+The group shortcut at $J_4$ depends on a second row with exactly the
+same slope. Breaking ties can change the membership of a whole
+batch discontinuously. In the ten-row example of Section 19 we
+multiplied all slopes by $h=8,16,\ldots,1024$ (powers of two).
+In each duplicated pair we independently chose one row and added
+one of $-3,-2,-1,1,2,3$ to its scaled slope. All $1,152$ trials
+gave three updates for each rule.
+
+A different mechanism can replace the duplicate. Give a row two
+possible partners to its right. The nearer one supplies a large
+initial clock bound that falls rapidly. The farther one, together
+with a rigid row on the left, still forces a large group threshold.
+We use this construction twice.
+
+\newpage
+\heading{22 \quad Two shortcuts with all slopes distinct}
+
+\begin{thm}\label{thm:distinct}
+For every integer $m\ge6$, $m+7$ integer rows with pairwise
+distinct slopes give the three routes of Theorem~\ref{thm:fork}.
+Each failed scan has a unique maximizing pair. Every endpoint
+comparison passes at zero. Left exterior failures have priority.
+\end{thm}
+
+Write $H=m^2 3^m$, $B_i=3^{m-i}$ and $V=(m-3)B_2$.
+Use $[-H,H]$ and the following rows in the indicated order.
+The final line contributes one row for each $5\le j\le m$.
+
+\begin{center}
+\begin{tabular}{lrrrr}
+\toprule
+Row & $a$ & $b$ & $s$ & $w$ \\ \midrule
+$W$ & 0 & 0 & $-2H$ & 0\\
+$O$ & 0 & 0 & 0 & 0\\
+$E$ & 0 & 0 & $2H$ & 0\\
+$J_1$ & $2B_1$ & $H$ & $H$ & $B_1$\\
+$Q_1$ & $-H$ & 0 & $H+1$ & $B_1(1+1/H)$\\
+$J_2$ & $2B_2$ & $H$ & $-2H-1$ & $B_2$\\
+$K$ & $mV$ & $H$ & $-2H+1$ & $V$\\
+$J_3$ & $9B_3$ & $H$ & $-3$ & $3B_3$\\
+$S$ & $5B_3$ & $H$ & 1 & $B_3$\\
+$J_4$ & $4B_4$ & $H$ & $-H$ & $4B_4/m$\\
+$Q_4$ & $-H$ & 0 & $1-H$ & $(m-4)B_4(1+1/H)/m$\\
+$J_j$ & $j^2 B_j$ & $H$ & $-j$ & $j B_j$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+For integer data multiply $a,b,w$ and both clock endpoints by
+$mH$, leaving $s$ unchanged. This multiplies $c,z$ by $mH$
+and preserves every radius and comparison order. The proof uses
+the unscaled table.
+
+All slopes are distinct, all $a\le H$, all $b\ge0$ and $a\le b$
+within each row. Every nonzero slope gap is at least one. This
+proves the endpoint claim. The rigid rows force $c=z=0$.
+Row $J_4$ then requires $r\ge m$, and $m$ suffices.
+
+\textbf{Groups.}
+For $J_1,J_3,J_4$ and each $J_j$ with $j\ge5$, rigid rows on
+both sides force its lower intercept to be nonpositive by (3).
+This suffices for every upper comparison at that middle row.
+The lower comparisons hold because its upper intercept is at
+least $H$. The respective group thresholds are $2,3,m$ and $j$.
+Only one middle row occurs at each of these slopes.
+
+\newpage
+\heading{23 \quad Proof of the distinct-slope routes}
+
+At $r=j-1$ the maximizing pair starts at $J_j$. Its second row
+is $Q_1,W,O,Q_4$ for $j=1,2,3,4$, respectively, and $O$ thereafter.
+We check strictness. A positive candidate needs a positive lower
+intercept and a second row among $W,O,E,Q_1,Q_4$.
+For $J_2,J_3$ and $J_i$ with $i\ge5$ the nearest such row on
+the right is rigid. When positive its candidate $(i-r)B_i$
+strictly beats any farther partner of $J_i$. The contributions
+of $K,S$ and the more distant partners of $J_1,J_4$ are bounded by
+\[
+  \max\{mV,5B_3,2B_1,4B_4\}/H < 1 .
+\]
+The two nearby partners give
+\[
+ X_1=B_1(2-2r-r/H),\qquad
+ X_4=B_4\left(4-r-\frac{(m-4)r}{mH}\right).
+\]
+For the ordinary terms at $r=j-1$, $i<j$ gives a nonpositive
+value and $i>j$ gives at most $2B_j/3$ since
+$(d+1)/3^d\le2/3$ for $d\ge1$. The same upper estimate
+applies to $X_4$ when $j<4$. At $j=4$ we have
+$X_4>2B_4/3>1$. At $j=1$ the value $2B_1$ wins, and for $j>1$
+we have $X_1<0$. This proves all pair claims.
+
+\textbf{Jumps.}
+Except at $J_2$, a rigid row on the left fails since the pivot
+clock is positive and the first intercept is positive. At
+$J_1,Q_1$, the left comparison with $O$ attains 1. There the
+pivot clock is $-B_1/H$ and the meeting time is zero. All rows
+on the left have nonnegative upper values, including $S$ with
+upper intercept at least $H$. On the right only $E$ remains.
+Thus $P$ takes 1 and $G,C$ take 2.
+
+At $J_2,W$, row $K$ forces $B_2(2-r)+V(m-r)\le0$. At $m-1$
+the pivot clock is $-V$, with equality for $K$. Every other
+right row has slope gap at least $H$ from $W$ and lower intercept
+at most $H$. No row lies to the left. This sends $P$ to $m-1$.
+
+At $J_3,O$, $S$ forces 4 as in Section 19. The pivot clock there
+is $-B_3$. All left upper values are nonnegative and every other
+right lower value is nonpositive. Thus $G$ takes 3, then the
+group of $J_4$ takes it to $m$. The union takes 4. At each
+$J_j,O$ with $j\ge5$, $W$ forces $j$ and clock zero clears
+both lists at $j$. This completes all routes. \hfill$\square$
+
+\newpage
+\heading{24 \quad A seven-row example stable under perturbation}
+
+Can strict loss persist when every row has positive rate and
+positive initial width? Use $[-1000,1000]$ and the following
+seven rows. Each of the 28 entries may independently change
+by up to $1/100$ in either direction. Throughout this closed box
+the update counts are $4,4,5$. All failed scans have unique pivots.
+
+\begin{center}
+\begin{tabular}{rrrrr}
+\toprule
+Row & $a$ & $b$ & $s$ & $w$ \\ \midrule
+0&117&142&32&16\\
+1&233&335&138&177\\
+2&1&76&260&12\\
+3&$-68$&$-27$&261&39\\
+4&$-80$&$-22$&379&7\\
+5&$-502$&$-250$&434&173\\
+6&$-24$&219&437&3\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Write $+ijk$ for the threshold in (3) and $-ijk$ for the one
+in (4). The signs label orientations. The sequences of attaining
+comparisons throughout the box are
+\[
+\begin{array}{c|ccccc}
+ P & -236 & -456 & -036 & -046 & \\
+ G & +025 & +013 & -036 & -046 & \\
+ C & +025 & -136 & -056 & -036 & -046 .
+\end{array}
+\]
+The final threshold at the centre is $1842/1201$.
+The combined path visits all five interior slopes.
+
+\textbf{Interval certificate.}
+The program \texttt{unique\_box.py} scales every coordinate
+interval to integer endpoints by multiplying $a,b,s,w$ by 100.
+This scales $z$ only. All widths, rates and consecutive slope gaps
+stay positive. Compare each of the nine visited threshold labels
+(including zero) to all 119 other scalar labels by enclosing
+$d_1t_2-d_2t_1$. All 1,071 signs are strict. In particular
+zero clears the endpoints and $-046$ is the global maximum.
+An identity of labels remains an exact equality. For each of
+the eight nonterminal labels $(d,t)$, compare
+\[
+ \frac{(a_i-b_j)t-(w_i+w_j)d}{(s_j-s_i)t}
+\]
+for the winning pair against the other 20 ordered pairs of
+increasing slope. All 160 differences have strictly positive
+lower bounds after cross multiplication. The winning clocks stay
+inside the box. Induction now preserves the pivot, failed sides,
+chosen group and next attaining label. These finite interval
+bounds use exact arithmetic. Widening to $1/80$ leaves the test
+inconclusive. Whether six rows suffice remains open.
+
+\newpage
+\heading{25 \quad Counting integer work separately}
+
+Use the scaled integer rows of Section 22. For a signed integer
+$x$ write $b(x)$ for the number of bits of $|x|$, with $b(0)=1$.
+Charge addition, subtraction and comparison $1+\max(b(x),b(y))$,
+and multiplication $b(x)b(y)$. Keep unreduced fractions,
+cross multiply to compare them and evaluate each new radius
+directly from its attaining triple. Enumerate increasing pairs at
+every scan. Check the full exterior list for failures, reuse it
+for $P,C$, and form both orientations at every selected middle
+row for $G,C$. The bills include the final scan and exclude
+sorting, endpoint work and output verification.
+
+\begin{center}
+\begin{tabular}{rrrr}
+\toprule
+$m$ & $P$ & $G$ & $C$ \\ \midrule
+6 & 1,876,842 & 2,873,637 & 3,752,087\\
+16 & 29,117,851 & 43,598,225 & 212,258,532\\
+64 & 2,888,217,036 & 4,122,364,719 & 86,805,208,641\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Each scalar formula uses a bounded number of operations on
+$O(m)$-bit integers. Each scan with its batch thus costs $O(m^4)$.
+After the first jump the stored denominator includes a positive
+rate of at least $mH$ with integer multiplier at least one.
+For any two tail rows $J_i,J_j$ with $i>j\ge5$ the nonzero
+difference $a_i-b_j$ also has magnitude at least $mH$. Computing
+its product with the denominator costs $\Omega(m^2)$ per pair.
+Thus the fresh lists cost $\Theta(m^4)$ on each separate path
+and $\Theta(m^5)$ on the union. This is a charge model for
+\texttt{unique.py}. It gives no machine timing bound.
+
+\textbf{A bounded turn.}
+Allocate up to 64 consecutive charge units per turn. Splitting
+a multiplication can interrupt its charge, with zero switching
+cost in this model. Start $P$ on odd turns, $G$ on even turns.
+For the respective bills $w_P,w_G$ the first finish is at
+\[
+ \min\{2\lceil w_P/64\rceil-1,\ 2\lceil w_G/64\rceil\}.
+\]
+At $m=64$ this is $90{,}256{,}783$ turns. Before either path
+starts, the common endpoint check costs $36{,}343{,}584$ units.
+Insertion sorting the table order adds $45{,}120$ units in
+slope comparisons, which can be omitted on presorted input.
+
+The integer witness at $m=6$ and the necessary counts of four
+updates and six distinct slopes have Lean proofs in
+\texttt{ClockUnique} modules. The family proof is written.
+The seven-row result uses the separate interval certificate.
+
+\newpage
+\heading{26 \quad The order of the first two jumps}
+
+Start together after the endpoint stage with finite optimum $R$
+and a unique maximizing pair at each visited failure. Let $p_i,g_i,c_i$ denote the radii
+after $i$ updates by $P,G,C$. If $C$ needs exactly four updates
+and loses strictly to both, each separate path needs exactly
+three, and
+\[
+ \boxed{p_1 < g_1=c_1 < g_2 < c_2 < p_2 < R.}
+\]
+
+\textbf{Persistence of a final pivot.}
+Suppose $P$ reaches $R$ in one jump from $t<R$ using pair $u,v$.
+An attaining exterior comparison has positive rate. At $R$ the
+pivot clock $f_{uv}(R)$ makes that exterior bound tight. For a
+left row $i$ this is the upper clock bound from the lower value
+at $u$ and the upper value at $i$. For a right row $i$ it is
+the upper clock bound from the lower value at $i$ and the upper
+value at $v$. Every feasible clock is therefore at most
+$f_{uv}(R)$ and at least $x(R)\ge f_{uv}(R)$. Equality follows.
+At $t$ this pair strictly beats every rival and $L$, by uniqueness
+and failure. Affine interpolation preserves every strict lead on
+$[t,R)$. The same exterior comparison forces $P$ and $C$ to
+finish immediately from any such radius.
+
+\textbf{Consequences.}
+The path $P$ needs at least three jumps. Otherwise $c_1\ge p_1$
+and persistence imply completion within two. If $c_1=p_1$,
+then $c_2\ge p_2$ and persistence gives completion within three.
+Thus $p_1<g_1=c_1$. The group path must now need three jumps,
+since $c_2\ge g_2$ whenever its second is needed.
+Equality at the second jump would allow $C$ to finish on its
+third with the group path. Hence $g_2<c_2$. Finally $c_2\ge p_2$
+would again invoke persistence. The family in Section 22 at
+$m=6$ realizes this order at consecutive integers.
+
+{\small For the lower bounds and the $3,3,4$ ordering, Lean assumes
+uniqueness wherever $C$ can move. The written argument and the
+example use uniqueness only at visited failures.}
 
 \small\textbf{References}\par
 {\small

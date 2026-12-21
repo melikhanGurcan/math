@@ -33,6 +33,21 @@ The threshold is sharp for unrestricted inputs at every $k\ge2$ and for the abse
 
 Appendix I gives the proof. It replaces prefixes by shorter words that agree on the coordinates read by the remaining digits. A finite set of residual rows repeats after three steps once the count sets have been expanded. A second calculation keeps the full count and the three lowest counts to show why a gap at two costs an extra step.
 
+## What goes wrong one step earlier?
+
+At length $m=3k-3$, exactly **$k-1$** stable pairs pass the width test but cannot occur, for every $k\ge4$. Both starting modes lose the same pairs. With $J_r=\{1,\ldots,r\}$, the missing pairs have the following form.
+
+| $P$ | $Q$ | Range |
+|---|---|---|
+| $J_m\setminus\{2\}$ | $J_k\setminus\{2\}$ | All $k\ge4$ |
+| $J_{m-1}\setminus\{1,2\}$ | $J_k\setminus\{1,2\}$ | All $k\ge4$ |
+| $J_{m-1}\setminus\{3\}$ | $J_k\setminus\{2,3\}$ | All $k\ge4$ |
+| $J_{m-1}$ | $J_k\setminus\{i,i+1\}$ | $3\le i\le k-2$ |
+
+For example, at $k=5$ the last row has $P=J_{11}$ and $Q=\{1,2,5\}$. Twelve positions cannot realize it. The thirteen digits **5316600631631** do. Across the four last lengths $3k-3$ through $3k$, the sizes are $N-2k-1,N-2,N-1,N$. The three increases are $2k-1,1,1$.
+
+[Theorem 11, Appendix J](paper.pdf) also classifies all stable pairs with maximum $3k-4$, $3k-3$ or $3k-2$. The argument uses a [finite language calculation](../../computations/joint-projections/early.py) for unbounded caps. Lean proves the constructions and the reduction conditional on the terminal language comparison. The calculation establishes that comparison separately. At cap three the starting convention matters. Of 31 eligible pairs, the absent start realizes 29 and the unrestricted start realizes 24 at length six.
+
 ## What does one large count force?
 
 **A count one below the largest possible already forces both sets to be intervals.** [Theorem 9](paper.pdf) covers every integer $k\ge2$ and every length $m$ under $Q\subseteq\{0,\ldots,k\}$. If some member of $P$ is at least $3k-1$, there are exactly two possibilities across lengths. Each row gives all permitted lengths in either start mode.
@@ -173,6 +188,8 @@ The formal declarations below are in `IntervalCertificates.Pentagons.Projection.
 | Theorem 10, obstruction at full width | [compare_ok](../../lean/IntervalCertificates/JointShortShadow.lean), [progress, reenter](../../lean/IntervalCertificates/JointShortBound.lean) and [forced](../../lean/IntervalCertificates/JointShortExclusion.lean) |
 | Theorem 10, shortest gap family | [family](../../lean/IntervalCertificates/JointShortGap.lean), [gap_exact, gap_real](../../lean/IntervalCertificates/JointShortExclusion.lean) and [cap two](../../lean/IntervalCertificates/JointShortTwo.lean) |
 | Theorem 10, arbitrary caps, both modes, real slopes, common word and sharpness | [shorten, word_width, real_width, shared, sharp, sharp_real_start](../../lean/IntervalCertificates/JointShortExact.lean) |
+| Theorem 11, two runs, closed projections and distinct pairs | [twoRuns, adjacent, separates, other](../../lean/IntervalCertificates/JointEarlyWords.lean) |
+| Theorem 11, coverage and first length conditional on the terminal comparison | [splitRows, origin, fitsLong, viaComparison, firstLength](../../lean/IntervalCertificates/JointEarlyReduction.lean) |
 
 The [additional checks](../../computations/joint-projections/shortening.py) establish the early absent-start counts at cap two and test simultaneous witnesses for unrestricted outputs through length seven. The general width theorem and its sharpness claims above have Lean proofs apart from the early absent-start enumeration at cap two.
 

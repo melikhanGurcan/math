@@ -70,6 +70,20 @@ Yes. In Sections 17–19 both separate rules need exactly three updates while th
 
 The [capped race](../../lean/IntervalCertificates/ClockRouteBudget.lean) retains both paths. Give each lane $B$ work slots and a separate cap of $D$ updates. By turn $2B$ at least one path has finished exactly when at least one qualifies at both limits. Section 20 distinguishes this abstract guarantee from the [list charges](../../computations/clock-repair/routes.py). Section 21 gives a written arithmetic separation for the specified fresh-scan implementation on sorted rows. The work estimates and ten-row instance have no Lean implementation claim.
 
+## What if all slopes differ?
+
+The loss can still grow arbitrarily large. Sections 22–23 give $m+7$ rows with distinct slopes, unique maximizing pairs and update counts $3,3,m-2$ for every $m\ge6$. Each of two specially chosen rows has a nearby partner that moves rapidly and a more distant rigid partner. The pivot and the entire group can therefore demand different expansions even with just one row per slope.
+
+| Claim | Evidence |
+|---|---|
+| The integer instance at $m=6$ has distinct slopes, optimum 6 and exact counts 3, 3, 4 | [Rows and unique pivots](../../lean/IntervalCertificates/ClockUniqueRows.lean), [comparison tests](../../lean/IntervalCertificates/ClockUniqueTests.lean) and [exact counts](../../lean/IntervalCertificates/ClockUniqueCounts.lean) in Lean |
+| Strict loss with a unique pair at every radius admitting a combined jump needs at least four combined updates and six distinct slopes | [Lean lower bounds](../../lean/IntervalCertificates/ClockUniqueLower.lean) |
+| Seven rows with positive widths and rates keep counts 4, 4, 5 throughout independent changes of up to $1/100$ in every entry | Section 24 and the [exact interval certificate](../../computations/clock-repair/unique_box.py) |
+| The stated fresh-list implementation costs $\Theta(m^4)$ for either separate path and $\Theta(m^5)$ for their union in a specified integer charge model | Section 25 and the [reproduction notes](../../computations/clock-repair/#distinct-slopes-and-stable-losses) |
+| Strict loss in four updates forces a specific ordering of the first two jumps | Section 26. [Lean](../../lean/IntervalCertificates/ClockUniqueTerminal.lean) proves persistence and the order for three, three and four moves with uniqueness at every radius admitting a combined move. The written proof only requires uniqueness at visited failures. |
+
+The general distinct-slope family has a written proof and [exact sample checks](../../computations/clock-repair/unique-full.json). Six rows remain open. Costs count arithmetic in the specified implementation. All examples are synthetic.
+
 ## Citation
 
 Gürcan, Melikhan (2026). *How much extra timing tolerance restores agreement?* Research draft, Dizzy Audio Yazılım A.Ş., 21 December 2026. Include the revision identifier used.

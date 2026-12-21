@@ -1775,6 +1775,335 @@ with 18,768 subgraphs tested across these trials. The larger
 Fibonacci ratios in the table use only the formula.
 \newpage
 
+\heading{32 \quad When two prices certify every floor}
+Keep the one-price relaxation of Section 27. Set compulsory costs
+to zero throughout. Removing this common offset before rounding
+will matter if it is fractional. We now require integer optional
+charges at most an integer $C\ge1$. They may be negative.
+The multiplier $\lambda$ still ranges over the nonnegative reals.
+For signed switch rewards first apply the reduction of Section 22.
+
+\textbf{One positive charge.}
+Let $\mathcal A$ be any nonempty upward closed family of subsets of a
+finite set $H$. Thus every superset within $H$ of an admissible
+set is admissible. Suppose each item costs at most zero or costs
+exactly $K>0$. Write $F$ for all items of nonpositive cost,
+$g=|F|$, $z=c(F)$ and $m=\min_{L\in\mathcal A}|L\setminus F|$.
+
+\begin{thm}
+At every integer floor $0\le j\le |H|$,
+\[
+ P_j=z+K\max(m,j-g)=\max\{D_j(0),D_j(K)\}.
+\]
+In particular $C=1$ precludes strict gaps for integer charges.
+\end{thm}
+
+\textbf{Proof.}
+Every admissible set can be enlarged by $F$ without increasing
+cost. At least $m$ positive items are necessary for admissibility,
+and at least $j-g$ are needed to meet the floor. Take a set
+realizing $m$, adjoin $F$ and add positive items if needed.
+This attains the first formula. At zero price the relaxed minimum
+is $z+Km$. At price $K$ each positive item has zero reduced cost,
+and including $F$ minimizes the other terms. Hence $D_j(K)$ equals
+$z+K(j-g)$. For integer charges at most one we may take $K=1$.
+\hfill$\square$
+
+\textbf{Why both assumptions matter.}
+If two unit items may be taken only together or both omitted,
+the first floor costs two. Its best lower bound is
+$\max_{\lambda\ge0}\min(\lambda,2-\lambda)=1$.
+The family lacks upward closure. Conversely, even on an upward
+closed family the cap alone allows fractional charges.
+Section 34 gives a cycle with gap $1/2$ at cap two.
+Halving the charges gives gap $1/4$ at cap one.
+
+In the next sections the quantity of interest is the largest
+gap at a prescribed position between adjacent minimizing sizes.
+The unit case has no such strict interval.
+
+\newpage
+\heading{33 \quad Sharp heights on the integer price grid}
+Return to the graph conditions of Section 27. Write $q=p-d$,
+$x=|X|$, $y=|Y|=x+d$ and $j=x+i$ as before. In this section
+$q$ counts the excess of the core size over the jump.
+For $C\ge2$ and $1\le i<d<p$, define
+\[
+ h_i(u)=\min\{(d-i)u,q(C-u)\},\qquad
+ H_i=\max_{u\in\{1,\ldots,C-1\}} h_i(u).
+\]
+
+\begin{thm}
+Over instances with these parameters the largest gap at $x+i$
+is $G_i^*=iH_i/d$. Only the floor and ceiling of
+$u_0=qC/(p-i)$ need testing, with value zero at $0$ or $C$.
+The real-charge bound of Section 30 is attained exactly when
+$u_0$ is an integer.
+\end{thm}
+
+\textbf{Upper bound.}
+Put $b=|Y\setminus X|\le p$. At the common multiplier $\lambda$,
+every edge of $Y\setminus X$ costs strictly more than $\lambda$.
+Adding a cheaper edge would improve $X$ and equality would create
+an intermediate minimizer. Let $u$ be the $i$th lowest cost among
+these $b$ edges, and $W$ the sum of the first $i$. Using the
+extension of $X$ and then $Y$ gives, for $G=G_{x+i}$,
+\[
+ G\le W-i\lambda\le i(u-\lambda),\qquad G\le(d-i)\lambda.
+\]
+The tie and $|X\setminus Y|=b-d$ imply
+\[
+ W+(b-i)u\le c(Y\setminus X)
+   =c(X\setminus Y)+d\lambda\le (b-d)C+d\lambda .
+\]
+Substituting for $W$ and using the bound from $Y$ yields
+\[
+ G+(d-i)(u-\lambda)
+ \le \min\{(d-i)u,(b-d)(C-u)\}\le h_i(u).
+\]
+Multiply this inequality by $i$ and the first bound on $G$
+by $d-i$, then add. Thus $dG\le i h_i(u)$ and $0<u<C$.
+At equality in the maximum, both bounds must be tight, giving
+\[
+ G=i(u-\lambda),\qquad d(u-\lambda)=h_i(u)=H_i .
+\]
+The two lines defining $h_i$ meet at $u_0$ and have opposite
+strict slopes. This proves the neighbor rule and the necessity
+of integrality for the real bound. We next construct equality.
+
+\newpage
+\heading{34 \quad Attainment and the effect of rounding}
+Use the $2p$-cycle and quotas of Section 30. The alternating
+perfect matchings are $A,B'$. Fix $d$ edges of $A$ at zero cost.
+The other $q$ edges of $A$ each cost $C$. Pick an integer
+maximizer $u$ of $h_i$. Assign cost $u$ to $i$ edges of $B'$,
+and assign the remaining $p-i$ edges integer costs in $[u,C]$
+summing to
+\[
+ T=\max\{(p-i)u,qC\}.
+\]
+This is possible since $(p-i)u\le T\le(p-i)C$. Start at the
+lower limit on each edge and distribute the excess up to each
+edge's cap.
+
+Every admissible graph contains $X=A$ or $Y=E\cup B'$.
+These two graphs tie at
+\[
+ d\lambda=iu+T-qC=\max\{iu,pu-qC\}=du-h_i(u).
+\]
+In particular $0<\lambda<u$. Every proper extension adds
+positive reduced cost. Thus $p$ and $p+d$ are adjacent minimizing
+sizes. The cheapest admissible cost at $p+i$ is $qC+iu$ since
+$T\ge qC$. Subtracting the dual value $qC+i\lambda$ gives
+$i h_i(u)/d$. This proves attainment in Section 33.
+\hfill$\square$
+
+\textbf{Rounding the dual.}
+Write $D^*_j=\max_{\lambda\ge0}D_j(\lambda)$ after the common
+offset has been removed. As $P_j$ is an integer,
+\[
+ P_j-\lceil D^*_j\rceil=\lfloor P_j-D^*_j\rfloor.
+\]
+Therefore the maximum remaining gap is $\lfloor i H_i/d\rfloor$.
+Rounding recovers the exact minimum at this position on every
+instance precisely when $iH_i<d$.
+
+\textbf{Examples.}
+For $p=3,d=2,C=2$ the only position has $u=1$,
+$P_4=3$ and $D_4^*=5/2$. The half-unit gap disappears.
+For $p=8,d=5,i=3,C=5$ the exact maximum is $18/5$.
+Here $P_{11}=24$, $D^*_{11}=102/5$ and the rounded gap is three.
+One cost list in the construction targets a single position.
+The next result asks when it can target several.
+
+\newpage
+\heading{35 \quad A common price list for several positions}
+Fix $p,d,C$ and $1\le i<k<d$. Call a position $s$ sharp if its
+unrounded gap is $sH_s/d$. Use the same graph, costs and
+adjacent minimizing sizes throughout.
+
+\begin{thm}
+Positions $i$ and $k$ can be sharp together exactly when an
+integer $1\le u<C$ satisfies
+\[
+ \boxed{\ (d-i)(u-1)\le q(C-u)\le(d-k)u.\ }
+\]
+In every instance where both are sharp all positions between
+them are sharp as well.
+\end{thm}
+
+\textbf{Necessity.}
+Let $u\le v$ be the respective order statistics in $Y\setminus X$.
+By Section 33, $d(u-\lambda)=H_i$ and $d(v-\lambda)=H_k$.
+Thus $d\lambda\ge kv>iu$, so $H_i<(d-i)u$ and $H_i=q(C-u)$.
+Now
+\[
+ q(C-u)=H_i\le H_k\le q(C-v)\le q(C-u).
+\]
+This forces $u=v$ and gives the right inequality.
+Since $h_i(u-1)\le H_i$ and $q(C-u+1)>H_i$,
+the left inequality follows.
+
+\textbf{Sufficiency.}
+Set $R=q(C-u)$. For $i\le s\le k$ we have $h_s(u)=R$.
+Smaller integers give at most $(d-i)(u-1)$ and larger ones
+give less than $R$. Thus $H_s=R$. On the cycle of Section 34,
+assign cost $u$ to every edge of $B'$. Then
+$d\lambda=du-R\ge ku$ and $\lambda<u$.
+At every such $s$, $P_{p+s}=qC+su$ and the gap is $sR/d$.
+
+\textbf{The intermediate positions in the original instance.}
+Equality at $i$ forces $W=iu$, $b=p$ and equality in the
+tail estimate of Section 33. Hence every edge of $Y\setminus X$
+costs $u$. A core in $Y$ contains all $p$ such edges by Section 28.
+Thus $E\cup(Y\setminus X)$ is admissible. Every remaining optional
+edge of $Y$ is removable, so it costs at most $\lambda$.
+For $i<s<k$, any graph feasible at $x+s$ reaches $x+k$ by
+adding at most $k-s$ missing edges from $Y$. Thus
+$P_{x+s}\ge P_{x+k}-(k-s)u=c(X)+su$. Extending $X$ attains $c(X)+su$,
+which gives gap $sR/d$ with $R=H_s$ as above. \hfill$\square$
+
+\newpage
+\heading{36 \quad Whole runs and the limit at fixed cap}
+\textbf{All positions on one instance.}
+For $d\ge3$ the criterion with $i=1,k=d-1$ becomes
+$(d-1)(u-1)\le q(C-u)\le u$. Hence $(d-2)u\le d-1$.
+If $u=1$ we need $q=1,C=2$. The only other possibility is
+$d=3,u=2$ and $q(C-2)=2$, allowing $(q,C)=(1,4)$ or $(2,3)$.
+All three cases work by Section 35. In particular for $d\ge4$
+the sole choice is $p=d+1,C=2$, and the gaps are $i/d$.
+Every one disappears after rounding. At $d=2$ there is just one
+position, covered by Section 34.
+
+\textbf{The fixed-cap supremum.}
+For a fixed integer $C\ge2$, let $p,d,i$ vary with $1\le i<d<p$.
+Put $f(t)=t^2(1-t)/(1+t)$. Then
+\[
+ \sup\frac{G_i^*}{pC}
+ =\sup\frac{\lfloor G_i^*\rfloor}{pC}
+ =\max_{1\le u<C,\ u\in\mathbb Z} f\left(\sqrt{1-u/C}\right).
+\]
+To prove this, fix $u$ and write $\tau=u/C$, $t=\sqrt{1-\tau}$,
+$\alpha=i/d$ and $\beta=d/p$. The normalized candidate is
+\[
+ \frac{i h_i(u)}{dpC}
+  =\alpha\min\{\tau\beta(1-\alpha),(1-\tau)(1-\beta)\}.
+\]
+For fixed $\alpha$, the maximum occurs at the crossing
+$\beta=(1-\tau)/(1-\tau\alpha)$ and equals
+$\tau(1-\tau)\alpha(1-\alpha)/(1-\tau\alpha)$. The identity
+\[
+ 1-\tau\alpha-(1+t)^2\alpha(1-\alpha)
+       =(1-(1+t)\alpha)^2
+\]
+bounds this by $f(t)$, with equality precisely at
+$\alpha=1/(1+t)$ and $\beta=t$. Take $d=\lfloor tp\rfloor$
+and $i=\lfloor d/(1+t)\rfloor$ as $p$ grows. All restrictions
+hold eventually, and the normalized heights approach the bound
+when $u$ maximizes $f$. Rounding costs less than $1/(pC)$.
+
+Since $f'(t)=2t(1-t-t^2)/(1+t)^2$, the two neighboring integers
+of $C\rho$ suffice, where $\rho=\varphi^{-1}$. As $C$ grows the
+suprema approach $\rho^5$. They can decrease between consecutive
+caps. At $C=3$ the value $f(1/\sqrt3)$ exceeds the common value
+$3/2-\sqrt2$ at $C=2,4$.
+
+\newpage
+\heading{37 \quad Why the limiting price is unique}
+\begin{thm}
+At each fixed $C\ge2$ the maximizing integer $u$ in Section 36
+is unique, with irrational $t=\sqrt{1-u/C}$. Neither supremum is
+attained on a finite instance.
+\end{thm}
+
+\textbf{Improving a rational candidate.}
+Suppose $t=A/B$ in lowest terms with $0<A<B$.
+Then $C=\ell B^2$ and $C-u=\ell A^2$ for some integer $\ell>0$.
+Set $g=B^2-AB-A^2\ne0$, $\sigma=\operatorname{sign}(g)$ and
+$S=\sqrt{A^2+\sigma}$. We have $0<S<B$, since $g<0$ requires
+$A\ge2$. Hence $u'=u-\sigma\ell$ is allowed and its scale is $S/B$.
+After multiplying $f(S/B)-f(A/B)$ by $B^2(B+S)(B+A)$ we get
+\[
+ (S-A)J,\qquad J=B^2(A+S)-B(A^2+S^2)-AS(A+S).
+\]
+We show that $J$ has the sign of $g$. Expand
+\[
+ (A+S)J=g(A+S)^2-\sigma\{A(A+S)+BS\}.
+\]
+If $B<A+S$, the braces are strictly smaller than $(A+S)^2$.
+Since $|g|\ge1$, this proves the sign. When $g<0$ this case
+always applies because $(B+S)(A+S-B)=AS-1-g>0$.
+Otherwise, for $B\ge A+S$ use
+\[
+ J=B(A+S)(B-A-S)+AS(2B-A-S)>0.
+\]
+In all cases $f(S/B)>f(A/B)$. Thus the maximizing scale is
+irrational. Equality at finite size would require $\beta=d/p=t$,
+so both suprema are strict upper bounds there.
+
+\textbf{Excluding ties.}
+For rational $0<w<1$ write
+\[
+ f(\sqrt w)=\frac{w(1+w)}{1-w}-\frac{2w}{1-w}\sqrt w.
+\]
+The first term strictly increases with $w$. Equal values at two
+different rational arguments $w$ would make the difference of
+the radical terms a nonzero rational. Their squares are rational,
+so dividing the difference of squares by that difference gives a
+rational sum. Both roots would be rational, impossible at the
+maximum. \hfill$\square$
+
+\newpage
+\heading{38 \quad Evidence and scope for integer charges}
+\textbf{Formal results.}
+The accompanying Lean modules separate the hypotheses needed
+for the individual steps.
+
+\texttt{GroupIntUnit} gives a supporting choice at zero or
+$K$ on arbitrary finite upward closed families. It rules out
+a strict floor under integer charges at most one.
+
+\texttt{GroupIntPrice} derives the two bounds of Section 33
+from graph optimality, adjacency, a cap and floor cost inequalities.
+It certifies an actual order statistic in the integer range.
+
+\texttt{GroupIntRound} proves the two-neighbor comparison,
+the integer tail allocation, the cycle price arithmetic and the
+equivalence of the ceiling and floor inequalities for rounding.
+
+\texttt{GroupIntPair} derives necessity in Section 35 from the graph
+hypotheses.
+
+\texttt{GroupIntJoint} supplies
+the equality argument, the intervening price comparisons under
+the cycle tie equation and the whole-run classification.
+
+\texttt{GroupIntScale} gives the normalized scalar bound
+with equality conditions and the strict comparison in Section 37
+given the signed unit step in the squared numerator.
+
+The graph construction, transfer to all intermediate positions
+in an arbitrary attaining instance, convergence, arithmetic
+reduction to the signed step and exclusion of ties remain written
+proofs.
+
+\textbf{Exact finite checks.}
+The program \texttt{integer.py} tests all 167 nonempty upward
+closed families on four items and 67,635 floors for each charge
+set $\{-2,0,1\}$ and $\{-2,0,3\}$. It tests 42,672 subgraphs
+using bipartite matching and verifies the predicted heights on
+448 cycle targets through $p=8,C=9$. Of these, 361 retain a
+positive gap after rounding. A second panel assigns 69,935 pairs
+of sorted price lists. Of 140 parameter choices for two positions,
+56 admit simultaneous sharpness. The program also tests 27,397
+reduced rational scales and separates the winning values by
+rational intervals for every cap from 2 through 200.
+
+These checks concern one scalar multiplier. The two-position
+criterion applies to the unrounded maximum. In particular,
+several different raw heights can give the same rounded gap.
+\newpage
+
 \small
 \textbf{References}\par
 [1] M. G\"urcan. Adding pulse sites without moving the original layout.

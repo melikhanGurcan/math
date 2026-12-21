@@ -137,3 +137,9 @@ The [joint projections paper](preprints/joint-projections/) classifies the final
 The [clock study](preprints/clock-repair/) now exhibits a single family where both individual rules take three updates while their union takes arbitrarily many. The [timing study](preprints/timing-blocks/) locates the transition in minimum affine piece count and gives examples requiring $2M-3$ pieces even with distinct ratios.
 
 For minimal counts capped at $k \ge 2$, the [joint catalogue](preprints/joint-projections/) can be filtered by width from length $3k-2$. The [capacity paper](preprints/masked-capacity/) gives sharp size requirements for consecutive strict gaps and a sharp supremum for the gap normalized by the core size times the price cap. These four revisions add five reproducible reference tables. The papers remain research drafts.
+
+## 21 December 2026 · One step before the width test works
+
+At length $3k-3$ the [support catalogue](preprints/joint-projections/) misses exactly $k-1$ eligible pairs for $k\ge4$. The [timing draft](preprints/timing-blocks/) gives sharp piece bounds when the pooled mean is affine in the class share.
+
+The [clock example](preprints/clock-repair/) separates three update rules without a tie at any visited failure. The [layout study](preprints/masked-capacity/) identifies when integral charges close the price gap and when several positions can be sharp together. These revisions add five reference tables. The claim index distinguishes formal results from written arguments and separate computations.

@@ -79,6 +79,11 @@ TABLES = (
     ("joint-projections", "shortening.py", "shortening.json"),
     ("clock-repair", "routes.py", "routes.json"),
     ("masked-capacity", "runs.py", "runs.json"),
+    ("timing-blocks", "mean.py", "mean.json"),
+    ("joint-projections", "early.py", "early.json"),
+    ("clock-repair", "unique.py", "unique.json"),
+    ("clock-repair", "unique_box.py", "unique_box.json"),
+    ("masked-capacity", "integer.py", "integer.json"),
 )
 
 

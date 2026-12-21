@@ -130,3 +130,34 @@ The [short check](routes.json) covers five family parameters and the ten-row exa
 Each fixed-radius scan, including the final successful one, is charged one slot per strictly increasing pair and two slots per input row. The subsequent pivot batch pays once per exterior comparison. The slope batch pays once per ordered triple and orientation at that middle slope. The union pays both lists in full. The common endpoint stage lies outside this charge model. The program replays the recorded lists without making future jumps available to either lane. Charges have no timing units.
 
 Whole-batch alternation starts with a scan on each path and checks the next scan immediately after each jump. Unit-slot alternation reserves odd turns for the pivot path and even turns for the group path. A lane at its update limit can still finish via its current scan. If that scan fails, the remaining slots for that lane idle. A successful scan or the global deadline ends the replay. The program checks 16 cap and deadline combinations per input against the [abstract arrival criterion](../../lean/IntervalCertificates/ClockRouteBudget.lean), including zero budget and one unit below the faster separate cost. The displayed unit-slot run uses a cap of three updates per path and the smaller separate bill as its work allowance per path. At $m=64$ it uses 21,287 slots and six updates in total. At $m=6$ its 871 slots exceed the combined rule's 774. These counts depend on the charge model. Section 21 studies a different implementation using linear scans.
+
+## Distinct slopes and stable losses
+
+[Sections 22–26](../../preprints/clock-repair/paper.pdf) give a family with no repeated slope, a separate seven-row box and a constraint on four-update losses. Run the commands here with Python 3 and the standard library.
+
+~~~sh
+python3 -IB unique.py | diff -u unique.json -
+python3 -IB unique.py --full | diff -u unique-full.json -
+python3 -IB unique_box.py | diff -u unique_box.json -
+~~~
+
+[Short results](unique.json) include the parameters 6, 8 and 12. [Full results](unique-full.json) cover 12 parameters from 6 through 64. Both include a second example with positive rates. Both repeat the older experiment of splitting each duplicated slope in Section 19. The short run uses scale 8 and the full run uses eight powers of two from 8 through 1,024. Every one of the 1,152 full perturbations gave 3, 3 and 3 updates. The panels overlap.
+
+[The checker](unique.py) verifies that the endpoint batch passes at zero, reconstructs each failure from all strictly increasing pairs and requires a unique maximizing pair. It checks the priority of left failures, both scalar lists as applicable, every reported jump and its attaining comparison. It then checks the final scan and the solver's exact certificate. Up to 19 rows it also checks the optimum by a separate elimination. The two detailed cases include every attaining label with a positive denominator, including ties. Ten negative controls cover shortened, extended and corrupted traces, a repeated slope, an insufficient clock box and a tied maximum. Row indices are zero-based.
+
+The [box check](unique_box.py) replays the central seven rows, then uses integer endpoints for the full 28-dimensional box of radius $1/100$. The [interval results](unique_box.json) cover 1,071 scalar and 160 pivot comparisons. The intervals preserve the strict order of slopes. All denominators are positive. Every label is compared to each visited label except itself. Comparing a label to itself always gives equality. At every failure the winning pair remains strictly above all competitors and inside the clock bounds. The attained labels and resulting counts are constant, although the radii vary. The same interval test is inconclusive at $1/80$. It supplies no counterexample there.
+
+### Reading the work estimates
+
+The fields in each three-element array follow the order pair, group, union. The calculation uses unreduced integer ratios. It counts operations on signed magnitudes with zero assigned one bit. Additions, subtractions and comparisons cost one plus the larger width. Products cost the product of the widths. The model omits indexing, list construction, sign changes, bookkeeping and external verification. Each run checks every exterior comparison, reuses that list for the pivot threshold when requested and computes the middle group separately. It counts overlap on both lists.
+
+| Field | Meaning |
+|---|---|
+| `updates` | Failed scans only |
+| `insertion_sort` | Extra comparison cost on the tabulated order, omitted when supplied in slope order |
+| `endpoints` | Shared startup checking every ordered pair at zero, also checked on presorted input |
+| `final_scans` | Successful scans alone |
+| `work` | All failed scans, batches and final scans, excluding startup |
+| `turns_64` | First finish when each lane takes at most 64 charge units per turn, pair lane first |
+
+The turn calculation assumes a charge can be paused and resumed without overhead. It gives a count in the stated model. Timings of the optimized solver cannot be inferred from these bills. The [Lean witness](../../lean/IntervalCertificates/ClockUniqueCounts.lean) covers the 13-row integer example at $m=6$. The interval program, the family for general $m$ and the cost argument have separate evidence.

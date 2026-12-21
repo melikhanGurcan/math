@@ -1,0 +1,15 @@
+{
+  "coordinates": 28,
+  "radius": "1/100",
+  "scalar_keys": 120,
+  "visited": 9,
+  "comparisons": 1071,
+  "failed_scans": 8,
+  "pivot_comparisons": 160,
+  "updates": [
+    4,
+    4,
+    5
+  ],
+  "inconclusive_radius": "1/80"
+}

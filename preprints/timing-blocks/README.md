@@ -74,3 +74,11 @@ For example, at $t=4/3$ an increase from $0.750000$ to $0.750001$ forces an extr
 The same $2M-3$ lower bound holds with all $M$ ratios distinct. Replace each contact row by a suitable convex combination with the upper row. This preserves the exact affine and fractional minima. The supporting-pair routine can now return four pieces on a three-row instance whose optimum is two.
 
 [Section 29](paper.pdf) · [Moved rows](../../lean/IntervalCertificates/PairedEndpointShift.lean) · [Distinct ratios](../../lean/IntervalCertificates/PairedEndpointShiftExact.lean) · [Rational checks](../../computations/timing-blocks/distinct.py) · [Example and counts](../../computations/timing-blocks/distinct.json)
+
+## The same positions in every row
+
+Suppose the pooled score mean is constant and all mixtures meet the target. One line and at most one cut suffice for a positive target. A zero target needs one constant centre. For a negative target and $K$ distinct first-class shares, the sharp bound is $\max(1,\lfloor K/2\rfloor)$ pieces. These bounds apply to both affine and fractional Bernstein certificates.
+
+The negative-case construction can skip all but the lower hull vertices. On one sign sequence, eight selected tight prefixes require four pieces. Admitting all 161 proper prefixes requires exactly five. The same analysis applies when the pooled mean is affine in the share, after subtracting its slope from the target.
+
+[Sections 30–33](paper.pdf) · [Construction and synthetic checks](../../computations/timing-blocks/mean.md) · [Validity](../../lean/IntervalCertificates/PairedMeanValidity.lean) · [Sharp counts](../../lean/IntervalCertificates/PairedMeanSharp.lean) · [All prefixes](../../lean/IntervalCertificates/PairedMeanSigns.lean)

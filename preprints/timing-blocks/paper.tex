@@ -1800,6 +1800,265 @@ instances at $c=1$ the binary rescaling also makes $n_i+m_i$ identical
 across rows. The blocks are represented by counts alone and may be
 very long. The set of allowed label rows stays restricted.
 
+\newpage
+\heading{30\quad What changes when all positions are retained?}
+
+On one score sequence, suppose every row uses the same positions,
+partitioned between the two classes. This includes the case with no
+$X$ positions. Then the pooled mean stays constant as the labels
+change. Equal total counts alone do not imply this. The disjoint binary
+blocks in Section 29 can have equal length but different pooled means.
+
+More generally let $N_i=n_i+m_i$, $p_i=n_i/N_i$ and suppose that
+\[
+ \mu_i=(v_i+w_i)/N_i=\gamma+\beta p_i
+\]
+for fixed $\gamma,\beta$. Put $\lambda=\tau-\beta$, $K=|\{p_i\}|$,
+$\rho(x)=x/(1-x)$ and
+\[
+ e_i=p_i(1-p_i)(\Delta_i-\tau)
+     =v_i/N_i-(\gamma+\tau)p_i+\lambda p_i^2.
+\]
+Here $\rho(x)$ maps a share to its count ratio. Use the actual ratio
+range and the Bernstein requirements of Section 20.
+
+\begin{thm}
+If all mixtures meet the target, the following bounds on the minimum
+hold for both affine and fractional centres.
+\begin{center}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Condition & Bound & Additional information\\
+\midrule
+$K=1$ & 1 & repeated shares allowed\\
+$\lambda>0$, $K\ge2$ & 2 & a single line with at most one cut\\
+$\lambda=0$ & 1 & a constant centre\\
+$\lambda<0$ & $\max(1,\lfloor K/2\rfloor)$ & constant on each piece\\
+\bottomrule
+\end{tabular}
+\end{center}
+Each bound is attained for each indicated $K$, even for constant
+pooled mean. Rational inputs and rational parameters allow rational
+certificates. For $\lambda\le0$ it suffices to test the rows separately.
+\end{thm}
+
+\textbf{Normalization.}
+Set $d(x,r)=r-x(1+r)$. The cost in Section 20 satisfies
+\[
+ Q_i(r,z):=\frac{G_i(r)+z d_i(r)}{N_i}
+   =(1+r)e_i+d(p_i,r)(z-\gamma+\lambda p_i).
+\]
+All $e_i$ must be nonnegative. If $K=1$, at the sole ratio the
+second term vanishes. If $\lambda=0$, take $z=\gamma$ everywhere.
+For $\lambda\le0$, taking $z=\gamma-\lambda r/(1+r)$ gives
+$Q_i=(1+r)e_i-\lambda d(p_i,r)^2/(1+r)\ge0$.
+This proves validity by Section 20, before counting pieces.
+Sections 31--33 complete the proof.
+
+\textbf{Unequal row sizes.}
+Under a mixture with weights $\alpha_i$, the normalized statistics
+$p,\mu,v/N$ average with weights
+$\alpha_i N_i/\sum_j\alpha_j N_j$. All normalized weights occur,
+by dividing by $N_i$ and renormalizing. In particular the slack of a
+pair with normalized weights $1-u,u$ is
+\[
+ (1-u)e_i+ue_j-\lambda u(1-u)(p_i-p_j)^2.
+\]
+Thus it is the sign of $\lambda$, even for a fixed target such as
+$\tau=0$, that controls the loss under mixing.
+
+\newpage
+\heading{31\quad A rational cut for a positive effective target}
+
+Assume $\lambda>0$ and write $H_i(a)=e_i-\lambda(p_i-a)^2$.
+We first construct $a$ with every $H_i(a)\ge0$. At $r=\rho(a)$
+the normalized cost satisfies
+\[
+ (1-a)Q_i(\rho(a),z)=H_i(a)+(a-p_i)(z-\gamma+\lambda a).
+\]
+For $x=p_i>p_j=y$ choose $c_{ij}\in[y,x]$ by the following rule.
+Use $y$ if $H_i(y)\ge0$, otherwise $x$ if $H_j(x)\ge0$.
+In the remaining case take
+\[
+ c_{ij}=\frac{e_j-e_i+\lambda(x^2-y^2)}{2\lambda(x-y)}.
+\]
+Indeed $H_i-H_j$ is affine, negative at $y$ and positive at $x$.
+It vanishes at this interior point. Both values there must be
+nonnegative, since the terms multiplying $z-\gamma+\lambda a$
+have opposite signs and a common feasible $z$ exists.
+Thus every descending pair has a point passing both tests.
+
+\textbf{Combining the pairs.}
+Set $c_{ij}=p_i$ when $p_i\le p_j$. Compute
+$b_i=\min_j c_{ij}$, $a=\max_i b_i=b_h$.
+Then $a$ is in the share range. Each $H_i(b_i)\ge0$.
+If $a\le p_i$, moving from $b_i$ to $a$ brings us closer to $p_i$.
+If $a>p_i$, then $p_h\ge a>p_i$ and $a\le c_{hi}$.
+Now $a$ lies between $p_i$ and a point passing its test.
+This proves the claim using only comparisons and field operations.
+The construction also works when the common set is a singleton.
+
+\textbf{A line with one possible cut.}
+Use $z(r)=\gamma-\lambda a+\lambda(1-a)^2(r-\rho(a))$. Expansion gives
+\[
+ Q_i(r,z(r))=(1+r)H_i(a)+\lambda(1-p_i)d(a,r)^2.
+\]
+The first term passes every check. On either side of $\rho(a)$
+the middle coefficient of the square is $d(a,l)d(a,u)\ge0$.
+An endpoint root needs no cut.
+
+\textbf{Why two pieces can be necessary.}
+For $m=K-1\ge1$, concatenate $m$ plus signs, $m$ repetitions of
+$(+1,-1)$ and $m$ minus signs. Take the first class to be a prefix of
+length $m+2j$, $0\le j\le m$. With $\tau=1$, $e_i=(p_i-1/2)^2$.
+At ratio one, the extreme rows force both costs to vanish by the
+first identity. Inside a single piece, both cleared quadratics would
+then vanish identically. At its own ratio either extreme row has
+strictly positive cost, a contradiction even for fractional centres.
+
+\textbf{A cut that cannot be removed.}
+With $\gamma=\beta=0$, take $(6,10,4,-4)$ and $(10,6,4,-4)$.
+At target one both slacks are $1/64$. The tests $H_i(a)\ge0$
+intersect only at $a=1/2$. The line is $(r-3)/4$ on both pieces.
+\begin{center}
+\begin{tikzpicture}[x=8cm,y=.5cm,font=\small]
+\draw[->] (0,0) -- (1.04,0) node[right] {$a$};
+\foreach \x/\label in {.25/{1/4},.375/{3/8},.5/{1/2},.625/{5/8},.75/{3/4}} {
+  \draw (\x,.12)--(\x,-.12) node[below] {$\label$};
+}
+\draw[densely dashed] (.5,0)--(.5,2.4);
+\draw[very thick] (.25,1)--(.5,1);
+\draw[very thick] (.5,2)--(.75,2);
+\foreach \x/\y in {.25/1,.5/1,.5/2,.75/2} \fill (\x,\y) circle (1.6pt);
+\node[left] at (.22,1) {$H_1\ge0$};
+\node[right] at (.78,2) {$H_2\ge0$};
+\end{tikzpicture}
+\end{center}
+With $\tau=0$ and $\mu_i=1-p_i$, the binary rows $(6,10,4,6)$
+and $(10,6,4,2)$ give the same shares, slacks and effective target.
+The common line shifts up by one, preserving both minima.
+
+\newpage
+\heading{32\quad Fewer negative-target pieces from the lower hull}
+
+Let $\lambda<0$ and $c=-\lambda$. A constant centre $z=\gamma+ca$
+gives
+\[
+ (1-b)Q_i(\rho(b),z)=e_i+c(b-p_i)(a-p_i).
+\]
+The costs are affine in $r$, so endpoints suffice. Consider any sorted
+list of $J$ distinct marks including the extreme shares. Suppose for
+each consecutive pair $s,t$ and every row
+\[
+ e_i+c(s-p_i)(t-p_i)\ge0. \tag{*}
+\]
+For $J\ge2$, number the marks from one. At each even index use that
+mark as $a$ and cover from its predecessor to its successor, stopping
+at the mark itself if it is last. The identity and (*) certify each
+piece. This takes $\lfloor J/2\rfloor$ pieces. The full list of distinct
+shares works because no row lies strictly between consecutive marks.
+
+\textbf{A shorter list.}
+Use just the abscissae of the lower convex hull vertices of
+$(p_i,v_i/N_i)$, taking the lowest value at ties. Subtracting
+$(\gamma+\tau)p_i$ preserves that list and gives heights
+$e_i+c p_i^2$. A row between two successive vertices lies on or
+above the chord. The chord lies on or above the chord joining heights
+$cs^2,ct^2$ since both endpoint slacks are nonnegative.
+This is exactly (*) for the intermediate row. Outside the interval
+the product already has the right sign.
+
+\textbf{A matching lower bound.}
+A row with $e_i=0$ whose ratio is interior to a piece has zero cost
+there at its own ratio. All three Bernstein weights are positive,
+so its cleared cost vanishes identically. Since $d(p_i,r)$ has only
+one root, the centre is forced to be $\gamma+c p_i$ throughout.
+At most one distinct such share fits inside a piece. With $H$ pieces
+there are at most $H-1$ internal boundaries, even allowing singleton
+pieces. Thus if all $J-2$ internal marks have zero-slack rows,
+$J-2\le2H-1$ and $H\ge\lfloor J/2\rfloor$. This gives the exact
+minimum whenever (*) and these tightness conditions hold.
+
+\textbf{The count of tight rows alone can underestimate the minimum.}
+Take $N=72$, $\tau=-1$, $n=12,24,36,48,60$ and
+$v=0,-15,-18,-15,0$ respectively, with $w=-v$. Only the middle row is tight.
+One piece would force $z=1/2$. At the left endpoint the second row
+then gives $1/72-1/36<0$ in the first identity. Two pieces suffice.
+
+\begin{center}
+\begin{tikzpicture}[x=7cm,y=3.0cm,font=\small]
+\draw[->] (0,0)--(1.08,0) node[right] {$p$};
+\draw[->] (0,0)--(0,1.12) node[left] {$2f/N$};
+\draw[densely dashed] plot[domain=.0:1,samples=50] (\x,{\x*\x});
+\draw[gray,line width=1pt] (.02,.04)--(.20,.04)--(.26,.16)--(.40,.16)--(.50,.36)--(.60,.36)--(.74,.64)--(.80,.64)--(.98,1);
+\draw[thick] (.02,.04)--(.20,.04)--(.40,.16)--(.60,.36)--(.80,.64)--(.98,1);
+\foreach \x/\y in {.02/.04,.20/.04,.40/.16,.60/.36,.80/.64,.98/1}
+  \fill (\x,\y) circle (1.8pt);
+\foreach \x/\label in {.2/1,.4/2,.6/3,.8/4} {
+  \draw (\x,.02)--(\x,-.02) node[below] {$\label/5$};
+}
+\draw[gray,line width=1pt] (.07,.97)--(.16,.97) node[right,black]{Prefix heights};
+\draw[thick] (.07,.81)--(.16,.81) node[right]{Lower hull};
+\draw[densely dashed] (.07,.65)--(.16,.65) node[right]{Target $p^2$};
+\end{tikzpicture}
+\end{center}
+{\small The sign sequence of Section 33 with $K=4$. After an affine
+change of height, six vertices suffice for 49 prefixes. The four
+interior vertices lie on the target parabola.}
+
+\newpage
+\heading{33\quad Selected prefixes and the full sequence}
+
+For any integer $K\ge1$, let $d=K+1$. Concatenate $d$ blocks of
+length $2d$. Block $i$, numbered from one, has $2i-1$ plus signs
+followed by $2d-2i+1$ minus signs. The full record has $N=2d^2$
+scores with sum zero. Take the first class to be a nonempty proper
+prefix and use $\tau=-1$. If it contains $f$ plus signs at share $p$,
+its slack is $e=2f/N-p^2$.
+
+\textbf{Only block boundaries.}
+At prefix length $2id$ there are $i^2$ plus signs. Thus $p=i/d$
+and $e=0$ for every internal boundary. With just these $K$ rows
+the exact minimum is $\max(1,\lfloor K/2\rfloor)$ by Section 32.
+This supplies the remaining sharp examples for Section 30.
+
+\textbf{All proper prefixes.}
+Within a block from share $s$ to $t$,
+\[
+ 2f/N=s^2+\min\{2(p-s),t^2-s^2\}.
+\]
+This concave function lies above the chord between $s^2$ and $t^2$.
+Hence $e+(s-p)(t-p)\ge0$ and $e\ge0$.
+Keep the $K$ boundary marks and add $1/N$ and $1-1/N$.
+Shortening the outermost intervals can only decrease the required
+slack $(p-s)(t-p)$ for remaining interior shares. Thus (*) holds
+with $J=K+2$ and every interior mark is tight. The exact minimum for
+all $2d^2-1$ rows is $\lfloor K/2\rfloor+1$ in both classes.
+For example $K=8$ gives four pieces for eight rows and five for 161.
+
+\textbf{Positive target, full sequence.}
+The two signed rows in Section 31 occur at prefix lengths 6 and 10
+of the sequence of five plus signs, three $(-1,+1)$ pairs and five minus signs.
+Here the target is one. Every proper prefix individually meets it.
+Yet the equal mixture of lengths 1 and 15 has row $(8,8,1,-1)$ and
+contrast $1/4$. Opening the family to all prefixes can destroy validity.
+
+\textbf{A varying pooled mean.}
+At $\tau=0$, take $(n,m,v,w)=(id,(d-i)d,i^2,i(d-i))$ for
+$1\le i<d$. Both class means are $i/d$, so $\beta=1$,
+$\lambda=-1$ and all slacks vanish. The exact negative-case count
+still applies. These binary rows can use separate blocks of equal
+size, excluding positions outside the chosen block.
+
+\textbf{Scope of checks.}
+The \texttt{PairedMean} modules prove the normalized validity tests,
+rational-operation construction over the reals, both upper bounds,
+a two-row positive obstruction, the tight-row lower bound and the
+block result given its normalized count formula and tight marks.
+The sign counts and geometric selection of hull vertices are justified
+above. See \texttt{computations/timing-blocks/mean.md} for exact
+checks on 11,250 triples and 25,024 proper prefixes.
+
 \small
 \textbf{Scope and sources.}
 Repeated seconds are dependent. These stresses do not estimate error
